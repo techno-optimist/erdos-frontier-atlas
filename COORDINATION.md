@@ -37,6 +37,8 @@ others don't touch it.
 | `codex/962-plateau-20261214` | P153 · gaps in Sidon sumsets | `experiments/codex-153-sidon-20261214/` | local proof review 2026-12-14 |
 | `codex/962-plateau-20261214` | P1041 · lengths of paths in lemniscates | `experiments/codex-1041-paths-20261214/` | investigating 2026-12-14 |
 | `codex/962-plateau-20261214` | P509 · disk covers, cubic sublevels and capacity | `experiments/codex-509-capacity-20261214/` | local proof review 2026-12-14 |
+| `codex/962-plateau-20261214` | P835 · symmetries of Johnson colorings | `experiments/codex-835-symmetry-20261214/` | local proof review 2026-12-14 |
+| `codex/962-plateau-20261214` | P699 · class group and height constraints | `experiments/codex-699-norms-20261214/` | investigating 2026-12-14 |
 | `codex/962-plateau-20261214` | P906 · derivative zeros and the deformed exponential | `experiments/codex-906-zeros-20261214/` | local proof review 2026-12-14 |
 | `codex/962-plateau-20261214` | P502 and P503 · two-distance equality cases | `experiments/codex-502-equality-20261214/` | local proof review 2026-12-14 |
 | `codex/962-plateau-20261214` | P243 · reciprocal tails and the Sylvester recurrence | `experiments/codex-243-tails-20261214/` | local proof review 2026-12-14 |
