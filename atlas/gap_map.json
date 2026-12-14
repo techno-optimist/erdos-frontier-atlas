@@ -1007,41 +1007,61 @@
   {
    "problem": 104,
    "oeis": "A003829",
-   "quantity": "A003829(9) — maximum number of distinct unit circles each passing through >= 3 of 9 points in the plane (first uncomputed cell; exact known through a(8)=16, Harborth-Mengersen 1986)",
+   "quantity": "A003829(11) — maximum number of distinct unit circles through at least three of eleven distinct points in the plane",
    "kind": "next_cell",
    "lower": {
-    "value": "16",
-    "source": "Monotonicity (add a 9th point far from all unit circles) from A003829(8)=16 (Harborth-Mengersen, Discrete Math 60 (1986) 193-197)",
-    "year": 1986
+    "value": "28",
+    "source": "Rational box for a ten-point example, extended by one more integer linear combination in certificates/erdos-104-ten/examples/extend25.py.",
+    "year": 2026
    },
    "upper": {
-    "value": "24",
-    "source": "DERIVED pair-counting (the Harborth-Mengersen correction of Erdos's double count): each pair of points lies on <= 2 unit circles, each counted circle contains >= 3 pairs => <= floor(2*C(9,2)/3) = 24; tight at n=4 (a(4)=4)",
-    "year": 1986
+    "value": "34",
+    "source": "Choose a triple per rich circle. Each triple survives eight of the eleven point deletions, and each deletion leaves at most 25, so 8m ≤ 11·25. See certificates/erdos-104-ten/README.md.",
+    "year": 2026
    },
    "witness_side": "lower",
-   "witness_object": "9 points (coordinates as exact algebraic numbers or high-precision floats plus symbolic certificates) admitting >= 17 distinct unit circles each through at least 3 of the points. Note the exactly-3 vs at-least-3 reading: OEIS name says circles containing 3 points; erdosproblems.com/104 counts circles with at least three — record both counts for safety.",
-   "witness_verifier": "For each of the C(9,3)=84 triples compute the circumcircle exactly and test unit radius (algebraic identity |p-c|^2=1); deduplicate centers; count. Exact arithmetic (rational/quadratic fields) or certified interval arithmetic; no dependencies beyond bignum. Milliseconds.",
+   "witness_object": "Eleven distinct points with 29 or more distinct unit circles, each incident with at least three points. Include a proof of exact incidences and separation.",
+   "witness_verifier": "Encode points and centers as integer combinations of plane vectors. For each required incidence impose unit squared distance. Certify a simultaneous solution via an exact rational contraction test, then bound all point and center separations in the same box.",
    "witness_feasibility": "plausible",
    "exact_feasibility": "unknown",
    "status": "open",
-   "notes": "$100 headline is asymptotic: is the number of rich unit circles o(n^2)? Known (per erdosproblems.com/104, paraphrased): >> n trivially (Erdos 1981), >> n^{3/2} construction (Elekes 1984, possibly the right order); upper O(n^2), refined to n(n-1)/3 (Harborth-Mengersen 1986); Erdos offered 100 GBP for deciding O(n^{3/2}) in general position. The finite cell a(9) appears untouched since 1986 (OEIS 'more', no post-1986 refs found) — an 18-dimensional continuous search plus exact certification is a genuine, low-competition scout target; exact determination of a(9) would need real-algebraic case analysis (graded unknown).",
+   "notes": "The previous nine-point entry has two external computer proofs. The local census and six-sign test also give A003829(9)=20. A003829(10) = 25 follows from two rational lower-bound checks, exhaustive incidence generation, a direction sweep and log-chord certificates. Counts differ from the earlier external search, with all 16 published undecided cases included. This locally checked result awaits outside review. The growth question remains open.",
    "provenance": {
     "added_by": "gap-map miner chunk 85-138",
-    "date": "2026-07-18",
+    "date": "2026-12-14",
     "checked": [
+     "https://siddhartha-mahajan.github.io/math/a003829-unit-circles/ and https://github.com/fransys-code/unit-circles-nine-points, accessed 2026-12-14",
+     "certificates/erdos-104-ten/README.md, complete local replay with two generators and distinct matrix implementations",
      "OEIS A003829 JSON (fetched 2026-07-18: a(3..8)=1,4,4,8,12,16, keyword more)",
      "erdosproblems.com/104 (paraphrase-only read 2026-07-18)"
     ]
    },
    "evidence": [
     {
+     "type": "implementation",
+     "artifact": "certificates/erdos-104-ten/lower.py and examples/verify25.py, two rational certificates of a ten-point construction",
+     "date": "2026-12-14",
+     "contract": "erdos-104-a003829-ten"
+    },
+    {
+     "type": "implementation",
+     "artifact": "certificates/erdos-104-ten/verify.py --audit, raw incidences checked by two filters and final order excluded twice",
+     "date": "2026-12-14",
+     "contract": "erdos-104-a003829-ten"
+    },
+    {
+     "type": "implementation",
+     "artifact": "certificates/erdos-104-ten/examples/extend25.py, direct eleven-point construction",
+     "date": "2026-12-14",
+     "contract": "erdos-104-a003829-ten"
+    },
+    {
      "type": "literature",
-     "artifact": "bound sources as transcribed by the mining agent (not independently re-verified)",
-     "date": "2026-07-18"
+     "artifact": "https://github.com/fransys-code/unit-circles-nine-points/blob/main/PROOF.md",
+     "date": "2026-12-14"
     }
    ],
-   "confidence": "C3"
+   "confidence": "C1"
   },
   {
    "problem": 107,

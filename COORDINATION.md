@@ -34,6 +34,7 @@ others don't touch it.
 
 | Lane / branch | Angle | Owns (don't clobber) | Status |
 |---|---|---|---|
+| `codex/962-plateau-20261214` | P104 · small unit-circle configurations | `certificates/erdos-104-ten/`, P104 gap and contract | local verification 2026-12-14 |
 | `codex/962-plateau-20261214` | P699 · complementary approximation and counts | `experiments/codex-699-determinants-20261214/` | local proof review 2026-12-14 |
 | `codex/962-plateau-20261214` | P552 and P85 · star versus cycle | `experiments/codex-552-cycles-20261214/` | local proof review 2026-12-14 |
 | `codex/962-plateau-20261214` | P1060 · exact multiplicities and asymptotic estimates | `certificates/erdos-1060-minima/`, `experiments/codex-1060-fibers-20261214/`, P1060 gap and contract | local checks 2026-12-14 |

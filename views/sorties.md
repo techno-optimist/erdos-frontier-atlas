@@ -92,7 +92,7 @@ Full wall registry with reasons: `atlas/walls.md` (surface-scoped walls render o
 | #20 | A332077 cell Sun(3,4) — minimal number of distinct sets of …[truncated; see source] | plausible | For N sets enumerate all C(N,4) 4-subsets (N=39: 82251) and …[truncated; see source] | C3 |
 | #23 | A389646(24) — maximum over triangle-free graphs on 24 vertices of the …[truncated; see source] | plausible | Dependency-free two-step check: (1) triangle-freeness via …[truncated; see source] | C3 |
 | #60 | A006855(41) = ex(41; C4) — maximum edges in a C4-free graph on 41 …[truncated; see source] | plausible | Compute B = A^2 and assert every off-diagonal entry <= 1 …[truncated; see source] | C3 |
-| #104 | A003829(9) — maximum number of distinct unit circles each passing …[truncated; see source] | plausible | For each of the C(9,3)=84 triples compute the circumcircle …[truncated; see source] | C3 |
+| #104 | A003829(11) — maximum number of distinct unit circles through at …[truncated; see source] | plausible | Encode points and centers as integer combinations of plane …[truncated; see source] | C1 |
 | #142 | A003002(212) — r_3(212), size of the largest subset of {1..212} with …[truncated; see source] | plausible | Pure-python O(k^2) scan: for each pair a<b in the set check …[truncated; see source] | C3 |
 | #193 | A231255(7) — least t such that every t-step North-East lattice path …[truncated; see source] | plausible | Dependency-free: for each of the ~L^2/2 point pairs, count …[truncated; see source] | C3 |
 | #201 | A003002(212) — maximum size of a subset of {1,...,212} containing no …[truncated; see source] | plausible | For all C(44,2)=946 pairs (x,y) with x+y even, check …[truncated; see source] | C3 |
@@ -156,6 +156,7 @@ Every promoted claim replays in one command; the fastest way to learn the receip
 
 - `erdos-1016-h-table-t6-67`: `python3 -I certificates/erdos-1016/verify.py`
 - `erdos-1016-t7-114`: `python3 -I certificates/erdos-1016/verify_k7.py --full`
+- `erdos-104-a003829-ten`: `python3 -I certificates/erdos-104-ten/verify.py --audit`
 - `erdos-1060-a212490-six-seven`: `python3 -I certificates/erdos-1060-minima/verify.py --full`
 - `erdos-1107-public-table`: `python3 -I certificates/erdos-1107/verify.py`
 - `erdos-1109-a392165-1-39`: `python3 -I certificates/erdos-1109/verify.py`

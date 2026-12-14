@@ -190,6 +190,11 @@
    "path": "certificates/erdos-1060-minima",
    "classification": "certified_local",
    "boundary": "Finite minima independently replicating announcements by Scott Kominers. Two inversions share a supplier argument. The next entry has a bracket only."
+  },
+  {
+   "path": "certificates/erdos-104-ten",
+   "classification": "certified_local",
+   "boundary": "A003829(10) = 25, a finite result for review. Includes an independent check of nine and examples on 11 to 13 points. The asymptotic problem is open."
   }
  ],
  "claims": [
@@ -4449,6 +4454,226 @@
      "failure_control": {
       "kind": "embedded",
       "evidence": "Mutates a preimage and demands an independent divisor traversal reject it. Compares to direct enumeration through target 10^12. Full mode also rejects a damaged transcript from a second inversion."
+     }
+    }
+   ]
+  },
+  {
+   "id": "erdos-104-a003829-ten",
+   "status": "promoted",
+   "statement": "A003829(10) = 25. The maximum number of distinct unit circles each containing at least three of ten distinct points in the plane is 25. The same value holds if exactly three are required.",
+   "scope": "Local finite computer-assisted proof for external review. Two lower checks and a complete incidence census with separate generators and matrix filters, a signed sweep, and integer log and sector certificates. The two census paths share canonicalization. The quick mode checks the constructions and final template only. No asymptotic resolution.",
+   "machine_verdict": "\"a10\":25",
+   "publication_bindings": [
+    {
+     "path": "certificates/erdos-104-ten/README.md",
+     "contains": "A003829(10) = 25",
+     "overclaim_guards": [
+      "solves Erdős #104",
+      "solved Erdős #104",
+      "proves the conjecture"
+     ]
+    },
+    {
+     "path": "README.md",
+     "contains": "A003829(10) = 25",
+     "overclaim_guards": [
+      "solves Erdős #104",
+      "solved Erdős #104",
+      "proves the conjecture"
+     ]
+    }
+   ],
+   "artifacts": [
+    {
+     "path": "certificates/erdos-104-ten/AFFINE.md",
+     "sha256": "fc80ebb3794c51aa2ec8dd41ef290d6127f6cd2395c43667fa20baf695ee34f8"
+    },
+    {
+     "path": "certificates/erdos-104-ten/CENSUS.md",
+     "sha256": "a80d9c1327a5ac312ce679460f135665275fd45c8b8308ebcdeda521821b0b13"
+    },
+    {
+     "path": "certificates/erdos-104-ten/ORDER.md",
+     "sha256": "b914eb5e21e663d508f7b83c4cb813a68b78ef7c7d7efa0ee53f16863f22c8c7"
+    },
+    {
+     "path": "certificates/erdos-104-ten/PROOF.md",
+     "sha256": "f05a7359950b2de6d946b21cf44232524abab7df6919966e6b75ad70d8bd55c0"
+    },
+    {
+     "path": "certificates/erdos-104-ten/README.md",
+     "sha256": "f67633424d11775af3f503046bacfceb247454dada0c31ebf0e8c29bf2ab7a82"
+    },
+    {
+     "path": "certificates/erdos-104-ten/affine.json",
+     "sha256": "9a88607d69753e28d2ae63c827f0ea92b4837ff4f8a4feeb970529ff9112e53f"
+    },
+    {
+     "path": "certificates/erdos-104-ten/affine.py",
+     "sha256": "c9048554552000cf959bd723a5fed83afe13217d10c93026f67c1d9691fc552d"
+    },
+    {
+     "path": "certificates/erdos-104-ten/audit.hpp",
+     "sha256": "66c47f8cb44bfe499a9e3923eac9555715b9d0f3c2d6923667b8598a413cfac6"
+    },
+    {
+     "path": "certificates/erdos-104-ten/census.cpp",
+     "sha256": "8f31f584fe5b94e9e949d6316eb9e2381c17b4a0757649a0dd161a12d1f11680"
+    },
+    {
+     "path": "certificates/erdos-104-ten/check.py",
+     "sha256": "a936a9f0f08690ee21dbfd05d3c55804454d8acd14949d44919bd26f47120beb"
+    },
+    {
+     "path": "certificates/erdos-104-ten/check_parents.py",
+     "sha256": "3d04c51659ce5c0df4429e127416b625e7d30f77e94f98a1cf5167a4dce5ab79"
+    },
+    {
+     "path": "certificates/erdos-104-ten/compare_upstream.py",
+     "sha256": "71e419903af99590e7a0dcf8c5f24b8f19853d0a762af59eaf353b0bf4531ff8"
+    },
+    {
+     "path": "certificates/erdos-104-ten/compare_upstream_cpp.py",
+     "sha256": "592ea1ac014107391d9d93947942180c9ca5d1f5a44a06330bbaab850fb0cf89"
+    },
+    {
+     "path": "certificates/erdos-104-ten/exact.py",
+     "sha256": "dd0533a01fc52452916cbba7a701cacc81d30eac33b119646dcb7084e6f11185"
+    },
+    {
+     "path": "certificates/erdos-104-ten/examples/LOWER.md",
+     "sha256": "ef5911c6c21ee8fe4d560fda3b7a62e2aaa61c32c47a41abe45df62937a0ee58"
+    },
+    {
+     "path": "certificates/erdos-104-ten/examples/compare25.py",
+     "sha256": "31d5389c454cd56a4b31c514f5eb6d5da8353a3220fb8bd726313a713f641411"
+    },
+    {
+     "path": "certificates/erdos-104-ten/examples/extend25.py",
+     "sha256": "4288114109502b4ad068c1090cd542397e6b53dd4c2c49f3fc0d9d1b5161fa1f"
+    },
+    {
+     "path": "certificates/erdos-104-ten/examples/verify25.py",
+     "sha256": "7468227650b98dea33194c20b886bf10debfa8e49561fd696f54a0569eb78b17"
+    },
+    {
+     "path": "certificates/erdos-104-ten/examples/witness25-alt.json",
+     "sha256": "7620195f44c6a91f0dc4dbe7762947667db1db5055f2c06b06a69e48d47b0fbf"
+    },
+    {
+     "path": "certificates/erdos-104-ten/examples/witness25-second.json",
+     "sha256": "37c9fca410a7112544f36810bb82472c173d676398344f9193f5ece8da6653c0"
+    },
+    {
+     "path": "certificates/erdos-104-ten/examples/witness25.json",
+     "sha256": "033696bec58dc08a08f35a65239a476540bab04caf1c79de8b49208d657d144c"
+    },
+    {
+     "path": "certificates/erdos-104-ten/last.json",
+     "sha256": "45b7989c39d645b62196063c9621b045ff9ba4c2bca372613cc39449afc36a4a"
+    },
+    {
+     "path": "certificates/erdos-104-ten/lower.py",
+     "sha256": "7a7d360289407a84db7e68c8b6192a397c2dc8f419574ff02fb03b18beefb1ed"
+    },
+    {
+     "path": "certificates/erdos-104-ten/multipliers.txt.gz",
+     "sha256": "7736627459af66742ebcace7cd2f0c06db7bda42a22515c52e3dc3715451e9c9"
+    },
+    {
+     "path": "certificates/erdos-104-ten/mutations.py",
+     "sha256": "71d6b77618db0133ecde5f4b35b91930fd9ca9ff627e6c38adff8c3157439113"
+    },
+    {
+     "path": "certificates/erdos-104-ten/order.cpp",
+     "sha256": "ea16f67611f6e6c0ef7a577d5ad40226b22e049f4003c164ed3e56719a2b87af"
+    },
+    {
+     "path": "certificates/erdos-104-ten/ptolemy.py",
+     "sha256": "e4177fd9d155847516eb234a261ebf325c275b7af12bf0916c574f9bd09df31d"
+    },
+    {
+     "path": "certificates/erdos-104-ten/review/README.md",
+     "sha256": "d9004407c1cae69994705e9984b0238d9a97d2578e1ccbb5c189202d357dcb2c"
+    },
+    {
+     "path": "certificates/erdos-104-ten/review/audit.py",
+     "sha256": "ffbbd7434306fb6aacf11943bf008b829ae5cf95ccd12f9df6ecf87c313403e8"
+    },
+    {
+     "path": "certificates/erdos-104-ten/review/cones.py",
+     "sha256": "b323d1597186f20a6d4e62497e7174d08ca1d9f0beeddbe61f6dba11ef6fdc16"
+    },
+    {
+     "path": "certificates/erdos-104-ten/review/words.cpp",
+     "sha256": "bb137ed0578c6b093e0b256dece0c7d36c8586b12328bbe15f3e5cc40acc3794"
+    },
+    {
+     "path": "certificates/erdos-104-ten/sectors.py",
+     "sha256": "f64bd78191e8546a917a6eba3e1b838893340850678a967dd9e8e31f65d6a4cd"
+    },
+    {
+     "path": "certificates/erdos-104-ten/tree.txt",
+     "sha256": "b265781a0baaa02013206d9d8d0a40536dff0db210864fdba1e34ca2824250de"
+    },
+    {
+     "path": "certificates/erdos-104-ten/verify.py",
+     "sha256": "579ce742727151102b828b01029d9cf78a8b8ae1f009099d4b70a89848b81be4"
+    }
+   ],
+   "replays": [
+    {
+     "profile": "fast",
+     "certifies_claim": false,
+     "entrypoint": "certificates/erdos-104-ten/verify.py",
+     "argv": [
+      "python3",
+      "-I",
+      "certificates/erdos-104-ten/verify.py",
+      "--quick"
+     ],
+     "timeout_seconds": 240,
+     "exit_code": 0,
+     "stdout_contains": [
+      "\"lower_25\":true",
+      "\"a10\":null",
+      "\"erdos104_solved\":false",
+      "Six damaged controls rejected",
+      "481 rational sector leaves complete all 24984 orders",
+      "AM-GM certificate confirms the exceptional order"
+     ],
+     "failure_control": {
+      "kind": "embedded",
+      "evidence": "The checker rejects a corrupted lower witness, truncated multipliers, a zero separator, a false sector dependence, missing order and an excessive AM-GM threshold."
+     }
+    },
+    {
+     "profile": "slow",
+     "certifies_claim": true,
+     "entrypoint": "certificates/erdos-104-ten/verify.py",
+     "argv": [
+      "python3",
+      "-I",
+      "certificates/erdos-104-ten/verify.py",
+      "--audit"
+     ],
+     "timeout_seconds": 3600,
+     "exit_code": 0,
+     "stdout_contains": [
+      "\"lower_25\":true",
+      "\"a10\":25",
+      "\"erdos104_solved\":false",
+      "Six damaged controls rejected",
+      "481 rational sector leaves complete all 24984 orders",
+      "AM-GM certificate confirms the exceptional order",
+      "Replicated a(9)=20",
+      "Census from scratch 1266 templates",
+      "All generated decisions also checked by separate matrix reduction"
+     ],
+     "failure_control": {
+      "kind": "embedded",
+      "evidence": "The checker rejects a corrupted lower witness, truncated multipliers, a zero separator, a false sector dependence, missing order and an excessive AM-GM threshold."
      }
     }
    ]

@@ -49,7 +49,7 @@ The state of this edition, generated from the data:
 |---|---|
 | data through | **2026-12-14** (latest provenance/evidence date in the gap map) |
 | the ledger | **225** bounded quantities |
-| confidence | C0 0 · C1 3 · C2 12 · C3 210 |
+| confidence | C0 0 · C1 4 · C2 12 · C3 209 |
 | movements on the board | **14** (🟢 10 · 🔴 2 · 🟡 2) — corrected claims kept visible |
 
 ---
@@ -73,7 +73,7 @@ labeling *is* the release gate.
 
 - **225 bounded quantities** on the map ([`atlas/gap_map.json`](../atlas/gap_map.json)).
 - Provenance (mechanical, from `provenance.added_by`): **12** curated seed, **22** lane-added, **191** agent-mined.
-- Confidence distribution (computed from `evidence[]`, never asserted): **C0** 0 · **C1** 3 · **C2** 12 · **C3** 210.
+- Confidence distribution (computed from `evidence[]`, never asserted): **C0** 0 · **C1** 4 · **C2** 12 · **C3** 209.
 - **79 witness-workable**: still open, with a side a single submitted
   construction — checked by the entry's stated verifier — can move.
 
@@ -357,9 +357,9 @@ fails any stored class the recorded evidence does not prove.
 | class | meaning | entries |
 |---|---|---|
 | C0 | contract-bound formal proof, machine-checked | 0 |
-| C1 | &ge;2 contract-bound independent replays at the claimed range | 3 |
+| C1 | &ge;2 contract-bound independent replays at the claimed range | 4 |
 | C2 | exactly one contract-bound verified replay | 12 |
-| C3 | literature- or numerics-grade — no independent in-project verification artifact | 210 |
+| C3 | literature- or numerics-grade — no independent in-project verification artifact | 209 |
 
 The remaining instruments are refusals. The **freshness gate**: no claim of
 "new" ships before a survey-literature check — this project's one retraction

@@ -29,9 +29,9 @@ validator fails any stored class the recorded evidence does not prove.
 | class | meaning | entries |
 |---|---|---|
 | C0 | contract-bound formal proof, machine-checked | 0 |
-| C1 | &ge;2 contract-bound independent replays at the claimed range | 3 |
+| C1 | &ge;2 contract-bound independent replays at the claimed range | 4 |
 | C2 | exactly one contract-bound verified replay | 12 |
-| C3 | literature- or numerics-grade — no independent in-project verification artifact | 210 |
+| C3 | literature- or numerics-grade — no independent in-project verification artifact | 209 |
 
 ## Entries by kind
 
@@ -98,7 +98,7 @@ truncated — the full values, sources, and verifier specs live in
 | [#20](https://www.erdosproblems.com/20) | [A332077](https://oeis.org/A332077) | A332077 cell Sun(3,4) — minimal number of distinct sets of cardinality <= 3 forcing a 4-sunflower (first unco… | lower | plausible | 40 | 163 |
 | [#23](https://www.erdosproblems.com/23) | [A389646](https://oeis.org/A389646) | A389646(24) — maximum over triangle-free graphs on 24 vertices of the minimum number of edge deletions needed… | lower | plausible | 20 | 24 |
 | [#60](https://www.erdosproblems.com/60) | [A006855](https://oeis.org/A006855) | A006855(41) = ex(41; C4) — maximum edges in a C4-free graph on 41 vertices (first uncomputed term; exact valu… | lower | plausible | 132 | 133 |
-| [#104](https://www.erdosproblems.com/104) | [A003829](https://oeis.org/A003829) | A003829(9) — maximum number of distinct unit circles each passing through >= 3 of 9 points in the plane (firs… | lower | plausible | 16 | 24 |
+| [#104](https://www.erdosproblems.com/104) | [A003829](https://oeis.org/A003829) | A003829(11) — maximum number of distinct unit circles through at least three of eleven distinct points in the… | lower | plausible | 28 | 34 |
 | [#142](https://www.erdosproblems.com/142) | [A003002](https://oeis.org/A003002) | A003002(212) — r_3(212), size of the largest subset of {1..212} with no 3-term arithmetic progression (first… | lower | plausible | 43 | 44 |
 | [#193](https://www.erdosproblems.com/193) | [A231255](https://oeis.org/A231255) | A231255(7) — least t such that every t-step North-East lattice path (steps (0,1)/(1,0)) contains 7 collinear… | lower | plausible | >= 328 | ? |
 | [#201](https://www.erdosproblems.com/201) | [A003002](https://oeis.org/A003002) | A003002(212) — maximum size of a subset of {1,...,212} containing no 3-term arithmetic progression | lower | plausible | 43 | 44 |
