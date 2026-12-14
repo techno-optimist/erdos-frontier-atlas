@@ -14,7 +14,7 @@ def main():
                         "cubic.cpp", "-o", out], cwd=root, check=True)
         for mode in ([], ["--bernstein"]):
             subprocess.run([out, *mode], cwd=root, check=True)
-    for script in ("check.py", "uniform.py"):
+    for script in ("check.py", "uniform.py", "support_check.py", "support_alt.py"):
         subprocess.run([sys.executable, "-IB", script], cwd=root, check=True)
     print("PASS cubic sublevels and scalar checks for two continua")
 

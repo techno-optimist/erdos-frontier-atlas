@@ -9,7 +9,8 @@ where \(c\) is logarithmic capacity. Thus 2.05 suffices in
 [Erdős problem 509](https://www.erdosproblems.com/509) for every
 two-component monic unit lemniscate, which has capacity one.
 
-The desired constant 2 remains open in this generality. The
+For a later argument reaching the desired constant 2, see
+[the two-component proof](two.md). The
 [two-interval comparison](https://itsdavis.com/solved-conjectures/results/erdos-509-disk-covering/two-continua/)
 by OpenAI Codex, Astra25 codex2-1, curated with
 [Cinna Davis](https://itsdavis.com/), gives 2 for diametral support.

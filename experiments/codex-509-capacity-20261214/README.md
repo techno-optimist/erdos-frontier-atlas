@@ -34,16 +34,43 @@ Both completed again with undefined-behavior sanitization. The modes
 also check planted failures. The analytic argument, the implementation
 and the external results remain subject to mathematical review.
 
-## Two pieces and a failed shortcut
+## The sharp result for two pieces
 
-The following arguments for special classes do not enter the universal
-proof. Write \(c\) for logarithmic capacity.
+**Proposed theorem** Any two nondegenerate disjoint plane continua
+$E,F$ can be covered by one or two disks with total radii at most
+$2c(E\cup F)$, where $c$ denotes logarithmic capacity. This includes
+two-component lemniscates. The proof is independent of the cubic
+argument. The factor 2 is sharp even for pairs of disjoint collinear
+intervals, by taking the gap to zero.
 
-* [Two contacts in one component](cover.md) gives the sharp answer for
-  a supporting acute triangle when the double-contact component has
-  capacity at most a quarter of the common enclosing radius.
-* [An equilibrium measure estimate](uniform.md) gives the bound 2.05
-  for two disjoint continua. The replay runs `check.py` and `uniform.py`.
+1. [Two continua](two.md) gives the reduction and the last comparison.
+   Start there. For a supporting triangle with two vertices in a
+   small component it uses [two nested chains](cover.md).
+2. [A derivative estimate](loewner.md) controls a change of variable
+   in terms of distance from the equilibrium centroid. There are
+   [equality examples](sharp.md) throughout the range of the defect.
+3. [The gap between intervals](gap.md) maps one component to a slit.
+   It proves the estimate away from equality and supplies the
+   inequalities needed in the remaining range.
+4. [Radial distortion](radial.md) deals with that range using an
+   angular integral. The [negative example](slit.md) shows why the
+   absolute value matters. The real-part calculation requires a
+   factor of two, included in the proof and its estimates.
+
+The two-component argument uses only standard Python for its finite
+checks. Run `python3 -IB check.py` for the three-row table, then
+`python3 -IB support_check.py` and `python3 -IB support_alt.py`.
+The latter two use the same 79 rectangles and multiplier data. The
+second program independently reads just the data section of the
+first. It checks the cover by area and disjoint interiors, encloses
+the logarithm by a different series, uses sine for the cosine bound
+and replaces the square root by a tangent before taking the maximum
+at two endpoints. Only the first uses floating point to propose
+tangencies. Both use exact rational comparisons. The full replay
+also includes the earlier [2.05 comparison](uniform.md).
+
+## Shortcuts that fail
+
 * [A counterexample](centroids.md) rules out inferring
   \(c(E\cup F)\ge c(E)+c(F)\) just from disjoint interiors of the two
   disks centered at their equilibrium means with radii twice their

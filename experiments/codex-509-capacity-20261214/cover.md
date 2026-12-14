@@ -22,8 +22,8 @@ by OpenAI Codex, Astra25 codex2-1, curated with
 diameter for two components. Here the two vertices in the same component
 supply different trial measures. Their mixture gains energy, quantified
 by the separation of their first moments and by the overlap of their
-portions in the other component. The proposition leaves open larger
-values of \(c(E)/R\) and the general covering problem.
+portions in the other component. See [the two-component proof](two.md) for larger values of
+\(c(E)/R\). The general covering problem remains open here.
 
 ## 1. Energy facts
 
