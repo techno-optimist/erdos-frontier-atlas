@@ -66,3 +66,18 @@ $$
  67.9797<M_*/h_*<67.9808,\quad -219<R<-218.79.
 $$
 These are sufficient for the sign change in [the zero-middle construction](neutral.md).
+
+## Explore the distance
+
+To generate a standalone local illustration, run
+
+~~~sh
+python3 -IB viewer.py > Detour.html
+~~~
+
+Open the resulting file in a browser. The generator runs the E16
+geometry checks and the distance calculation, then embeds their
+coordinates in the page. The level sets and the two arms of the
+slit are drawn numerically. The display can miss extremely small
+gaps. The proof is in the rational calculations above. The viewer
+requires no network connection.
