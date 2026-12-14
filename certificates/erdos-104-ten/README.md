@@ -32,6 +32,10 @@ A [second upper-bound replay](review/README.md) enumerates signs by prefixes of 
 3. [Sweep a line through the possible unit directions](ORDER.md). Linear reductions exclude 1,091 systems. A repeated term in a six-vector relation excludes 136. The directional sweep excludes 38 more. One system still allows 24,984 orders, including possible ties.
 4. [Use Ptolemy on products of chord lengths](PROOF.md). For six unit vectors summing to zero with no antipodal pair, the product of the lengths of the five vector sums incident to any one vector is independent of which vector we choose. Taking logarithms turns this identity into linear equalities. Ptolemy gives inequalities with known signs. Integer combinations exclude 24,980 orders. The four others are equivalent under verified transformations. Both an [arithmetic–geometric mean argument](AFFINE.md) and an independent [rational sector subdivision](PROOF.md#5-independent-sector-proof-of-the-exceptional-order) exclude the last class.
 
+### Classifying all optimal incidence patterns
+
+[The classification](classification/README.md) gives **exactly two incidence patterns at 25** up to relabeling. Their smallest point degrees are five and six. Every circle in either pattern has exactly three incidences, and each pattern has a certified realization. A separate command, `python3 -IB certificates/erdos-104-ten/classification/classify.py`, regenerates and screens 429,954 candidates. It also gives $a(11)\le33$.
+
 ### Primary lower witness reconstructed from the triples
 
 [lower.py](lower.py) is an additional proof of the first construction. It uses the 25 triples, ten rational approximate plane vectors and the linear reduction in [exact.py](exact.py). The resulting forms for points and centers produce 19 distinct unit differences up to sign. Set their squared lengths equal to one and impose a horizontal first center to fix rotation. This gives a square polynomial system $F$ in 20 real coordinates.

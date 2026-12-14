@@ -157,6 +157,7 @@ Every promoted claim replays in one command; the fastest way to learn the receip
 - `erdos-1016-h-table-t6-67`: `python3 -I certificates/erdos-1016/verify.py`
 - `erdos-1016-t7-114`: `python3 -I certificates/erdos-1016/verify_k7.py --full`
 - `erdos-104-a003829-ten`: `python3 -I certificates/erdos-104-ten/verify.py --audit`
+- `erdos-104-ten-patterns`: `python3 -I certificates/erdos-104-ten/classification/classify.py`
 - `erdos-1060-a212490-six-seven`: `python3 -I certificates/erdos-1060-minima/verify.py --full`
 - `erdos-1107-public-table`: `python3 -I certificates/erdos-1107/verify.py`
 - `erdos-1109-a392165-1-39`: `python3 -I certificates/erdos-1109/verify.py`

@@ -4503,7 +4503,7 @@
     },
     {
      "path": "certificates/erdos-104-ten/README.md",
-     "sha256": "f67633424d11775af3f503046bacfceb247454dada0c31ebf0e8c29bf2ab7a82"
+     "sha256": "d7b4b4b9ef8baf3235a695c5cfb67c84e964b74dc437c9e97a18556b89c653a8"
     },
     {
      "path": "certificates/erdos-104-ten/affine.json",
@@ -4674,6 +4674,248 @@
      "failure_control": {
       "kind": "embedded",
       "evidence": "The checker rejects a corrupted lower witness, truncated multipliers, a zero separator, a false sector dependence, missing order and an excessive AM-GM threshold."
+     }
+    }
+   ]
+  },
+  {
+   "id": "erdos-104-ten-patterns",
+   "status": "promoted",
+   "statement": "Up to relabeling there are exactly two incidence patterns at 25 rich unit circles on ten points. Every such circle contains exactly three of the points.",
+   "scope": "Finite local proof for external review. Includes complete regeneration of all 429,954 candidate masks at 25 or more. The quick check assumes the shortlist. No claim about the number of geometric realizations up to isometry or about asymptotic growth.",
+   "machine_verdict": "\"patterns_at_25\":2",
+   "publication_bindings": [
+    {
+     "path": "certificates/erdos-104-ten/README.md",
+     "contains": "exactly two incidence patterns at 25",
+     "overclaim_guards": [
+      "solves Erdős #104",
+      "solved Erdős #104",
+      "proves the conjecture"
+     ]
+    },
+    {
+     "path": "README.md",
+     "contains": "exactly two incidence patterns at 25",
+     "overclaim_guards": [
+      "solves Erdős #104",
+      "solved Erdős #104",
+      "proves the conjecture"
+     ]
+    }
+   ],
+   "artifacts": [
+    {
+     "path": "certificates/erdos-104-ten/AFFINE.md",
+     "sha256": "fc80ebb3794c51aa2ec8dd41ef290d6127f6cd2395c43667fa20baf695ee34f8"
+    },
+    {
+     "path": "certificates/erdos-104-ten/CENSUS.md",
+     "sha256": "a80d9c1327a5ac312ce679460f135665275fd45c8b8308ebcdeda521821b0b13"
+    },
+    {
+     "path": "certificates/erdos-104-ten/ORDER.md",
+     "sha256": "b914eb5e21e663d508f7b83c4cb813a68b78ef7c7d7efa0ee53f16863f22c8c7"
+    },
+    {
+     "path": "certificates/erdos-104-ten/PROOF.md",
+     "sha256": "f05a7359950b2de6d946b21cf44232524abab7df6919966e6b75ad70d8bd55c0"
+    },
+    {
+     "path": "certificates/erdos-104-ten/README.md",
+     "sha256": "d7b4b4b9ef8baf3235a695c5cfb67c84e964b74dc437c9e97a18556b89c653a8"
+    },
+    {
+     "path": "certificates/erdos-104-ten/affine.json",
+     "sha256": "9a88607d69753e28d2ae63c827f0ea92b4837ff4f8a4feeb970529ff9112e53f"
+    },
+    {
+     "path": "certificates/erdos-104-ten/affine.py",
+     "sha256": "c9048554552000cf959bd723a5fed83afe13217d10c93026f67c1d9691fc552d"
+    },
+    {
+     "path": "certificates/erdos-104-ten/audit.hpp",
+     "sha256": "66c47f8cb44bfe499a9e3923eac9555715b9d0f3c2d6923667b8598a413cfac6"
+    },
+    {
+     "path": "certificates/erdos-104-ten/census.cpp",
+     "sha256": "8f31f584fe5b94e9e949d6316eb9e2381c17b4a0757649a0dd161a12d1f11680"
+    },
+    {
+     "path": "certificates/erdos-104-ten/check.py",
+     "sha256": "a936a9f0f08690ee21dbfd05d3c55804454d8acd14949d44919bd26f47120beb"
+    },
+    {
+     "path": "certificates/erdos-104-ten/check_parents.py",
+     "sha256": "3d04c51659ce5c0df4429e127416b625e7d30f77e94f98a1cf5167a4dce5ab79"
+    },
+    {
+     "path": "certificates/erdos-104-ten/classification/README.md",
+     "sha256": "7ae91bfcf72149994474c87c9f74354226aea6f2b9e4e1082ed16b76126d7500"
+    },
+    {
+     "path": "certificates/erdos-104-ten/classification/cases.json",
+     "sha256": "27f7fba0279a39697de85c5488553525a7935ec78595fadddd651d3aaf8569f2"
+    },
+    {
+     "path": "certificates/erdos-104-ten/classification/classify.py",
+     "sha256": "607846fc62788d406117186008c43deac1f81af19c79c3227c0885993096d7ea"
+    },
+    {
+     "path": "certificates/erdos-104-ten/classification/proof387843.txt",
+     "sha256": "d4f38c8a0edb247dfb6dd4dd0ad536a7e6ad3b3e194998649d7fda1ec80becfa"
+    },
+    {
+     "path": "certificates/erdos-104-ten/classification/screen.cpp",
+     "sha256": "ea5d5793d5c6e1ced5f500d79c204bb75b282868c42e0ae0e635b7167ec332fe"
+    },
+    {
+     "path": "certificates/erdos-104-ten/classification/supplemental.py",
+     "sha256": "67567ee8bbe2f6b8730b96d5d03bbeb38579e0ef7fd56e1f9760d1d0f62eeada"
+    },
+    {
+     "path": "certificates/erdos-104-ten/compare_upstream.py",
+     "sha256": "71e419903af99590e7a0dcf8c5f24b8f19853d0a762af59eaf353b0bf4531ff8"
+    },
+    {
+     "path": "certificates/erdos-104-ten/compare_upstream_cpp.py",
+     "sha256": "592ea1ac014107391d9d93947942180c9ca5d1f5a44a06330bbaab850fb0cf89"
+    },
+    {
+     "path": "certificates/erdos-104-ten/exact.py",
+     "sha256": "dd0533a01fc52452916cbba7a701cacc81d30eac33b119646dcb7084e6f11185"
+    },
+    {
+     "path": "certificates/erdos-104-ten/examples/LOWER.md",
+     "sha256": "ef5911c6c21ee8fe4d560fda3b7a62e2aaa61c32c47a41abe45df62937a0ee58"
+    },
+    {
+     "path": "certificates/erdos-104-ten/examples/compare25.py",
+     "sha256": "31d5389c454cd56a4b31c514f5eb6d5da8353a3220fb8bd726313a713f641411"
+    },
+    {
+     "path": "certificates/erdos-104-ten/examples/extend25.py",
+     "sha256": "4288114109502b4ad068c1090cd542397e6b53dd4c2c49f3fc0d9d1b5161fa1f"
+    },
+    {
+     "path": "certificates/erdos-104-ten/examples/verify25.py",
+     "sha256": "7468227650b98dea33194c20b886bf10debfa8e49561fd696f54a0569eb78b17"
+    },
+    {
+     "path": "certificates/erdos-104-ten/examples/witness25-alt.json",
+     "sha256": "7620195f44c6a91f0dc4dbe7762947667db1db5055f2c06b06a69e48d47b0fbf"
+    },
+    {
+     "path": "certificates/erdos-104-ten/examples/witness25-second.json",
+     "sha256": "37c9fca410a7112544f36810bb82472c173d676398344f9193f5ece8da6653c0"
+    },
+    {
+     "path": "certificates/erdos-104-ten/examples/witness25.json",
+     "sha256": "033696bec58dc08a08f35a65239a476540bab04caf1c79de8b49208d657d144c"
+    },
+    {
+     "path": "certificates/erdos-104-ten/last.json",
+     "sha256": "45b7989c39d645b62196063c9621b045ff9ba4c2bca372613cc39449afc36a4a"
+    },
+    {
+     "path": "certificates/erdos-104-ten/lower.py",
+     "sha256": "7a7d360289407a84db7e68c8b6192a397c2dc8f419574ff02fb03b18beefb1ed"
+    },
+    {
+     "path": "certificates/erdos-104-ten/multipliers.txt.gz",
+     "sha256": "7736627459af66742ebcace7cd2f0c06db7bda42a22515c52e3dc3715451e9c9"
+    },
+    {
+     "path": "certificates/erdos-104-ten/mutations.py",
+     "sha256": "71d6b77618db0133ecde5f4b35b91930fd9ca9ff627e6c38adff8c3157439113"
+    },
+    {
+     "path": "certificates/erdos-104-ten/order.cpp",
+     "sha256": "ea16f67611f6e6c0ef7a577d5ad40226b22e049f4003c164ed3e56719a2b87af"
+    },
+    {
+     "path": "certificates/erdos-104-ten/ptolemy.py",
+     "sha256": "e4177fd9d155847516eb234a261ebf325c275b7af12bf0916c574f9bd09df31d"
+    },
+    {
+     "path": "certificates/erdos-104-ten/review/README.md",
+     "sha256": "d9004407c1cae69994705e9984b0238d9a97d2578e1ccbb5c189202d357dcb2c"
+    },
+    {
+     "path": "certificates/erdos-104-ten/review/audit.py",
+     "sha256": "ffbbd7434306fb6aacf11943bf008b829ae5cf95ccd12f9df6ecf87c313403e8"
+    },
+    {
+     "path": "certificates/erdos-104-ten/review/cones.py",
+     "sha256": "b323d1597186f20a6d4e62497e7174d08ca1d9f0beeddbe61f6dba11ef6fdc16"
+    },
+    {
+     "path": "certificates/erdos-104-ten/review/words.cpp",
+     "sha256": "bb137ed0578c6b093e0b256dece0c7d36c8586b12328bbe15f3e5cc40acc3794"
+    },
+    {
+     "path": "certificates/erdos-104-ten/sectors.py",
+     "sha256": "f64bd78191e8546a917a6eba3e1b838893340850678a967dd9e8e31f65d6a4cd"
+    },
+    {
+     "path": "certificates/erdos-104-ten/tree.txt",
+     "sha256": "b265781a0baaa02013206d9d8d0a40536dff0db210864fdba1e34ca2824250de"
+    },
+    {
+     "path": "certificates/erdos-104-ten/verify.py",
+     "sha256": "579ce742727151102b828b01029d9cf78a8b8ae1f009099d4b70a89848b81be4"
+    }
+   ],
+   "replays": [
+    {
+     "profile": "fast",
+     "certifies_claim": false,
+     "entrypoint": "certificates/erdos-104-ten/classification/classify.py",
+     "argv": [
+      "python3",
+      "-I",
+      "certificates/erdos-104-ten/classification/classify.py",
+      "--quick"
+     ],
+     "timeout_seconds": 240,
+     "exit_code": 0,
+     "stdout_contains": [
+      "\"patterns_at_25\":null",
+      "\"erdos104_solved\":false",
+      "Nine transfers verified",
+      "Record 387843 excluded by 129 integer certificates for 1548 orders",
+      "All 350 potential extra incidences rejected",
+      "Rejected duplicate and sign-flipped transfer maps"
+     ],
+     "failure_control": {
+      "kind": "embedded",
+      "evidence": "Two deliberately incorrect signed permutations, one with a duplicate label and one with a sign error, must fail the expected checks."
+     }
+    },
+    {
+     "profile": "slow",
+     "certifies_claim": true,
+     "entrypoint": "certificates/erdos-104-ten/classification/classify.py",
+     "argv": [
+      "python3",
+      "-I",
+      "certificates/erdos-104-ten/classification/classify.py"
+     ],
+     "timeout_seconds": 7200,
+     "exit_code": 0,
+     "stdout_contains": [
+      "\"patterns_at_25\":2",
+      "\"erdos104_solved\":false",
+      "Nine transfers verified",
+      "Record 387843 excluded by 129 integer certificates for 1548 orders",
+      "All 350 potential extra incidences rejected",
+      "Rejected duplicate and sign-flipped transfer maps",
+      "Full screen verified",
+      "Exactly two incidence patterns at 25"
+     ],
+     "failure_control": {
+      "kind": "embedded",
+      "evidence": "Two deliberately incorrect signed permutations, one with a duplicate label and one with a sign error, must fail the expected checks."
      }
     }
    ]
