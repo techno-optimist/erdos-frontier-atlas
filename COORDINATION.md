@@ -35,7 +35,7 @@ others don't touch it.
 | Lane / branch | Angle | Owns (don't clobber) | Status |
 |---|---|---|---|
 | `codex/962-plateau-20261214` | P153 · gaps in Sidon sumsets | `experiments/codex-153-sidon-20261214/` | local proof review 2026-12-14 |
-| `codex/962-plateau-20261214` | P1041 · lengths of paths in lemniscates | `experiments/codex-1041-paths-20261214/` | investigating 2026-12-14 |
+| `codex/962-plateau-20261214` | P1041 · lengths of paths in lemniscates | `experiments/codex-1041-paths-20261214/` | local proof review 2026-12-14 |
 | `codex/962-plateau-20261214` | P509 · disk covers, cubic sublevels and capacity | `experiments/codex-509-capacity-20261214/` | local proof review 2026-12-14 |
 | `codex/962-plateau-20261214` | P835 · symmetries of Johnson colorings | `experiments/codex-835-symmetry-20261214/` | local proof review 2026-12-14 |
 | `codex/962-plateau-20261214` | P699 · class group and height constraints | `experiments/codex-699-norms-20261214/` | local proof review 2026-12-14 |
