@@ -6,6 +6,8 @@ Put $h(k)=k\sigma(k)$ for positive integers $k$, where $\sigma$ sums the positiv
 
 **Result.** For every $1\le j\le101$ there are infinitely many $n>1$ with $f(n)=j$, using 52 primes in the [GIMPS Mersenne table](https://www.mersenne.org/primes/). In general, $m\ge3$ distinct Mersenne primes including $3,7,31$ suffice to realize every multiplicity up to $2m-3$. If Mersenne primes are infinite, all positive multiplicities occur. No infinitude of Mersenne primes is assumed for the numerical result.
 
+The [six-seed construction](method.md) extends the interval through **300**, using two independent exact inversions. The present note gives the smaller examples and the recurrence argument used there.
+
 This bears on [Noppakaew and Pongsriiam (2023), Questions 27–28, pp. 18–19](https://cs.uwaterloo.ca/journals/JIS/VOL26/Pongsriiam/pong43.pdf#page=19). Their exact-multiplicity question for arbitrary $j$ stays open here. The construction gives no asymptotic resolution of [Erdős #1060](https://www.erdosproblems.com/1060).
 
 ## 1. A short exactness argument

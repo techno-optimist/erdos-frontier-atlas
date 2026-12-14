@@ -4,6 +4,7 @@ P1060 · research notes for review · 14 December 2026
 
 Write $f(n)=\#\{k:k\sigma(k)=n\}$. [Erdős #1060](https://www.erdosproblems.com/1060) asks about its growth. [A212490](https://oeis.org/A212490) asks instead for the least $n>1$ attaining each exact multiplicity.
 
+- [Six larger examples](mersenne/method.md) realize every exact multiplicity through 300, each at infinitely many targets. This uses 52 published Mersenne primes. Two exact inversion methods check all six examples.
 - [Exact multiplicities](mersenne/README.md) uses two small examples where an even target has two odd preimages. Omitting any one of a set of Mersenne primes contributes two solutions. A valuation bound excludes extra solutions.
 - [Shifted exponents](P1060.md) give an upper bound by selecting chains under divisibility, and a family of counterexamples to one proposed sufficient estimate. A [refinement](refinement.md) improves the general coefficient to $0.260511$. The odd-target coefficient is $0.153584$. Both are positive. The original growth questions remain open.
 - [A separate finite certificate](../../certificates/erdos-1060-minima/README.md) reproduces the previously announced sixth and seventh terms by two different inversions, with a common reduction to possible sources of the largest prime. The seventh target is smaller.
@@ -12,5 +13,6 @@ Run the small checks here with standard Python 3.9+.
 
     python3 -IB verify.py
     python3 -IB mersenne/check.py
+    python3 -IB mersenne/seeds.py
 
 The analytic arguments are informal. The finite minimum search has its own full replay. No priority claim.
