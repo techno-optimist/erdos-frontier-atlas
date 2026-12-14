@@ -1015,8 +1015,8 @@
     "year": 2026
    },
    "upper": {
-    "value": "33",
-    "source": "Neither optimal incidence pattern on ten points has minimum degree seven. A minimum-degree deletion from 34 triples on eleven points would have to leave 25 with all degrees at least seven. See certificates/erdos-104-ten/classification/README.md.",
+    "value": "32",
+    "source": "All 33-triple extensions with minimum degree eight and all 9-regular candidates fail exact necessary conditions. See certificates/erdos-104-ten/eleven/README.md.",
     "year": 2026
    },
    "witness_side": "lower",
@@ -1025,7 +1025,7 @@
    "witness_feasibility": "plausible",
    "exact_feasibility": "unknown",
    "status": "open",
-   "notes": "The previous nine-point entry has two external computer proofs. The local census and six-sign test also give A003829(9)=20. A003829(10) = 25 follows from two rational lower-bound checks, exhaustive incidence generation, a direction sweep and log-chord certificates. Counts differ from the earlier external search, with all 16 published undecided cases included. There are exactly two incidence patterns at 25 up to relabeling, both with exactly three incidences per circle. This locally checked result awaits outside review. The growth question remains open.",
+   "notes": "The previous nine-point entry has two external computer proofs. The local census and six-sign test also give A003829(9)=20. A003829(10) = 25 follows from two rational lower-bound checks, exhaustive incidence generation, a direction sweep and log-chord certificates. Counts differ from the earlier external search, with all 16 published undecided cases included. There are exactly two incidence patterns at 25 up to relabeling, both with exactly three incidences per circle. The eleven-point search also shows any 32-triple solution must have minimum degree at least eight. This locally checked result awaits outside review. The growth question remains open.",
    "provenance": {
     "added_by": "gap-map miner chunk 85-138",
     "date": "2026-12-14",
@@ -1060,6 +1060,12 @@
      "artifact": "certificates/erdos-104-ten/classification/classify.py, full classification of 25-circle incidence patterns",
      "date": "2026-12-14",
      "contract": "erdos-104-ten-patterns"
+    },
+    {
+     "type": "implementation",
+     "artifact": "certificates/erdos-104-ten/eleven/prove.py, enumeration of all required extensions and regular cases",
+     "date": "2026-12-14",
+     "contract": "erdos-104-eleven-upper"
     },
     {
      "type": "literature",

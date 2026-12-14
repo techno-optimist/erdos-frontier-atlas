@@ -55,7 +55,7 @@ Deleting point zero in the first example preserves 20 circles. The nine-point ce
 
 [extend25.py](examples/extend25.py) adjoins further exact linear combinations of the same vectors. For each point and each known unit direction $u$ it forms a candidate center $p-u$, counting distinct points per center. Separation in the original rational box certifies $a(11)\ge28$, $a(12)\ge31$ and $a(13)\ge34$. No optimality is asserted for these extensions.
 
-For eleven points a deletion bound gives $a(11)\le34$. Choose one incident triple per circle. Each triple survives eight one-point deletions and each of the eleven deletions retains at most 25, hence $8m\le275$.
+**28 ≤ A003829(11) ≤ 32.** An [eleven-point extension search](eleven/README.md) excludes 33. Removing a point of minimum degree would leave one of the ten-point candidates at 25, or the original system would have degree nine at every point. The latter case reduces to three searches on specified degree lists. Run `python3 -IB certificates/erdos-104-ten/eleven/prove.py` to repeat the full ten-point classification and the eleven-point upper bound.
 
 ## Provenance and scope
 

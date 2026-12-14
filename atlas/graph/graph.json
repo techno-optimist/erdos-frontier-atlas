@@ -5,7 +5,7 @@
    "cascades_to": 29,
    "claims_about": 91,
    "classified": 785,
-   "evidenced_by": 48,
+   "evidenced_by": 49,
    "has_surface": 316,
    "learned_from": 5,
    "measures": 223,
@@ -18,7 +18,7 @@
   },
   "nodes": {
    "crater_node": 37,
-   "evidence_claim": 52,
+   "evidence_claim": 53,
    "evidence_container": 39,
    "external_claim": 91,
    "incident": 19,
@@ -33,7 +33,7 @@
   "tiers": {
    "cited-implication": 29,
    "deterministic-rule": 4487,
-   "validator-enforced": 58
+   "validator-enforced": 59
   }
  },
  "edges": [
@@ -8425,6 +8425,14 @@
   },
   {
    "dst": "E:claim:erdos-104-a003829-ten",
+   "rule": "claim id prefix erdos-<id>",
+   "source": "certificates/contracts.json",
+   "src": "P104",
+   "tier": "validator-enforced",
+   "type": "evidenced_by"
+  },
+  {
+   "dst": "E:claim:erdos-104-eleven-upper",
    "rule": "claim id prefix erdos-<id>",
    "source": "certificates/contracts.json",
    "src": "P104",
@@ -33769,7 +33777,7 @@
     },
     {
      "path": "certificates/erdos-104-ten/README.md",
-     "sha256": "d7b4b4b9ef8baf3235a695c5cfb67c84e964b74dc437c9e97a18556b89c653a8"
+     "sha256": "f27d021769aef6d9f99dcb7ace2b0e74c816789bbce0a8f04045181ebf2fb2dd"
     },
     {
      "path": "certificates/erdos-104-ten/affine.json",
@@ -33936,7 +33944,220 @@
     },
     {
      "path": "certificates/erdos-104-ten/README.md",
-     "sha256": "d7b4b4b9ef8baf3235a695c5cfb67c84e964b74dc437c9e97a18556b89c653a8"
+     "sha256": "f27d021769aef6d9f99dcb7ace2b0e74c816789bbce0a8f04045181ebf2fb2dd"
+    },
+    {
+     "path": "certificates/erdos-104-ten/affine.json",
+     "sha256": "9a88607d69753e28d2ae63c827f0ea92b4837ff4f8a4feeb970529ff9112e53f"
+    },
+    {
+     "path": "certificates/erdos-104-ten/affine.py",
+     "sha256": "c9048554552000cf959bd723a5fed83afe13217d10c93026f67c1d9691fc552d"
+    },
+    {
+     "path": "certificates/erdos-104-ten/audit.hpp",
+     "sha256": "66c47f8cb44bfe499a9e3923eac9555715b9d0f3c2d6923667b8598a413cfac6"
+    },
+    {
+     "path": "certificates/erdos-104-ten/census.cpp",
+     "sha256": "8f31f584fe5b94e9e949d6316eb9e2381c17b4a0757649a0dd161a12d1f11680"
+    },
+    {
+     "path": "certificates/erdos-104-ten/check.py",
+     "sha256": "a936a9f0f08690ee21dbfd05d3c55804454d8acd14949d44919bd26f47120beb"
+    },
+    {
+     "path": "certificates/erdos-104-ten/check_parents.py",
+     "sha256": "3d04c51659ce5c0df4429e127416b625e7d30f77e94f98a1cf5167a4dce5ab79"
+    },
+    {
+     "path": "certificates/erdos-104-ten/classification/README.md",
+     "sha256": "7ae91bfcf72149994474c87c9f74354226aea6f2b9e4e1082ed16b76126d7500"
+    },
+    {
+     "path": "certificates/erdos-104-ten/classification/cases.json",
+     "sha256": "27f7fba0279a39697de85c5488553525a7935ec78595fadddd651d3aaf8569f2"
+    },
+    {
+     "path": "certificates/erdos-104-ten/classification/classify.py",
+     "sha256": "607846fc62788d406117186008c43deac1f81af19c79c3227c0885993096d7ea"
+    },
+    {
+     "path": "certificates/erdos-104-ten/classification/proof387843.txt",
+     "sha256": "d4f38c8a0edb247dfb6dd4dd0ad536a7e6ad3b3e194998649d7fda1ec80becfa"
+    },
+    {
+     "path": "certificates/erdos-104-ten/classification/screen.cpp",
+     "sha256": "ea5d5793d5c6e1ced5f500d79c204bb75b282868c42e0ae0e635b7167ec332fe"
+    },
+    {
+     "path": "certificates/erdos-104-ten/classification/supplemental.py",
+     "sha256": "67567ee8bbe2f6b8730b96d5d03bbeb38579e0ef7fd56e1f9760d1d0f62eeada"
+    },
+    {
+     "path": "certificates/erdos-104-ten/compare_upstream.py",
+     "sha256": "71e419903af99590e7a0dcf8c5f24b8f19853d0a762af59eaf353b0bf4531ff8"
+    },
+    {
+     "path": "certificates/erdos-104-ten/compare_upstream_cpp.py",
+     "sha256": "592ea1ac014107391d9d93947942180c9ca5d1f5a44a06330bbaab850fb0cf89"
+    },
+    {
+     "path": "certificates/erdos-104-ten/eleven/README.md",
+     "sha256": "b820746806c6fba5b516a405fdded50fadd768836d33b03b907ded3a066c475a"
+    },
+    {
+     "path": "certificates/erdos-104-ten/eleven/prove.py",
+     "sha256": "15ff2077847e9e3f0b7e3dcc44c28177880544dfffe746b2ce66426c7aa01e87"
+    },
+    {
+     "path": "certificates/erdos-104-ten/eleven/regular.cpp",
+     "sha256": "10d2f6e01001f0f43662ebf47eea1f315d43322eabcb3f1735ff3c5153a86e26"
+    },
+    {
+     "path": "certificates/erdos-104-ten/eleven/regular33.jsonl",
+     "sha256": "bba8b167c8af8193bbcbdc6ddfe8508c85f2bb86957d0dbfa4027847ebf22448"
+    },
+    {
+     "path": "certificates/erdos-104-ten/eleven/summary.json",
+     "sha256": "9537183ad2bdc94ad0b254d2fc4e84a9fa3118cfbe4062bb52199060b582c998"
+    },
+    {
+     "path": "certificates/erdos-104-ten/eleven/verify11.py",
+     "sha256": "83fab77f1c5efff63155b4cc01a3d88e6b18ec224fdecb62f27651b204218669"
+    },
+    {
+     "path": "certificates/erdos-104-ten/exact.py",
+     "sha256": "dd0533a01fc52452916cbba7a701cacc81d30eac33b119646dcb7084e6f11185"
+    },
+    {
+     "path": "certificates/erdos-104-ten/examples/LOWER.md",
+     "sha256": "ef5911c6c21ee8fe4d560fda3b7a62e2aaa61c32c47a41abe45df62937a0ee58"
+    },
+    {
+     "path": "certificates/erdos-104-ten/examples/compare25.py",
+     "sha256": "31d5389c454cd56a4b31c514f5eb6d5da8353a3220fb8bd726313a713f641411"
+    },
+    {
+     "path": "certificates/erdos-104-ten/examples/extend25.py",
+     "sha256": "4288114109502b4ad068c1090cd542397e6b53dd4c2c49f3fc0d9d1b5161fa1f"
+    },
+    {
+     "path": "certificates/erdos-104-ten/examples/verify25.py",
+     "sha256": "7468227650b98dea33194c20b886bf10debfa8e49561fd696f54a0569eb78b17"
+    },
+    {
+     "path": "certificates/erdos-104-ten/examples/witness25-alt.json",
+     "sha256": "7620195f44c6a91f0dc4dbe7762947667db1db5055f2c06b06a69e48d47b0fbf"
+    },
+    {
+     "path": "certificates/erdos-104-ten/examples/witness25-second.json",
+     "sha256": "37c9fca410a7112544f36810bb82472c173d676398344f9193f5ece8da6653c0"
+    },
+    {
+     "path": "certificates/erdos-104-ten/examples/witness25.json",
+     "sha256": "033696bec58dc08a08f35a65239a476540bab04caf1c79de8b49208d657d144c"
+    },
+    {
+     "path": "certificates/erdos-104-ten/last.json",
+     "sha256": "45b7989c39d645b62196063c9621b045ff9ba4c2bca372613cc39449afc36a4a"
+    },
+    {
+     "path": "certificates/erdos-104-ten/lower.py",
+     "sha256": "7a7d360289407a84db7e68c8b6192a397c2dc8f419574ff02fb03b18beefb1ed"
+    },
+    {
+     "path": "certificates/erdos-104-ten/multipliers.txt.gz",
+     "sha256": "7736627459af66742ebcace7cd2f0c06db7bda42a22515c52e3dc3715451e9c9"
+    },
+    {
+     "path": "certificates/erdos-104-ten/mutations.py",
+     "sha256": "71d6b77618db0133ecde5f4b35b91930fd9ca9ff627e6c38adff8c3157439113"
+    },
+    {
+     "path": "certificates/erdos-104-ten/order.cpp",
+     "sha256": "ea16f67611f6e6c0ef7a577d5ad40226b22e049f4003c164ed3e56719a2b87af"
+    },
+    {
+     "path": "certificates/erdos-104-ten/ptolemy.py",
+     "sha256": "e4177fd9d155847516eb234a261ebf325c275b7af12bf0916c574f9bd09df31d"
+    },
+    {
+     "path": "certificates/erdos-104-ten/review/README.md",
+     "sha256": "d9004407c1cae69994705e9984b0238d9a97d2578e1ccbb5c189202d357dcb2c"
+    },
+    {
+     "path": "certificates/erdos-104-ten/review/audit.py",
+     "sha256": "ffbbd7434306fb6aacf11943bf008b829ae5cf95ccd12f9df6ecf87c313403e8"
+    },
+    {
+     "path": "certificates/erdos-104-ten/review/cones.py",
+     "sha256": "b323d1597186f20a6d4e62497e7174d08ca1d9f0beeddbe61f6dba11ef6fdc16"
+    },
+    {
+     "path": "certificates/erdos-104-ten/review/words.cpp",
+     "sha256": "bb137ed0578c6b093e0b256dece0c7d36c8586b12328bbe15f3e5cc40acc3794"
+    },
+    {
+     "path": "certificates/erdos-104-ten/sectors.py",
+     "sha256": "f64bd78191e8546a917a6eba3e1b838893340850678a967dd9e8e31f65d6a4cd"
+    },
+    {
+     "path": "certificates/erdos-104-ten/tree.txt",
+     "sha256": "b265781a0baaa02013206d9d8d0a40536dff0db210864fdba1e34ca2824250de"
+    },
+    {
+     "path": "certificates/erdos-104-ten/verify.py",
+     "sha256": "579ce742727151102b828b01029d9cf78a8b8ae1f009099d4b70a89848b81be4"
+    }
+   ],
+   "claim_id": "erdos-104-eleven-upper",
+   "id": "E:claim:erdos-104-eleven-upper",
+   "overclaim_guards": 6,
+   "replay": {
+    "argv": [
+     "python3",
+     "-I",
+     "certificates/erdos-104-ten/eleven/prove.py"
+    ],
+    "profile": "slow",
+    "stdout_contains": [
+     "\"upper_11\":32",
+     "\"erdos104_solved\":false",
+     "All admissible 25-parent extensions fail the rhombus test",
+     "All 70 raw regular survivors excluded by exact four-term branching",
+     "Rejected a truncated list, incorrect degrees and a sampled run",
+     "Full screen verified",
+     "Exactly two incidence patterns at 25",
+     "Regular census reproduced byte for byte."
+    ]
+   },
+   "scope": "Finite upper bound for external review. Includes full ten-point classification and complete regular search. The quick replay presupposes two shortlists. No claim of exactness for eleven or of an asymptotic result.",
+   "statement": "A003829(11) ≤ 32. At most 32 distinct unit circles contain at least three of eleven distinct planar points each.",
+   "status": "promoted",
+   "type": "evidence_claim"
+  },
+  {
+   "artifacts": [
+    {
+     "path": "certificates/erdos-104-ten/AFFINE.md",
+     "sha256": "fc80ebb3794c51aa2ec8dd41ef290d6127f6cd2395c43667fa20baf695ee34f8"
+    },
+    {
+     "path": "certificates/erdos-104-ten/CENSUS.md",
+     "sha256": "a80d9c1327a5ac312ce679460f135665275fd45c8b8308ebcdeda521821b0b13"
+    },
+    {
+     "path": "certificates/erdos-104-ten/ORDER.md",
+     "sha256": "b914eb5e21e663d508f7b83c4cb813a68b78ef7c7d7efa0ee53f16863f22c8c7"
+    },
+    {
+     "path": "certificates/erdos-104-ten/PROOF.md",
+     "sha256": "f05a7359950b2de6d946b21cf44232524abab7df6919966e6b75ad70d8bd55c0"
+    },
+    {
+     "path": "certificates/erdos-104-ten/README.md",
+     "sha256": "f27d021769aef6d9f99dcb7ace2b0e74c816789bbce0a8f04045181ebf2fb2dd"
     },
     {
      "path": "certificates/erdos-104-ten/affine.json",
@@ -36825,7 +37046,7 @@
    "type": "evidence_container"
   },
   {
-   "boundary": "A003829(10) = 25, a finite result for review. Includes an independent check of nine and examples on 11 to 13 points. The asymptotic problem is open.",
+   "boundary": "Finite results for review. A003829(10) = 25 with two incidence patterns, an upper bound of 32 on eleven, an independent check of nine and examples on 11 to 13 points. The asymptotic problem is open.",
    "classification": "certified_local",
    "id": "E:dir:certificates:erdos-104-ten",
    "path": "certificates/erdos-104-ten",
@@ -73316,6 +73537,12 @@
      "type": "implementation"
     },
     {
+     "artifact": "certificates/erdos-104-ten/eleven/prove.py, enumeration of all required extensions and regular cases",
+     "contract": "erdos-104-eleven-upper",
+     "date": "2026-12-14",
+     "type": "implementation"
+    },
+    {
      "artifact": "https://github.com/fransys-code/unit-circles-nine-points/blob/main/PROOF.md",
      "date": "2026-12-14",
      "type": "literature"
@@ -73329,7 +73556,7 @@
     "value": "28",
     "year": 2026
    },
-   "notes": "The previous nine-point entry has two external computer proofs. The local census and six-sign test also give A003829(9)=20. A003829(10) = 25 follows from two rational lower-bound checks, exhaustive incidence generation, a direction sweep and log-chord certificates. Counts differ from the earlier external search, with all 16 published undecided cases included. There are exactly two incidence patterns at 25 up to relabeling, both with exactly three incidences per circle. This locally checked result awaits outside review. The growth question remains open.",
+   "notes": "The previous nine-point entry has two external computer proofs. The local census and six-sign test also give A003829(9)=20. A003829(10) = 25 follows from two rational lower-bound checks, exhaustive incidence generation, a direction sweep and log-chord certificates. Counts differ from the earlier external search, with all 16 published undecided cases included. There are exactly two incidence patterns at 25 up to relabeling, both with exactly three incidences per circle. The eleven-point search also shows any 32-triple solution must have minimum degree at least eight. This locally checked result awaits outside review. The growth question remains open.",
    "oeis": "A003829",
    "overlay": "gap_map",
    "problem": 104,
@@ -73337,8 +73564,8 @@
    "status": "open",
    "type": "surface",
    "upper": {
-    "source": "Neither optimal incidence pattern on ten points has minimum degree seven. A minimum-degree deletion from 34 triples on eleven points would have to leave 25 with all degrees at least seven. See certificates/erdos-104-ten/classification/README.md.",
-    "value": "33",
+    "source": "All 33-triple extensions with minimum degree eight and all 9-regular candidates fail exact necessary conditions. See certificates/erdos-104-ten/eleven/README.md.",
+    "value": "32",
     "year": 2026
    },
    "witness_feasibility": "plausible",
