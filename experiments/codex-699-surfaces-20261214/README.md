@@ -1,0 +1,91 @@
+# Two determinants for the cubic case of Erdős #699
+
+P699 · S:triage:699 · 14 December 2026. Research draft for review.
+
+Call a pair $(n,j)$ **bad** if $4\le j\le n/2$ and no odd prime divides both $\binom n3$ and $\binom nj$. We propose the following bound, leaving [the question](https://www.erdosproblems.com/699) open.
+
+**Theorem.** The number of bad pairs with $n\le X$ is $O(X^{14/79})$.
+
+A shorter version below gives $O(X^{28/153})$ without the pole calculation. The previous [eight-column bound](../codex-699-determinants-20261214/README.md) has exponent $15/79$. We use a different pair of arguments here. In one we keep a square in the error term, obtaining a surface with a large congruence modulus. In the other we discard the square but allow the small denominator to vary. The two arguments overlap. Neither improves the complexity of the [original fifth-root listing algorithm](../codex-699-cubic-20261214/README.md).
+
+## 1. Quantities used by both arguments
+
+We use the **reduced** convention of [the norm calculation](../codex-699-norms-20261214/cube.md), Section 1, based on [Plasma AI's residue groups](https://erdosproblems.ai/wiki/research/erdos_699/remaining/details/cubic_residue_groups). Only that elementary section is needed here. The [original reduction](../codex-699-cubic-20261214/README.md) handles odd rows and those with $2\parallel n$. For each fixed higher two-adic valuation there are just finitely many candidates by the bounds on $v$ there. Take $h=\nu_2(n)\ge5$.
+
+Set $c=n-j$, $v$ equal to the odd part of $\gcd(j,c)$, $H=n/(2v)=2^{h-1}g$ and $d$ equal to the denominator of $jc/(n-1)$ in lowest terms. Here $g,d\in\{1,3\}$. Put
+$$
+ AB=Hv-1,\qquad B=\gcd(Hv-1,j-1),\qquad L=H-j/v=B\ell .
+$$
+The prime-power conditions at $n,n-1,n-2$ give positive integers $a,s,\ell$ with
+$$
+ aAv^2=d+B^2s,\qquad aA^3=d\ell^2+sH^2,\qquad
+ d H^2=dB^2\ell^2+aA(2AB+1). \tag{1}
+$$
+The third equation also follows directly by writing $jc=v^2(H^2-L^2)$. We use
+$$
+ \gcd(a,s)=1,\quad av^2<2B,\quad a^2s v^3<8H,\quad
+ \nu_2(a)=2\nu_2(\ell)=2t .
+$$
+For the gcd use the first equation and $\gcd(a,d)=1$. The odd positive integers $A,B$ are coprime. In particular,
+$$
+ A < \frac{2H}{av},\qquad
+ 0<1-\frac{H^2s}{aA^3}=\frac{d\ell^2}{aA^3}
+     \ll\frac{1}{aAv^2}. \tag{2}
+$$
+Indeed $\ell/A=L/(Hv-1)\ll1/v$.
+
+## 2. Scales and the two bounds
+
+For fixed $H,g,d$ work in dyadic intervals for $v,a,B,s$. Write $V,U,K,S$ for their lower endpoints and
+$$
+ V=H^x,\quad U=H^u,\quad K=H^b,\quad
+ \alpha=1+x-b,\quad Z=H^\alpha .
+$$
+Thus $A\asymp Z$ and $\ell\ll H^{1-b}$. Up to $O(1/\log H)$ in all exponent inequalities,
+$$
+ 2x+u\le b,\qquad S\asymp H^{1+3x+u-3b},\qquad 3x+2u\le1.
+$$
+Put $\Delta=b-2x-u\ge0$ up to the same rounding. By (2) we have
+$$
+ 0<1-H^2s/(aA^3)\ll H^{-1-x+\Delta}.
+$$
+In particular $S\asymp H^{1-3x-2u-3\Delta}$ and $\alpha=1-x-u-\Delta$. The distinction matters when $B$ is appreciably larger than $av^2$.
+
+We treat $x\ge x_0=14/65$ and use the following lemmas.
+
+* [The congruence surface](adic.md) bounds the number of pairs in a cell by
+  $$
+    O_\epsilon(H^{u+\alpha/8+x/3+\epsilon}).
+  $$
+  The $x/3$ comes from [three large divisors](three.md) forcing three distinct residues in a projection. Keeping track of poles sharpens this term. Replace it by
+  $$
+     \tfrac16\max\{x,1-3x-2u\}
+  $$
+  using [the mixed projection](weighted.md). Indeed its third input has size at most $O(H^{1-b})=O(H^{3x})$ since $b\ge2x+u$ up to rounding and $x\ge 1/5$. This substitution affects only the count along the curves in Section 3 of the congruence argument.
+
+* [The rational approximation](rational.md) bounds their number by
+  $O_\epsilon(H^{0.215+\epsilon})$ if $u+(x-x_0)/2\ge0.0925$. It uses a determinant with twelve columns, grouped into two complete sets of binary forms of degree five.
+
+In the remaining cells take the sharpened version of the first bound. Its exponent without $\epsilon$ is at most
+$$
+ \frac18+\frac78 u-\frac x8+\tfrac16\max\{x,1-3x-2u\}
+ \le\frac{26821}{124800}<0.215
+$$
+up to the rounding already noted. Both branches are increasing in $u$, and on substituting $u=0.0925-(x-x_0)/2$ both decrease in $x$. At $x=x_0$ they are respectively $26821/124800$ and $25853/124800$. Summing over logarithmically many cells at this $H$ gives $O(H^{14/65})$ pairs. For the shells with $V<H^{14/65}$ we simply count all rows at cost $O(H^{14/65})$.
+
+Thus there are $O(\min(H^{14/65},X/H))$ bad rows for each $H$. Summing the two geometric progressions split at $X^{65/79}$ gives $O(X^{14/79})$ rows. The earlier [agreement lemma](../codex-699-determinants-20261214/pairs.md) gives the same exponent for pairs, since $14/79>1/6$.
+
+## 3. Shorter route
+
+To bypass the mixed projection entirely, take $x_0=0.224$, use $u+(x-x_0)/2=0.059$ as the dividing line and partition the rational approximation at exponent $0.2235$. The [same twelve columns](rational.md) work. In the remaining cells use the original $x/3$ in the first bound. The exponent is then at most
+$$
+ \tfrac18+\tfrac78u+\tfrac5{24}x
+ \le\tfrac18+\tfrac78(0.059)+\tfrac5{24}(0.224)<0.2235
+$$
+up to rounding. The same geometric summation with $x_0=28/125$ proves $O(X^{28/153})$ for rows and pairs.
+
+## Scope and checks
+
+The result counts possible exceptions even if there are infinitely many. No step is a proof that the exceptional set is empty. The integer controls in `python3 -IB verify.py` are checks on the identities and exponent arithmetic. They do not establish the analytic or algebraic geometry arguments. No claim of formal verification or priority is made.
+
+The replay solves the two linear optimization problems over rational vertices separately for the two proofs. It also tests the local expansions on synthetic solutions modulo $2^{192}$ and the square identity on three rows satisfying the two neighboring labels only. No actual bad row is used as a test. Four deliberately false variants must be rejected. The last pole calculation depends on the trace argument in the note, which is outside these arithmetic checks.
