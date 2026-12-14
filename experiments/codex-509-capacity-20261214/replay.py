@@ -1,4 +1,4 @@
-"""Replay the cubic and two-component disk comparisons."""
+"""Replay the cubic, two-component and multiple-piece disk comparisons."""
 from pathlib import Path
 import os
 import subprocess
@@ -14,9 +14,10 @@ def main():
                         "cubic.cpp", "-o", out], cwd=root, check=True)
         for mode in ([], ["--bernstein"]):
             subprocess.run([out, *mode], cwd=root, check=True)
-    for script in ("check.py", "uniform.py", "support_check.py", "support_alt.py"):
+    for script in ("check.py", "uniform.py", "support_check.py", "support_alt.py",
+                   "many.py"):
         subprocess.run([sys.executable, "-IB", script], cwd=root, check=True)
-    print("PASS cubic sublevels and scalar checks for two continua")
+    print("PASS cubic sublevels, scalar checks for two continua and partition example")
 
 
 if __name__ == "__main__":

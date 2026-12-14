@@ -69,6 +69,24 @@ at two endpoints. Only the first uses floating point to propose
 tangencies. Both use exact rational comparisons. The full replay
 also includes the earlier [2.05 comparison](uniform.md).
 
+## More than two pieces
+
+* [Regular polygons](polygon.md) gives a sharp capacity lower bound when
+  continua of sufficient capacity pass through the vertices. The
+  continua can have different shapes. A bound on the loss in every
+  anchored moment in terms of the first moment is the main tool.
+  [Moving the vertices](perturbed.md) gives a quantitative version
+  under angular perturbations.
+* [Optimal covers](forest.md) shows that tight pairs form a forest
+  and that two optimal partitions have a cut vertex in each incidence
+  component with at least two clusters on each side. The example
+  at the end shows why a cycle in this second graph is still possible.
+
+Run `python3 -IB many.py` to check the moment recurrence through degree
+40, the constants and all 52 partitions of the example. The recurrence
+checks illustrate the general proof. The partition check uses exact
+squared radii and lower bounds on the sums of the square roots.
+
 ## Shortcuts that fail
 
 * [A counterexample](centroids.md) rules out inferring
