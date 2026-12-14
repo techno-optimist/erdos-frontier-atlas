@@ -6,7 +6,14 @@ Call a pair $(n,j)$ **bad** if $4\le j\le n/2$ and no odd prime divides both $\b
 
 **Theorem.** The number of bad pairs with $n\le X$ is $O(X^{14/79})$.
 
-A shorter version below gives $O(X^{28/153})$ without the pole calculation. The previous [eight-column bound](../codex-699-determinants-20261214/README.md) has exponent $15/79$. We use a different pair of arguments here. In one we keep a square in the error term, obtaining a surface with a large congruence modulus. In the other we discard the square but allow the small denominator to vary. The two arguments overlap. Neither improves the complexity of the [original fifth-root listing algorithm](../codex-699-cubic-20261214/README.md).
+A shorter version below gives $O(X^{28/153})$ without the pole calculation. The previous [eight-column bound](../codex-699-determinants-20261214/README.md) has exponent $15/79$. We use a different pair of arguments here. In one we keep a square in the error term, obtaining a surface with a large congruence modulus. In the other we discard the square but allow the small denominator to vary. The two arguments overlap. A separate algorithmic argument now improves the complexity of the [original fifth-root shortlist](../codex-699-cubic-20261214/README.md).
+
+| Task | Proposed bit complexity | Output |
+|---|---|---|
+| [Deterministic shortlist](listing/shortlist.md) | $O_\epsilon(X^{8/43+\epsilon})$ | A superset of the bad rows |
+| [Las Vegas enumeration](listing/listing.md) | Expected $O(X^{14/79})$ | All bad pairs, exactly |
+
+Both are complexity theorems. The new algorithms have large constants and are not implemented end to end. They give no new numerical exclusion range. The [Taylor expansion argument](listing/curves.md) builds an auxiliary polynomial for integral points on a plane curve by lattice reduction using only the input equation. It can be used independently.
 
 ## 1. Quantities used by both arguments
 
@@ -89,3 +96,17 @@ up to rounding. The same geometric summation with $x_0=28/125$ proves $O(X^{28/1
 The result counts possible exceptions even if there are infinitely many. No step is a proof that the exceptional set is empty. The integer controls in `python3 -IB verify.py` are checks on the identities and exponent arithmetic. They do not establish the analytic or algebraic geometry arguments. No claim of formal verification or priority is made.
 
 The replay solves the two linear optimization problems over rational vertices separately for the two proofs. It also tests the local expansions on synthetic solutions modulo $2^{192}$ and the square identity on three rows satisfying the two neighboring labels only. No actual bad row is used as a test. Four deliberately false variants must be rejected. The last pole calculation depends on the trace argument in the note, which is outside these arithmetic checks.
+
+## Algorithms and finite checks
+
+From this directory run
+
+~~~sh
+python3 -IB listing/verify.py
+python3 -IB listing/binary.py
+python3 -IB listing/taylor.py
+~~~
+
+The first checks the enumeration schedule, a scaled dual, the two-variable local series, a 33-by-12 coefficient matrix and two residue charts. The second runs the binary-factor subroutine on small examples, checking every answer against direct search. It includes multiple roots modulo primes, a repeated quadratic and an irreducible quintic. Small trial divisions and direct root searches suffice there.
+
+The third checks the deterministic exponent arithmetic and constructs auxiliary equations for both signs of a square root and a real cube root. Each interval has 1,024 integral inputs. The centers are rational, the Taylor coefficients use certified dyadic bounds, and an exact length test on the output replaces the asymptotic sufficient condition for these small examples. The three scripts also check seven deliberately damaged variants. These controls illustrate parts of the proof. They do not test the asymptotic running time.
