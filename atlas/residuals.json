@@ -18,13 +18,20 @@
      "i": 3
     }
    },
-   "searched_through": "1e18",
-   "special_at_bound": 2061213,
    "survivors": 0,
-   "evidence": "experiments/claude-699-i3-position-20260928/README.md",
-   "replay": "python3 -I experiments/claude-699-i3-position-20260928/structured.py 1e18 --jobs=3",
    "cross_check": "experiments/claude-699-general-i-20260928/RESULT.json searches the general i = 3 residual to 1e18 (2063226 special n, no survivor)",
-   "remaining": "members above 1e18; the heuristic count of passes converges, but nothing proves it empty"
+   "remaining": "For i=3, only n > 10^22 with 2^56 dividing n could fail. The existing special_i3 operator lists a coarser superset. The new search uses its own cubic reduction.",
+   "prior_search": {
+    "searched_through": "1e18",
+    "special_at_bound": 2061213,
+    "evidence": "experiments/claude-699-i3-position-20260928/README.md",
+    "replay": "python3 -I experiments/claude-699-i3-position-20260928/structured.py 1e18 --jobs=3"
+   },
+   "searched_through": "10000000000000000000000",
+   "evidence": "experiments/codex-699-cubic-20261214/RESULT.json",
+   "replay": "python3 -I experiments/codex-699-cubic-20261214/double.py --jobs 3",
+   "additional_reduction": "experiments/codex-699-cubic-20261214/README.md",
+   "factored_rows_above_28": 342558
   },
   {
    "id": "p699-i4",

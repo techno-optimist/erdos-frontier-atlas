@@ -180,6 +180,11 @@
    "path": "certificates/erdos-864",
    "classification": "certified_local",
    "boundary": "One exhaustive search per N deciding OEIS A389182(1..117) (sets with at most one repeated pairwise sum), each step with an explicit set checked by brute force. Replicates the published a(1..80) and the b-file's a(100) = 16; a(101..) are new and confirm an unverified external report. C engine pinned node for node to a Python reference and cross-checked by a second engine; no formal proof; nothing about the asymptotic Erdos #864 question."
+  },
+  {
+   "path": "certificates/erdos-962-plateau",
+   "classification": "certified_local",
+   "boundary": "Exact finite plateau and a one-sided lower bound. Only the full mode replays minimality from 1. The parent asymptotic question stays open."
   }
  ],
  "claims": [
@@ -4237,6 +4242,112 @@
     }
    ],
    "extends": "erdos-962-a327909-1901-2000"
+  },
+  {
+   "id": "erdos-962-a327909-2004-2203",
+   "status": "promoted",
+   "statement": "A327909(2003..2203) = 1575356265925. A327909(2204) >= 1576356268089. A fresh scan from 1 excludes any earlier 2003-run. Every integer in the 2203-run has a prime factor at least 2311. Two sieves bound the next start.",
+   "scope": "Finite search and monotonicity. Fast mode checks the witness and recorded scan summaries. Full mode recomputes the 2003-smooth prefix and the forward bound. No value at 2204 or asymptotic conclusion.",
+   "machine_verdict": "\"minimality_from_one\":true",
+   "publication_bindings": [
+    {
+     "path": "certificates/erdos-962-plateau/README.md",
+     "contains": "A327909(2003..2203) = 1575356265925",
+     "overclaim_guards": [
+      "resolves Erdős #962",
+      "proves the conjecture",
+      "solved Erdős #962"
+     ]
+    },
+    {
+     "path": "README.md",
+     "contains": "A327909(2003..2203) = 1575356265925",
+     "overclaim_guards": [
+      "resolves Erdős #962",
+      "proves the conjecture",
+      "solved Erdős #962"
+     ]
+    }
+   ],
+   "artifacts": [
+    {
+     "path": "certificates/erdos-962-plateau/README.md",
+     "sha256": "8b4c9136cb82134067f908048b890c9c19e99578284ba0638005d31a448f784a"
+    },
+    {
+     "path": "certificates/erdos-962-plateau/RESULT.json",
+     "sha256": "06064d8dcfc93347f45729fb0f359a817b28a9861ea7eb7c067fa4f314a6c3ee"
+    },
+    {
+     "path": "certificates/erdos-962-plateau/factor_run.py",
+     "sha256": "f5a28bf98873e74cb19f564cba64d518616b1186b5fa8a7a3bcc97beb8a36003"
+    },
+    {
+     "path": "certificates/erdos-962-plateau/scan.c",
+     "sha256": "19df5445e11ab709ffe82f43f7241d8141da6fd7d3abb7ea288e6e7f47508a83"
+    },
+    {
+     "path": "certificates/erdos-962-plateau/sweep.py",
+     "sha256": "6facf0a3a1afb4647d8fe04031245c21af3216424f3a91a17ebd8acc15509537"
+    },
+    {
+     "path": "certificates/erdos-962-plateau/verify.py",
+     "sha256": "f5b9152e2ce0d4645ac9ebc2fe1418f182f27b108742b26b3327277eba6d24b0"
+    },
+    {
+     "path": "certificates/erdos-962/chunk.c",
+     "sha256": "3cbb4b3691016b244a2d04367649b71738223465005fe8bd6d6e1728b6ebe096"
+    }
+   ],
+   "replays": [
+    {
+     "profile": "fast",
+     "certifies_claim": false,
+     "entrypoint": "certificates/erdos-962-plateau/verify.py",
+     "argv": [
+      "python3",
+      "-I",
+      "certificates/erdos-962-plateau/verify.py"
+     ],
+     "timeout_seconds": 90,
+     "exit_code": 0,
+     "stdout_contains": [
+      "\"verified_witness\":true",
+      "\"minimality_from_one\":false",
+      "Shifted and overlong windows rejected."
+     ],
+     "failure_control": {
+      "kind": "embedded",
+      "evidence": "Rejects shifted and longer witnesses, missing and overlapping pieces. Checks gcd at the byte cutoff, cross-piece gaps and the endpoints. Full mode also demands exact counts from 80 fresh intervals and agreement between two forward sieves."
+     }
+    },
+    {
+     "profile": "slow",
+     "certifies_claim": true,
+     "entrypoint": "certificates/erdos-962-plateau/verify.py",
+     "argv": [
+      "python3",
+      "-I",
+      "certificates/erdos-962-plateau/verify.py",
+      "--full",
+      "--jobs",
+      "4"
+     ],
+     "timeout_seconds": 7200,
+     "exit_code": 0,
+     "stdout_contains": [
+      "\"verified_witness\":true",
+      "\"minimality_from_one\":true",
+      "Shifted and overlong windows rejected.",
+      "Forward bound checked by both sieves."
+     ],
+     "failure_control": {
+      "kind": "embedded",
+      "evidence": "Rejects shifted and longer witnesses, missing and overlapping pieces. Checks gcd at the byte cutoff, cross-piece gaps and the endpoints. Full mode also demands exact counts from 80 fresh intervals and agreement between two forward sieves."
+     }
+    }
+   ],
+   "extends": "erdos-962-a327909-2001-2003"
   }
  ]
 }

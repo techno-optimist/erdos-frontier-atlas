@@ -698,19 +698,22 @@ def _nested_chains(claims):
     # that only appends the next few cells. Such a claim may declare the exact
     # contract it extends; render that frontier in full and compact the earlier
     # nested claims, without pretending the new receipt is a fresh full table.
-    for continuation in claims:
-        if "extends" not in continuation:
-            continue
-        for k, top in list(newest.items()):
-            if continuation["extends"] == top["claim_id"]:
-                if newest[k].get("extends"):
-                    raise ValueError("ambiguous multiple continuations of " + top["claim_id"])
-                prior = older[k] + [top]
-                newest[k] = continuation
-                older[k] = sorted(
-                    prior,
-                    key=lambda c: (_range_key(c, upper=True) is not None,
-                                   _range_key(c, upper=True) or 0))
+    # Resolve by parent rather than input order. Branches and cycles cannot
+    # define a unique frontier. Remember prior extensions as distinct cells.
+    child = {}
+    for c in claims:
+        if "extends" in c:
+            parent = c["extends"]
+            if parent in child:
+                raise ValueError("ambiguous multiple continuations of " + parent)
+            child[parent] = c
+    for k, top in list(newest.items()):
+        while top["claim_id"] in child:
+            older[k].append(top)
+            top = child.pop(top["claim_id"])
+        newest[k] = top
+    if child:
+        raise ValueError("unresolved continuation of " + sorted(child)[0])
     return newest, older
 
 
@@ -868,6 +871,8 @@ def render_card(graph, erdos_id):
                 continue
             own_chain = [(k, v) for k, v in newest.items()
                          if v is c and c.get("extends")]
+            if c.get("extends") and not own_chain:
+                continue  # printed under the final continuation, even if sorted first
             if key not in newest and not own_chain:
                 _render_claim(w, c)
                 continue
@@ -891,13 +896,13 @@ def render_card(graph, erdos_id):
             for o in prior:
                 done.add(o["claim_id"])
                 bound = _range_key(o, upper=True)
-                if bound is None and o.get("extends"):
-                    parent = next((p for p in claims if p["claim_id"] == o["extends"]), None)
-                    bound = _range_key(parent or {}, upper=True)
-                if bound is None:
-                    raise ValueError("compacted contract needs a parsed bound or explicit extension: " + o["claim_id"])
-                line = (f"    - `{o['claim_id']}` [{o['status']}] "
-                        f"1 <= n <= {bound}")
+                if bound is not None:
+                    label = f"1 <= n <= {bound}"
+                elif o.get("extends"):
+                    label = f"extension of `{o['extends']}`"
+                else:
+                    raise ValueError("missing claim range: " + o["claim_id"])
+                line = f"    - `{o['claim_id']}` [{o['status']}] {label}"
                 if o.get("replay"):
                     line += f" · replay `{' '.join(o['replay']['argv'])}`"
                 if o.get("overclaim_guards"):

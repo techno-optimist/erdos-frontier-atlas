@@ -47,7 +47,7 @@ The state of this edition, generated from the data:
 
 | this edition | state |
 |---|---|
-| data through | **2026-11-10** (latest provenance/evidence date in the gap map) |
+| data through | **2026-12-14** (latest provenance/evidence date in the gap map) |
 | the ledger | **225** bounded quantities |
 | confidence | C0 0 · C1 2 · C2 12 · C3 211 |
 | movements on the board | **14** (🟢 10 · 🔴 2 · 🟡 2) — corrected claims kept visible |

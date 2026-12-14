@@ -34,6 +34,8 @@ others don't touch it.
 
 | Lane / branch | Angle | Owns (don't clobber) | Status |
 |---|---|---|---|
+| `codex/962-plateau-20261214` | P962 · A327909 plateau and forward bound | `certificates/erdos-962-plateau/`, P962 gap, contract, continuation rendering and linked views | local verification 2026-12-14 |
+| `codex/962-plateau-20261214` | P699 · fifth-root candidate count at i=3 | `experiments/codex-699-cubic-20261214/`, i=3 residual | local research for review 2026-12-14 |
 | `agent/harden-r3-search-semantics` | r₃(N) search semantics (Erdős #142) | *(register)* | *(register)* |
 | `codex/foundry-*` | foundry / atlas integration + gates | *(register)* | *(register)* |
 | `claude/erdos-142-certificate` | E142 orchestration · results registry · board certs | `certificates/erdos-142/`, `RESULTS_REGISTRY.md` | frozen E142 cert merged-pending |

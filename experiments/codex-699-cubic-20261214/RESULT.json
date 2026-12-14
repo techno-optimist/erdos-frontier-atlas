@@ -1,0 +1,10 @@
+{
+  "after_row_divisor": 14644,
+  "crt_columns": 3682972,
+  "excluded_valuations_through": 55,
+  "factor_digest": "9f6d8f6e9e26b46bad12ac787e906a95330b0bbfb0d5c167179b24f1596bcc42",
+  "factored_rows": 342558,
+  "limit": 10000000000000000000000,
+  "small_pairs": 121,
+  "unresolved": 0
+}
