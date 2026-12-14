@@ -44,7 +44,8 @@ def controls():
 
 if __name__ == "__main__":
     controls()
-    for f in ["seven", "scale", "twelve", "lift", "multipliers", "near", "neutral", "direct56"]:
+    for f in ["seven", "scale", "twelve", "lift", "multipliers", "near", "neutral", "direct56",
+              "visible", "evenpaths", "interval", "corridor", "corridor_alt"]:
         print("\nRunning", f + ".py", flush=True)
         run_path(str(Path(__file__).with_name(f + '.py')), run_name="__main__")
     print("PASS  all degree-family controls")
