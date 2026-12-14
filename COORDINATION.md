@@ -34,6 +34,7 @@ others don't touch it.
 
 | Lane / branch | Angle | Owns (don't clobber) | Status |
 |---|---|---|---|
+| `codex/962-plateau-20261214` | P502 and P503 · two-distance equality cases | `experiments/codex-502-equality-20261214/` | local proof review 2026-12-14 |
 | `codex/962-plateau-20261214` | P243 · reciprocal tails and the Sylvester recurrence | `experiments/codex-243-tails-20261214/` | local proof review 2026-12-14 |
 | `codex/962-plateau-20261214` | P104 · small unit-circle configurations | `certificates/erdos-104-ten/`, P104 gap and contract | local verification 2026-12-14 |
 | `codex/962-plateau-20261214` | P699 · complementary approximation and counts | `experiments/codex-699-determinants-20261214/` | local proof review 2026-12-14 |
