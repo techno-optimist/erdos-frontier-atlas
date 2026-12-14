@@ -123,7 +123,7 @@ Full wall registry with reasons: `atlas/walls.md` (surface-scoped walls render o
 | #1055 | A005113(20) - least prime in class 20 of the Erdos-Selfridge …[truncated; see source] | plausible | Recursively factor q+1 for every prime q in the tree (all …[truncated; see source] | C3 |
 | #1056 | A060427(15) - least prime p admitting 15 consecutive intervals of …[truncated; see source] | plausible | Compute b_i! mod p by sequential modular multiplication …[truncated; see source] | C3 |
 | #1057 | A006931(64) - least Carmichael number with exactly 64 prime factors …[truncated; see source] | plausible | Given the factor list: primality of each p_i, distinctness, …[truncated; see source] | C3 |
-| #1060 | A212490(6) - least m such that k*sigma(k) = m has exactly 6 solutions …[truncated; see source] | plausible | At-least-6: factor each k_i, compute sigma, multiply - …[truncated; see source] | C3 |
+| #1060 | A212490(8) — least m > 1 having exactly eight preimages under k σ(k), …[truncated; see source] | plausible | Factor m. For each p^a dividing m exactly, try all …[truncated; see source] | C1 |
 | #1063 | A389360(60) = n_60 — least n >= 120 such that n-i divides …[truncated; see source] | plausible | dependency-free Python: compute binomial(m,60) exactly (60 …[truncated; see source] | C3 |
 | #1095 | A003458(401) = g(401) — Erdős–Selfridge function: least n > 402 such …[truncated; see source] | plausible | Kummer's theorem, dependency-free: p \| binomial(n,k) iff …[truncated; see source] | C3 |
 | #1106 | Conjecture F(n) > n for all n > 115, where F(n) = A194259(n) = number …[truncated; see source] | plausible | Recompute p(n) exactly (Euler pentagonal recurrence, exact …[truncated; see source] | C3 |
@@ -156,6 +156,7 @@ Every promoted claim replays in one command; the fastest way to learn the receip
 
 - `erdos-1016-h-table-t6-67`: `python3 -I certificates/erdos-1016/verify.py`
 - `erdos-1016-t7-114`: `python3 -I certificates/erdos-1016/verify_k7.py --full`
+- `erdos-1060-a212490-six-seven`: `python3 -I certificates/erdos-1060-minima/verify.py --full`
 - `erdos-1107-public-table`: `python3 -I certificates/erdos-1107/verify.py`
 - `erdos-1109-a392165-1-39`: `python3 -I certificates/erdos-1109/verify.py`
 - `erdos-1109-a392165-1-54`: `python3 -I certificates/erdos-1109/verify.py --full`

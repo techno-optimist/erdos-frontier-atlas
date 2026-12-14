@@ -185,6 +185,11 @@
    "path": "certificates/erdos-962-plateau",
    "classification": "certified_local",
    "boundary": "Exact finite plateau and a one-sided lower bound. Only the full mode replays minimality from 1. The parent asymptotic question stays open."
+  },
+  {
+   "path": "certificates/erdos-1060-minima",
+   "classification": "certified_local",
+   "boundary": "Finite minima independently replicating announcements by Scott Kominers. Two inversions share a supplier argument. The next entry has a bracket only."
   }
  ],
  "claims": [
@@ -4348,6 +4353,105 @@
     }
    ],
    "extends": "erdos-962-a327909-2001-2003"
+  },
+  {
+   "id": "erdos-1060-a212490-six-seven",
+   "status": "promoted",
+   "statement": "A212490(6) = 7089671638182002688000 and A212490(7) = 106345074572730040320. Exactly these two targets through 7089671638182002688000 have six or more preimages under k sigma(k). A212490(8) lies above this cutoff and at most 177556248389044339284600895827534151680.",
+   "scope": "Replays finite results announced by Scott Kominers. Full mode rechecks minimality by two enumerations with a common largest-prime reduction. Quick mode checks witnesses and a small sieve. No exact eighth term or asymptotic conclusion.",
+   "machine_verdict": "\"minima_recomputed\":true",
+   "publication_bindings": [
+    {
+     "path": "certificates/erdos-1060-minima/README.md",
+     "contains": "A212490(6) = 7089671638182002688000 and A212490(7) = 106345074572730040320",
+     "overclaim_guards": [
+      "solves Erdős #1060",
+      "solved Erdős #1060",
+      "proves the conjecture"
+     ]
+    },
+    {
+     "path": "README.md",
+     "contains": "A212490(6) = 7089671638182002688000 and A212490(7) = 106345074572730040320",
+     "overclaim_guards": [
+      "solves Erdős #1060",
+      "solved Erdős #1060",
+      "proves the conjecture"
+     ]
+    }
+   ],
+   "artifacts": [
+    {
+     "path": "certificates/erdos-1060-minima/README.md",
+     "sha256": "c036c83ac8f5b076d811424dcefa3bd0f071c9f4c9d13372851eb619cfad361b"
+    },
+    {
+     "path": "certificates/erdos-1060-minima/anchors.cpp",
+     "sha256": "aca8593bf2ba525e0c1b8c6082206ec690fc40c0e8d129d66bb5692af0a84d06"
+    },
+    {
+     "path": "certificates/erdos-1060-minima/anchors.txt",
+     "sha256": "b912643605475c3c2844560b50851408e8b758c95119e0e3b3aba320ecde49b7"
+    },
+    {
+     "path": "certificates/erdos-1060-minima/minimum.cpp",
+     "sha256": "067b60964ae7a1561baba330b38fea729c40ca5d2151d7c4489217a72e9c4101"
+    },
+    {
+     "path": "certificates/erdos-1060-minima/receipt.json",
+     "sha256": "68b6234c822b888a677309aa717a8caa3656f0024e748fda2ac80a8743d3a277"
+    },
+    {
+     "path": "certificates/erdos-1060-minima/verify.py",
+     "sha256": "aaddab911b97f91540bf020fa612b51417cec00ad30db5f3bf60565a34795f21"
+    }
+   ],
+   "replays": [
+    {
+     "profile": "fast",
+     "certifies_claim": false,
+     "entrypoint": "certificates/erdos-1060-minima/verify.py",
+     "argv": [
+      "python3",
+      "-I",
+      "certificates/erdos-1060-minima/verify.py"
+     ],
+     "timeout_seconds": 180,
+     "exit_code": 0,
+     "stdout_contains": [
+      "\"witnesses_checked\":true",
+      "\"minima_recomputed\":false",
+      "Rejected altered preimage."
+     ],
+     "failure_control": {
+      "kind": "embedded",
+      "evidence": "Mutates a preimage and demands an independent divisor traversal reject it. Compares to direct enumeration through target 10^12. Full mode also rejects a damaged transcript from a second inversion."
+     }
+    },
+    {
+     "profile": "slow",
+     "certifies_claim": true,
+     "entrypoint": "certificates/erdos-1060-minima/verify.py",
+     "argv": [
+      "python3",
+      "-I",
+      "certificates/erdos-1060-minima/verify.py",
+      "--full"
+     ],
+     "timeout_seconds": 2400,
+     "exit_code": 0,
+     "stdout_contains": [
+      "\"witnesses_checked\":true",
+      "\"minima_recomputed\":true",
+      "Rejected altered preimage.",
+      "Rejected damaged second transcript."
+     ],
+     "failure_control": {
+      "kind": "embedded",
+      "evidence": "Mutates a preimage and demands an independent divisor traversal reject it. Compares to direct enumeration through target 10^12. Full mode also rejects a damaged transcript from a second inversion."
+     }
+    }
+   ]
   }
  ]
 }

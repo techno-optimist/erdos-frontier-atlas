@@ -34,6 +34,9 @@ others don't touch it.
 
 | Lane / branch | Angle | Owns (don't clobber) | Status |
 |---|---|---|---|
+| `codex/962-plateau-20261214` | P699 · complementary approximation and counts | `experiments/codex-699-determinants-20261214/` | local proof review 2026-12-14 |
+| `codex/962-plateau-20261214` | P552 and P85 · star versus cycle | `experiments/codex-552-cycles-20261214/` | local proof review 2026-12-14 |
+| `codex/962-plateau-20261214` | P1060 · exact multiplicities and asymptotic estimates | `certificates/erdos-1060-minima/`, `experiments/codex-1060-fibers-20261214/`, P1060 gap and contract | local checks 2026-12-14 |
 | `codex/962-plateau-20261214` | P962 · A327909 plateau and forward bound | `certificates/erdos-962-plateau/`, P962 gap, contract, continuation rendering and linked views | local verification 2026-12-14 |
 | `codex/962-plateau-20261214` | P699 · fifth-root candidate count at i=3 | `experiments/codex-699-cubic-20261214/`, i=3 residual | local research for review 2026-12-14 |
 | `agent/harden-r3-search-semantics` | r₃(N) search semantics (Erdős #142) | *(register)* | *(register)* |

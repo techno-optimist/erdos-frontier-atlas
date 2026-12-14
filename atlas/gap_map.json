@@ -7459,29 +7459,32 @@
   {
    "problem": 1060,
    "oeis": "A327153",
-   "quantity": "A212490(6) - least m such that k*sigma(k) = m has exactly 6 solutions (the record ladder for f(n) = A327153, the count Erdos asked to bound)",
+   "quantity": "A212490(8) — least m > 1 having exactly eight preimages under k σ(k), equivalently A327153(m) = 8",
    "kind": "value_gap",
    "lower": {
-    "value": "> 5*10^14",
-    "source": "Michel Marcus & David A. Corneth, OEIS A212490 comment; independently consistent with a local exhaustive sieve over k <= 10^7 (complete for m <= 10^14) finding max multiplicity 5, and exactly reproducing a(5) = 1584858562560 with k = {624960, 640080, 696384, 708660, 713232}",
-    "year": 2020
+    "value": "> 7089671638182002688000",
+    "source": "Complete two-target classification through the first sixfold value via two inversions with a shared supplier reduction in certificates/erdos-1060-minima/.",
+    "year": 2026
    },
    "upper": {
-    "value": "7089671638182002688000",
-    "source": "Daniel Suteu, OEIS A212490 comment (constructed from products of perfect numbers times powers of 2)",
-    "year": 2020
+    "value": "177556248389044339284600895827534151680",
+    "source": "Scott Kominers, https://www.erdosproblems.com/forum/discuss/1060#post-8877, verified by direct inversion and the two-seed formula.",
+    "year": 2026
    },
    "witness_side": "upper",
-   "witness_object": "An integer m < 7089671638182002688000 with six listed k_1..k_6 each satisfying k_i*sigma(k_i) = m, plus an exhaustiveness certificate (sieve of all k <= sqrt(m)) showing no seventh solution - 'at least 6' alone still records if paired with the smallest-known-exactly-6 bookkeeping",
-   "witness_verifier": "At-least-6: factor each k_i, compute sigma, multiply - trivial. Exactly-6: bounded sieve of k*sigma(k) for k <= sqrt(m) (~8.4e10 at the current upper bound; blocked divisor sieve + disk-bucketed collision count, heavy but bounded and replayable).",
+   "witness_object": "A smaller integer m with exactly eight inputs k satisfying k σ(k) = m. Include the complete preimage list and a proof that no other input works.",
+   "witness_verifier": "Factor m. For each p^a dividing m exactly, try all exponents e from 0 to a and debit p^e σ(p^e) from the residual target. Count the leaves with residual 1. Minimality requires a separate exclusion of all smaller targets.",
    "witness_feasibility": "plausible",
-   "exact_feasibility": "cell",
+   "exact_feasibility": "unknown",
    "status": "open",
-   "notes": "Erdos problem 1060 proper (Guy B11) asks whether f(n) = #{k : k*sigma(k) = n} is <= n^(o(1/loglog n)), maybe (log n)^O(1) - analytic wall. The machine lane is A212490: known a(1)..a(5) = 6, 336, 333312, 5418319872, 1584858562560 (each ~ products of perfect numbers times 2-powers); every new cell is also evidence that f is unbounded, itself unproven. Adjacent cells are open too, some with SMALLER upper bounds than a(6): Suteu gives a(7) <= 106345074572730040320 (~1.06e20) and bounds for a(8), a(9); Corneth: conditional pushes to 1.1e17 / 1.8e20 for the lower side; Suteu conjecture a(n) <= 2^(n-1) * prod_{k<=n} A000396(k). Corneth's Pari program is linked in the OEIS entry. exact_feasibility graded cell on the strength of the bounded sqrt(m) sieve, but flag: if a(6) sits near the upper bound the collision sort is ~670GB of keys - big-box territory, not laptop.",
+   "notes": "A212490(6) = 7089671638182002688000 and A212490(7) = 106345074572730040320. These minima replicate announcements by Kominers (Erdős forum posts 7895 and 8841). The upper witness at eight is his post 8877. Both computations here use the same largest-prime reduction. In the second, each powerful input part has at most one squarefree completion. The growth of f(n) is open. See experiments/codex-1060-fibers-20261214/ for exact multiplicity constructions and informal asymptotic estimates. The former July entry for six is superseded.",
    "provenance": {
     "added_by": "gap-map miner chunk 1052-1062",
-    "date": "2026-07-18",
+    "date": "2026-12-14",
     "checked": [
+     "https://www.erdosproblems.com/forum/discuss/1060, posts 7895, 8841, 8877, checked 2026-12-14",
+     "certificates/erdos-1060-minima/README.md, two full local replays",
+     "https://oeis.org/A212490, consulted 2026-12-14",
      "OEIS A327153 (JSON API)",
      "OEIS A212490 (JSON API + synthesized b-file)",
      "erdosproblems.com/1060 (accessed 2026-07-18, numeric facts paraphrased)",
@@ -7491,12 +7494,24 @@
    },
    "evidence": [
     {
+     "type": "implementation",
+     "artifact": "certificates/erdos-1060-minima/minimum.cpp and receipt.json, descending prime exponents with a direct sieve control",
+     "date": "2026-12-14",
+     "contract": "erdos-1060-a212490-six-seven"
+    },
+    {
+     "type": "implementation",
+     "artifact": "certificates/erdos-1060-minima/anchors.cpp and anchors.txt, ascending cofactors and inversion by powerful parts, via verify.py",
+     "date": "2026-12-14",
+     "contract": "erdos-1060-a212490-six-seven"
+    },
+    {
      "type": "literature",
-     "artifact": "bound sources as transcribed by the mining agent (not independently re-verified)",
-     "date": "2026-07-18"
+     "artifact": "https://www.erdosproblems.com/forum/discuss/1060#post-8877",
+     "date": "2026-12-14"
     }
    ],
-   "confidence": "C3"
+   "confidence": "C1"
   },
   {
    "problem": 1061,

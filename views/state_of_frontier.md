@@ -29,9 +29,9 @@ validator fails any stored class the recorded evidence does not prove.
 | class | meaning | entries |
 |---|---|---|
 | C0 | contract-bound formal proof, machine-checked | 0 |
-| C1 | &ge;2 contract-bound independent replays at the claimed range | 2 |
+| C1 | &ge;2 contract-bound independent replays at the claimed range | 3 |
 | C2 | exactly one contract-bound verified replay | 12 |
-| C3 | literature- or numerics-grade — no independent in-project verification artifact | 211 |
+| C3 | literature- or numerics-grade — no independent in-project verification artifact | 210 |
 
 ## Entries by kind
 
@@ -129,7 +129,7 @@ truncated — the full values, sources, and verifier specs live in
 | [#1055](https://www.erdosproblems.com/1055) | [A005113](https://oeis.org/A005113) | A005113(20) - least prime in class 20 of the Erdos-Selfridge classification (class via largest-class prime fa… | upper | plausible | 131988573220065 | 764276710625653 |
 | [#1056](https://www.erdosproblems.com/1056) | [A060427](https://oeis.org/A060427) | A060427(15) - least prime p admitting 15 consecutive intervals of integers each with product congruent to 1 m… | upper | plausible | ? | ? |
 | [#1057](https://www.erdosproblems.com/1057) | [A006931](https://oeis.org/A006931) | A006931(64) - least Carmichael number with exactly 64 prime factors (first unknown term: k = 3..63 are tabula… | upper | plausible | 30538464732966598049639471694498927575178071944119185744332… | ? |
-| [#1060](https://www.erdosproblems.com/1060) | [A327153](https://oeis.org/A327153) | A212490(6) - least m such that k*sigma(k) = m has exactly 6 solutions (the record ladder for f(n) = A327153,… | upper | plausible | > 5*10^14 | 7089671638182002688000 |
+| [#1060](https://www.erdosproblems.com/1060) | [A327153](https://oeis.org/A327153) | A212490(8) — least m > 1 having exactly eight preimages under k σ(k), equivalently A327153(m) = 8 | upper | plausible | > 7089671638182002688000 | 177556248389044339284600895827534151680 |
 | [#1063](https://www.erdosproblems.com/1063) | [A389360](https://oeis.org/A389360) | A389360(60) = n_60 — least n >= 120 such that n-i divides binomial(n,60) for all but exactly one i in 0<=i<60… | upper | plausible | 120 | 581442729886633902054768000 |
 | [#1095](https://www.erdosproblems.com/1095) | [A003458](https://oeis.org/A003458) | A003458(401) = g(401) — Erdős–Selfridge function: least n > 402 such that the least prime factor of binomial(… | upper | plausible | ? | ? |
 | [#1106](https://www.erdosproblems.com/1106) | [A194260](https://oeis.org/A194260) | Conjecture F(n) > n for all n > 115, where F(n) = A194259(n) = number of distinct primes dividing p(1)·p(2)··… | lower | plausible | 10000 | ? |
