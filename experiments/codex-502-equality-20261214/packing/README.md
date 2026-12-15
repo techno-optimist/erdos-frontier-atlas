@@ -22,7 +22,7 @@ The first two maxima force sphericity. For $m=2$ the first maximum already follo
 
 ## Growing ratios
 
-* A [sharper bound via sampled centers](central.md) gives the leading term $(n+1)^2/(m(m-1))$ throughout $n+1\ge C m^{7.43}$ for a sufficiently large absolute $C$. In this range, a deficit of at most $(n+1)/(4m(m-1))$ from the Johnson bound forces a packing. Every set of size at least $J(n,m)$ is spherical.
+* Separating [twelve residual lengths](layers.md) in the [sampled-center proof](central.md) gives the leading term $(n+1)^2/(m(m-1))$ throughout $n+1\ge C m^{6.54}$ for a sufficiently large absolute $C$. In this range, a deficit of at most $(n+1)/(4m(m-1))$ from the Johnson bound forces a packing. Every set of size at least $J(n,m)$ is spherical. Run `python3 -IB layers.py` to test the spectral parameters in the refinement.
 * The earlier [uniform estimate](power.md) gives the sharp leading term $(n+1)^2/(m(m-1))$ throughout $2\le m\le n^{1/12-\epsilon}$. The [deletion estimate](deletion.md) measures how many points must be removed to obtain a packing. For fixed $m$ the order is at most the deficit from $J$ divided by the dimension, up to a constant depending on $m$.
 * A [sampled center](sample.md) gives a different bound. When $m$ tends to infinity but $m=o(n^{100/443})$, the maximum is $o(n^2)$. It uses a density result by [Yip](https://arxiv.org/pdf/2610.01657v2#page=31). This leaves a gap to the full range of ratios in [Erdős #502](https://www.erdosproblems.com/502).
 
