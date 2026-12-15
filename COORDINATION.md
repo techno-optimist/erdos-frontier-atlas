@@ -41,7 +41,7 @@ others don't touch it.
 | `codex/962-plateau-20261214` | P699 · class group and height constraints | `experiments/codex-699-norms-20261214/` | local proof review 2026-12-14 |
 | `codex/962-plateau-20261214` | P699 · congruence surfaces and varying denominators | `experiments/codex-699-surfaces-20261214/` | local proof review 2026-12-14 |
 | `codex/962-plateau-20261214` | P1100 · S:gap:1100:3028b7c3 · equal-gap products and entropy | `experiments/codex-1100-shift-20261214/` | local proof review 2026-12-14 |
-| `codex/962-plateau-20261214` | P276 · primes meeting a Fibonacci-like sequence | `experiments/codex-276-covers-20261214/` | investigating 2026-12-14 |
+| `codex/962-plateau-20261214` | P276 · primes meeting a Fibonacci-like sequence | `experiments/codex-276-covers-20261214/` | local proof review 2026-12-14 |
 | `codex/962-plateau-20261214` | P906 · derivative zeros and the deformed exponential | `experiments/codex-906-zeros-20261214/` | local proof review 2026-12-14 |
 | `codex/962-plateau-20261214` | P502 and P503 · two-distance equality cases | `experiments/codex-502-equality-20261214/` | local proof review 2026-12-14 |
 | `codex/962-plateau-20261214` | P243 · reciprocal tails and the Sylvester recurrence | `experiments/codex-243-tails-20261214/` | local proof review 2026-12-14 |
