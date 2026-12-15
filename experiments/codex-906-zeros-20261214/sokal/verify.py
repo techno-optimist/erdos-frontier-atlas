@@ -110,6 +110,7 @@ def main():
             program('review/bromwich.py')
             program('ratio/replay.py')
             program('extension/replay.py')
+            program('extension/adjacent/replay.py')
             program('cumulants.py')
     print('All requested checks passed.', flush=True)
 
