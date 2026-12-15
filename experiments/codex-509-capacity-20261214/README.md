@@ -76,14 +76,18 @@ logarithmic capacity. If $2c<H$ is possible on at most three disjoint
 nondegenerate plane continua, a minimum of $c/H$ exists there. Each
 minimizer consists of three finite trees of analytic arcs. Their
 common smallest enclosing circle has no supporting diameter. The sum
-of the three individual enclosing radii is exactly $H$. We have
-not excluded that configuration.
+of the three individual enclosing radii is exactly $H$. Every supporting
+acute triangle has two vertices in one component and the third in
+another. After normalizing the enclosing radius to one, its angles
+are bounded away from zero and from $\pi/2$. The radius of the
+component with two vertices stays bounded away from zero and one.
+No effective gaps are obtained. This last case is unresolved here.
 
 This concerns a minimizer over all these compact sets. An individual
 set with a supporting diameter need not be stationary. In particular
 the reduction alone does not prove a universal three-piece bound.
 
-1. [The reduction](split.md) is the main result. It uses
+1. [The first reduction](split.md) forces the individual disks to be optimal together. It uses
    [averaging from opposite points](diameter.md) even when the global
    disk costs more than $H$, and [two rays through vertices](acute.md)
    for an acute triangle. As a byproduct there is a second proof of the
@@ -105,12 +109,36 @@ the reduction alone does not prove a universal three-piece bound.
 4. [Fractional disk covers](weights.md) agree with the ordinary
    minimum on three components. They can be cheaper even on
    [four straight segments](fraction.md).
+5. A support triangle with three different components is impossible.
+   Use [two competing pairs](separate.md) with the three-disk
+   partition when the one-disk cost is optimal, or
+   [an adjustment of radii](shrink.md) when it is too expensive.
+   [At most one competing pair](last.md) completes this case.
+6. For a triangle with two contacts in the same component, the
+   [two-point Loewner estimate](near.md) rules out radius near one.
+   It also excludes degenerating triangles for radii bounded below.
+   The [small-radius comparison](small.md) then supplies that last
+   bound. All three contacts in one component would force its
+   radius to equal the global radius, contradicting optimality of
+   the three individual disks together.
 
 The main replay includes `rays.py` for the four-segment obstruction,
 the radius coefficients and equality controls, `acute_verify.py` for
 358 boxes, and `focal.py`, `twin.py` and `edge.py` for the two-contact
 bounds. The additional `independent.py` checks the moment bounds with
 64 terms and uses different grids and extrema in the integral estimates.
+
+The last steps add two integer interval calculations, `separate.cpp`
+and `last.cpp`, and the 55 rational intervals in `shrink.py`. For
+each C++ check the replay first requires rejection of an upper
+bound reduced from 1 to 0.01 on a single equilateral test. In
+both cases the tested quantity includes
+$2H(q-a,1-q,a)/H(a,1-2a,a)$ in the scalar notation of
+[the two-pair case](separate.md), with $q=3/4$,
+$a=(1-\sqrt{3}/2)/2$ or $q=(\sqrt{21}-3)/2$, $a=3/32$
+respectively. Both quotients exceed 0.19. These controls exercise
+the rejection path. The full box checks use the stated upper
+bound 1.
 
 ## More than two pieces
 
