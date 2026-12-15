@@ -4,87 +4,102 @@
 These are proposed results for review. The original ledger and its bounds
 are untouched.
 
-For positive divisors \(1=d_1<\cdots<d_{\tau(n)}=n\), let
-\(f(n)=\tau_\perp(n)\) count the indices with \(\gcd(d_i,d_{i+1})=1\).
-Let \(g(k)\) be the largest \(f(n)\) for squarefree \(n\) with exactly
-\(k\) prime factors. We address the third part of
-[Erdős problem 1100](https://www.erdosproblems.com/1100).
-The proposed bounds are
-\[
- \left(\frac{19+\sqrt{329}}{2}\right)^{1/6}
- =1.62729184785\ldots
- \ \le\ \gamma:=\lim_{k\to\infty}g(k)^{1/k}\ <\ 1.850326 .
-\]
-We also obtain \(f(n)\ll\tau(n)^{0.8877794}\) for **all** \(n\),
-including arbitrary prime powers. The same saving applies to the sum
-of reciprocal differences over all unordered pairs of distinct divisors.
+For positive divisors $1=d_1<\cdots<d_{\tau(n)}=n$, let
+$f(n)=\tau_\perp(n)$ count the indices with $\gcd(d_i,d_{i+1})=1$.
+[Erdős problem 1100](https://www.erdosproblems.com/1100) asks about both the
+size of the integer and its number of prime factors. We separate those
+questions. Natural logarithms are used throughout.
 
-The exact value of \(\gamma\) remains open in these notes. We do not
-give finite maxima, claim priority, or give a formal proof. No
-assertion about the almost-all problem depends on the results here.
+## What the arguments give
 
-## Two ideas to try by hand
+* **Bound the integer by $x$.** For $M(x)=\max_{n\le x}f(n)$,
+  $$
+     .16222<\liminf_{x\to\infty}\frac{\log M(x)\log\log x}{\log x}
+      \le\limsup_{x\to\infty}\frac{\log M(x)\log\log x}{\log x}<.612945.
+  $$
+  The lower bound already holds with squarefree integers. Choose ordinary
+  primes in several size ranges. Isolate most products in a prescribed
+  family, then use two larger primes to put disjoint products next to
+  each other. See [the proof and constants](tall.md).
+* **Fix the number of primes.** If $g(k)$ is the largest $f(n)$ for
+  squarefree $n$ with $k$ distinct prime factors, then
+  $$
+    1.6382603484<\lambda^{1/6}\le
+     \gamma:=\lim_{k\to\infty}g(k)^{1/k}\le2^{.8842925}<1.84586,
+  $$
+  where $\lambda$ is the largest real root of
+  $X^3-20X^2+13X-2$. For the lower bound use six bits to write a
+  base-48 digit. Some numbers now have several representations.
+  The secondary order, which alternates signs, determines which
+  representations become neighbors. [The overlap construction](overlap.md)
+  is [optimal in a restricted class](chains.md) with changing radices.
+* **Allow arbitrary prime powers.** The uniform estimate
+  $f(n)\ll (1+\log\tau(n))^2\tau(n)^{.8842925}$ gives the upper
+  bounds above. To count pairs, [mark some unused primes](mark.md)
+  and choose a second pair knowing only these marks. This also gives
+  an exponent of $.8842926$ for the sum of $1/(d_j-d_i)$ over
+  *all* $i<j$ by [the divisor argument](regular.md).
+* **Require $r$ consecutive divisors to be pairwise coprime.** With
+  $r\ge2$ fixed, the logarithm of the maximum for $n\le x$ still has
+  order $\log x/\log\log x$. [The proof](runs.md) includes the
+  asymptotically best coefficient within our finite optimization
+  criterion. For the separate squarefree question with $k$ primes,
+  [the rate $\gamma_r$ exists](longlimit.md), and
+  [its logarithm is asymptotic to $(\log r)/r$](strings.md) as
+  $r\to\infty$.
 
-* **Organize ties on purpose.** The six weights \(1,2,4,8,16,22\)
-  cover the digits 0 through 53. Ten values have two representations.
-  Alternate which representation comes first. A single additional
-  weight gives a repeated translation. Carries through the digits
-  count the successful disjoint neighbors. The smaller four-weight
-  example already grows faster than the golden ratio.
-* **Split the unused primes.** A pair of coprime divisors has two
-  disjoint supports. The remaining set \(C\) identifies the pair.
-  Split $C$ in two by looking at another pair. Append the two pieces
-  separately to the first divisor. The resulting divisors have a
-  product controlled by the original gap. Two ways of sampling the
-  second pair give complementary entropy bounds. We combine them
-  on a family with a fixed number of unused single primes.
+Neither the exact unrestricted $\gamma$ nor the precise limiting
+behavior of the size-constrained maximum is determined here. The
+methods for the two lower bounds have different costs in prime size.
+We make no claim of priority or formal verification.
 
 ## Reading order
 
 1. [The growth rate exists](limit.md). Rounding a class of comparable
-   gaps produces a common translation with polynomial loss. Taking
-   products recovers the exponential rate.
-2. [The small example](audit.md) gives the four-atom version independently
-   checked by sorting every subset through 17 atoms.
-   [The six-atom example](lower.md) gives the stated lower bound.
-3. [Two experiments](sides.md) prove the sharper squarefree bound.
-   [Repeated primes](combined.md) completes it for arbitrary integers
-   and includes the probability tables for the finite cases.
-4. [Regular injections and consequences](regular.md) recovers the
-   **known** sharp exponent for Tenenbaum's abstract class and explains
-   what the adjacency condition buys. It includes bounds on maximal
-   order, the mean, and reciprocal differences.
-5. Earlier routes give a slightly larger base, 1.852641. See
+   gaps gives a common translation with polynomial loss. Taking products
+   recovers the exponential rate. [Four atoms](audit.md) already give
+   $7^{1/4}$, greater than the golden ratio. [Six atoms](lower.md)
+   allow carries. [Overlapping positions](overlap.md) give the
+   strongest lower bound. [An invariant convex set](chains.md)
+   gives the matching upper bound for binary and ternary chains.
+2. [The marked-copy proof](mark.md) and [prime powers](nearest.md)
+   contain the strongest upper bound. For the short supporting-line
+   calculation see [the chain rule](chain.md), Section 2, and
+   [two entropy experiments](sides.md), Section 4.
+   [Consequences](regular.md) includes the mean, maximal order and
+   reciprocal differences, and recovers the **known** sharp exponent
+   for regular injections.
+3. [The size-constrained construction](tall.md) and
+   [its extension and optimization](runs.md) are self-contained apart
+   from standard theorems on primes. [Repeating a run](longlimit.md)
+   and [counting runs](strings.md) use only elementary subset orders
+   and the prime realization in [limit.md](limit.md).
+4. Earlier estimates and alternate checks are retained. See
    [the two-copy count](count.md), [its entropy version](upper.md),
-   [the extension to all integers](mixed.md), and
-   [a second entropy proof](powers.md). The [separate squarefree
-   optimization](tighter.md) also gives 1.850326.
+   [the extension to all integers](mixed.md),
+   [a second entropy proof](powers.md), [squarefree optimization](tighter.md)
+   and [the earlier prime-power tables](combined.md).
 
 ## Checks
 
-Run from this directory with a standard-library Python 3 interpreter.
+Run `python3 -IB replay.py` from this directory using Python 3.9 or
+later. This runs the separate checks in one process with no network
+or external dependencies. The arguments valid for infinitely many
+parameters are in the notes. The programs check their finite inputs,
+illustrations and deliberately damaged alternatives. There is no
+need to generate the large primes used in the existence proofs.
 
-```sh
-python3 -IB verify.py
-python3 -IB upper.py
-python3 -IB power_check.py
-python3 -IB powers.py
-python3 -IB tighter.py
-python3 -IB combined.py
-```
-
-The first checks both transfer matrices, the four-atom example,
-the root enclosure, the exact comparisons for the two counting
-bounds, 7,070 dyadic rounding instances and 5,708 ordered pairs in the
-two-copy check. The second independently encloses the five entropy
-margins by rational series. The third checks [the integer tables](laws.py),
-including the charge for two different digits giving the same absolute
-difference, and the fourth verifies separate entropy weights for
-exponents one through eight. The last two check the sharper bound, including
-the supporting line and every digit table through exponent 16.
-The six scripts reject fifteen planted failures in total. They do not search for optimal weights or prove the infinite
-arguments in the text. The prime realization uses Bertrand's postulate.
-There is no need to construct the resulting enormous primes.
+* `overlap.py` enumerates all ordinary subsets through 18 bits.
+  `chains.py` verifies 3,872 inequalities for 242 vectors under 16
+  generators by integer arithmetic.
+* `mark.py` and `nearest.py` bound the binary and nonbinary entropy
+  costs, including the tail for arbitrary exponents. `tall.py` and
+  `tall_check.py` check the 512 prime ranges and 131,328 local costs.
+* `longlimit.py` and `strings.py` sort actual subset sums and check
+  the promised blocks and labels on small instances.
+* `verify.py`, `upper.py`, `power_check.py`, `powers.py`, `tighter.py`,
+  `combined.py` and `chain.py` replay the intermediate bounds, including
+  7,070 dyadic rounding instances and 5,708 ordered pairs of copies.
 
 ## Prior work and scope
 
@@ -107,12 +122,15 @@ There is no need to construct the resulting enormous primes.
   His [later paper](https://zenodo.org/records/21790847) approaches
   the golden-ratio lower bound via a random layer. The strict
   inequality here comes from deterministic repeated digits.
-* A maximum with \(n\le x\) and no restriction on the number of
-  prime factors is a different problem. See the
-  [report on Korsky's 2026 manuscript](https://erdosproblems.ai/wiki/problems/divisors/E1100/claims/2026_07_31_korsky).
-  The construction in these notes for the lower bound spends primes far
-  too large to give the corresponding lower bound as a function of \(x\).
-  The pointwise **upper** estimate does apply to that question.
+* [The report on Korsky's 2026 manuscript](https://erdosproblems.ai/wiki/problems/divisors/E1100/claims/2026_07_31_korsky)
+  gives the coefficient $.03648\ldots$ in the lower bound for
+  the size-constrained maximum. Our one-range calculation doubles
+  the stated variational lower constant. Multiple ranges and
+  [Baker, Harman and Pintz's prime interval theorem](https://www.cs.umd.edu/~gasarch/BLOGPAPERS/BakerHarmanPintz.pdf#page=1)
+  give the displayed result. We used the public report for this comparison.
+* [Erdős and Tenenbaum, Theorems 5 and 6](https://www.renyi.hu/~p_erdos/1989-37.pdf#page=5)
+  treat longer runs. We compare with the lower bound in Theorem 6.
+  We do not address the almost-all assertions here.
 
 The literature search was bounded. The claims above are comparisons
 with these references and are subject to outside mathematical review.
