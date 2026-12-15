@@ -1,6 +1,6 @@
 # Zeros of high derivatives and the cost of filling the plane
 
-These are informal mathematical drafts for review, dated 14 December 2026. They were developed with AI assistance in a local Atlas worktree. No proof-assistant, peer-review or priority claim is made. The numerical examples are checks on the formulas. None is needed for the derivative-zero theorems.
+These are informal mathematical drafts for review, dated 14 December 2026. They were developed with AI assistance in a local Atlas worktree. No proof-assistant, peer-review or priority claim is made. The example scripts test formulas. The two quantitative appendices include rational checks of their numerical constants. The separate finite classification of divisibility tables uses exhaustive computation.
 
 [Erdős #906](https://www.erdosproblems.com/906) asks for density along every increasing subsequence of derivative orders. In the transcendental version this says that every fixed open disk contains a zero of every sufficiently late derivative. Earlier probabilistic constructions already give existence, including [Hou, Theorem 1.2](https://arxiv.org/pdf/2607.20816) at order two and [Kohlmeyer and Kruer](https://hexagonmath.org/pdf/2611.00759v1) at order one. The question here is quantitative. What does it cost to prescribe a covering radius, and how much does it matter whether the center of a test disk can move arbitrarily far away?
 
@@ -54,6 +54,21 @@ functions at the same order and type, using the maximum modulus
 near a large Taylor coefficient and the area required to cover a
 disk with smaller disks. The unrestricted optimum remains unknown.
 
+## What can a triangular grid achieve?
+
+Normalize $\log M_f(r)\sim r^p/p$, fix $p\ge2$, and set
+$$
+ \gamma=\tfrac12-\tfrac1p,\qquad B=\sqrt{4\pi/(3\sqrt3)},\qquad
+ W_p=\sup_{u>0}\frac{\sqrt{u(1+u/p)}}{(1+u)^{3/2-1/p}}.
+$$
+Let $\rho_n$ be the largest distance anywhere in the plane to a zero of derivative $n$.
+
+* For $p>2$ the [exact minimum of the lower limit](attainment.md) of $n^\gamma\rho_n$ is $B W_p$. A real example with simple zeros throughout attains it. The construction puts a triangular lattice in selected derivatives and adds a small perturbation at every Taylor index. The [local modulus lemma](backward.md) controls all the intervening orders. A [variant with large holes](spikes.md) shows why the square root of a logarithm appears in that perturbation estimate.
+* The [upper limit is strictly larger](strict.md) for every function, including functions with only a limsup growth constraint. Even a single nearly triangular covering distorts at later derivative orders. The improvement is [uniform in the order](absolute.md), with a conservative [explicit factor](patch.md) of $1+10^{-80}$. At [order two](endpoint.md) even the lower limit has a strict gap from the triangular bound. The example at higher orders cannot extend across that endpoint.
+* The best quadratic-phase upper limit is $\sqrt\pi W_p$, also a [sharp obstruction for locally quadratic phases](local.md). Over unrestricted functions, [perturbing the rows](better.md) and [controlling the perturbation](effective.md) give an example with upper limit at most $(1-1.7\cdot10^{-7})\sqrt\pi W_p$. The construction uses a finite [covering system of Fibonacci periods](periods.md). The related [Problem 276 investigation](../codex-276-covers-20261214/README.md) asks what happens when every term needs a prime divisor from a prescribed finite set.
+
+The unrestricted optimal upper limit lies strictly inside the original interval. Its exact value is unknown here. The analytic arguments and numerical inequalities need independent review.
+
 ## Four growth tests
 
 Write $M(r)=\max_{|z|=r}|f(z)|$ and impose $\log M(r)\le G(r)$ eventually, with $G$ any finite positive function. The tests below are equivalences of existence, up to the constants implicit in the distance bounds and a fixed dilation allowed **inside** the tests. The notes include real examples with simple zeros throughout. Let $V_n>0$ tend to infinity, without any monotonicity assumption.
@@ -90,6 +105,9 @@ Run these commands here with standard Python 3.9 or later. No downloads or packa
     python3 -IB dimensions.py
     python3 -IB profile_alt.py
     python3 -IB rows.py
+    python3 -IB patch.py
+    python3 -IB effective.py
+    python3 -IB periods.py
 
 The first uses exact fractions for moment identities, matches 4,559 binomial envelope entries and checks adaptive block endpoints twice on a finite prescription. It also tests the first correction to the spiral numerically. The second checks correlations and rational phase decompositions, with deliberately omitted shifts and resonant cases. The third compares 100 numerical roots at different derivative orders with their predicted positions, and counts zeros in three sample disks by both root location and numerical winding. Pass `--json` to emit the figure coordinates. These floating-point checks are diagnostic and do not certify an infinite statement.
 
@@ -98,7 +116,9 @@ The fourth check uses 1,140 finite continued-fraction blocks, 3,416 support quer
 The fifth checks 3,288 child cylinders, 8,344 rational inequalities for recorded steps, and three examples of the dimension formulas.
 
 The sixth is an independent arithmetic check of phases, Gauss sums
-and the formula involving all future denominators. The last checks
+and the formula involving all future denominators. The seventh checks
 1,795 circumradius comparisons and then tests 15 numerical roots
 of truncated series on five sets of rows. Omitting intermediate
 rectangles and reflecting the predicted tangent both fail.
+
+The last three replays check the explicit lower and upper constants with four negative controls each, then the optimal finite period tables.

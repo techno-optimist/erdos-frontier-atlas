@@ -32,8 +32,7 @@ $$
                         \sqrt{3\sqrt3/4}<1.14.
 $$
 For example at $p=2,T=1$ the interval is
-$[\sqrt{2\pi/(3\sqrt3)},\sqrt{\pi/2}]$. We do not determine which
-constant, if either, is sharp in the unrestricted problem.
+$[\sqrt{2\pi/(3\sqrt3)},\sqrt{\pi/2}]$. The [strict lower estimate](strict.md) and the [row construction](better.md) exclude both endpoints for the unrestricted limsup. The [lower limit](attainment.md) behaves differently for $p>2$.
 
 In fact (1) holds already for holes in scaled neighborhoods of a
 single circle, with $W(u)$ in place of $W_p$. For fixed $u>0$ and
