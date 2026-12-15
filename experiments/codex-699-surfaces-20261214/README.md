@@ -4,16 +4,18 @@ P699 · S:triage:699 · 14 December 2026. Research draft for review.
 
 Call a pair $(n,j)$ **bad** if $4\le j\le n/2$ and no odd prime divides both $\binom n3$ and $\binom nj$. We propose the following bound, leaving [the question](https://www.erdosproblems.com/699) open.
 
-**Latest proposed theorem.** The number of bad pairs with $n\le X$ is $O(X^{9/52})$. The proof gives algorithms with the same exponent.
+**Latest proposed theorem.** A Las Vegas algorithm lists all bad pairs through $X$ in expected $X^{19999/119999+o(1)}$ bit operations. In particular the number of such pairs is $O(X^{1/6})$.
 
 | Task | Bit complexity | Output |
 |---|---|---|
+| [Exact enumeration](listing/prism.md) | Expected $O(X^{1/6})$ | All bad pairs |
 | [Deterministic shortlist](listing/unified.md) | $O(X^{9/52})$ | A superset of the bad rows |
-| [Las Vegas enumeration](listing/unified.md) | Expected $O(X^{9/52})$ | All bad pairs, exactly |
 
-Both are complexity theorems. The new algorithms have large constants and are not implemented end to end. They give no new numerical exclusion range. The [elementary fifth-root shortlist](../codex-699-cubic-20261214/README.md) is still the practical one here.
+These are complexity theorems. The algorithms have large constants and are not implemented end to end. They give no new numerical exclusion range. The [elementary fifth-root shortlist](../codex-699-cubic-20261214/README.md) is still the practical one here.
 
-**How to read the proof.** Start with the quantities below, then [the final schedule](listing/unified.md). Both methods produce equations satisfied by unknown points using lattice reduction. The small-multiplier method preserves a square and expands at the prime two. It needs only a [strip of local coefficients](listing/strip.md), a [shift by an odd residue](listing/shift.md) and a [pole bound of fifteen](listing/fifteen.md). The [Taylor expansion argument](listing/curves.md) lists the resulting integral points. For larger multipliers, allow the denominator to vary. One short equation cuts out a curve. To find a genuinely different second equation on a component, project the lattice perpendicular to **all** multiples of its defining factor within the degree bounds. Computing the volume lost to those multiples is the key estimate. Only the last step of verifying rows needs randomness.
+**How to read the proof.** Start with the quantities in Section 1 below, then [the three-coordinate proof](listing/prism.md). The first two coordinates are the fraction $s/a$ and a near cube root $A$. The third, $v/B$, tracks the same cube root after rescaling. Its difference from that root supplies a second small error. A [polarization identity](listing/angles.md) reduces a 3,600-column volume calculation to much smaller blocks. To get a second equation on each component, remove every multiple of its defining factor within the degree bounds by orthogonal projection. A [tilt of the two small integers](listing/residual.md) makes the remaining curves affordable. The proof uses a [variable strip](listing/shape.md) for small multipliers and [different degree bounds for the two equations](listing/wider.md) for large ones.
+
+**Deterministic alternative.** The [two-coordinate proof](listing/unified.md) gives the same $9/52$ exponent both for a deterministic row superset and in expectation for the exact list. There the small-multiplier argument uses a [strip of local coefficients](listing/strip.md), a [shift by an odd residue](listing/shift.md) and a [pole bound of fifteen](listing/fifteen.md). The [Taylor expansion argument](listing/curves.md) lists integral points on plane curves and can also be used independently.
 
 **Earlier routes.** Sections 1–2 below give a counting proof of $O(X^{14/79})$. Section 3 gives $O(X^{28/153})$ without the pole calculation. The previous [eight-column bound](../codex-699-determinants-20261214/README.md) has exponent $15/79$. The [first listing theorem](listing/listing.md) and [deterministic version](listing/shortlist.md) supply common subroutines, and give the separate algorithmic bounds $O(X^{14/79})$ in expectation for exact pairs and $O_\epsilon(X^{8/43+\epsilon})$ deterministically for a row superset.
 
@@ -116,4 +118,16 @@ The first checks the enumeration schedule, a scaled dual, the two-variable local
 
 The third checks the deterministic exponent arithmetic and constructs auxiliary equations for both signs of a square root and a real cube root. Each interval has 1,024 integral inputs. The centers are rational, the Taylor coefficients use certified dyadic bounds, and an exact length test on the output replaces the asymptotic sufficient condition for these small examples. The three scripts also check seven deliberately damaged variants. These controls illustrate parts of the proof. They do not test the asymptotic running time.
 
-The final three scripts check the new argument. `strip.py` verifies 2,016 local evaluations, the four coefficient contradictions in the pole calculation and the strip sums. `quotient.py` tests smaller degree choices and performs exact projection, reduction and lifting on three synthetic lattices. It exhibits a false second equation if one omits shifts in the second variable. `unified.py` checks all 275 selected minors over the integers, verifies the four vertex bounds by rational arithmetic and rejects an overly short partition. The finite matrix checks establish only the stated inequalities and nonvanishings. The pole, volume and complexity arguments still require review.
+The next three scripts check the two-coordinate argument. `strip.py` verifies 2,016 local evaluations, the four coefficient contradictions in the pole calculation and the strip sums. `quotient.py` tests smaller degree choices and performs exact projection, reduction and lifting on three synthetic lattices. It exhibits a false second equation if one omits shifts in the second variable. `unified.py` checks all 275 selected minors over the integers, verifies the four vertex bounds by rational arithmetic and rejects an overly short partition. The finite matrix checks establish only the stated inequalities and nonvanishings. The pole, volume and complexity arguments still require review.
+
+For the sixth-root result also run
+
+~~~sh
+python3 -IB listing/shape.py
+python3 -IB listing/wider.py
+python3 -IB listing/polar.py
+c++ -std=c++17 -O3 listing/prism.cpp -o prism
+./prism
+~~~
+
+The Python checks cover six schedules, 3,738 modular prefix minors, 432 polarization identities, 256 comparisons of full and split Taylor ranks over the rationals, and 1,077 synthetic inverse checks. The C++ check treats 3,575 factor degree triples over a six-vertex region. It rejects a coarser interval choice. These are proofs of specific finite inequalities or arithmetic controls. The reasoning that reduces the problem to them is mathematical and remains subject to review.
