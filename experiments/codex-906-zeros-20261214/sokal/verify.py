@@ -1,4 +1,4 @@
-"""Replay the two boundary certificates and finite connected-graph cross-checks.
+"""Replay the boundary certificates and finite connected-graph cross-checks.
 
 All C++ files compile in a temporary directory. Use --core for just the
 least-zero certificates and quick cross-checks.
@@ -107,6 +107,9 @@ def main():
             program('airy_starts.py')
             run_cpp(tmp,'sign.cpp','err(1e-8)','err(1.0)','')
             program('crossing.py')
+            program('review/bromwich.py')
+            program('ratio/replay.py')
+            program('cumulants.py')
     print('All requested checks passed.', flush=True)
 
 
