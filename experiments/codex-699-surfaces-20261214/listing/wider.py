@@ -135,4 +135,9 @@ def main():
 
 
 if __name__ == "__main__":
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--mean", action="store_true", help="use the parameters from mean.md")
+    if ap.parse_args().mean:
+        X0, U0, P = 19900*30, 12000*30, 19898*30
     main()

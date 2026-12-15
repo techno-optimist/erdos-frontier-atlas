@@ -11,7 +11,17 @@
 #include <vector>
 using namespace std;
 using I=long long;
+#ifdef MEAN_STRIP
+constexpr I unit=3000000, x0=19900*30, top=19898*30, p0=15880*30;
+constexpr int lo=838*300, hi=1240*300;
+constexpr bool fixed_width=true;
+#else
 constexpr I unit=1500000, x0=19999*15, top=19998*15, p0=19994*15;
+constexpr int lo=82*1500, hi=114*1500;
+constexpr bool fixed_width=false;
+#endif
+constexpr int base=(lo+hi)/2;
+constexpr I scale= fixed_width?40:20;
 constexpr unsigned prime=8191;
 struct Point {
     I x,u,b,s,a,p,t;
@@ -24,7 +34,7 @@ struct Point {
         b=2*x+u+d;
         s=unit-3*x-2*u-3*d;
         a=unit+x-b;
-        p=p0-c/2;
+        p=fixed_width?p0:p0-c/2;
         t=unit+x-d;
     }
     I col(int m,int z,int h,int i,int j) const {
@@ -96,10 +106,10 @@ void init(){
         choose0[n][0]=1;
         for(int k=1;k<=n;k++)choose0[n][k]=(choose0[n-1][k]+choose0[n-1][k-1])%prime;
     }
-    for(int c:{82,98,114})for(int d=0;d<3;d++)
-        points.emplace_back(c*1500,d);
+    for(int c:{lo,base,hi})for(int d=0;d<3;d++)
+        points.emplace_back(c,d);
     for(int m=0;m<=24;m++)for(int l=0;l<=22;l++){
-        Matrix M(m,l,0,98*1500);
+        Matrix M(m,l,0,base);
         for(int k=0;k<9;k++){
             Jet &J=jets[m][l][k];
             vector<I> vals;
@@ -146,8 +156,8 @@ void test(int m,int i,int k){
     }
     if(bad<0){count0++;crude=max(crude,bad);return;}
     for(int pass=0;pass<=2;pass++){
-        int center=pass==0?98:pass==1?90:106;
-        Matrix M(m,i,k,center*1500);
+        int center=pass==0?base:pass==1?(lo+base)/2:(hi+base)/2;
+        Matrix M(m,i,k,center);
         bad=-(I(1)<<60);
         for(int v=0;v<9;v++){
             if((pass==0&&v>=3&&v<6)||(pass==1&&v>=6)||(pass==2&&v<3))continue;
@@ -179,11 +189,11 @@ int main(){
         Jet J=angular(24,11,11,v);
         I a=points[v].full2(24,11,11)-2*J.lower;
         assert(a<0);
-        printf("Vertex %d full %lld gap %lld\n",v,a*20,(J.sum-J.lower)*20);
+        printf("Vertex %d full %lld gap %lld\n",v,a*scale,(J.sum-J.lower)*scale);
     }
     fflush(stdout);
     for(int m=0;m<=24;m++)for(int i=0;i<=11;i++)for(int k=0;k<=11;k++)
         if(i||k)test(m,i,k);
     assert(count0+count1+count2/2==3575 && count2%2==0);
-    printf("PASS count %d coarse, %d direct, %d split children, worst %lld %lld\n",count0,count1,count2,crude*20,refined*640);
+    printf("PASS count %d coarse, %d direct, %d split children, worst %lld %lld\n",count0,count1,count2,crude*scale,refined*scale*32);
 }

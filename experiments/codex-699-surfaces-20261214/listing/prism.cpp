@@ -18,8 +18,15 @@ using Row = vector<unsigned int>;
 
 constexpr int D=24, I=11, K=11;
 constexpr int P=65521, L=3*D+I+K+1;
+#ifdef MEAN_STRIP
+constexpr Z H=120000000, x0=19900*H/100000, cut=19898*H/100000, p0=15880*H/100000;
+constexpr Z c1=838*H/10000, c2=124*H/1000;
+constexpr bool fixed_width=true;
+#else
 constexpr Z H=30000000, x0=19999*H/100000, cut=19998*H/100000, p0=19994*H/100000;
 constexpr Z c1=82*H/1000, c2=114*H/1000;
+constexpr bool fixed_width=false;
+#endif
 unsigned int bin[L][L], inv[P];
 
 void require(bool flag) {
@@ -38,7 +45,7 @@ struct Box {
     Z c, x, u, b, p, A, B, C, chi;
     Box(Z z,Z dx=0,Z delta=0) {
         c=z; x=x0+dx; u=c-dx/2; b=2*x+u+delta;
-        p=p0-c/2; A=H+x-b; B=H-3*x-u-3*delta; C=b+x; chi=H+x-delta;
+        p=fixed_width?p0:p0-c/2; A=H+x-b; B=H-3*x-u-3*delta; C=b+x; chi=H+x-delta;
     }
     Z wt(int h,int i,int j) const {return h*(B-2*u)+i*A+j*(b-x);}
     Z cost(int a,int s,int t) const {return p*a+chi*(s+t);}

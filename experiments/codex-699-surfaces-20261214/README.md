@@ -4,16 +4,16 @@ P699 · S:triage:699 · 14 December 2026. Research draft for review.
 
 Call a pair $(n,j)$ **bad** if $4\le j\le n/2$ and no odd prime divides both $\binom n3$ and $\binom nj$. We propose the following bound, leaving [the question](https://www.erdosproblems.com/699) open.
 
-**Latest proposed theorem.** A Las Vegas algorithm lists all bad pairs through $X$ in expected $X^{19999/119999+o(1)}$ bit operations. In particular the number of such pairs is $O(X^{1/6})$.
+**Latest proposed theorem.** A Las Vegas algorithm lists all bad pairs through $X$ in expected $X^{199/1199+o(1)}$ bit operations. In particular the number of such pairs is $O(X^{1/6})$.
 
 | Task | Bit complexity | Output |
 |---|---|---|
-| [Exact enumeration](listing/prism.md) | Expected $O(X^{1/6})$ | All bad pairs |
+| [Exact enumeration](listing/mean.md) | Expected $X^{199/1199+o(1)}$ | All bad pairs |
 | [Deterministic shortlist](listing/unified.md) | $O(X^{9/52})$ | A superset of the bad rows |
 
 These are complexity theorems. The algorithms have large constants and are not implemented end to end. They give no new numerical exclusion range. The [elementary fifth-root shortlist](../codex-699-cubic-20261214/README.md) is still the practical one here.
 
-**How to read the proof.** Start with the quantities in Section 1 below, then [the three-coordinate proof](listing/prism.md). The first two coordinates are the fraction $s/a$ and a near cube root $A$. The third, $v/B$, tracks the same cube root after rescaling. Its difference from that root supplies a second small error. A [polarization identity](listing/angles.md) reduces a 3,600-column volume calculation to much smaller blocks. To get a second equation on each component, remove every multiple of its defining factor within the degree bounds by orthogonal projection. A [tilt of the two small integers](listing/residual.md) makes the remaining curves affordable. The proof uses a [variable strip](listing/shape.md) for small multipliers and [different degree bounds for the two equations](listing/wider.md) for large ones.
+**How to read the proof.** Start with the quantities in Section 1 below, then [the three-coordinate proof](listing/prism.md). The first two coordinates are the fraction $s/a$ and a near cube root $A$. The third, $v/B$, tracks the same cube root after rescaling. Its difference from that root supplies a second small error. A [polarization identity](listing/angles.md) reduces a 3,600-column volume calculation to much smaller blocks. To get a second equation on each component, remove every multiple of its defining factor within the degree bounds by orthogonal projection. A [tilt of the two small integers](listing/residual.md) makes the remaining curves affordable. The [final improvement](listing/mean.md) changes basis on each interval, then counts how often the basis can be very unbalanced. The proof uses a [variable strip](listing/shape.md) for small multipliers and [different degree bounds for the two equations](listing/wider.md) for large ones.
 
 **Deterministic alternative.** The [two-coordinate proof](listing/unified.md) gives the same $9/52$ exponent both for a deterministic row superset and in expectation for the exact list. There the small-multiplier argument uses a [strip of local coefficients](listing/strip.md), a [shift by an odd residue](listing/shift.md) and a [pole bound of fifteen](listing/fifteen.md). The [Taylor expansion argument](listing/curves.md) lists integral points on plane curves and can also be used independently.
 
