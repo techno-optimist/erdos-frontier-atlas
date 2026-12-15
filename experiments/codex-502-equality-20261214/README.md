@@ -16,7 +16,7 @@ $$
 $$
 The spherical bound $M(n)\le N-1$ gives $M(n-1)+3\le N-n+1$. Thus for $n\ge9$, the isosceles maximum is $N$ precisely when $M(n)=N-1$. The exact general maxima remain open.
 
-**Related results.** A separate [binary argument](parity/README.md) gives $g(23)=277$ and $\mathrm{iso}(23)=278$. Its [odd-dimensional extension](parity/parity_three.md) gives $\mathrm{iso}(n)=n(n+1)/2+1$ in every odd dimension 25 through 45. A [two-layer argument](pyramids.md) treats Yi's Problem 11.2. All are research drafts for review.
+**Related results.** A separate [binary argument](parity/README.md) gives $g(23)=277$ and $\mathrm{iso}(23)=278$. Its [odd-dimensional extension](parity/parity_three.md) gives $\mathrm{iso}(n)=n(n+1)/2+1$ in every odd dimension 25 through 45. A [two-layer argument](pyramids.md) treats Yi's Problem 11.2. A [packing theorem](packing/README.md) gives an exact maximum for every fixed squared ratio $(m-1)/m$ once the dimension is sufficiently large. The [sampled-center argument](packing/sample.md) excludes growing parameters through $m=o(n^{100/443})$ from competing with the Johnson construction. All are research drafts for review.
 
 **Idea.** Remove the affine part of every quadratic function on the points. At the absolute bound the remaining space has just the right dimension for an invertible matrix identity. The interaction between the affine and quadratic parts then forces two geometric facts. The best fitting sphere is centered at the centroid, and the second moment about that point is the same in every direction. These facts give the identity above. We use Yi's quadratic interpolation and residual norm ideas from Section 8. The proof below includes the needed details.
 
