@@ -13,9 +13,9 @@ The proposed bounds are
 \[
  \left(\frac{19+\sqrt{329}}{2}\right)^{1/6}
  =1.62729184785\ldots
- \ \le\ \gamma:=\lim_{k\to\infty}g(k)^{1/k}\ <\ 1.852641 .
+ \ \le\ \gamma:=\lim_{k\to\infty}g(k)^{1/k}\ <\ 1.850326 .
 \]
-We also obtain \(f(n)\ll\tau(n)^{0.889584}\) for **all** \(n\),
+We also obtain \(f(n)\ll\tau(n)^{0.8877794}\) for **all** \(n\),
 including arbitrary prime powers. The same saving applies to the sum
 of reciprocal differences over all unordered pairs of distinct divisors.
 
@@ -33,11 +33,11 @@ assertion about the almost-all problem depends on the results here.
   example already grows faster than the golden ratio.
 * **Split the unused primes.** A pair of coprime divisors has two
   disjoint supports. The remaining set \(C\) identifies the pair.
-  Take a second remaining set \(U\) and use it to divide \(C\)
-  into two pieces. Appending these pieces to the first divisor
-  produces two sets whose weights sum to a fixed total for an exact
-  translation. Two encodings of this operation give different bounds
-  on the same weighted count. Cauchy–Schwarz combines them.
+  Split $C$ in two by looking at another pair. Append the two pieces
+  separately to the first divisor. The resulting divisors have a
+  product controlled by the original gap. Two ways of sampling the
+  second pair give complementary entropy bounds. We combine them
+  on a family with a fixed number of unused single primes.
 
 ## Reading order
 
@@ -47,16 +47,18 @@ assertion about the almost-all problem depends on the results here.
 2. [The small example](audit.md) gives the four-atom version independently
    checked by sorting every subset through 17 atoms.
    [The six-atom example](lower.md) gives the stated lower bound.
-3. [The binary upper bound](count.md) needs only two weighted counts,
-   a \(2\times2\) positive matrix and rational inequalities.
-   [An entropy derivation](upper.md) shows how the parameters arose.
-4. [Prime powers](mixed.md) works directly on the actual gaps.
-   [A separate entropy certificate](powers.md) gives another check
-   with its own rational matrices, normalizations and exponent.
-5. [Regular injections and consequences](regular.md) recovers the
+3. [Two experiments](sides.md) prove the sharper squarefree bound.
+   [Repeated primes](combined.md) completes it for arbitrary integers
+   and includes the probability tables for the finite cases.
+4. [Regular injections and consequences](regular.md) recovers the
    **known** sharp exponent for Tenenbaum's abstract class and explains
    what the adjacency condition buys. It includes bounds on maximal
    order, the mean, and reciprocal differences.
+5. Earlier routes give a slightly larger base, 1.852641. See
+   [the two-copy count](count.md), [its entropy version](upper.md),
+   [the extension to all integers](mixed.md), and
+   [a second entropy proof](powers.md). The [separate squarefree
+   optimization](tighter.md) also gives 1.850326.
 
 ## Checks
 
@@ -67,6 +69,8 @@ python3 -IB verify.py
 python3 -IB upper.py
 python3 -IB power_check.py
 python3 -IB powers.py
+python3 -IB tighter.py
+python3 -IB combined.py
 ```
 
 The first checks both transfer matrices, the four-atom example,
@@ -76,8 +80,9 @@ two-copy check. The second independently encloses the five entropy
 margins by rational series. The third checks [the integer tables](laws.py),
 including the charge for two different digits giving the same absolute
 difference, and the fourth verifies separate entropy weights for
-exponents one through eight. The scripts reject eleven planted failures
-in total. They do not search for optimal weights or prove the infinite
+exponents one through eight. The last two check the sharper bound, including
+the supporting line and every digit table through exponent 16.
+The six scripts reject fifteen planted failures in total. They do not search for optimal weights or prove the infinite
 arguments in the text. The prime realization uses Bertrand's postulate.
 There is no need to construct the resulting enormous primes.
 

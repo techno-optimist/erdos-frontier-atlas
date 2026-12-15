@@ -17,7 +17,7 @@ proved the optimal exponent for this class, using Baranyai's theorem for
 sharpness. Here is a short derivation with a greedy lower construction.
 The family has size at most \(\tau(n)^\alpha\).
 The exponent is sharp even for that regular-injection class. This
-does not imply sharpness for consecutive divisors. In fact [mixed.md](mixed.md)
+does not imply sharpness for consecutive divisors. In fact [sides.md](sides.md)
 gives a strict improvement when the pairs have to be consecutive.
 
 ## A three-factor inequality
@@ -74,9 +74,8 @@ For \(1=d_1<\cdots<d_\tau=n\), put
     H(n)=\sum_{i<\tau}\frac1{d_{i+1}-d_i},\qquad
     \widehat H(n)=\sum_{i<j}\frac1{d_j-d_i}.
 \]
-Use (1) of [mixed.md](mixed.md). With \(L_*=1.8526409\),
-\(\beta_*=\log_2 L_*\), and \(\beta=\log_2 1.852641\),
-that estimate is \(f(n)\ll(1+\log\tau)^2\tau^{\beta_*}\).
+By (1) of [sides.md](sides.md), with \(\beta_*=0.8877793\) and \(\beta=\log_2 1.850326\),
+we have \(f(n)\ll(1+\log\tau)^3\tau^{\beta_*}\) for all integers.
 We get
 \[
       H(n)\le\widehat H(n)\ll\tau^\beta.
@@ -87,14 +86,14 @@ for that fixed \(g\). Any intervening divisor there would multiply
 back to an intervening divisor of \(n\). Hence
 \[
  H(n)\le\sum_{g\mid n} f(n/g)/g
-       \ll (1+\log\tau)^3\tau^{\beta_*},
+       \ll (1+\log\tau)^4\tau^{\beta_*},
 \]
 using \(d_i\ge i\). For a span of \(r\) consecutive gaps,
 Cauchy–Schwarz bounds the reciprocal of their sum by \(r^{-2}\)
 times the sum of their reciprocals. Each gap belongs to at most
 \(r\) such spans, so summing gives
 \(\widehat H(n)\le(1+\log\tau)H(n)\). Absorb the logarithms with
-the strict margin \(\beta_*<\beta\).
+the strict margin \(\beta_*<.8877794<\beta\). In particular the same two sums are \(\ll\tau^{.8877794}\).
 
 For comparison see the earlier all-pairs estimate of
 [Tenenbaum (1991), Theorem 1](https://tenenb.perso.math.cnrs.fr/PPP/Hilbert.pdf#page=2)
@@ -106,9 +105,9 @@ for \(\widehat H(n)<\tau(n)\) follows here.
 
 Each of \(F=f,H,\widehat H\) satisfies
 \[
- \sum_{n\le x} F(n)\ll x(\log x)^{1.852641-1},\qquad
+ \sum_{n\le x} F(n)\ll x(\log x)^{1.850326-1},\qquad
  \log \max_{n\le x} F(n)\le
- (\log 1.852641+o(1))\frac{\log x}{\log\log x}.
+ (\log 1.850326+o(1))\frac{\log x}{\log\log x}.
 \]
 For the first, expand \(\tau(n)^\beta=\sum_{d\mid n}h(d)\) with
 multiplicative \(h(p^e)=(e+1)^\beta-e^\beta\), \(0<h(p^e)\le1\).
