@@ -94,7 +94,7 @@ If $x\le a-c-d$, the separate partition costs at most $Z(c)$ on
 the ray from $C$ by packing $A,B$ against the left endpoint. On
 the ray from $A$ an upper bound even without a placement is
 $$
-                  I(a)+I(b)-I(1-c)=Z(c)+I(a)+I(b)-I(c).       \tag{2}
+                  I(a)+I(b)-I(1-c)\le I(a)+I(b).       \tag{2}
 $$
 If instead $a-c-d<x\le a-c$, on the ray from $A$ we can place $B$
 next to $A$, giving $Z(h-c)$. On the ray from $C$ pack $A$ on the
@@ -154,18 +154,22 @@ at least $(3+3d)E$ by (4) with $y=a+b>d$. The cost on the other
 ray is at most $T+E$. In the case (3) the separate partition likewise
 has sufficient slack.
 
-It remains to treat (2) when $x\le a-c-d$. It suffices that
+It remains to treat (2) when $x\le a-c-d$. Put $m=E/D$.
+We need $m(I(a)+I(b)-T)\le (1-m)(T-Z(c))$. Since $T\ge0$,
+it suffices that
 $$
- I(a)+I(b)\le D\,(T-Z(c))/E .
+ I(a)+I(b)\le (D-E)\,(T-Z(c))/E .
 $$
-When $d\ge1/4$ the right side is at least $0.56(3+3d)>2$ and
-$I(s)\le1$. For this last inequality put $v=2\arccos\sqrt s$.
+When $d\ge1/4$ the right side is at least
+$(0.56-0.38d^2)(3+3d)>2$ by concavity and the endpoint values.
+We have $I(s)\le1$. For this last inequality put $v=2\arccos\sqrt s$.
 Then $2I(s)=v\sin v$. Use $\sin v\le1$ up to $v=2$, and the tangent
 line at $2\pi/3$ thereafter, whose product with $v$ has maximum
 $(\sqrt3/2+\pi/3)^2/2<2$.
 
-For $d\le1/4$ set $t=a/d$ and $u=b/d\ge1$. By (4)–(5) the right
-side is at least $(2\pi/5)\sqrt d\,(4(t+u)-1)$. The left side is at
+For $d\le1/4$ set $t=a/d$ and $u=b/d\ge1$. In the proof of (5)
+use $\sqrt{55/16}>1.84$ to get $D\ge .42\pi\sqrt d$. By (4),
+$E\le .38d^2\le .02\pi\sqrt d$. Thus the right side is at least $(2\pi/5)\sqrt d\,(4(t+u)-1)$. The left side is at
 most $\pi\sqrt d(\sqrt t+\sqrt u)$. But
 $\sqrt t+\sqrt u\le(2/5)(4(t+u)-1)$, by minimizing the difference
 at $u=1$ and $\sqrt t=5/16$. This completes the proof.

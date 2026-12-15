@@ -79,6 +79,17 @@ def scales():
     for d in (Q(1, 4), Q(1, 2)):
         x, y = d*5/4, d/4
         check(Q(314, 100)*(low(x*(1-x))-low(y*(1-y))-Q(1, 10**6))+d*d/3 > Q(56, 100))
+    # Loss of the factor 1-E/D in the adverse placement cannot be
+    # justified by substituting I(c+d) for I(1-c). For c=d=1/4
+    # the latter is pi*sqrt(3)/12, the former pi/4.
+    # Squares of I(t)/pi at t=1/2 and t=3/4, from arccos(sqrt(t)).
+    def value_squared(t, angle_over_pi):
+        return 4*t*(1-t)*angle_over_pi**2
+    check(value_squared(Q(1,2),Q(1,4)) > value_squared(Q(3,4),Q(1,6)))
+    for d in [Q(1, 4), Q(1, 2)]:
+        check((Q(56,100)-Q(38,100)*d*d)*(3+3*d) > 2)
+    check(Q(55,16) > Q(184,100)**2)
+    check(Q(38,100)/8 < Q(2,100)*Q(314,100))
     # In the two-contact proof the radial corner s=1, R=1 has
     # U(h) exactly equal to the radial kernel. Strictness there fails.
     for j in range(1, 130):
