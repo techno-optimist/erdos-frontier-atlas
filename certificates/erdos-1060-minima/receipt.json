@@ -1,0 +1,10 @@
+{"node":"P1060","surface":"S:gap:1060:14634be7","mode":"full",
+"primes":50794,"small":34641,"atoms":71512,
+"direct":{"limit":1000000000000,"preimages":810303,"targets":785890,"fully_supplied":448,"visits":18687,"inverse_pairs":3631},
+"witness_6":{"n":"7089671638182002688000","inputs":[42330624000,42658728000,43690794000,48371950500,53261158400,56433942250]},
+"witness_7":{"n":"106345074572730040320","inputs":[5079674880,5119047360,5242895280,5660209152,5704081344,5804634060,5842083312]},
+"mutated_witness_rejected":true,
+"full":{"anchors":19839,"anchored_visits":114371161,"small_visits":3,
+"filtered":113898401,"inverted":472763,"recursive_calls":119261116,
+"visits_by_f_1_to_7":[397507,58284,14854,1799,316,1,2],"distinct_targets_f_ge_6":2},
+"status":"PASS"}

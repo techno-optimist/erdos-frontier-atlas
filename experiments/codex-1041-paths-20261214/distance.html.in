@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>The smallest detour · Erdős 1041</title>
+<style>
+:root{color-scheme:light dark;--ink:#102f3d;--muted:#445e64;--paper:#fcfaf4;--line:#bccbc8;--blue:#005c60;--accent:#bc4023;--plot:#edf0e9;--inside:#98d3cd;--shore:#296e77;--route:#c03817;--guide:#654536;--pale:#deebe5}
+@media(prefers-color-scheme:dark){:root{--ink:#f2f5ed;--paper:#10232b;--muted:#b6cacc;--line:#405c62;--accent:#ff9569;--blue:#90dfd6;--plot:#132d36;--inside:#1f666a;--shore:#9bdad0;--route:#ff9869;--guide:#ecc197;--pale:#223c42}}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1440px;margin:auto;padding:0 clamp(20px,4vw,68px)}
+header{display:flex;gap:15px;align-items:baseline;justify-content:space-between;padding:24px 0 16px;border-bottom:1px solid var(--ink)}
+header span{font:italic clamp(19px,2vw,25px)/1.1 Georgia,serif}
+a{color:var(--blue);text-underline-offset:.22em;text-decoration-thickness:1px}
+header a,.small,.label,summary{font:600 12px/1.4 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.08em;text-transform:uppercase}
+h1,h2,p,figure{margin:0}
+h1,h2,.value{font:normal clamp(45px,5.3vw,78px)/1.02 Georgia,"Times New Roman",serif;letter-spacing:-.045em;text-wrap:balance}
+h1{margin-bottom:18px}
+h2{font-size:clamp(24px,2.35vw,36px);letter-spacing:-.023em;line-height:1.13}
+article{display:grid;grid-template-columns:minmax(304px, .79fr) minmax(0,1.45fr);grid-template-rows:auto 1fr;column-gap:clamp(24px,4vw,70px);margin:32px 0 40px}
+.read{padding-top:16px}
+.lede{max-width:40ch;text-wrap:pretty;font:normal clamp(18px,1.52vw,23px)/1.46 Georgia,serif}
+.number{margin:28px 0 0;position:relative}
+.label{color:var(--blue);display:block}
+.value{font-size:clamp(35px,3.9vw,55px);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.033em;margin:6px 0 4px}
+.value span{color:var(--accent)}
+.note{font-size:14px;color:var(--muted);line-height:1.45}
+figure{grid-column:2;grid-row:1/3;min-width:0;align-self:start}
+.explain{margin-top:32px;padding-top:24px;border-top:1px solid var(--line);max-width:43ch;align-self:start}
+.explain p{margin:12px 0 18px;color:var(--muted)}
+button,input{font:inherit;accent-color:var(--blue)}
+button{cursor:pointer;background:transparent;color:var(--ink);padding:10px 14px;border:1px solid transparent;border-radius:4px;min-height:44px;font-size:15px;font-weight:550}
+button:hover{background:var(--pale)}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#next{border:1px solid var(--line);font-weight:600}
+nav{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:10px}
+canvas{display:block;width:100%;height:clamp(440px,min(70vh,56vw),760px);background:var(--plot);touch-action:pan-y}
+.stage{position:relative}
+figcaption{padding-top:11px;display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.legend{display:flex;flex-wrap:wrap;gap:6px 17px;font-size:14px}
+.key{display:inline-flex;align-items:center;gap:6px}
+.key:before{content:"";background:var(--inside);width:17px;height:12px;display:inline-block}
+.route:before{height:3px;background:var(--route)}
+.root:before{width:8px;height:8px;border-radius:100%;background:var(--ink)}
+.cut:before{height:2px;background:var(--guide)}
+.dot:before{width:9px;height:9px;transform:rotate(45deg);background:var(--guide)}
+#scale{font:12px/1.4 ui-monospace,Menlo,monospace;color:var(--muted)}
+#chooser{padding:14px 0 0}
+#chooser[hidden],.key[hidden]{display:none}
+label{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px;font-size:15px;font-weight:550}
+input[type=range]{display:block;margin:0;width:100%;height:40px;cursor:pointer}
+.more{border-top:1px solid var(--line);padding:32px 0 48px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,84px);align-items:start}
+.more p{margin:12px 0}
+.more .label{margin-bottom:12px}
+.ruler{font:clamp(20px,2.2vw,31px)/1.65 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+.ruler div{display:flex;align-items:center;gap:20px}
+.ruler span{text-transform:uppercase;letter-spacing:.055em;font:600 12px/1.4 ui-monospace,Menlo,monospace;width:3.8em;color:var(--muted)}
+summary{cursor:pointer;padding:12px 0;color:var(--blue)}
+footer{border-top:1px solid var(--line);padding:21px 0 42px;color:var(--muted);font-size:14px;max-width:90ch}
+@media(max-width:960px){
+ article{display:flex;flex-direction:column;gap:20px;margin:14px auto 28px}
+ .read{display:grid;grid-template-columns:1fr auto;gap:6px 20px}
+ h1{grid-column:1/-1;margin-bottom:6px}
+ .number{margin:0;align-self:center}
+ .explain{margin-top:0;padding:0;border:none;max-width:68ch}
+ .explain p{margin:8px 0 12px}
+ figure{width:100%}
+ canvas{height:clamp(330px,min(68vh,86vw),680px)}
+ .more{gap:25px}
+}
+@media(max-width:680px){
+ main{padding:0 16px}
+ header{padding:17px 0 13px;flex-wrap:wrap;gap:8px}
+ header a{font-size:11px}
+ .read{display:block;padding-top:2px}
+ h1{font-size:clamp(33px,7.1vw,43px);margin-bottom:10px}
+ .lede{font-size:17px;max-width:55ch}
+ .number{display:flex;align-items:center;flex-wrap:wrap;gap:5px 13px;margin-top:12px}
+ .number .label{order:2;font-size:10px;max-width:104px}
+ .value{font-size:clamp(26px,7.1vw,33px);margin:0}
+ .number .note{display:none}
+ .more{grid-template-columns:1fr;padding-top:25px}
+ nav{gap:0;justify-content:flex-start;margin:0 0 5px}
+ button{padding:8px 7px;font-size:13px}
+ canvas{height:clamp(295px,89vw,520px)}
+ .legend{font-size:13px;gap:6px 12px}
+ figcaption{gap:6px}
+ article{gap:13px}
+ .explain h2{font-size:23px}
+ .explain{padding-top:8px}
+ .ruler div{gap:8px}
+}
+@media(max-width:435px){nav button{font-size:12px;padding:7px 4px}header span{font-size:17px}.value{font-size:25px}}
+@media print{nav,button,#chooser{display:none}article{display:block}canvas{height:430px}body{font-size:12pt}section,figure{break-inside:avoid}.explain{margin-top:12px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>Erdős Frontier Atlas</span><a href="https://www.erdosproblems.com/1041">Problem 1041</a></header>
+<article>
+<div class="read">
+<h1>The smallest detour</h1>
+<p class="lede">Sixteen roots lie just inside a circle of radius one. Only two can reach each other without leaving the shaded region. How short can their path be?</p>
+<div class="number"><span class="label">Length infimum</span><div class="value">2.<span>000765773</span></div><div class="note">Rounded to nine decimals for this polynomial.</div></div>
+</div>
+<figure>
+<nav aria-label="Choose a magnification">
+<button aria-pressed="true">All roots</button>
+<button aria-pressed="false">Center</button>
+<button aria-pressed="false">Slit</button>
+<button aria-pressed="false">Bend 1</button>
+<button aria-pressed="false">Bend 2</button>
+<button aria-pressed="false">Crossing</button>
+</nav>
+<div class="stage"><canvas role="img" aria-label="Sixteen lobes of the open unit lemniscate with the path between two roots highlighted."></canvas></div>
+<div id="chooser" hidden>
+<label for="row"><span>Crossing <output id="which">317</output> of 582</span><span id="side"></span></label>
+<input id="row" type="range" min="1" max="582" value="317" step="1">
+</div>
+<figcaption>
+<div class="legend">
+<span class="key">Allowed</span>
+<span class="key route">Path</span>
+<span class="key root">Roots</span>
+<span class="key cut" hidden>Cut</span>
+<span class="key dot" hidden>Forbidden point</span>
+</div>
+<span id="scale"></span>
+</figcaption>
+</figure>
+<div class="explain">
+<div aria-live="polite"><h2 id="title">A chord leaves the region</h2><p id="copy">The dashed line connects the two roots directly. The red route stays inside by heading toward the center. At this scale the difference between its length and two is invisible.</p></div>
+<button id="next" type="button">Zoom into the center →</button>
+</div>
+</article>
+<div class="more">
+<section>
+<span class="label">The distance enclosure</span>
+<div class="ruler"><div><span>Lower</span>2.0007657729450</div><div><span>Upper</span>2.0007657734343</div></div>
+<p>The upper bound comes from one path of 583 straight segments. Polynomial inequalities certify every point on every segment. Even the last decimal in the rounded answer follows from the bounds.</p>
+<p class="note">The drawing and the two arms of the cut use floating-point arithmetic. The proof uses integers and rational numbers. Extremely narrow gaps between neighboring regions can disappear at screen resolution.</p>
+</section>
+<section>
+<span class="label">Why the lower bound holds</span>
+<h2>Every route goes through the same openings.</h2>
+<p>Draw a horizontal line through one of the 582 forbidden points. The reference path crosses a particular open interval of that line. If another path missed the interval, the two routes would form a loop around a hole. This region has no holes.</p>
+<p>The intervals must also be visited in order. Project the pieces between them onto carefully chosen directions. The resulting distances add up to a bound that holds for every path, including one that doubles back.</p>
+<details><summary>What is the shaded region?</summary>
+<p>The polynomial <i>f</i> is monic of degree 16. You may move wherever |<i>f</i>(<i>z</i>)| &lt; 1. The boundary itself is excluded. The number above is the infimum of path lengths. A path reaching it need not exist.</p>
+<p>For clarity the view is rotated by −π/32. Scale bars use lengths in the original plane. Root positions are drawn at the limiting circle positions. The two highlighted endpoints use the coordinates from the proof to within 10<sup>−13</sup>.</p>
+</details>
+</section>
+</div>
+<footer>Research example E16 for review. The original negative answer in degree seven is due to <a href="https://www.erdosproblems.com/forum/thread/1041#post-8861">ani</a>. See also <a href="https://github.com/wcook04/plectis-erdos/blob/main/paper/1041/erdos-1041-lemniscate-newton-flow.tex">Will Cook’s account</a>. The example, crossing argument and checks are in <i>evenpaths.md</i> and <i>corridor.md</i> in the accompanying replay bundle.</footer>
+</main>
+<script>
+'use strict';
+const data=__DATA__;
+const el=s=>document.querySelector(s);
+const plot=el('canvas'), ctx=plot.getContext('2d'), tabs=[...document.querySelectorAll('nav button')], slider=el('#row');
+const quiet=matchMedia('(prefers-reduced-motion: reduce)'), dark=matchMedia('(prefers-color-scheme: dark)');
+const s=.006, s16=s**16, slack=3.2e-48/s16;
+const pairs=[[0,0],...data.a.map(([x,y])=>[x/1e14,y/1e14])];
+for(let k=7;k>0;k--)pairs.push([-pairs[k][1]*s**(16-2*k),-pairs[k][0]*s**(16-2*k)]);
+pairs.push([0,1]);
+const pts=[data.endpoints[0],...data.rows.map(([x,y,xp])=>[xp,y]),data.endpoints[1]].map(a=>a.map(x=>x/1e12));
+const roots=Array.from({length:16},(_,k)=>[Math.cos((k*2-.5)*Math.PI/16)/s,Math.sin((k*2-.5)*Math.PI/16)/s]);
+const texts=[
+ [el('#title').textContent,el('#copy').textContent,'Zoom into the center →','A dotted circle marks the unit circle. A dashed straight chord crosses forbidden areas between the two connected roots.'],
+ ['The opening is off-center','A small box encloses the two arms of a cut that separates the roots. Every path has to enter this box. The small round dot marks the origin.','Zoom into the slit →','The path bends twice, entering a small rectangle to the right of the origin.'],
+ ['A cut separates the roots','The curve inside the box shows the two arms of a cut meeting at the diamond. Removing the cut separates the two roots. Look near the lower left corner of the box to see where the path crosses.','Find the first bend →','The highlighted route crosses the curved cut inside the rectangle, very close to the lower left corner.'],
+ ['Pass to the left','Follow the path up from the lower root. A curved bank of forbidden points pushes it left. The proof uses 87 horizontal lines here. The gap between the path and the edge is still too small to see.','Find the second bend →','The first group of 87 points lies just to the right of the path.'],
+ ['Now pass to the right','A second bank turns the route in the other direction. Another 495 crossings trace this boundary. The path is a polygonal line. At this scale it looks like a smooth curve.','Inspect one crossing →','The second group of 495 points lies just to the left of the path.'],
+ ['One line at a time','The diamond lies outside the allowed region. The filled circle marks the path at the same height. Slide between crossings to see which side each path must reach. The display recenters on each pair.','Back to all roots ↺','Extreme enlargement of one forbidden point, the crossing and their shared horizontal line.']
+];
+const cameras=[[0,0,397],[0,-.327,3.41],[.302,.035,.377],[.015,-1.158,.099],[.19,-.087,.103]];
+let current=0,camera=cameras[0],token=0;
+function point(){return data.rows[Number(slider.value)-1]}
+function target(i){
+ if(i!==5)return cameras[i];
+ const [x,y,a]=point();
+ return [(x+a)/2e12,y/1e12,Math.abs(x-a)*3.2e-12];
+}
+function dir(){
+ const [x,y,a]=point();
+ el('#which').textContent=slider.value;
+ el('#side').textContent=a>x?'Pass right':'Pass left';
+}
+function color(name){return getComputedStyle(document.documentElement).getPropertyValue('--'+name).trim()}
+function rgb(name){const c=color(name);return [1,3,5].map(i=>parseInt(c.slice(i,i+2),16))}
+function draw(cam,approx){
+ const b=plot.getBoundingClientRect(),w=b.width,h=b.height;
+ if(w<10||h<10)return;
+ const res=approx?Math.min(.7,440/Math.max(w,h)):Math.min(2.3,Math.max(1.55,devicePixelRatio));
+ const W=Math.round(w*res),H=Math.round(h*res);
+ if(plot.width!==W)plot.width=W;
+ if(plot.height!==H)plot.height=H;
+ const [mx,my,span]=cam,Z=Math.min(W,H)/span;
+ const X=x=>(x-mx)*Z+W/2,Y=y=>(my-y)*Z+H/2;
+ const img=ctx.createImageData(W,H), arr=img.data,inside=rgb('inside'),out=rgb('plot'),shore=rgb('shore');
+ const cr=pairs.map(a=>a[0]),ci=pairs.map(a=>a[1]);
+ const scores=new Float64Array(W*H);
+ for(let j=0,n=0;j<H;j++){
+   const y=my+(H*.5-j-.5)/Z;
+   for(let i=0;i<W;i++,n++){
+     const x=mx+(i+.5-W*.5)/Z;
+     let a=0,b=1;
+     for(let t=15;t>=0;t--){let r=a*x-b*y+cr[t];b=b*x+a*y+ci[t];a=r}
+     scores[n]=2*a-s16*(a*a+b*b)+slack;
+   }
+ }
+ for(let j=0,k=0;j<H;j++){
+   for(let i=0;i<W;i++,k++){
+     const u=scores[k],yes=u>0;
+     const dx=scores[k+(i+1<W?1:0)]-scores[k-(i>0?1:0)],dy=scores[k+(j+1<H?W:0)]-scores[k-(j>0?W:0)];
+     const d=2*Math.abs(u)/(Math.sqrt(dx*dx+dy*dy)+1e-300)/res;
+     const f=Math.min(1,Math.max(0,1.07-d)),fade=yes?.12*Math.exp(-d/15):0;
+     const paint=yes?inside:out;
+     for(let c=0;c<3;c++)arr[k*4+c]=((1-fade)*paint[c]+fade*shore[c])*(1-f)+f*shore[c];
+     arr[k*4+3]=255;
+   }
+ }
+ ctx.putImageData(img,0,0);
+ const ink=color('ink'),paper=color('paper'),accent=color('route'),guide=color('guide');
+ ctx.lineJoin='round'; ctx.lineCap='round';ctx.setLineDash([]);
+ function line(list,stroke,width,dash=[]){
+   ctx.beginPath();let first=true;
+   for(const [x,y] of list){
+    if(first)ctx.moveTo(X(x),Y(y));else ctx.lineTo(X(x),Y(y));
+    first=false;
+   }
+   ctx.setLineDash(dash.map(l=>l*res));ctx.strokeStyle=stroke;ctx.lineWidth=width*res;ctx.stroke();ctx.setLineDash([]);
+ }
+ function dot(x,y,rad,c,diamond=false){
+  if(X(x)<-20||Y(y)<-20||X(x)>W+20||Y(y)>H+20)return;
+  ctx.beginPath();
+  if(diamond){const r=rad*res;ctx.moveTo(X(x)-r,Y(y));ctx.lineTo(X(x),Y(y)-r);ctx.lineTo(X(x)+r,Y(y));ctx.lineTo(X(x),Y(y)+r);ctx.closePath()}
+  else ctx.arc(X(x),Y(y),rad*res,0,2*Math.PI);
+  ctx.fillStyle=c;ctx.fill();ctx.strokeStyle=paper;ctx.lineWidth=1.2*res;ctx.stroke()
+ }
+ if(span>32){
+  ctx.beginPath();ctx.arc(X(0),Y(0),Z/s,0,2*Math.PI);ctx.lineWidth=1*res;ctx.strokeStyle=ink;ctx.globalAlpha=.57;ctx.setLineDash([res,4*res]);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
+  line([pts[0],pts.at(-1)],ink,1.45,[6,5]);
+  roots.forEach(([x,y])=>dot(x,y,3.9,ink));
+ }
+ if(!approx&&(current===1||current===2)){
+   line([[.182,-.065],[.44,-.065],[.44,.13],[.182,.13],[.182,-.065]],guide,1.6,[5,3]);
+   line(data.cut,guide,current===1?1.2:2.25);
+   dot(data.critical[0]/1e11,data.critical[1]/1e11,5.1,guide,true);
+   dot(0,0,3,ink);
+ }
+ if(!approx&&(current===3||current===4)){
+   const first=current===3?0:87,last=current===3?87:582;
+   const n=Math.max(7,Math.floor(Math.min(w,h)/35));
+   for(let t=0;t<=n;t++){
+    const [x,y]=data.rows[Math.round(first+t*(last-first-1)/n)].map(v=>v/1e12);
+    const off=(current===3?-1:1)*span*.088;
+    line([[x,y],[x+off,y]],ink,.85);
+   }
+ }
+ // Clip segments numerically before the canvas transformation at large magnification.
+ ctx.beginPath();
+ for(let j=1;j<pts.length;j++){
+  const [x,y]=pts[j-1],[a,b]=pts[j];
+  if(y>my+H/Z||b<my-H/Z)continue;
+  const lo=Math.max(0,(my-H/Z-y)/(b-y)),hi=Math.min(1,(my+H/Z-y)/(b-y));
+  ctx.moveTo(X(x+(a-x)*lo),Y(y+(b-y)*lo));ctx.lineTo(X(x+(a-x)*hi),Y(y+(b-y)*hi));
+ }
+ ctx.strokeStyle=paper;ctx.lineWidth=5*res;ctx.stroke();
+ ctx.strokeStyle=accent;ctx.lineWidth=2.7*res;ctx.stroke();
+ if(span>32)for(const [x,y] of [pts[0],pts.at(-1)])dot(x,y,5.4,accent);
+ if(current===5&&!approx){
+  const [x,y,a]=point().map(v=>v/1e12);
+  line([[x,y],[x+Math.sign(a-x)*W/Z,y]],guide,1.7,[5,3]);
+  dot(x,y,6.4,guide,true);dot(a,y,5,accent)
+ }
+ if(!approx){
+   const max=(w*.175)*res/Z*s;
+   const t=10**Math.floor(Math.log10(max)),len=(max/t>5?5:max/t>2?2:1)*t;
+   const pixels=len*Z/s,u=21*res,v=H-23*res;
+   const label=len>=.0001?Number(len.toPrecision(4)).toString():len.toExponential(0).replace('e-',' × 10⁻').replace(/(?<=⁻)\d+$/,d=>[...d].map(x=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(x)]).join(''));
+   ctx.font='500 '+Math.round(12*res)+'px Menlo,monospace';
+   ctx.fillStyle=paper;ctx.globalAlpha=.89;
+   ctx.fillRect(u-10*res,v-26*res,20*res+Math.max(pixels,ctx.measureText(label).width),38*res);ctx.globalAlpha=1;
+   ctx.fillStyle=ink;ctx.fillText(label,u,v-9*res);ctx.strokeStyle=ink;ctx.lineWidth=1.3*res;
+   ctx.beginPath();ctx.moveTo(u,v-3*res);ctx.lineTo(u,v+3*res);ctx.moveTo(u,v);ctx.lineTo(u+pixels,v);ctx.lineTo(u+pixels,v-3*res);ctx.lineTo(u+pixels,v+3*res);ctx.stroke();
+   const z=397/span;
+   el('#scale').textContent=(z>1e7?(z/1e9).toFixed(2)+' billion':Math.round(z).toLocaleString('en-US'))+'× view';
+ }
+}
+function show(i,immediate=false){
+ current=i; const t=target(i),t0=camera,request=++token;
+ tabs.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ el('#chooser').hidden=i!==5;dir();
+ el('.key.cut').hidden=i!==1&&i!==2;el('.key.dot').hidden=i!==5;el('.key.root').hidden=i!==0;
+ el('#title').textContent=texts[i][0];el('#copy').textContent=texts[i][1];el('#next').textContent=texts[i][2];
+ plot.setAttribute('aria-label',texts[i][3]);
+ const ms=quiet.matches||immediate?0:Math.min(960,310+66*Math.abs(Math.log(t[2]/t0[2])));
+ if(!ms){camera=t;draw(camera,false);return}
+ const begin=performance.now();
+ function frame(now){
+   if(request!==token)return;
+   const p=Math.min(1,(now-begin)/ms),e=p*p*(3-2*p);
+   if(p===1){camera=t;draw(t,false);return}
+   const span=Math.exp(Math.log(t0[2])*(1-e)+Math.log(t[2])*e);
+   const d=Math.abs(t0[2]-t[2])<1e-14?e:(span-t0[2])/(t[2]-t0[2]);
+   camera=[t0[0]+(t[0]-t0[0])*d,t0[1]+(t[1]-t0[1])*d,span];
+   draw(camera,true); requestAnimationFrame(frame);
+ }
+ requestAnimationFrame(frame);
+}
+tabs.forEach((b,i)=>b.addEventListener('click',()=>show(i)));
+el('#next').addEventListener('click',()=>show((current+1)%6));
+let wait=0;
+slider.addEventListener('input',()=>{
+ dir();token++;camera=target(5);cancelAnimationFrame(wait);
+ wait=requestAnimationFrame(()=>draw(camera,true));
+ clearTimeout(slider.again);slider.again=setTimeout(()=>{if(current===5)draw(camera,false)},90)
+});
+slider.addEventListener('change',()=>show(5,true));
+new ResizeObserver(()=>show(current,true)).observe(plot);
+dark.addEventListener('change',()=>show(current,true));
+show(0,true);
+</script>
+</body></html>

@@ -5,7 +5,7 @@
 > [Frontier Board](../README.md#chronos-frontier-board). Do not edit by hand —
 > regenerate with `make state-of-frontier`; `make check-views` fails if this file
 > is stale. Deterministic: no generation timestamp — every date below comes from
-> the data. **Data through 2026-11-10** (latest provenance/evidence date).
+> the data. **Data through 2026-12-14** (latest provenance/evidence date).
 
 The gap map is the versioned `[L, U]` ledger over bounded quantities of open
 problems (charter Tenet 2: the bracket is the unit of progress). This report is
@@ -29,9 +29,9 @@ validator fails any stored class the recorded evidence does not prove.
 | class | meaning | entries |
 |---|---|---|
 | C0 | contract-bound formal proof, machine-checked | 0 |
-| C1 | &ge;2 contract-bound independent replays at the claimed range | 2 |
+| C1 | &ge;2 contract-bound independent replays at the claimed range | 4 |
 | C2 | exactly one contract-bound verified replay | 12 |
-| C3 | literature- or numerics-grade — no independent in-project verification artifact | 211 |
+| C3 | literature- or numerics-grade — no independent in-project verification artifact | 209 |
 
 ## Entries by kind
 
@@ -86,7 +86,7 @@ truncated — the full values, sources, and verifier specs live in
 | [#932](https://www.erdosproblems.com/932) | [A387864](https://oeis.org/A387864) | A387864 verified frontier — largest verified r such that at least two integers strictly between p_r and p_{r+… | lower | open-easy | 6386830 | ? |
 | [#936](https://www.erdosproblems.com/936) | [A146968](https://oeis.org/A146968) | Brocard sub-case search frontier: largest N such that no n in (7, N] has n!+1 a perfect square (A146968 = {4,… | lower | open-easy | 1e12 | ? |
 | [#938](https://www.erdosproblems.com/938) | [A001694](https://oeis.org/A001694) | 3-term arithmetic progressions of CONSECUTIVE powerful numbers n_k, n_{k+1}, n_{k+2} (A001694): complete tabl… | lower | open-easy | 1e12 (search limit; exactly 10 triples exist with all terms… | ? |
-| [#962](https://www.erdosproblems.com/962) | [A327909](https://oeis.org/A327909) | A327909(2004) — smallest start of a run of 2004 consecutive integers each having a prime factor > 2004 (next… | upper | open-easy | 1575356265925 | ? |
+| [#962](https://www.erdosproblems.com/962) | [A327909](https://oeis.org/A327909) | A327909(2204) — least start of 2204 consecutive integers each having a prime factor > 2204 | upper | open-easy | 1576356268089 | ? |
 | [#1062](https://www.erdosproblems.com/1062) | [A038372](https://oeis.org/A038372) | A038372(69) - largest subset of {1,...,69} in which no element divides two other distinct elements (fork-free… | lower | open-easy | 46 | 47 |
 | [#1083](https://www.erdosproblems.com/1083) | [A186704](https://oeis.org/A186704) | A186704(14) — minimum number of distinct distances determined by 14 points in the plane (first uncomputed cel… | upper | open-easy | 7 | 7 |
 | [#1100](https://www.erdosproblems.com/1100) | [A325864](https://oeis.org/A325864) | g(k) = max over squarefree n with omega(n)=k of tau_perp(n), where tau_perp counts coprime consecutive-diviso… | lower | open-easy | (sqrt(2)+o(1))^k | (2-c)^k for some absolute c>0 |
@@ -98,7 +98,7 @@ truncated — the full values, sources, and verifier specs live in
 | [#20](https://www.erdosproblems.com/20) | [A332077](https://oeis.org/A332077) | A332077 cell Sun(3,4) — minimal number of distinct sets of cardinality <= 3 forcing a 4-sunflower (first unco… | lower | plausible | 40 | 163 |
 | [#23](https://www.erdosproblems.com/23) | [A389646](https://oeis.org/A389646) | A389646(24) — maximum over triangle-free graphs on 24 vertices of the minimum number of edge deletions needed… | lower | plausible | 20 | 24 |
 | [#60](https://www.erdosproblems.com/60) | [A006855](https://oeis.org/A006855) | A006855(41) = ex(41; C4) — maximum edges in a C4-free graph on 41 vertices (first uncomputed term; exact valu… | lower | plausible | 132 | 133 |
-| [#104](https://www.erdosproblems.com/104) | [A003829](https://oeis.org/A003829) | A003829(9) — maximum number of distinct unit circles each passing through >= 3 of 9 points in the plane (firs… | lower | plausible | 16 | 24 |
+| [#104](https://www.erdosproblems.com/104) | [A003829](https://oeis.org/A003829) | A003829(11) — maximum number of distinct unit circles through at least three of eleven distinct points in the… | lower | plausible | 28 | 32 |
 | [#142](https://www.erdosproblems.com/142) | [A003002](https://oeis.org/A003002) | A003002(212) — r_3(212), size of the largest subset of {1..212} with no 3-term arithmetic progression (first… | lower | plausible | 43 | 44 |
 | [#193](https://www.erdosproblems.com/193) | [A231255](https://oeis.org/A231255) | A231255(7) — least t such that every t-step North-East lattice path (steps (0,1)/(1,0)) contains 7 collinear… | lower | plausible | >= 328 | ? |
 | [#201](https://www.erdosproblems.com/201) | [A003002](https://oeis.org/A003002) | A003002(212) — maximum size of a subset of {1,...,212} containing no 3-term arithmetic progression | lower | plausible | 43 | 44 |
@@ -129,7 +129,7 @@ truncated — the full values, sources, and verifier specs live in
 | [#1055](https://www.erdosproblems.com/1055) | [A005113](https://oeis.org/A005113) | A005113(20) - least prime in class 20 of the Erdos-Selfridge classification (class via largest-class prime fa… | upper | plausible | 131988573220065 | 764276710625653 |
 | [#1056](https://www.erdosproblems.com/1056) | [A060427](https://oeis.org/A060427) | A060427(15) - least prime p admitting 15 consecutive intervals of integers each with product congruent to 1 m… | upper | plausible | ? | ? |
 | [#1057](https://www.erdosproblems.com/1057) | [A006931](https://oeis.org/A006931) | A006931(64) - least Carmichael number with exactly 64 prime factors (first unknown term: k = 3..63 are tabula… | upper | plausible | 30538464732966598049639471694498927575178071944119185744332… | ? |
-| [#1060](https://www.erdosproblems.com/1060) | [A327153](https://oeis.org/A327153) | A212490(6) - least m such that k*sigma(k) = m has exactly 6 solutions (the record ladder for f(n) = A327153,… | upper | plausible | > 5*10^14 | 7089671638182002688000 |
+| [#1060](https://www.erdosproblems.com/1060) | [A327153](https://oeis.org/A327153) | A212490(8) — least m > 1 having exactly eight preimages under k σ(k), equivalently A327153(m) = 8 | upper | plausible | > 7089671638182002688000 | 177556248389044339284600895827534151680 |
 | [#1063](https://www.erdosproblems.com/1063) | [A389360](https://oeis.org/A389360) | A389360(60) = n_60 — least n >= 120 such that n-i divides binomial(n,60) for all but exactly one i in 0<=i<60… | upper | plausible | 120 | 581442729886633902054768000 |
 | [#1095](https://www.erdosproblems.com/1095) | [A003458](https://oeis.org/A003458) | A003458(401) = g(401) — Erdős–Selfridge function: least n > 402 such that the least prime factor of binomial(… | upper | plausible | ? | ? |
 | [#1106](https://www.erdosproblems.com/1106) | [A194260](https://oeis.org/A194260) | Conjecture F(n) > n for all n > 115, where F(n) = A194259(n) = number of distinct primes dividing p(1)·p(2)··… | lower | plausible | 10000 | ? |

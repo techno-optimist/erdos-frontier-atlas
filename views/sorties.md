@@ -80,7 +80,7 @@ Full wall registry with reasons: `atlas/walls.md` (surface-scoped walls render o
 | #932 | A387864 verified frontier — largest verified r such that at least two …[truncated; see source] | open-easy | compute p_r, p_{r+1} (sieve; p_r ≈ 1.2e8 at the frontier); …[truncated; see source] | C3 |
 | #936 | Brocard sub-case search frontier: largest N such that no n in (7, N] …[truncated; see source] | open-easy | (b) verifies in seconds: incremental r_p = n! mod p over …[truncated; see source] | C3 |
 | #938 | 3-term arithmetic progressions of CONSECUTIVE powerful numbers n_k, …[truncated; see source] | open-easy | powerfulness: factor each of the 3 numbers (Pollard rho, …[truncated; see source] | C3 |
-| #962 | A327909(2004) — smallest start of a run of 2004 consecutive integers …[truncated; see source] | open-easy | for each of the 2004 integers, divide out the primes <= …[truncated; see source] | C1 |
+| #962 | A327909(2204) — least start of 2204 consecutive integers each having …[truncated; see source] | open-easy | Strip all primes through 2204 from each of the 2204 …[truncated; see source] | C1 |
 | #1062 | A038372(69) - largest subset of {1,...,69} in which no element …[truncated; see source] | open-easy | For each a in S count multiples of a among S \ {a}; require …[truncated; see source] | C3 |
 | #1083 | A186704(14) — minimum number of distinct distances determined by 14 …[truncated; see source] | open-easy | exact integer arithmetic: represent points as …[truncated; see source] | C3 |
 | #1100 | g(k) = max over squarefree n with omega(n)=k of tau_perp(n), where …[truncated; see source] | open-easy | dependency-free: enumerate all 2^k divisors as prime-subset …[truncated; see source] | C3 |
@@ -92,7 +92,7 @@ Full wall registry with reasons: `atlas/walls.md` (surface-scoped walls render o
 | #20 | A332077 cell Sun(3,4) — minimal number of distinct sets of …[truncated; see source] | plausible | For N sets enumerate all C(N,4) 4-subsets (N=39: 82251) and …[truncated; see source] | C3 |
 | #23 | A389646(24) — maximum over triangle-free graphs on 24 vertices of the …[truncated; see source] | plausible | Dependency-free two-step check: (1) triangle-freeness via …[truncated; see source] | C3 |
 | #60 | A006855(41) = ex(41; C4) — maximum edges in a C4-free graph on 41 …[truncated; see source] | plausible | Compute B = A^2 and assert every off-diagonal entry <= 1 …[truncated; see source] | C3 |
-| #104 | A003829(9) — maximum number of distinct unit circles each passing …[truncated; see source] | plausible | For each of the C(9,3)=84 triples compute the circumcircle …[truncated; see source] | C3 |
+| #104 | A003829(11) — maximum number of distinct unit circles through at …[truncated; see source] | plausible | Encode points and centers as integer combinations of plane …[truncated; see source] | C1 |
 | #142 | A003002(212) — r_3(212), size of the largest subset of {1..212} with …[truncated; see source] | plausible | Pure-python O(k^2) scan: for each pair a<b in the set check …[truncated; see source] | C3 |
 | #193 | A231255(7) — least t such that every t-step North-East lattice path …[truncated; see source] | plausible | Dependency-free: for each of the ~L^2/2 point pairs, count …[truncated; see source] | C3 |
 | #201 | A003002(212) — maximum size of a subset of {1,...,212} containing no …[truncated; see source] | plausible | For all C(44,2)=946 pairs (x,y) with x+y even, check …[truncated; see source] | C3 |
@@ -123,7 +123,7 @@ Full wall registry with reasons: `atlas/walls.md` (surface-scoped walls render o
 | #1055 | A005113(20) - least prime in class 20 of the Erdos-Selfridge …[truncated; see source] | plausible | Recursively factor q+1 for every prime q in the tree (all …[truncated; see source] | C3 |
 | #1056 | A060427(15) - least prime p admitting 15 consecutive intervals of …[truncated; see source] | plausible | Compute b_i! mod p by sequential modular multiplication …[truncated; see source] | C3 |
 | #1057 | A006931(64) - least Carmichael number with exactly 64 prime factors …[truncated; see source] | plausible | Given the factor list: primality of each p_i, distinctness, …[truncated; see source] | C3 |
-| #1060 | A212490(6) - least m such that k*sigma(k) = m has exactly 6 solutions …[truncated; see source] | plausible | At-least-6: factor each k_i, compute sigma, multiply - …[truncated; see source] | C3 |
+| #1060 | A212490(8) — least m > 1 having exactly eight preimages under k σ(k), …[truncated; see source] | plausible | Factor m. For each p^a dividing m exactly, try all …[truncated; see source] | C1 |
 | #1063 | A389360(60) = n_60 — least n >= 120 such that n-i divides …[truncated; see source] | plausible | dependency-free Python: compute binomial(m,60) exactly (60 …[truncated; see source] | C3 |
 | #1095 | A003458(401) = g(401) — Erdős–Selfridge function: least n > 402 such …[truncated; see source] | plausible | Kummer's theorem, dependency-free: p \| binomial(n,k) iff …[truncated; see source] | C3 |
 | #1106 | Conjecture F(n) > n for all n > 115, where F(n) = A194259(n) = number …[truncated; see source] | plausible | Recompute p(n) exactly (Euler pentagonal recurrence, exact …[truncated; see source] | C3 |
@@ -156,6 +156,10 @@ Every promoted claim replays in one command; the fastest way to learn the receip
 
 - `erdos-1016-h-table-t6-67`: `python3 -I certificates/erdos-1016/verify.py`
 - `erdos-1016-t7-114`: `python3 -I certificates/erdos-1016/verify_k7.py --full`
+- `erdos-104-a003829-ten`: `python3 -I certificates/erdos-104-ten/verify.py --audit`
+- `erdos-104-eleven-upper`: `python3 -I certificates/erdos-104-ten/eleven/prove.py`
+- `erdos-104-ten-patterns`: `python3 -I certificates/erdos-104-ten/classification/classify.py`
+- `erdos-1060-a212490-six-seven`: `python3 -I certificates/erdos-1060-minima/verify.py --full`
 - `erdos-1107-public-table`: `python3 -I certificates/erdos-1107/verify.py`
 - `erdos-1109-a392165-1-39`: `python3 -I certificates/erdos-1109/verify.py`
 - `erdos-1109-a392165-1-54`: `python3 -I certificates/erdos-1109/verify.py --full`
@@ -196,6 +200,7 @@ Every promoted claim replays in one command; the fastest way to learn the receip
 - `erdos-962-a327909-1801-1900`: `python3 -I certificates/erdos-962/verify_ford_1900.py --full`
 - `erdos-962-a327909-1901-2000`: `python3 -I certificates/erdos-962/verify_ford_2000.py --full`
 - `erdos-962-a327909-2001-2003`: `python3 -I certificates/erdos-962/a2003_ford/verify_ford_2003.py --replay-search`
+- `erdos-962-a327909-2004-2203`: `python3 -I certificates/erdos-962-plateau/verify.py --full --jobs 4`
 - `erdos-979-a6-public`: `python3 -I certificates/erdos-979/verify.py --cutoff 1e12`
 - `erdos-993-unimodal-n30`: `python3 -I certificates/erdos-993/verify.py --quick`
 - `graffiti-284-hoffman-singleton`: `python3 -I certificates/graffiti-284-refutation/verify.py`

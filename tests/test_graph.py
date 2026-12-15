@@ -19,6 +19,7 @@ These tests pin the properties that make it trustworthy:
 """
 import json
 import pathlib
+import pytest
 import subprocess
 import sys
 
@@ -378,11 +379,14 @@ def test_nested_claim_chain_prints_only_newest_statement_in_full():
     top = max(chain, key=lambda c: int(c["id"].rsplit("-", 1)[1]))
     # A cell receipt extends a full-table prefix without pretending to be a new
     # full table. The explicit extension edge determines the current frontier.
-    continuations = [c for c in chain if c.get("extends")]
-    if continuations:
-        assert len(continuations) == 1
-        top = continuations[0]
-        assert top["extends"] in {c["id"] for c in chain}
+    by_id = {c["id"]: c for c in chain}
+    trail = []
+    while top.get("extends"):
+        assert top["id"] not in trail
+        trail.append(top["id"])
+        top = by_id[top["extends"]]
+    assert set(trail) == {c["id"] for c in chain if c.get("extends")}
+    top = by_id[trail[0]] if trail else top
     ev = (ROOT / "views" / "graph" / "P962.md").read_text(encoding="utf-8") \
         .split("## EVIDENCE")[1].split("\n## ")[0]
     assert top["statement"] in ev
@@ -393,3 +397,19 @@ def test_nested_claim_chain_prints_only_newest_statement_in_full():
                          if r.get("certifies_claim")), None)
             if argv:
                 assert argv in ev, c["id"]
+
+
+def test_continuation_order_is_irrelevant_and_forks_fail():
+    def entry(name, end, **kwargs):
+        statement = f"A327909(n) for 1 <= n <= {end}" if end else "extra cells"
+        return dict(claim_id=name, status="promoted", statement=statement, **kwargs)
+    base = [entry("a", 10), entry("b", 20)]
+    first, last = entry("c", None, extends="b"), entry("d", None, extends="c")
+    chain = base + [first, last]
+    top, prior = build_graph._nested_chains(list(reversed(chain)))
+    assert list(top.values()) == [last]
+    assert list(prior.values()) == [base + [first]]
+    with pytest.raises(ValueError, match="ambiguous"):
+        build_graph._nested_chains(chain + [entry("e", None, extends="c")])
+    with pytest.raises(ValueError, match="unresolved"):
+        build_graph._nested_chains(base + [entry("e", None, extends="e")])

@@ -1,0 +1,11 @@
+Farey trials 355353 including trials in h<=55 shells reaching above X 10214 raw hits 0
+small pairs 121 rows 342558 elapsed 11.78
+50000 elapsed 22.98
+100000 elapsed 53.73
+150000 elapsed 103.44
+200000 elapsed 169.53
+250000 elapsed 255.87
+300000 elapsed 366.97
+CRT columns 3682972 after v 14644 unresolved 0
+digest 9f6d8f6e9e26b46bad12ac787e906a95330b0bbfb0d5c167179b24f1596bcc42
+elapsed seconds 471.45
