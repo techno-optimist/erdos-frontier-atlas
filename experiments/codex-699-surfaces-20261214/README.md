@@ -4,16 +4,18 @@ P699 · S:triage:699 · 14 December 2026. Research draft for review.
 
 Call a pair $(n,j)$ **bad** if $4\le j\le n/2$ and no odd prime divides both $\binom n3$ and $\binom nj$. We propose the following bound, leaving [the question](https://www.erdosproblems.com/699) open.
 
-**Theorem.** The number of bad pairs with $n\le X$ is $O(X^{14/79})$.
+**Latest proposed theorem.** The number of bad pairs with $n\le X$ is $O(X^{9/52})$. The proof gives algorithms with the same exponent.
 
-A shorter version below gives $O(X^{28/153})$ without the pole calculation. The previous [eight-column bound](../codex-699-determinants-20261214/README.md) has exponent $15/79$. We use a different pair of arguments here. In one we keep a square in the error term, obtaining a surface with a large congruence modulus. In the other we discard the square but allow the small denominator to vary. The two arguments overlap. A separate algorithmic argument now improves the complexity of the [original fifth-root shortlist](../codex-699-cubic-20261214/README.md).
-
-| Task | Proposed bit complexity | Output |
+| Task | Bit complexity | Output |
 |---|---|---|
-| [Deterministic shortlist](listing/shortlist.md) | $O_\epsilon(X^{8/43+\epsilon})$ | A superset of the bad rows |
-| [Las Vegas enumeration](listing/listing.md) | Expected $O(X^{14/79})$ | All bad pairs, exactly |
+| [Deterministic shortlist](listing/unified.md) | $O(X^{9/52})$ | A superset of the bad rows |
+| [Las Vegas enumeration](listing/unified.md) | Expected $O(X^{9/52})$ | All bad pairs, exactly |
 
-Both are complexity theorems. The new algorithms have large constants and are not implemented end to end. They give no new numerical exclusion range. The [Taylor expansion argument](listing/curves.md) builds an auxiliary polynomial for integral points on a plane curve by lattice reduction using only the input equation. It can be used independently.
+Both are complexity theorems. The new algorithms have large constants and are not implemented end to end. They give no new numerical exclusion range. The [elementary fifth-root shortlist](../codex-699-cubic-20261214/README.md) is still the practical one here.
+
+**How to read the proof.** Start with the quantities below, then [the final schedule](listing/unified.md). Both methods produce equations satisfied by unknown points using lattice reduction. The small-multiplier method preserves a square and expands at the prime two. It needs only a [strip of local coefficients](listing/strip.md), a [shift by an odd residue](listing/shift.md) and a [pole bound of fifteen](listing/fifteen.md). The [Taylor expansion argument](listing/curves.md) lists the resulting integral points. For larger multipliers, allow the denominator to vary. One short equation cuts out a curve. To find a genuinely different second equation on a component, project the lattice perpendicular to **all** multiples of its defining factor within the degree bounds. Computing the volume lost to those multiples is the key estimate. Only the last step of verifying rows needs randomness.
+
+**Earlier routes.** Sections 1–2 below give a counting proof of $O(X^{14/79})$. Section 3 gives $O(X^{28/153})$ without the pole calculation. The previous [eight-column bound](../codex-699-determinants-20261214/README.md) has exponent $15/79$. The [first listing theorem](listing/listing.md) and [deterministic version](listing/shortlist.md) supply common subroutines, and give the separate algorithmic bounds $O(X^{14/79})$ in expectation for exact pairs and $O_\epsilon(X^{8/43+\epsilon})$ deterministically for a row superset.
 
 ## 1. Quantities used by both arguments
 
@@ -105,8 +107,13 @@ From this directory run
 python3 -IB listing/verify.py
 python3 -IB listing/binary.py
 python3 -IB listing/taylor.py
+python3 -IB listing/strip.py
+python3 -IB listing/quotient.py
+python3 -IB listing/unified.py
 ~~~
 
 The first checks the enumeration schedule, a scaled dual, the two-variable local series, a 33-by-12 coefficient matrix and two residue charts. The second runs the binary-factor subroutine on small examples, checking every answer against direct search. It includes multiple roots modulo primes, a repeated quadratic and an irreducible quintic. Small trial divisions and direct root searches suffice there.
 
 The third checks the deterministic exponent arithmetic and constructs auxiliary equations for both signs of a square root and a real cube root. Each interval has 1,024 integral inputs. The centers are rational, the Taylor coefficients use certified dyadic bounds, and an exact length test on the output replaces the asymptotic sufficient condition for these small examples. The three scripts also check seven deliberately damaged variants. These controls illustrate parts of the proof. They do not test the asymptotic running time.
+
+The final three scripts check the new argument. `strip.py` verifies 2,016 local evaluations, the four coefficient contradictions in the pole calculation and the strip sums. `quotient.py` tests smaller degree choices and performs exact projection, reduction and lifting on three synthetic lattices. It exhibits a false second equation if one omits shifts in the second variable. `unified.py` checks all 275 selected minors over the integers, verifies the four vertex bounds by rational arithmetic and rejects an overly short partition. The finite matrix checks establish only the stated inequalities and nonvanishings. The pole, volume and complexity arguments still require review.
