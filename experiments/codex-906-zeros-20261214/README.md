@@ -12,6 +12,23 @@ $$
 $$
 Write $d_n(z)$ for the distance to the nearest zero of the $n$-th derivative. On each fixed bounded open disk the supremum of $d_n$ has order $(n+1)^{-(1-1/p)/2}$. Over the **entire plane** it is infinite if $1<p<2$, of constant order for $p=2$, and of order $(n+1)^{1/p-1/2}$ for $p>2$. These estimates are simultaneous for a single series of each order, with $\log M(r)\sim r^p/p$. The proof uses Sections 1–2 of [the lattice estimate](spiral.md). The [phase converse](phase.md) explains the arithmetic condition. No computer search for the functions is required.
 
+## Varying the phase
+
+The proposed [all-scale formula](phase_rate.md) treats every irrational
+phase. For $p>1$ each fixed disk contains zeros of all sufficiently
+late derivatives exactly in the irrational case, in the sense that
+this must work for every disk. The whole-plane question is different.
+For $p\ge2$ let $q_i$ denote the increasing convergent denominators
+and $N=n+1$. The largest distance is comparable to
+$$
+          \sup_i \frac{q_{i+1}}{(N+q_i q_{i+1})^{1-1/p}}.
+$$
+It can be infinite. [Slow and fast powers](spectrum.md) classifies all
+possible lower and upper exponents of decay in the finite case.
+For $p=4$ and irrationality exponent 3, the slow exponent is $1/12$
+and the fast exponent can be any number from $3/20$ to $1/4$.
+On any one fixed bounded disk they are always $1/4$ and $3/8$.
+
 ## Four growth tests
 
 Write $M(r)=\max_{|z|=r}|f(z)|$ and impose $\log M(r)\le G(r)$ eventually, with $G$ any finite positive function. The tests below are equivalences of existence, up to the constants implicit in the distance bounds and a fixed dilation allowed **inside** the tests. The notes include real examples with simple zeros throughout. Let $V_n>0$ tend to infinity, without any monotonicity assumption.
@@ -44,5 +61,8 @@ Run these commands here with standard Python 3.9 or later. No downloads or packa
     python3 -IB checks.py
     python3 -IB probe.py
     python3 -IB positions.py
+    python3 -IB profiles.py
 
 The first uses exact fractions for moment identities, matches 4,559 binomial envelope entries and checks adaptive block endpoints twice on a finite prescription. It also tests the first correction to the spiral numerically. The second checks correlations and rational phase decompositions, with deliberately omitted shifts and resonant cases. The third compares 100 numerical roots at different derivative orders with their predicted positions, and counts zeros in three sample disks by both root location and numerical winding. Pass `--json` to emit the figure coordinates. These floating-point checks are diagnostic and do not certify an infinite statement.
+
+The fourth check uses 1,140 finite continued-fraction blocks, 3,416 support queries, and 43,497 exact comparisons for the two descriptions of the logarithmic profile. Replacing the whole future by the next term gives a wrong answer on 15,924 of those comparisons.
