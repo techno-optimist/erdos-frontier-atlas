@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Ten points, twenty-five unit circles · Erdős Frontier Atlas</title>
+<style>
+:root{color-scheme:light dark;--foreground:#143b38;--background:#fbfaf6;--viz-series-1:#bd411e;--muted:#496160;--rule:#a4b7af;--font-size-base:16px}
+@media(prefers-color-scheme:dark){:root{--foreground:#d9f5ed;--background:#102723;--viz-series-1:#ff9d71;--muted:#a4c5bb;--rule:#64827c}}
+*{box-sizing:border-box}
+body{background:var(--background);color:var(--foreground);font:16px/1.5 system-ui,sans-serif;margin:0}
+main{max-width:840px;padding:clamp(14px,4vw,36px);margin:auto}
+header{font:12px/1.5 ui-monospace,monospace;letter-spacing:.075em;text-transform:uppercase;color:var(--muted)}
+h1{font:normal clamp(31px,5vw,45px)/1.07 Georgia,serif;margin:.36em 0;letter-spacing:-.025em;text-wrap:balance}
+p{margin:.5rem 0 1.1rem}
+.tabular-nums{font-variant-numeric:tabular-nums}
+.viz-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:.75rem 1rem}
+.form-label{display:grid;min-width:0;gap:.25rem;font-size:14px;color:var(--muted)}
+.form-select{min-width:0;padding:.5rem;border:1px solid var(--rule);border-radius:6px;font:16px/1.4 system-ui,sans-serif;background:var(--background);color:var(--foreground);min-height:44px}
+#efa-plane{display:block;width:100%;touch-action:pan-y;cursor:crosshair;margin-block:.5rem}
+#efa-plane text{fill:var(--foreground);paint-order:stroke;stroke:var(--background);stroke-width:4px;stroke-linejoin:round;pointer-events:none;font-size:13px}
+#efa-read{font-weight:600}
+.text-small{font-size:13px;margin-top:1.25rem}
+.text-center{text-align:center}
+.text-muted{color:var(--muted)}
+a{color:inherit;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<header>Erdős Frontier Atlas · Problem 104</header>
+<noscript>Enable JavaScript to explore the three arrangements.</noscript>
+<div id="efa-ten" class="tabular-nums">
+  <h1>Ten points, twenty-five unit circles</h1>
+  <p>Choose an arrangement, then select a point or a circle in the drawing or the menu.</p>
+  <div class="viz-controls">
+    <label class="form-label">Arrangement
+      <select class="form-select" id="efa-shape">
+        <option value="0">Pattern I</option>
+        <option value="1">Pattern I, second shape</option>
+        <option value="2">Pattern II</option>
+      </select>
+    </label>
+    <label class="form-label">Highlight
+      <select class="form-select" id="efa-focus">
+        <option value="all">All circles</option>
+      </select>
+    </label>
+  </div>
+  <svg id="efa-plane" role="img" class="cursor-interaction"></svg>
+  <div class="text-center" id="efa-read" aria-live="polite"></div>
+  <div class="text-small text-muted text-center">Pattern I adapted from <a href="https://github.com/fransys-code/unit-circles-nine-points/blob/main/data/config_10_points_24_circles.json">fransys-code</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div>
+</div>
+</main>
+<script>
+(()=>{
+  const root=document.getElementById('efa-ten');
+  const groups=[{"x":[[0,0],[0.59151445923,-0.43546158022],[-1.11745907359,-0.45950273052],[2.06519328818,-1.48435342755],[0.48987027062,-0.74078056862],[0.8021255049,-0.98022736352],[0.24725289829,-0.65830980615],[0.60161948385,-0.20387270098],[0.16448701699,-1.98577998056],[0.77314217298,-0.18966505675],[1,0],[-0.00351783607,-0.9999938124],[0.60513731992,0.79612111142],[0.16800485306,-0.98578616817],[-0.39574920116,-0.27636895033],[1.47713393101,-0.89987319851],[1.58888314423,-0.36296533087],[-0.19524318011,-1.05272361287],[0.95124465633,-1.36851794791],[-0.1124772988,0.27474656154],[-0.41346731555,-1.16971087228],[-0.21412148741,-0.03057242686],[-0.18513815548,-0.82113473363],[-0.1301954132,-0.61859536041],[-0.33070143425,0.15775930213],[-0.53950474104,-1.2755718388],[1.48723895563,-0.66828431927],[1.06782460317,-1.5568496769],[1.161855702,-1.91328373121],[1.70546309108,-0.55129705985],[1.1795738164,-1.01994180926],[1.13287237008,-1.12272142444],[0.04937840319,-1.63853716967],[0.76962433691,-1.18965886914],[-0.25566724782,-0.96676484131]],"t":[[0,5,6],[0,7,8],[0,7,9],[0,8,9],[1,4,7],[1,4,9],[1,5,7],[1,5,8],[1,6,8],[1,6,9],[2,4,8],[2,4,9],[2,5,7],[2,5,9],[2,6,7],[2,6,8],[3,4,7],[3,4,8],[3,5,8],[3,5,9],[3,6,7],[3,6,9],[4,5,6],[7,8,9],[0,1,2]]},{"x":[[0,0],[0.67994977801,2.32691774358],[0.63692032241,0.33008518377],[0.22690778719,0.6342936469],[0.55598970832,0.66480690584],[0.58460246831,0.97471965693],[-0.00670875942,0.53967396274],[-0.07071515681,0.70299987541],[1.85493641527,0.72693790839],[0.87065493384,-0.99159964394],[-0.41333830551,0.91057753388],[1.55393048214,0.7289490289],[0.60646588257,1.32962133974],[0.06677513603,1.53697036658],[0.48250581288,-0.332489498],[-0.2623067851,1.50645710764],[0.71040421785,1.32738158761],[-0.14419905226,-0.29429652843],[0.30039168264,1.63159005074],[-0.10116959665,1.70253603138],[-0.96618016575,0.25786796488],[1.00802716186,1.2586753591],[1.16916435031,1.45475428284],[1.36572184297,1.59910136913],[1.07381704061,0.10255619619],[0.95947140633,0.28180599786],[0.89546500894,0.44513191053],[0.88875624952,0.98480587327],[1,0],[0.02374568042,-0.45986219323],[0.840200494,0.00793651203],[0.18488286887,-0.26378326949],[0.61505690815,-0.02481649904],[1.48382957582,-0.20165226694],[1.24176177328,-0.06300946861]],"t":[[0,4,5],[2,4,5],[1,2,6],[1,4,6],[3,4,6],[3,5,6],[1,2,7],[2,3,7],[3,4,7],[1,5,7],[0,6,7],[2,3,8],[1,4,8],[1,5,8],[3,5,8],[0,6,8],[0,7,8],[6,7,8],[0,3,9],[2,6,9],[5,6,9],[4,7,9],[5,7,9],[2,8,9],[4,8,9]]},{"x":[[0,0],[0.35877725361,1.25537387634],[0.06009403308,2.61201678179],[0.45103508181,0.83584539156],[0.97112764051,-0.63112080718],[0.00141572941,0.7396079065],[-0.30932018668,0.79605301613],[1.51382889001,1.28972943473],[-0.17187130032,0.63472143025],[0.22282506759,0.62928461321],[-0.54896491819,0.83584539156],[0.92981570137,0.36802549026],[-0.4931659216,1.77900812485],[0.54262298853,0.27241876762],[0.1191844653,-0.10748655867],[0.02253042983,1.73938496636],[0.91203720829,2.08838253328],[0.6618857148,1.81336368324],[1.30297825702,0.31221114305],[0.96056893532,0.45672077779],[0.68819000182,0.72553051031],[-0.1507565999,1.63449849011],[0.78728190559,0.35183430154],[-0.60037595231,1.53826100505],[0.42992038139,-0.1639316683],[-0.99751018851,0.07052250582],[0.82563888818,0.56419892442],[0.5163187015,1.36025194056],[1,0],[0.24393976801,1.62906167308],[-0.3304348871,-0.20372404373],[1.1819782735,0.3463974845],[0.55467568409,1.57261656344],[0.03897933266,1.61223972193],[0.0119744346,-0.34823367847]],"t":[[0,1,3],[0,4,5],[1,2,6],[1,4,6],[3,4,6],[3,5,6],[1,2,7],[2,3,7],[3,4,7],[1,5,7],[0,6,7],[2,3,8],[1,4,8],[1,5,8],[3,5,8],[0,6,8],[0,7,8],[6,7,8],[0,3,9],[2,6,9],[5,6,9],[4,7,9],[5,7,9],[2,8,9],[4,8,9]]}];
+  const shape=root.querySelector('#efa-shape'),target=root.querySelector('#efa-focus');
+  const plane=root.querySelector('#efa-plane'),read=root.querySelector('#efa-read');
+  const alpha='ABCDEFGHIJ';
+  let pixels=[],centers=[],unit=0;
+  const create=(name,attrs)=>{
+    const element=document.createElementNS('http://www.w3.org/2000/svg',name);
+    for(const [k,v] of Object.entries(attrs))element.setAttribute(k,v);
+    plane.append(element);
+    return element;
+  };
+  function configure(){
+    const data=groups[+shape.value],current=target.value;
+    while(target.children.length>1)target.lastChild.remove();
+    for(const [group,items] of [['Points',data.x.slice(0,10)],['Circles',data.t]]){
+      const section=document.createElement('optgroup');
+      section.label=group;
+      items.forEach((row,j)=>{
+        const opt=document.createElement('option');
+        opt.value=group==='Points'?'p'+j:'c'+j;
+        opt.textContent=group==='Points'?'Point '+alpha[j]:'Circle '+(j+1)+' · '+row.map(k=>alpha[k]).join(' ');
+        section.append(opt);
+      });
+      target.append(section);
+    }
+    target.value=current||'all';
+    if(!target.value)target.value='all';
+  }
+  function draw(){
+    const data=groups[+shape.value];
+    const w=Math.max(1,Math.floor(plane.clientWidth)),h=Math.round(Math.min(w*.92,490));
+    const p=target.value.startsWith('p')?+target.value.slice(1):-1;
+    const q=target.value.startsWith('c')?+target.value.slice(1):-1;
+    const hot=data.t.map((t,i)=>p>=0?t.includes(p):q===i);
+    const bright=hot.filter(Boolean).length;
+    const from=data.x.slice(10);
+    const xa=Math.min(...from.map(t=>t[0]))-1,xb=Math.max(...from.map(t=>t[0]))+1;
+    const ya=Math.min(...from.map(t=>t[1]))-1,yb=Math.max(...from.map(t=>t[1]))+1;
+    unit=Math.min((w-28)/(xb-xa),(h-32)/(yb-ya));
+    if(unit<=0)return;
+    const place=([x,y])=>[w/2+(x-(xa+xb)/2)*unit,h/2+((ya+yb)/2-y)*unit];
+    pixels=data.x.slice(0,10).map(place);centers=from.map(place);
+    plane.setAttribute('height',h);
+    plane.replaceChildren();
+    const label=p>=0?'Point '+alpha[p]+' · '+bright+' circles':q>=0?'Circle '+(q+1)+' · '+data.t[q].map(k=>alpha[k]).join(', ')+' · radius 1':'25 circles · 3 points per circle';
+    read.textContent=label;
+    plane.setAttribute('aria-label',shape.selectedOptions[0].textContent+'. '+label);
+    for(const selected of [false,true])centers.forEach(([cx,cy],i)=>{
+      if(hot[i]!==selected)return;
+      create('circle',{cx,cy,r:unit,fill:'none',stroke:selected?'var(--viz-series-1)':'var(--foreground)','stroke-width':selected?2:1,opacity:selected?1:bright ? .15 : .45,'pointer-events':'none'});
+    });
+    if(q>=0){
+      const [a,b]=centers[q];
+      for(const k of data.t[q])create('line',{x1:a,y1:b,x2:pixels[k][0],y2:pixels[k][1],stroke:'var(--viz-series-1)','stroke-dasharray':'3 4',opacity:.7,'pointer-events':'none'});
+      create('circle',{cx:a,cy:b,r:3,fill:'var(--viz-series-1)'});
+    }
+    const named=[];
+    pixels.forEach(([cx,cy],j)=>{
+      const isChosen=p===j||q>=0&&data.t[q].includes(j);
+      if(isChosen)create('circle',{cx,cy,r:8,fill:'var(--background)',stroke:'var(--viz-series-1)','stroke-width':1.6});
+      create('circle',{cx,cy,r:isChosen?4.6:4,fill:isChosen?'var(--viz-series-1)':'var(--foreground)',stroke:'var(--background)','stroke-width':1.1});
+      if(w<490&&!isChosen)return;
+      let best,bscore=-Infinity;
+      for(let k=0;k<16;k++){
+        const a=k*Math.PI/8, r=17,X=cx+Math.cos(a)*r,Y=cy+Math.sin(a)*r;
+        if(X<9||X>w-9||Y<12||Y>h-12)continue;
+        const score=Math.min(34,...pixels.map(([s,t],i)=>i===j?Infinity:Math.hypot(X-s,Y-t)),...named.map(([s,t])=>Math.hypot(X-s,Y-t)*.77));
+        if(score>bscore){bscore=score;best=[X,Y]}
+      }
+      if(best&&bscore>12){
+        named.push(best);
+        create('text',{x:best[0],y:best[1],'text-anchor':'middle','dominant-baseline':'central'}).textContent=alpha[j];
+      }
+    });
+  }
+  shape.addEventListener('change',()=>{configure();draw()});
+  target.addEventListener('change',draw);
+  plane.addEventListener('click',event=>{
+    const pos=plane.getBoundingClientRect(), x=event.clientX-pos.left, y=event.clientY-pos.top;
+    const near=pixels.map(([a,b])=>Math.hypot(x-a,y-b));
+    const rings=centers.map(([a,b])=>Math.abs(Math.hypot(x-a,y-b)-unit));
+    const point=Math.min(...near),circle=Math.min(...rings);
+    const next=point<13?'p'+near.indexOf(point):circle<6?'c'+rings.indexOf(circle):'all';
+    target.value=next===target.value?'all':next;
+    draw();
+  });
+  new ResizeObserver(()=>draw()).observe(root);
+  configure();
+  target.value='c24';
+  draw();
+})();
+</script>
+</body>
+</html>

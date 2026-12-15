@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Two field notes · Erdős Frontier Atlas</title>
+<style>
+:root{color-scheme:light dark;--paper:#faf9f4;--ink:#162e32;--faint:#596767;--line:#ccd5ce;--teal:#007463;--red:#ac4022;--tint:#e9f0eb;--dot:#1f827a;}
+@media(prefers-color-scheme:dark){:root{--paper:#122326;--ink:#f4f3e8;--faint:#bdcac7;--line:#425658;--teal:#7fdac2;--red:#ffac8c;--tint:#1f3536;--dot:#6cc7bb}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+main{max-width:970px;margin:auto;padding:30px 32px 56px}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:18px;border-bottom:1px solid var(--ink)}
+.kicker,header,.eyebrow{font:600 12px/1.45 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+.kicker{color:var(--teal)}
+h1,h2,.num{font-family:Georgia,serif;font-weight:normal;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(40px,6.2vw,76px);line-height:1.02;margin:30px 0 16px}
+h2{font-size:clamp(32px,4.6vw,51px);line-height:1.1;margin:10px 0 14px}
+p{max-width:72ch;margin:12px 0}
+a{color:var(--teal);text-underline-offset:4px}
+nav{display:flex;gap:18px}
+section{margin-top:38px;padding-top:25px;border-top:1px solid var(--line)}
+.eyebrow,small,.muted,footer{color:var(--faint)}
+small,footer,.muted{font-size:14px}
+.figure{margin:23px 0 21px;background:var(--tint);padding:22px 24px;border-radius:10px}
+.num{font-size:clamp(28px,4.5vw,46px);font-variant-numeric:tabular-nums;line-height:1.2}
+button,input{font:inherit;accent-color:var(--teal)}
+button{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:8px 13px;font-size:14px;border-radius:7px;cursor:pointer}
+button:hover{border-color:var(--teal)}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.actions{display:flex;flex-wrap:wrap;gap:6px}
+input[type=range]{display:block;width:100%;margin:8px 0;height:28px}
+label,output,.readout,.steps{font-variant-numeric:tabular-nums}
+canvas{width:100%;height:245px;display:block;touch-action:pan-y;cursor:crosshair;margin:8px 0}
+.readout{padding-top:16px;border-top:1px solid var(--line);margin-top:15px}
+#number{font-size:clamp(20px,3.7vw,31px);letter-spacing:-.03em;font-weight:500}
+#fact{overflow-wrap:anywhere}
+.pass{color:var(--teal)}
+.stop{color:var(--red)}
+.twins{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.steps{margin:20px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.steps>div{border-top:2px solid var(--teal);padding:10px 0}
+.steps b{font-size:clamp(20px,3.3vw,32px);font-weight:500;letter-spacing:-.04em;display:block}
+.steps small{display:block}
+details{border-top:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:500}
+code{font:14px/1.45 ui-monospace,monospace;overflow-wrap:anywhere}
+footer{margin-top:34px;border-top:1px solid var(--ink);padding-top:16px}
+@media(max-width:590px){main{padding:20px 16px 42px}.figure{padding:16px 12px}.twins{grid-template-columns:1fr;gap:6px}.steps{grid-template-columns:1fr 1fr}header{font-size:11px}canvas{height:225px}.row{gap:8px}button{min-height:44px;padding:7px 10px}nav{gap:14px}body{font-size:16px}}
+@media print{button,input,nav{display:none}.figure{break-inside:avoid}section{break-before:auto}}
+</style>
+</head>
+<body>
+<main>
+<header><span>Frontier Atlas &nbsp; / &nbsp; Research notes</span><nav><a href="#run">№ 962</a><a href="#cubic">№ 699</a></nav><span>14 Dec 2026</span></header>
+<h1>One long run.<br>One much smaller search.</h1>
+<p>Two finite results from the <a href="https://github.com/techno-optimist/erdos-frontier-atlas/tree/165f845a061c73c104a639efa9dce0a531b7d602">Erdős Frontier Atlas</a>. The first uses a block of integers the atlas had already found. The second uses an approximation to a cube root to discard almost every row of Pascal’s triangle.</p>
+<section id="run">
+<div class="kicker">01 &nbsp; / &nbsp; Erdős #962 &nbsp; · &nbsp; A327909</div>
+<h2>200 more terms, one starting point</h2>
+<p>Pick a length <i>k</i>. Find the first stretch of <i>k</i> consecutive integers where every number has a prime factor greater than <i>k</i>. From 2,003 all the way through 2,203 the earliest start is the same.</p>
+<div class="figure">
+<div class="eyebrow">Earliest start · a(2,003) through a(2,203)</div>
+<div class="num">1,575,356,265,925</div>
+<div class="row" style="margin-top:18px"><strong>Greatest prime factor</strong><small>Log scale · one dot per integer</small></div>
+<canvas id="plot" aria-label="Greatest prime factor for each of the 2,203 consecutive integers and the two adjacent blockers. The minimum inside is 2,311 at offset 2,107." role="img"></canvas>
+<div class="row"><label for="offset">Offset from the start &nbsp; <b id="ix"></b></label><small>−1 to +2,203</small></div>
+<input id="offset" type="range" min="-1" max="2203" value="2107">
+<div class="actions" id="jumps"><button data-n="-1">Left edge</button><button data-n="0">First</button><button data-n="2107">Closest call</button><button data-n="2202">Last</button><button data-n="2203">Right edge</button></div>
+<div class="readout" aria-live="polite"><div class="row"><span id="number"></span><strong id="verdict"></strong></div><div id="fact"></div></div>
+</div>
+<p><b>The closest call is at offset 2,107.</b> Even there the greatest prime factor is 2,311. That clears the 2,203 threshold. The very next integer after the run has greatest prime factor 911, so extending the run by one fails.</p>
+<p><b>Could it have started earlier?</b> A scan from 1 found that the longest earlier run clearing the easier threshold of 2,003 had length 2,002. Any longer qualifying block would contain a qualifying prefix. That pins all 201 terms at once.</p>
+<details><summary>Where the search for term 2,204 resumes</summary>
+<p>Two sieves checked a further billion integers. They agreed that the longest complete run in that interval had length 1,488. The last blocker leaves an unfinished tail of 40 integers. The next possible start is <b>1,576,356,268,089</b>, a lower bound.</p>
+<p>The browser factors just the displayed interval. The full scan, including the correction at 2³², is documented in the replay package. <a href="https://github.com/techno-optimist/erdos-frontier-atlas/tree/165f845a061c73c104a639efa9dce0a531b7d602/certificates/erdos-962/a2003_ford">Earlier atlas search</a> · <a href="https://oeis.org/A327909">OEIS definition</a></p></details>
+</section>
+<section id="cubic">
+<div class="kicker">02 &nbsp; / &nbsp; Erdős #699 &nbsp; · &nbsp; Index three</div>
+<h2>Which rows could hide a counterexample?</h2>
+<p>In row <i>n</i> of Pascal’s triangle, compare the coefficient at column 3 with the one at any column <i>j</i> from 4 through half the row. Do they always share an odd prime factor?</p>
+<div class="figure">
+<div class="twins"><label for="n">Row &nbsp; <b id="rn"></b><input id="n" type="range" min="8" max="100" value="32"></label>
+<label for="j">Column &nbsp; <b id="rj"></b><input id="j" type="range" min="4" max="16" value="10"></label></div>
+<div id="example" aria-live="polite" style="overflow-wrap:anywhere"></div>
+</div>
+<p>The proof note uses prime-power divisibility to narrow the possible rows. A fraction that has to lie unusually close to a cube root reveals the odd part of the row number, up to a factor of three. For a bound <i>X</i>, the resulting list has size O(<i>X</i><sup>1/5</sup>).</p>
+<div class="steps" aria-label="Counts in the search through ten to the twenty-second power">
+<div><b>342,558</b><small>Candidate rows above 28</small></div><div><b>3,682,972</b><small>Columns after testing n − 1</small></div><div><b>14,644</b><small>Also pass the test from n</small></div><div><b>0</b><small>Also pass the test from n − 2</small></div>
+</div>
+<p>Any counterexample at index three would need <b>n &gt; 10²²</b> and <b>n divisible by 2⁵⁶</b>. The second condition applies even above the search limit.</p>
+<details><summary>What the two checks share</summary><p>Two implementations reconstructed the same rows and compared the surviving columns individually. They shared the factor discovery step and the <a href="https://arxiv.org/abs/1509.00864">twelve-base primality theorem</a>. The second checked every proposed factor and the product independently. The 121 small pairs were checked directly.</p>
+<p>The reduction builds on the <a href="https://github.com/techno-optimist/erdos-frontier-atlas/blob/165f845a061c73c104a639efa9dce0a531b7d602/experiments/claude-699-i3-position-20260928/README.md">atlas’s positional argument</a> and <a href="https://erdosproblems.ai/wiki/research/erdos_699/remaining/details/cubic_residue_groups">Plasma AI’s residue groups</a>. <a href="https://erdosproblems.ai/wiki/research/erdos_699/remaining/index_three">Plasma’s summary</a> reports the earlier cutoff of 10¹⁹ and minimum valuation of 49.</p></details>
+</section>
+<footer><span>Local research for review · Both general questions remain open.</span><a href="#run">Back to the run ↑</a></footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id),fmt=x=>x.toLocaleString("en-US"),S=1575356265925;
+const N=2205,sqrtLimit=Math.floor(Math.sqrt(S+2203)),mark=new Uint8Array(sqrtLimit+1);
+const rem=Array.from({length:N},(_,i)=>S-1+i),f=rem.map(()=>[]);
+for(let p=2;p<=sqrtLimit;p++){
+ if(mark[p])continue;
+ for(let k=p*p;k<=sqrtLimit;k+=p)mark[k]=1;
+ for(let i=(p-(S-1)%p)%p;i<N;i+=p)while(rem[i]%p===0){f[i].push(p);rem[i]/=p}
+}
+rem.forEach((r,i)=>{if(r>1)f[i].push(r)});
+const gp=f.map(a=>a[a.length-1]),c=el('plot'),ctx=c.getContext('2d');
+function draw(){
+ const w=c.clientWidth,h=c.clientHeight,d=window.devicePixelRatio||1;
+ c.width=w*d;c.height=h*d;ctx.setTransform(d,0,0,d,0,0);
+ const style=getComputedStyle(document.body),color=k=>style.getPropertyValue('--'+k).trim();
+ const x=i=>50+i*(w-68)/(N-1),y=v=>h-32-(Math.log10(v)-2.64)*(h-46)/9.75;
+ const selected=1+Number(el('offset').value);
+ ctx.font='12px system-ui';ctx.textAlign='right';
+ for(const [v,name] of [[1e12,'10¹²'],[1e9,'10⁹'],[1e6,'10⁶'],[2203,'2,203']]){
+  ctx.fillStyle=color(v===2203?'red':'line');ctx.fillRect(48,y(v),w-62,1);
+  ctx.fillStyle=color('faint');ctx.fillText(name,42,y(v)+4);
+ }
+ ctx.globalAlpha=.6;ctx.fillStyle=color('dot');
+ for(let i=1;i<N-1;i++){ctx.beginPath();ctx.arc(x(i),y(gp[i]),1.45,0,Math.PI*2);ctx.fill()}
+ ctx.globalAlpha=1;ctx.fillStyle=color('red');
+ for(const i of [0,N-1])ctx.fillRect(x(i)-3,y(gp[i])-3,6,6);
+ ctx.fillStyle=color('faint');ctx.textAlign='center';
+ for(const i of w>480?[1,501,1001,1501,2001]:[1,1001,2001])ctx.fillText(fmt(i-1),x(i),h-9);
+ ctx.fillStyle=color('ink');ctx.fillRect(x(selected),8,1,h-38);
+ ctx.fillStyle=color('paper');ctx.beginPath();ctx.arc(x(selected),y(gp[selected]),6,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle=color('ink');ctx.beginPath();ctx.arc(x(selected),y(gp[selected]),4,0,Math.PI*2);ctx.fill();
+}
+function choose(i){
+ el('offset').value=i;el('ix').textContent=(i>0?'+':'')+fmt(i);
+ el('number').textContent=fmt(S+i);
+ const p=gp[i+1],valid=p>2203;
+ el('verdict').className=valid?'pass':'stop';
+ el('verdict').textContent=(valid?'Passes · ':'Blocked · ')+fmt(p)+(valid?' > ':' ≤ ')+'2,203';
+ const powers=new Map();f[i+1].forEach(q=>powers.set(q,(powers.get(q)||0)+1));
+ el('fact').innerHTML='= '+[...powers].map(([q,a])=>fmt(q)+(a>1?'<sup>'+a+'</sup>':'')).join(' × ');
+ document.querySelectorAll('#jumps button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.n===i)));
+ draw()
+}
+el('offset').oninput=e=>choose(+e.target.value);
+document.querySelectorAll('#jumps button').forEach(b=>b.onclick=()=>choose(+b.dataset.n));
+function point(e){let r=c.getBoundingClientRect();choose(Math.min(2203,Math.max(-1,Math.round((e.clientX-r.left-50)*(N-1)/(r.width-68))-1)))}
+c.onpointerdown=point;c.onpointermove=e=>{if(e.buttons===1)point(e)};
+new ResizeObserver(draw).observe(c);matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);choose(2107);
+function binom(n,k){let r=1n;for(let i=1;i<=k;i++)r=r*BigInt(n-i+1)/BigInt(i);return r}
+function example(){
+ let n=+el('n').value;el('j').max=Math.floor(n/2);let j=+el('j').value;
+ el('rn').textContent=n;el('rj').textContent=j;
+ let a=binom(n,3),b=binom(n,j),p=3n;
+ while(p<=n&&(mark[Number(p)]||a%p!==0n||b%p!==0n))p+=2n;
+ el('example').innerHTML='<div>C('+n+', 3) = '+fmt(a)+'</div><div>C('+n+', '+j+') = '+fmt(b)+'</div><div class="readout">Smallest shared odd prime &nbsp; <strong class="pass">'+(p<=n?fmt(p):'none')+'</strong></div>'
+}
+el('j').oninput=el('n').oninput=example;example()
+</script>
+</body>
+</html>
