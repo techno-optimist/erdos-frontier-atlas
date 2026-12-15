@@ -69,6 +69,49 @@ at two endpoints. Only the first uses floating point to propose
 tangencies. Both use exact rational comparisons. The full replay
 also includes the earlier [2.05 comparison](uniform.md).
 
+## What a three-component counterexample would require
+
+**Proposed reduction** Write $H$ for the least sum of radii, $c$ for
+logarithmic capacity. If $2c<H$ is possible on at most three disjoint
+nondegenerate plane continua, a minimum of $c/H$ exists there. Each
+minimizer consists of three finite trees of analytic arcs. Their
+common smallest enclosing circle has no supporting diameter. The sum
+of the three individual enclosing radii is exactly $H$. We have
+not excluded that configuration.
+
+This concerns a minimizer over all these compact sets. An individual
+set with a supporting diameter need not be stationary. In particular
+the reduction alone does not prove a universal three-piece bound.
+
+1. [The reduction](split.md) is the main result. It uses
+   [averaging from opposite points](diameter.md) even when the global
+   disk costs more than $H$, and [two rays through vertices](acute.md)
+   for an acute triangle. As a byproduct there is a second proof of the
+   sharp cover for two continua.
+2. [The ray test](endpoint.md) comes from first variation of capacity
+   and an identity for the square of a Cauchy transform. Its initial
+   restrictions on the contact geometry can be removed using
+   [a reduction for triangles](harmonic.md) and
+   [the two-contact comparison](focal.md). The
+   [alternate proof](twin.md) uses [a direct estimate](edge.md)
+   near a case of equality. They share the convexity step and moment
+   formulas. An earlier scratch integral lost a power of the variable
+   under inversion. Neither route uses that integral.
+3. [Existence, trees and separation](structure.md) derives the
+   structure from the variational identity. For background on
+   critical measures and quadratic differentials see
+   [Martínez-Finkelshtein and Rakhmanov, Theorem 5.1](https://arxiv.org/pdf/0902.0193#page=17).
+   The selected disk contacts give the poles and their residues here.
+4. [Fractional disk covers](weights.md) agree with the ordinary
+   minimum on three components. They can be cheaper even on
+   [four straight segments](fraction.md).
+
+The main replay includes `rays.py` for the four-segment obstruction,
+the radius coefficients and equality controls, `acute_verify.py` for
+358 boxes, and `focal.py`, `twin.py` and `edge.py` for the two-contact
+bounds. The additional `independent.py` checks the moment bounds with
+64 terms and uses different grids and extrema in the integral estimates.
+
 ## More than two pieces
 
 * [Regular polygons](polygon.md) gives a sharp capacity lower bound when
