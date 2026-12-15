@@ -46,7 +46,11 @@ def check_constants():
     # A star with 53 leaves of capacity four attains P at every child.
     # The discounted accounting alone would overspend for capacity 21.
     assert total(21, 53) > lam**21
-    print(count, "binomial comparisons. Rejected all-mark rule at (21, 53).")
+    # Here even the actual weight with the exact leaf costs overspends.
+    assert total(21, 53)*cost(4)**53 < lam**(21+4*53)
+    assert total(24, 63)*cost(4)**63 > lam**(24+4*63)
+    print(count, "binomial comparisons. Rejected estimate at (21, 53)"
+          " and actual unswitched cost at (24, 63).")
     print("Coefficient (decimal display only)", log(lam)-log(t)/2)
 
 
