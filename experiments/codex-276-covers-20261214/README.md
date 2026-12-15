@@ -4,7 +4,22 @@ Write $x_0=a,\ x_1=b,\ x_{j+2}=x_{j+1}+x_j$, with positive coprime starts. A fin
 
 ## The question that led here
 
-[Erdős #276](https://www.erdosproblems.com/latex/276) asks for an all-composite sequence with **no** finite cover. We do not settle it. The closest result in this folder is [a quantitative obstruction](escape.md). Among starts of height at most $H$, at least $cH$ different pairs generate all-composite sequences requiring at least $c'H^{1/20}/(\log H)^2$ primes in any cover. We find that many pairwise coprime terms in a specified window. This uses the even-index cover and odd-index factorization of [Ismailescu and Son (2014)](https://cs.uwaterloo.ca/journals/JIS/VOL17/Ismailescu/ism8.pdf#page=3). The parameters can depend on $H$. The analogous limiting event has positive measure in a space of profinite parameters.
+[Erdős #276](https://www.erdosproblems.com/latex/276) asks for an all-composite sequence with **no** finite cover. We do not settle it. The [basic obstruction](escape.md) starts with a short initial interval. Among starts of height at most $H$, at least $cH$ different pairs generate all-composite sequences requiring at least $c'H^{1/20}/(\log H)^2$ primes in any cover. We find that many pairwise coprime terms in a specified window. This uses the even-index cover and odd-index factorization of [Ismailescu and Son (2014)](https://cs.uwaterloo.ca/journals/JIS/VOL17/Ismailescu/ism8.pdf#page=3). The parameters can depend on $H$. The analogous limiting event has positive measure in a space of profinite parameters.
+
+**Stronger obstruction.** Moving the interval gives extra freedom. There are $\gg H$ starts of height at most $H$ for which all terms are composite and every finite prime cover needs
+$$
+                         \gg H^{0.11045}/(\log H)^2
+$$
+distinct primes. The claim is for every sufficiently large $H$, allowing the starting pairs to change. The method finds at least that many pairwise coprime terms. A single prime can hit at most one of them.
+
+| Where the prime obstruction comes from | Example exponent in the starting height |
+|---|---:|
+| [Primitive parameters and an initial interval](energy276.md) | .081 |
+| [An interval later in the sequence](energy276.md) | .09375 |
+| [Reducing rational directions modulo one prime](projective.md) | .108 |
+| [Averaging over the prime](average.md) | .11045 |
+
+The two final arguments both start from Section 7 of [the distribution estimate](energy276.md). Neither uses a fixed prime set for the odd indices. Run `python3 -IB levels.py` to check the exponent comparisons and the modular line identities at 39 primes. This checks 196,478 products of direction ratios. The proof for all parameters also needs the sieve and lattice arguments in the notes.
 
 ## Three different minima
 

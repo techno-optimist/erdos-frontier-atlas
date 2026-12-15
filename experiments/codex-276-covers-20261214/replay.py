@@ -42,6 +42,7 @@ def run():
         subprocess.run([sys.executable, '-IB', str(BASE/(name+'.py')), *args], check=True)
 
     script('escape')
+    script('levels')
     with tempfile.TemporaryDirectory() as tmp:
         pattern = Path(tmp)/'patterns.txt'
         for name in ('minimum', 'ceiling'):
