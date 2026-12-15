@@ -109,6 +109,7 @@ def main():
             program('crossing.py')
             program('review/bromwich.py')
             program('ratio/replay.py')
+            program('extension/replay.py')
             program('cumulants.py')
     print('All requested checks passed.', flush=True)
 
