@@ -33765,7 +33765,7 @@
     },
     {
      "path": "certificates/erdos-104-ten/CENSUS.md",
-     "sha256": "a80d9c1327a5ac312ce679460f135665275fd45c8b8308ebcdeda521821b0b13"
+     "sha256": "36af46acf1310587b7fb03c369f4a464c0d69a434314c72ffe413bb9b73f8d23"
     },
     {
      "path": "certificates/erdos-104-ten/ORDER.md",
@@ -33797,11 +33797,11 @@
     },
     {
      "path": "certificates/erdos-104-ten/check.py",
-     "sha256": "a936a9f0f08690ee21dbfd05d3c55804454d8acd14949d44919bd26f47120beb"
+     "sha256": "f5c943c35ebd34a42d9f666148e657f7f93947aca87797ffa1a4aaaabca7c7ce"
     },
     {
      "path": "certificates/erdos-104-ten/check_parents.py",
-     "sha256": "3d04c51659ce5c0df4429e127416b625e7d30f77e94f98a1cf5167a4dce5ab79"
+     "sha256": "090df476eb0c817ccc4a6dcedc8089e87588be9edc430f7ff5c1f7bc50003bbd"
     },
     {
      "path": "certificates/erdos-104-ten/compare_upstream.py",
@@ -33932,7 +33932,7 @@
     },
     {
      "path": "certificates/erdos-104-ten/CENSUS.md",
-     "sha256": "a80d9c1327a5ac312ce679460f135665275fd45c8b8308ebcdeda521821b0b13"
+     "sha256": "36af46acf1310587b7fb03c369f4a464c0d69a434314c72ffe413bb9b73f8d23"
     },
     {
      "path": "certificates/erdos-104-ten/ORDER.md",
@@ -33964,11 +33964,11 @@
     },
     {
      "path": "certificates/erdos-104-ten/check.py",
-     "sha256": "a936a9f0f08690ee21dbfd05d3c55804454d8acd14949d44919bd26f47120beb"
+     "sha256": "f5c943c35ebd34a42d9f666148e657f7f93947aca87797ffa1a4aaaabca7c7ce"
     },
     {
      "path": "certificates/erdos-104-ten/check_parents.py",
-     "sha256": "3d04c51659ce5c0df4429e127416b625e7d30f77e94f98a1cf5167a4dce5ab79"
+     "sha256": "090df476eb0c817ccc4a6dcedc8089e87588be9edc430f7ff5c1f7bc50003bbd"
     },
     {
      "path": "certificates/erdos-104-ten/classification/README.md",
@@ -34145,7 +34145,7 @@
     },
     {
      "path": "certificates/erdos-104-ten/CENSUS.md",
-     "sha256": "a80d9c1327a5ac312ce679460f135665275fd45c8b8308ebcdeda521821b0b13"
+     "sha256": "36af46acf1310587b7fb03c369f4a464c0d69a434314c72ffe413bb9b73f8d23"
     },
     {
      "path": "certificates/erdos-104-ten/ORDER.md",
@@ -34177,11 +34177,11 @@
     },
     {
      "path": "certificates/erdos-104-ten/check.py",
-     "sha256": "a936a9f0f08690ee21dbfd05d3c55804454d8acd14949d44919bd26f47120beb"
+     "sha256": "f5c943c35ebd34a42d9f666148e657f7f93947aca87797ffa1a4aaaabca7c7ce"
     },
     {
      "path": "certificates/erdos-104-ten/check_parents.py",
-     "sha256": "3d04c51659ce5c0df4429e127416b625e7d30f77e94f98a1cf5167a4dce5ab79"
+     "sha256": "090df476eb0c817ccc4a6dcedc8089e87588be9edc430f7ff5c1f7bc50003bbd"
     },
     {
      "path": "certificates/erdos-104-ten/classification/README.md",
