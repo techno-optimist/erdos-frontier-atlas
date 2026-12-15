@@ -10,12 +10,12 @@ import subprocess
 import time
 import sys as _sys, pathlib as _pathlib
 _sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parent))
-from check import fingerprints, isomorphic
+from check import census_binary, fingerprints, isomorphic
 
 
-def main():
+def main(exe):
     start = time.monotonic()
-    proc = subprocess.Popen(["./census","9","19","8"],stdout=subprocess.PIPE,
+    proc = subprocess.Popen([exe, "9", "19", "8"],stdout=subprocess.PIPE,
                             stderr=subprocess.DEVNULL)
     groups={}
     counts=Counter()
@@ -42,4 +42,5 @@ def main():
 
 
 if __name__=="__main__":
-    main()
+    with census_binary() as exe:
+        main(exe)

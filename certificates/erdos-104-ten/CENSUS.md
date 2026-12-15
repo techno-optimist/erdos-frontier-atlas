@@ -28,6 +28,8 @@ After every elimination all coefficients have absolute value at most 8,191, or t
 
 ## Reproduction
 
+From this directory, `python3 -IB check.py` and `python3 -IB check_parents.py` build their own temporary generators. The first regenerates the ten-point census, checks its digest, then runs the independent acceptance and isomorphism tests. The second checks the nine-point parents. For comparisons with an existing census file, use the explicit arguments below.
+
 Use a C++17 compiler supporting 128-bit integers and Python 3.9 or newer. The implementation has no package dependencies. Each output line is one JSON array of triples with zero-based point labels. Records are ordered first by triple count, then by the integer code.
 
 ```sh

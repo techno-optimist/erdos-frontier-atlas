@@ -5,6 +5,10 @@ at https://github.com/fransys-code/unit-circles-nine-points . The optional
 external 16-case comparison uses CC BY 4.0 data from the same repository.
 """
 import argparse
+from contextlib import contextmanager
+import hashlib
+import os
+import tempfile
 from collections import Counter, defaultdict
 from fractions import Fraction
 from itertools import combinations
@@ -233,11 +237,41 @@ def validate(args):
     print("Extra random inputs matched:",len(jobs),"pass:",sum(x is not None for x in outcomes))
 
 
+@contextmanager
+def census_binary():
+    """Build a fresh generator, even if a previous binary is present."""
+    with tempfile.TemporaryDirectory(prefix="circle-census-") as tmp:
+        exe = Path(tmp) / "census"
+        source = Path(__file__).resolve().with_name("census.cpp")
+        subprocess.run([os.environ.get("CXX", "c++"), "-O3", "-std=c++17",
+                        str(source), "-o", str(exe)], check=True)
+        yield exe
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("n", type=int, nargs="?")
+    parser.add_argument("file", type=Path, nargs="?")
+    parser.add_argument("--exe", default="./census")
+    parser.add_argument("--external", type=Path)
+    parser.add_argument("--samples", type=int, default=100)
+    args = parser.parse_args()
+    if (args.n is None) != (args.file is None):
+        parser.error("supply both n and file, or neither for the full ten-point census")
+    if args.file is not None:
+        validate(args)
+        return
+    with census_binary() as exe:
+        args.exe = str(exe)
+        args.n = 10
+        args.file = exe.with_name("n10m26.jsonl")
+        with args.file.open("wb") as out:
+            subprocess.run([args.exe, "10", "26", "8"], stdout=out, check=True)
+        expected = "b05660e36dd9ec5e1b68d7bb8275ddb8cd7b502ccee9126bf985df67111844a2"
+        if hashlib.sha256(args.file.read_bytes()).hexdigest() != expected:
+            raise ValueError("unexpected ten-point census")
+        validate(args)
+
+
 if __name__ == "__main__":
-    parser=argparse.ArgumentParser()
-    parser.add_argument("n",type=int)
-    parser.add_argument("file",type=Path)
-    parser.add_argument("--exe",default="./census")
-    parser.add_argument("--external",type=Path)
-    parser.add_argument("--samples",type=int,default=100)
-    validate(parser.parse_args())
+    main()
