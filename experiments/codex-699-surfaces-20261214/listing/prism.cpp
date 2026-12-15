@@ -18,7 +18,13 @@ using Row = vector<unsigned int>;
 
 constexpr int D=24, I=11, K=11;
 constexpr int P=65521, L=3*D+I+K+1;
-#ifdef MEAN_STRIP
+#if defined(LOW_STRIP) && defined(MEAN_STRIP)
+#error select one parameter set
+#elif defined(LOW_STRIP)
+constexpr Z H=120000000, x0=20200*H/100000, cut=20198*H/100000, p0=15780*H/100000;
+constexpr Z c1=742*H/10000, c2=86*H/1000;
+constexpr bool fixed_width=true;
+#elif defined(MEAN_STRIP)
 constexpr Z H=120000000, x0=19900*H/100000, cut=19898*H/100000, p0=15880*H/100000;
 constexpr Z c1=838*H/10000, c2=124*H/1000;
 constexpr bool fixed_width=true;
@@ -236,8 +242,12 @@ int test(){
     for (auto a:record)std::printf(" %lld",a);
     std::printf("\n%d failures\n",fail);
     require(crude+calls[0]==3575);
+#ifdef LOW_STRIP
+    require(calls[1]==0);
+#else
     // The failed certificates on the undivided interval are part of the check.
     require(calls[1]>0 && calls[1]%2==0);
+#endif
     require(coarse<0 && worst<0);
     return fail;
 }

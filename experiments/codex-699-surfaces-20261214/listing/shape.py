@@ -92,3 +92,16 @@ for R in [8,16,32,64,128]:
     data=list(columns(R))
     check(len(data)==len({(i,j,k) for i,j,k,_ in data}))
 print("PASS, including a rejected schedule and sample column checks")
+
+# The degree-fifteen schedule used to avoid the fixed-divisor tests.
+X,U,P=map(F,(".202",".0742",".20198"))
+q=max(X,1-3*X-2*U)
+gap=margin(X,U,P-q/30)   # 1/6 + 1/30 = 1/5
+check(P-U-max(X+2*U,1-3*X)/5>F(".04"))
+check(P-X/5<rmax and -3*gp/5<s[2])
+check(int(gap*10**9)==19501 and P+F(".00001")<X)
+z=max(F(".086"),q-F(".1578"))
+check(z==F(".0878") and F(".1578")+z/2+F(".00001")==F(".20171"))
+check(X/(1+X)==F(101,601))
+check(F(1,6)-F(199,1199)==F(5,7194))
+print("Degree fifteen, margin in billionths >=",int(gap*10**9))

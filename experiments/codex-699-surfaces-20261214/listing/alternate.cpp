@@ -11,7 +11,13 @@
 #include <vector>
 using namespace std;
 using I=long long;
-#ifdef MEAN_STRIP
+#if defined(LOW_STRIP) && defined(MEAN_STRIP)
+#error select one parameter set
+#elif defined(LOW_STRIP)
+constexpr I unit=3000000, x0=20200*30, top=20198*30, p0=15780*30;
+constexpr int lo=742*300, hi=860*300;
+constexpr bool fixed_width=true;
+#elif defined(MEAN_STRIP)
 constexpr I unit=3000000, x0=19900*30, top=19898*30, p0=15880*30;
 constexpr int lo=838*300, hi=1240*300;
 constexpr bool fixed_width=true;
