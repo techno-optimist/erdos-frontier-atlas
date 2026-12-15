@@ -34,23 +34,24 @@ others don't touch it.
 
 | Lane / branch | Angle | Owns (don't clobber) | Status |
 |---|---|---|---|
-| `codex/962-plateau-20261214` | P153 · gaps in Sidon sumsets | `experiments/codex-153-sidon-20261214/` | local proof review 2026-12-14 |
-| `codex/962-plateau-20261214` | P1041 · lengths of paths in lemniscates | `experiments/codex-1041-paths-20261214/` | local proof review 2026-12-14 |
-| `codex/962-plateau-20261214` | P509 · disk covers, cubic sublevels and capacity | `experiments/codex-509-capacity-20261214/` | local proof review 2026-12-14 |
-| `codex/962-plateau-20261214` | P835 · symmetries of Johnson colorings | `experiments/codex-835-symmetry-20261214/` | local proof review 2026-12-14 |
-| `codex/962-plateau-20261214` | P699 · class group and height constraints | `experiments/codex-699-norms-20261214/` | local proof review 2026-12-14 |
-| `codex/962-plateau-20261214` | P699 · congruence surfaces and varying denominators | `experiments/codex-699-surfaces-20261214/` | local proof review 2026-12-14 |
-| `codex/962-plateau-20261214` | P1100 · S:gap:1100:3028b7c3 · equal-gap products and entropy | `experiments/codex-1100-shift-20261214/` | local proof review 2026-12-14 |
-| `codex/962-plateau-20261214` | P276 · primes meeting a Fibonacci-like sequence | `experiments/codex-276-covers-20261214/` | local proof review 2026-12-14 |
-| `codex/962-plateau-20261214` | P906 · derivative zeros and the deformed exponential | `experiments/codex-906-zeros-20261214/` | local proof review 2026-12-14 |
-| `codex/962-plateau-20261214` | P502 and P503 · two-distance equality cases | `experiments/codex-502-equality-20261214/` | local proof review 2026-12-14 |
-| `codex/962-plateau-20261214` | P243 · reciprocal tails and the Sylvester recurrence | `experiments/codex-243-tails-20261214/` | local proof review 2026-12-14 |
-| `codex/962-plateau-20261214` | P104 · small unit-circle configurations | `certificates/erdos-104-ten/`, P104 gap and contract | local verification 2026-12-14 |
-| `codex/962-plateau-20261214` | P699 · complementary approximation and counts | `experiments/codex-699-determinants-20261214/` | local proof review 2026-12-14 |
-| `codex/962-plateau-20261214` | P552 and P85 · star versus cycle | `experiments/codex-552-cycles-20261214/` | local proof review 2026-12-14 |
-| `codex/962-plateau-20261214` | P1060 · exact multiplicities and asymptotic estimates | `certificates/erdos-1060-minima/`, `experiments/codex-1060-fibers-20261214/`, P1060 gap and contract | local checks 2026-12-14 |
-| `codex/962-plateau-20261214` | P962 · A327909 plateau and forward bound | `certificates/erdos-962-plateau/`, P962 gap, contract, continuation rendering and linked views | local verification 2026-12-14 |
-| `codex/962-plateau-20261214` | P699 · fifth-root candidate count at i=3 | `experiments/codex-699-cubic-20261214/`, i=3 residual | local research for review 2026-12-14 |
+| `codex/962-plateau-20261214` | December research notebook, source snapshots, replay guide, four papers and interactive examples | `reader/` and its README links | research for review 2026-12-15 |
+| `codex/962-plateau-20261214` | P153 · gaps in Sidon sumsets | `experiments/codex-153-sidon-20261214/` | research for review 2026-12-15 |
+| `codex/962-plateau-20261214` | P1041 · lengths of paths in lemniscates | `experiments/codex-1041-paths-20261214/` | research for review 2026-12-15 |
+| `codex/962-plateau-20261214` | P509 · disk covers, cubic sublevels and capacity | `experiments/codex-509-capacity-20261214/` | research for review 2026-12-15 |
+| `codex/962-plateau-20261214` | P835 · symmetries of Johnson colorings | `experiments/codex-835-symmetry-20261214/` | research for review 2026-12-15 |
+| `codex/962-plateau-20261214` | P699 · class group and height constraints | `experiments/codex-699-norms-20261214/` | research for review 2026-12-15 |
+| `codex/962-plateau-20261214` | P699 · congruence surfaces and varying denominators | `experiments/codex-699-surfaces-20261214/` | research for review 2026-12-15 |
+| `codex/962-plateau-20261214` | P1100 · S:gap:1100:3028b7c3 · equal-gap products and entropy | `experiments/codex-1100-shift-20261214/` | research for review 2026-12-15 |
+| `codex/962-plateau-20261214` | P276 · primes meeting a Fibonacci-like sequence | `experiments/codex-276-covers-20261214/` | research for review 2026-12-15 |
+| `codex/962-plateau-20261214` | P906 · derivative zeros and the deformed exponential | `experiments/codex-906-zeros-20261214/` | research for review 2026-12-15 |
+| `codex/962-plateau-20261214` | P502 and P503 · two-distance equality cases | `experiments/codex-502-equality-20261214/` | research for review 2026-12-15 |
+| `codex/962-plateau-20261214` | P243 · reciprocal tails and the Sylvester recurrence | `experiments/codex-243-tails-20261214/` | research for review 2026-12-15 |
+| `codex/962-plateau-20261214` | P104 · small unit-circle configurations | `certificates/erdos-104-ten/`, P104 gap and contract | research for review 2026-12-15 |
+| `codex/962-plateau-20261214` | P699 · complementary approximation and counts | `experiments/codex-699-determinants-20261214/` | research for review 2026-12-15 |
+| `codex/962-plateau-20261214` | P552 and P85 · star versus cycle | `experiments/codex-552-cycles-20261214/` | research for review 2026-12-15 |
+| `codex/962-plateau-20261214` | P1060 · exact multiplicities and asymptotic estimates | `certificates/erdos-1060-minima/`, `experiments/codex-1060-fibers-20261214/`, P1060 gap and contract | research for review 2026-12-15 |
+| `codex/962-plateau-20261214` | P962 · A327909 plateau and forward bound | `certificates/erdos-962-plateau/`, P962 gap, contract, continuation rendering and linked views | research for review 2026-12-15 |
+| `codex/962-plateau-20261214` | P699 · fifth-root candidate count at i=3 | `experiments/codex-699-cubic-20261214/`, i=3 residual | research for review 2026-12-15 |
 | `agent/harden-r3-search-semantics` | r₃(N) search semantics (Erdős #142) | *(register)* | *(register)* |
 | `codex/foundry-*` | foundry / atlas integration + gates | *(register)* | *(register)* |
 | `claude/erdos-142-certificate` | E142 orchestration · results registry · board certs | `certificates/erdos-142/`, `RESULTS_REGISTRY.md` | frozen E142 cert merged-pending |

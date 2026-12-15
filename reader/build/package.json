@@ -1,0 +1,16 @@
+{
+  "name": "erdos-frontier-reader",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node render.mjs --pack"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "katex": "0.16.47",
+    "marked": "17.0.5"
+  }
+}
