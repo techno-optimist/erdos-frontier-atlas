@@ -29,6 +29,31 @@ For $p=4$ and irrationality exponent 3, the slow exponent is $1/12$
 and the fast exponent can be any number from $3/20$ to $1/4$.
 On any one fixed bounded disk they are always $1/4$ and $3/8$.
 
+[Dimension of each phase set](dimension.md) gives the proposed
+Hausdorff and packing dimensions for every attainable pair. In the
+order-four example the Hausdorff dimension approaches $5/9$ as the
+fast exponent increases toward $1/4$, then jumps to $2/3$ at equality.
+The arithmetic dimension argument is independent of the estimates
+for the series.
+
+The [leading constants on each circle](lines.md) go beyond comparison
+up to factors. A two-dimensional lattice describes the largest hole
+and the separation of individual zeros with relative error tending to
+zero. It can become very thin, in which case the zeros organize
+themselves in rows. The formula works for every fixed irrational
+phase, uniformly in the derivative order.
+
+Among these series, the [smallest limsup constant](constants.md) for
+$n^{1/2-1/p}\rho_n$ when $p\ge2$ is attained exactly by phases with
+continued fractions ending in all ones. The next constant requires a
+tail entirely of twos. At order two the two limits are $\sqrt{\pi/2}$
+and $\sqrt{3\pi/(4\sqrt2)}$. For higher orders a fixed relative
+oscillation persists. A [universal bound](universal.md) places the
+best example within 14 percent of the optimum over **all** entire
+functions at the same order and type, using the maximum modulus
+near a large Taylor coefficient and the area required to cover a
+disk with smaller disks. The unrestricted optimum remains unknown.
+
 ## Four growth tests
 
 Write $M(r)=\max_{|z|=r}|f(z)|$ and impose $\log M(r)\le G(r)$ eventually, with $G$ any finite positive function. The tests below are equivalences of existence, up to the constants implicit in the distance bounds and a fixed dilation allowed **inside** the tests. The notes include real examples with simple zeros throughout. Let $V_n>0$ tend to infinity, without any monotonicity assumption.
@@ -62,7 +87,18 @@ Run these commands here with standard Python 3.9 or later. No downloads or packa
     python3 -IB probe.py
     python3 -IB positions.py
     python3 -IB profiles.py
+    python3 -IB dimensions.py
+    python3 -IB profile_alt.py
+    python3 -IB rows.py
 
 The first uses exact fractions for moment identities, matches 4,559 binomial envelope entries and checks adaptive block endpoints twice on a finite prescription. It also tests the first correction to the spiral numerically. The second checks correlations and rational phase decompositions, with deliberately omitted shifts and resonant cases. The third compares 100 numerical roots at different derivative orders with their predicted positions, and counts zeros in three sample disks by both root location and numerical winding. Pass `--json` to emit the figure coordinates. These floating-point checks are diagnostic and do not certify an infinite statement.
 
 The fourth check uses 1,140 finite continued-fraction blocks, 3,416 support queries, and 43,497 exact comparisons for the two descriptions of the logarithmic profile. Replacing the whole future by the next term gives a wrong answer on 15,924 of those comparisons.
+
+The fifth checks 3,288 child cylinders, 8,344 rational inequalities for recorded steps, and three examples of the dimension formulas.
+
+The sixth is an independent arithmetic check of phases, Gauss sums
+and the formula involving all future denominators. The last checks
+1,795 circumradius comparisons and then tests 15 numerical roots
+of truncated series on five sets of rows. Omitting intermediate
+rectangles and reflecting the predicted tangent both fail.
