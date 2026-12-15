@@ -104,6 +104,9 @@ def main():
             program('complete/angle.py')
             run_cpp(tmp,'complete/counts.cpp','quad+R(.03125)','quad+R(1.e30)','fail h ')
             program('complete/finite.py')
+            program('airy_starts.py')
+            run_cpp(tmp,'sign.cpp','err(1e-8)','err(1.0)','')
+            program('crossing.py')
     print('All requested checks passed.', flush=True)
 
 
