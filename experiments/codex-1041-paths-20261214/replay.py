@@ -30,6 +30,20 @@ def controls():
         finally:
             points[0] = start
     print("PASS  ten altered coefficient centers rejected")
+    for script in ('sevenfold', 'fourteen', 'sixteen'):
+        other = run_path(str(Path(__file__).with_name(script+'.py')))
+        data = other['CENTER']
+        data[0] += 10**7
+        try:
+            with redirect_stdout(StringIO()):
+                other['seed']()
+        except ArithmeticError:
+            pass
+        else:
+            raise ArithmeticError('incorrect coefficient accepted for '+script)
+        finally:
+            data[0] -= 10**7
+    print('PASS  three altered double-point centers rejected')
     # Exact checks for the two analytic interpolation bounds.
     need(Q(5,4)**11 < 12)
     need(factorial(22)*12**22*Q(27183,10000)**5 < 10**47)
@@ -45,7 +59,9 @@ def controls():
 if __name__ == "__main__":
     controls()
     for f in ["seven", "scale", "twelve", "lift", "multipliers", "near", "neutral", "direct56",
-              "visible", "evenpaths", "interval", "corridor", "corridor_alt"]:
+              "visible", "evenpaths", "interval", "corridor", "corridor_alt",
+              "sevenfold", "evenseven", "fourteen", "sixteen", "audit/physical",
+              "twentyeight", "wide", "finite", "degrees"]:
         print("\nRunning", f + ".py", flush=True)
-        run_path(str(Path(__file__).with_name(f + '.py')), run_name="__main__")
+        run_path(str(Path(__file__).parent / (f + '.py')), run_name="__main__")
     print("PASS  all degree-family controls")
