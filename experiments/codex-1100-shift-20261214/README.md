@@ -46,7 +46,14 @@ questions. Natural logarithms are used throughout.
   criterion. For the separate squarefree question with $k$ primes,
   [the rate $\gamma_r$ exists](longlimit.md), and
   [its logarithm is asymptotic to $(\log r)/r$](strings.md) as
-  $r\to\infty$.
+  $r\to\infty$. The [two smallest columns](twocolumns.md) save
+  $(1/2+o(1))/r^2$ in the elementary upper bound on the logarithm.
+* **Let the length grow.** For $k/r\to2$, the maximum number of
+  pairwise coprime runs has order $k(1+\max(0,k-2r))$. The proof
+  [tracks partners of earlier singletons](mates.md). The
+  [other regimes](regime.md) include exact answers for $k<3r/2$
+  and matching powers at every fixed nonintegral ratio above one.
+  [Higher integer ratios](integer.md) remain only partially resolved.
 
 Neither the exact unrestricted $\gamma$ nor the precise limiting
 behavior of the size-constrained maximum is determined here. The
@@ -74,7 +81,11 @@ We make no claim of priority or formal verification.
    from standard theorems on primes. [Repeating a run](longlimit.md)
    and [counting runs](strings.md) use only elementary subset orders
    and the prime realization in [limit.md](limit.md).
-4. Earlier estimates and alternate checks are retained. See
+4. [The limit of mixed radices](ceiling.md) explains why adding a
+   bounded number of layers with carries need not improve the rate
+   to second order for long runs. [An incidence argument](twocolumns.md)
+   gives a general upper bound for both versions of the question.
+5. Earlier estimates and alternate checks are retained. See
    [the two-copy count](count.md), [its entropy version](upper.md),
    [the extension to all integers](mixed.md),
    [a second entropy proof](powers.md), [squarefree optimization](tighter.md)
@@ -97,6 +108,9 @@ need to generate the large primes used in the existence proofs.
   `tall_check.py` check the 512 prime ranges and 131,328 local costs.
 * `longlimit.py` and `strings.py` sort actual subset sums and check
   the promised blocks and labels on small instances.
+* `regime.py`, `mates.py` and `integer.py` check growing-length
+  examples, including exact counts, overlap spacing, the role of the
+  smallest weight, and carry windows crossing between blocks.
 * `verify.py`, `upper.py`, `power_check.py`, `powers.py`, `tighter.py`,
   `combined.py` and `chain.py` replay the intermediate bounds, including
   7,070 dyadic rounding instances and 5,708 ordered pairs of copies.
