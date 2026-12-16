@@ -37,6 +37,8 @@ The [editor replay](packing/probes/leaf_check.js) checks all 177,321 tip choices
 
 Fix a cutoff much earlier in the sequence, at 88.275% of the largest possible independent-set size. Now the [proposed growth exponent](edge/fraction.md) drops to **between 0.63368 and 0.63549**. The [proposed sharp order](edge/defect.md) is $(n/\log n)^\beta$ with this exponent $\beta$. A [bounded-degree version](edge/glue.md) distinguishes the thresholds for connected trees and forests. A [second numerical check](curvature/cross.md) shows why it helps to look off center. At the center of each of the two calibrated distributions the curvature has the wrong sign. A small displacement reverses it.
 
+[Compare the growth rates](edge/orders.md) as you move the cutoff. The [wider calculation](edge/wide.md) covers fractions from 88.2748% through 88.92% for arbitrary forests and gives intervals for every degree cap from four up. For [degree three](edge/binary.md) the interval is 91.1942% to 91.25%. Another way to choose a rank is to weight each set of size $j$ by $\lambda^j$ and look within one standard deviation of the mean. The [central-window argument](edge/near.md) proposes a sharp order for how far the first such break has to lie above the minimum normalized mean.
+
 ## All choices through order 17
 
 The [parity certificate](../../certificates/erdos-743-parity/README.md) covers **all 175,619,467,974,700,593,963,052,384,651,200 choices** of tree shapes at order 17. It checks each half of the complete graph separately. Run `python3 -IB certificates/erdos-743-parity/verify.py --through-17` from the repository root.
