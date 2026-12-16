@@ -1,6 +1,6 @@
 # Two independent counts of the products
 
-**15,459,522,293 pairs with a proof** out of 15,461,833,695 (99.985%). For each such pair every choice of the smaller trees is allowed. A complete row means that one nineteen-tree works with every seventeen-tree. A complete column is the converse. These are counts of shapes, without labeling weights. They include the earlier twelve high-degree columns.
+**15,461,643,080 pairs with a proof** out of 15,461,833,695 (99.99877%). For each such pair every choice of the smaller trees is allowed. A complete row means that one nineteen-tree works with every seventeen-tree. A complete column is the converse. These are counts of shapes, without labeling weights. They include the earlier twelve high-degree columns.
 
 | Replay | Seeds | Products sent | Outer injections | Inner injections | Pairs covered |
 |---|---:|---:|---:|---:|---:|
@@ -9,14 +9,17 @@
 | Same seeds with 250 destinations | 278,269 | 272,100 | 55,516,377 | 233,320,759 | 15,428,992,464 |
 | [Targeted](focused.xz.txt) with 250 | 515,165 | 508,996 | 62,262,373 | 244,670,023 | 15,454,049,791 |
 | [Joint](direct.xz.txt) with 250 | 702,342 | 696,173 | 63,987,051 | 248,183,964 | 15,459,522,293 |
+| Same joint seeds with 505 | 702,342 | 629,588 | 48,451,114 | 230,071,235 | 15,461,119,177 |
+| [Wider](joint505.xz.txt) with 505 | 755,472 | 682,442 | 48,631,985 | 230,332,618 | 15,461,468,480 |
+| [Extended](second505.xz.txt) with 505 | 816,526 | 743,298 | 48,740,885 | 230,479,173 | 15,461,643,080 |
 
-The final row has **203,978 complete rows** and **20,555 complete columns**, leaving **2,311,402 pairs** without a witness here. Both readers agree. The two preceding rows are checkpoints within that replay. With more destinations, the same seeds can generate fewer products because early successes can make later products redundant.
+The final row has **291,064 complete rows** and **37,231 complete columns**, leaving **190,615 pairs** without a witness here. Both readers agree. The two preceding rows are checkpoints within that replay. With more destinations, the same seeds can generate fewer products because early successes can make later products redundant.
 
 Both readers counted **40,768 complete rows**, **178 complete columns** and **70,605,129 pairs still without a witness here** with the original 120 destinations. A seed may give no useful product with the particular destinations being checked. These are lower bounds for packing, with no impossibility claim for any remaining pair. The gap count measures only this replay.
 
 ## A smaller rectangle with no gaps
 
-The [two trees with few leaves](limited/README.md) have a shorter replay of their own. With at most five leaves each, the orders 19 and 17 give 3,712 rows and 1,782 columns. Only 10,299 instructions suffice for all 6,614,784 pairs. The version with at most four leaves on each side needs 1,259. These checks accept no columns in advance.
+The [two trees with few leaves](limited/README.md) have a shorter replay of their own. With at most five leaves each, the orders 19 and 17 give 3,712 rows and 1,782 columns. Only 10,299 instructions suffice for all 6,614,784 pairs. The version with at most four leaves on each side needs 1,259. These checks accept no columns in advance. Separate replays cover [all 121,566,908 subcubic pairs](limited/subcubic.md) and [all 83,848 pairs of spiders](limited/spiders.md).
 
 ## A second search with 250 destinations
 
@@ -48,7 +51,7 @@ The [wider seed file](joint505.xz.txt) adds 53,130 placements. There are now 755
 
 The [second search](second505.xz.txt) adds another 61,054 placements, bringing the total to 816,526 words. Of these, 491,855 remove the 19-tree first and 324,671 remove the 17-tree first. The new file expands to 1,221,080 bytes with SHA-256 `158f5de3ba35b107b54f6130011534b60531e3b4bbeafac2e146381a06fa3a60`.
 
-The search left 714,518 gaps after the original 702,342 seeds, 365,215 at 755,472 and 190,615 at 816,526. These numbers are provisional until the full two-reader check completes. The verified headline above uses only the first 250 destinations.
+Both readers found 714,518 gaps after the original 702,342 seeds, 365,215 at 755,472 and 190,615 at 816,526. There were 245,692 complete rows and 27,959 complete columns at the first checkpoint, 276,593 and 32,411 at the second. The first comparison streamed the two batches consecutively, comparing the final count in the driver. The published driver also passes that expected count to the independent program. The [further extensions](after.md) require a comparison of every missing pair, a stronger check than these counts.
 
 ~~~sh
 python3 -IB check.py --wide --words
