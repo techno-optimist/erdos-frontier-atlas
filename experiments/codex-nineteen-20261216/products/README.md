@@ -1,0 +1,46 @@
+# Two independent counts of the products
+
+**Research in progress.** The [short test](small.txt) has four seeds in the two removal orders. It covers **2,458,109,929** pairs including the twelve high-degree columns. The [long run](middle.txt) contains 278,269 seeds. Its independent count is in progress. Neither the number of seeds nor a search log establishes a coverage total.
+
+## What one seed means
+
+Start with $H_{19}$ on the labels 0 through 18, where distinct labels are adjacent exactly when their sum is below 19. A nineteen-character word is a compressed way of naming a middle graph $G$. Its characters give parents in the alphabet `0123456789ABCDEFGHI`. A root points to itself. A dash means the vertex is absent from this tree. Delete the tree edges and discard isolated vertices. The result is $G$.
+
+* No dashes means a nineteen-tree was removed, leaving 72 edges. Any injection of $G$ in $H_{19}$ leaving a nineteen-tree supplies a row. Any injection of a verified 56-edge destination in $G$ leaving a seventeen-tree supplies a column.
+* Two dashes means a seventeen-tree was removed, leaving 74 edges. Put the seventeen-trees on the outside and the nineteen-trees on the inside.
+
+For example, `0HGFEDCBA8765432100` gives $H_{17}$ after isolated labels are removed. In this one case the earlier proof already gives every column.
+
+For a fixed middle graph we can compose any outer placement with any inner one. Thus the product of the two lists works for **every** smaller request. A pair is credited once even if it occurs in many products. The seed only helps us find the graph. A positive record must show an actual edge partition. The [encoder](encode.cpp) converts temporary search graphs into words and is unnecessary for replay.
+
+## Replay
+
+Use Python 3.9 or later, a POSIX system and a C++17 GCC or Clang compiler with 32-bit `int` and 8-bit bytes. Both readers keep one bit per pair. Allow at least 5 GB of available memory, even for the short test. The large binary witness stream flows through a pipe. Avoid saving it to disk.
+
+~~~sh
+python3 -IB check.py --small
+python3 -IB check.py --threads 3
+~~~
+
+The [driver](check.py) verifies the [lower destinations](../destinations/BANK.md), checks the tree numberings, runs controls and pipes the positive witnesses between readers. It checks the destination list against its digest before and after use. Pass `--products-only` to assume the verified list when testing changes to the readers. The long run is an exploratory count until its result has been pinned. The short run requires the reported total.
+
+Two separate earlier results are prerequisites. Run the [parity replay through 18](../../../certificates/erdos-743-parity/README.md) for $H_{17}$ and for the complementary even orders, and the [three checks for the twelve columns](../../codex-tree-lab-20261216/packing/branches19.md#replay). No other shortcut is used here. In particular, the [flexible division into two hosts](../escape/README.md) and the [new trades](../double.md) are outside these counts.
+
+## What each reader checks
+
+[The producer](replay.cpp) generates unlabelled trees by extending smaller trees by one leaf. It identifies shapes by sorting rooted words at the tree center. It searches the middle graphs using the earlier embedding routine. The [inner search](images.hpp) groups destinations by prefixes of their independent-vertex neighborhoods. The first seven vertices form a clique with degrees 14 through 8. After placing them, intersect their remaining neighbor sets to place each next vertex. Each offered injection is checked by fresh subtraction before the product can contribute to the printed count. The [matrix](grid.hpp) can change orientation by transposing blocks in place. This is a speed optimization.
+
+[The independent reader](independent.cpp) reads the destination list and actual injections. It maps whole neighbor sets, verifies containment and subtracts them. The numbers of edges are fixed, so requiring connectedness on the correct number of incident vertices suffices to recognize a tree. It uses [a separate ranking](rank.hpp) by the unique centroid of an odd tree. The branches there have order at most half the order rounded down. Recursively enumerate rooted types through size nine as multisets of smaller types. Count forests of mass $m$ from types $i$ onward by skipping type $i$ or taking a copy of it and reducing $m$ by its size. This gives a rank for every branch and for the multiset at the centroid. The twelve high-degree columns are recovered as forests of mass 16 with at least thirteen branches. The independent matrix always has the nineteen-trees on the rows.
+
+[The numbering test](ranks.cpp) compares the two catalogues on all 317,955 nineteen-trees and 48,629 seventeen-trees, then reverses each labeling and checks the rank again. It compares all twelve high-degree ranks. The producer also tests overlap, a rectangular transposition with padding, a strict seed and five damaged seeds.
+
+## Stream format
+
+All labels are zero-based. The header is the ASCII text `N19v1` followed by a newline. Each product begins with a single tag.
+
+* `X` removes a nineteen-tree first and `Y` a seventeen-tree first. The next byte gives the middle order. One three-byte little-endian adjacency mask follows per middle vertex.
+* `H` uses the fixed $H_{17}$ shortcut without transmitting adjacency masks.
+* An `A` is followed by the image of every middle vertex in the outer host, one byte per vertex.
+* A `B` is followed by a two-byte little-endian destination number and one image byte per destination vertex.
+
+Each product has one or more `A` records, then one or more `B` records unless the tag was `H`, then a period. The stream ends with an exclamation mark and immediate end of file. No tree number is supplied to the reader.

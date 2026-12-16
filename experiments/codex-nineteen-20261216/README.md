@@ -35,6 +35,8 @@ A different route begins with any packing on 18 points. Add the nineteenth as th
 
 The [first 120 destinations](destinations/BANK.md) each accept every choice of trees on 15, 13, 11, 9, 7, 5 and 3 vertices. Each has 56 edges. Varying these graphs gives more ways to land after removing the two largest odd trees. The proof for the destinations is independent of how often we can reach them.
 
+[Two independent counts](products/README.md) show how to compose placements through a common middle graph. The short replay exercises both removal orders and the shortcut through the previous order-17 proof. The full count is in progress.
+
 The [larger-order branch argument](arms/growth.md) goes in another direction. Given a packing with a star two orders below the largest tree, how many branches can we grow on that star? Its starting-packing hypothesis is essential to the argument.
 
 ## A star, split in two
