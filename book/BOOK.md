@@ -47,7 +47,7 @@ The state of this edition, generated from the data:
 
 | this edition | state |
 |---|---|
-| data through | **2026-12-14** (latest provenance/evidence date in the gap map) |
+| data through | **2026-12-16** (latest provenance/evidence date in the gap map) |
 | the ledger | **225** bounded quantities |
 | confidence | C0 0 · C1 4 · C2 12 · C3 209 |
 | movements on the board | **14** (🟢 10 · 🔴 2 · 🟡 2) — corrected claims kept visible |
@@ -98,7 +98,7 @@ Corrected claims stay on the board by design (charter Tenet 5).
 |---|---|---|---|---|
 | 🟢 | **#699** binomial-gcd rows | **property holds for every `n` in `[10⁷, 10⁸)`** — all 90,000,000 rows, every `(i,j)` pair decided exactly, zero counterexamples, 119.53 core-hours. First exhaustive **general-row** sweep past `10⁷` (structured families were already covered to ≈`1.34×10⁸`). Rests on a theorem that large primes never suffice on a pruned row — `p=2` can be the only usable one | [`certificates/erdos-699`](../certificates/erdos-699) · PR #129 | 2026-07-27 |
 | 🟢 | **#366** 2-full/3-full neighbours | **no 2-full `n` with `n+1` 3-full for `n ≤ 10²⁵`** — 1,620,172,043 cubefull candidates, both orientations, 6.27 core-hours. A 1000× extension of `10²²`, which was a **single unreplayed 2011 OEIS b-file**; this re-derives that region independently. The lever: enumerate the **cubefull** side (`~X^(1/3)`), not the powerful-**pair** side (`~X^(1/2)`) that set the old bound | [`certificates/erdos-366`](../certificates/erdos-366) · PR #125 | 2026-07-26 |
-| 🟢 | **#743** Gyárfás tree packing | **every one of the 45,376,056 tuples `(T₂,…,T₁₀)` decomposes `K₁₀`** — exhaustive, uncapped, 44 core-seconds. Frontier had stood at `n ≤ 9` since **Fishburn 1983** (43 years); `n=9` reproduced as positive control. Hardest tuples are exactly those with `T₄..T₇` all stars — where Gyárfás–Lehel's coverage stops | [`certificates/erdos-743`](../certificates/erdos-743) · PR #126 | 2026-07-27 |
+| 🟢 | **#743** Gyárfás tree packing | **All 21,753,456,639,622,238,472,421,409,729,590,190,400 shape sequences at order 18 pack.** The [parity certificate](../certificates/erdos-743-parity/README.md) covers both halves separately. See [the last 110 pairs](../experiments/codex-tree-lab-20261216/packing/complete.md) and the [order-ten replication](../experiments/codex-tree-lab-20261216/README.md#where-the-old-map-needs-a-date). | [Replay](../certificates/erdos-743-parity/verify.py) with `--through-18` | 2026-12-16 |
 | 🟢 | **#993** tree independence unimodality | **all 23,522,619,475 trees on `n ≤ 30` unimodal**, zero violations, 10.33 core-hours. Includes the **first independent replication** of the `n ≤ 29` frontier (Reynolds, Zenodo v3, 8,691,747,673 trees — single-author, unreplayed until now), reaching his exact total. `n=30` alone is 1.71× that entire prior workload | [`certificates/erdos-993`](../certificates/erdos-993) · PR #126 | 2026-07-27 |
 | 🟢 | **#552** `R(C4,K1,n)` | certified C₄-free witnesses ⇒ `R(C4,K1,n) = n + ⌈√n⌉ + 1` for `12 ≤ n ≤ 16`; `n=17` closed at `22` (Parsons 1975) | [`certificates/erdos-552`](../certificates/erdos-552) · PR #78 | 2026-07-16 |
 | 🟢 | **#241** B₃-subset table (A387704) | proved `A387704(n) = max{k : A227358(k) ≤ n−1}` (translation invariance; 0/151 mismatches) ⇒ first jump to 9 at `n=209`; atlas cell **closed by cross-reference** | PR #80 | 2026-07-16 |

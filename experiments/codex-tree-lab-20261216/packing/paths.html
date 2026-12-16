@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>A place for every mark · Erdős Frontier Atlas</title>
+<style>
+*{box-sizing:border-box}
+:root{
+ --paper:#f7f6ee;--ink:#182f32;--muted:#4c6565;--line:#c4cec7;--quiet:#e6ebe4;--face:#fffef9;
+ --a:#b23d20;--b:#026d67;--sea:#deede6;--peach:#f9e2d2;--dust:#91a6a2;
+ --serif:Georgia,'Times New Roman',serif;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace
+}
+@media(prefers-color-scheme:dark){
+ :root{
+  --paper:#112327;--ink:#f6f5e7;--muted:#bcccca;--line:#425e61;--quiet:#213639;--face:#0c1d21;
+  --a:#ffab89;--b:#79e2ce;--sea:#184338;--peach:#452d26;--dust:#688884}
+}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1184px,93%);margin:auto}
+header,footer,.row,.start,.tool,.toggle,.split,.title,.reading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:18px 0 12px;border-bottom:1px solid var(--ink)}
+header span:first-child{font:normal 20px var(--serif);letter-spacing:-.5px}
+.tag,.caps{font:600 11.5px/1.45 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.tag{color:var(--a)}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3,summary{font:normal 32px/1.12 var(--serif);letter-spacing:-.04em}
+h1{font-size:clamp(42px,5vw,70px);letter-spacing:-.055em}
+a{color:var(--b);text-underline-offset:4px}
+button,select,input{font:inherit;cursor:pointer;color:inherit;accent-color:var(--b)}
+button,select{background:var(--face);border:1px solid var(--line);padding:7px 13px;border-radius:5px;font-size:14px;line-height:1.35;min-height:38px}
+button:hover,select:hover{border-color:var(--ink)}
+button[aria-pressed=true],.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button:disabled,input:disabled{cursor:default;opacity:.5}
+input{min-width:0}
+:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+.start{padding:23px 0 21px;gap:22px}
+.start p{max-width:445px;font:normal 19px/1.42 var(--serif);text-wrap:pretty}
+.tool{padding:13px 0;flex-wrap:wrap;border-block:1px solid var(--line)}
+.toggle{gap:0}
+.toggle button:first-child{border-radius:5px 0 0 5px}
+.toggle button:last-child{border-radius:0 5px 5px 0;margin-left:-1px}
+.row,.tool .row{justify-content:flex-start;flex-wrap:wrap}
+#order{font-weight:600;min-width:106px}
+#random{display:inline-flex;gap:8px;align-items:center}
+.workspace{display:grid;grid-template-columns:minmax(190px,1fr) minmax(360px,2.2fr) minmax(248px,1.33fr);gap:clamp(15px,2.5vw,36px);padding-block:23px}
+#list{max-height:442px;overflow:auto;padding:5px 5px 5px 0;scrollbar-width:thin;scrollbar-color:var(--dust) transparent}
+#list button{display:flex;align-items:center;gap:6px;width:100%;min-height:51px;padding-inline:8px;background:transparent;border-width:0 0 1px;border-radius:0;text-align:left}
+#list button[aria-pressed=true]{background:var(--sea);color:var(--ink);box-shadow:inset 3px 0 var(--b);border-color:var(--sea)}
+#list button:hover{background:var(--quiet)}
+#list button:focus-visible{outline-offset:-3px}
+.number{font:12px var(--mono);color:var(--muted);min-width:20px}
+.lefthead{padding:4px 7px 4px 1px}
+.mini{flex:1;display:flex;align-items:center;margin:0 5px;height:12px;gap:3px}
+.mini i{position:relative;height:2px;background:currentColor}
+.mini i:after{content:'';position:absolute;top:1px;left:var(--at);width:7px;height:7px;transform:translate(-50%,-50%);background:currentColor;box-shadow:0 0 0 1px var(--paper);border-radius:50%}
+.mini i.b:after{border-radius:1px}
+.a{color:var(--a)}
+.b{color:var(--b)}
+.small,.muted,figcaption,footer{color:var(--muted);font-size:14px}
+.small{font-size:13px}
+#list strong{font-size:14px;min-width:20px;text-align:center}
+#chart{display:block;width:min(100%,480px);margin:-6px auto 0;overflow:visible;color:var(--ink)}
+#chart text{font-family:var(--mono);text-anchor:middle;dominant-baseline:central}
+#chart .big{font:normal 56px var(--serif);letter-spacing:-3px}
+#chart .under{font-size:13px;letter-spacing:2px;fill:var(--muted)}
+figcaption{text-align:center;max-width:450px;margin:0 auto;text-wrap:pretty}
+figcaption label{display:inline-flex;align-items:center;gap:7px;margin-top:8px;font-size:13px;cursor:pointer}
+figcaption input{margin:0;width:16px;height:16px}
+#edit{min-width:0;align-self:center}
+.title button{font:20px/1 var(--serif);min-width:38px;padding:6px}
+.title .row{gap:5px}
+.title{border-bottom:1px solid var(--ink);padding-bottom:14px}
+h2{font-size:29px;letter-spacing:-.035em}
+.group{padding:14px 1px 10px;border-bottom:1px solid var(--line)}
+.reading{font-size:15px;font-weight:600}
+.mark{display:inline-flex;gap:7px;align-items:center}
+.mark:before{content:'';display:inline-block;width:11px;height:11px;background:currentColor;border-radius:50%}
+.b.mark:before{border-radius:2px}
+.where{font:normal 16px var(--serif)}
+input[type=range]{display:block;width:100%;height:31px;margin:5px 0 2px}
+#one{accent-color:var(--a)}
+.walk{font:13px/1.95 var(--mono);overflow-wrap:anywhere;color:var(--muted)}
+.walk b{color:var(--ink);background:var(--quiet);padding:2px 3px;border-radius:2px}
+.walk .a{background:var(--peach);color:var(--a)}
+.walk .b{background:var(--sea);color:var(--b)}
+#fact{font:normal 18px/1.4 var(--serif);margin-top:17px;min-height:3em;text-wrap:pretty}
+.seal{border-block:1px solid var(--ink);padding:14px 0;gap:15px;flex-wrap:wrap}
+.seal .row{gap:16px}
+#status{font-size:15px;line-height:1.6}
+#status strong{font-weight:650;color:var(--b)}
+#status.error{color:var(--a);font-weight:bold}
+details{border-bottom:1px solid var(--line)}
+details[open]{padding-bottom:26px}
+summary{font-size:26px;cursor:pointer;padding:18px 0}
+summary::marker{font-size:15px;color:var(--b)}
+.notes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3.5%}
+.notes p{font-size:15px;margin:9px 0;text-wrap:pretty}
+.notes h3{font-size:22px}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:14px;margin:12px 0}
+td,th{border-bottom:1px solid var(--line);padding:8px 12px 8px 0;vertical-align:baseline}
+th{font:600 12px var(--mono);text-transform:uppercase}
+td:last-child{width:75%;overflow-wrap:anywhere}
+th:last-child,td:last-child{padding-right:0}
+footer{padding:24px 0 50px;flex-wrap:wrap;gap:13px}
+[hidden]{display:none!important}
+@media(max-width:960px){
+ .start{display:block;padding-block:20px}
+ .start p{max-width:690px;margin-top:9px}
+ .workspace{grid-template-columns:minmax(310px,1.45fr) minmax(245px,1fr)}
+ aside{grid-column:1/-1;grid-row:2}
+ #list{display:flex;overflow-x:auto}
+ #list button{flex:1 0 168px}
+ .notes{grid-template-columns:1fr;gap:12px}
+ #list button strong{min-width:15px}
+}
+@media(max-width:680px){
+ main,header,footer{width:91%}
+ header span:first-child{font-size:18px}
+ .tag,.caps{font-size:10px;letter-spacing:.05em}
+ .start{padding:16px 0}
+ .start p{font:16px/1.4 var(--serif);margin-top:7px}
+ h1{font-size:clamp(32px,9vw,48px)}
+ .workspace{grid-template-columns:minmax(0,1fr);padding:15px 0}
+ aside{grid-row:3}
+ figure{grid-row:1}
+ #chart{width:min(100%,370px)}
+ figcaption{font-size:13px}
+ .tool{padding:10px 0}
+ .tool>.row:first-child{width:100%;justify-content:space-between}
+ button,select{font-size:13px;padding:6px 10px}
+ #order{min-width:94px}
+ .tool .row{gap:5px}
+ #edit .title{padding-bottom:10px}
+ .group{padding:12px 0 8px}
+ .seal{padding:12px 0}
+ .seal .row{gap:7px}
+ #status{font-size:14px}
+ #fact{min-height:0;margin-top:12px}
+ .notes p{font-size:14px}
+ td,th{padding-right:8px}
+ td:last-child{width:60%}
+ .walk{font-size:12px}
+ th{font-size:11px}
+ summary{font-size:23px}
+}
+@media(max-width:360px){.tag{max-width:85px;text-align:right}.toggle button{padding-inline:8px}}
+</style>
+</head>
+<body>
+<header><span>Erdős Frontier Atlas</span><span class="tag">743 &nbsp; / &nbsp; Rooted paths</span></header>
+<main>
+<section class="start">
+<h1>A place for every mark</h1>
+<p id="intro">Mark any point on each path. Fit the paths together so every edge appears once and all the marks land on different points.</p>
+</section>
+<section class="tool" aria-label="Choose the problem">
+ <div class="row">
+  <select id="order" aria-label="Number of points"></select>
+  <div class="toggle" aria-label="Problem"><button id="roots" aria-pressed="true">Paths</button><button id="gaps" aria-pressed="false">Distances</button></div>
+ </div>
+ <div class="row">
+  <button id="example">Example</button>
+  <button id="ends">Ends</button>
+  <button id="middle">Centers</button>
+  <button class="primary" id="random"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true"><path d="M1 4h1.5C8 4 7 12 12 12h2m-3-3 3 3-3 3M1 12h1.5Q5 12 6 10m3-4q1-2 3-2h2m-3-3 3 3-3 3"/></svg>Shuffle</button>
+ </div>
+</section>
+<div class="workspace">
+ <aside aria-label="Choose a cycle">
+   <div class="split lefthead"><span id="listtitle" class="caps">Path sizes</span><span class="small" id="count"></span></div>
+   <div id="list"></div>
+ </aside>
+ <figure>
+   <svg id="chart" viewBox="0 0 490 490" role="img" aria-labelledby="caption"></svg>
+   <figcaption><div id="caption"></div><label><input type="checkbox" id="fixed">Keep labels in numerical order</label></figcaption>
+ </figure>
+ <section id="edit" aria-label="Change marks">
+   <div class="title">
+     <h2 id="active"></h2>
+     <div class="row"><button id="prev" aria-label="Previous cycle">←</button><button id="next" aria-label="Next cycle">→</button></div>
+   </div>
+   <div class="group">
+     <label class="reading" for="one"><span class="mark a" id="first"></span><span class="where" id="oneval"></span></label>
+     <input type="range" id="one" min="1" step="1">
+     <div class="walk" id="onepath"></div>
+   </div>
+   <div class="group" id="secondGroup">
+     <label class="reading" for="two"><span class="mark b" id="second"></span><span class="where" id="twoval"></span></label>
+     <input type="range" id="two" min="1" step="1">
+     <div class="walk" id="twopath"></div>
+   </div>
+   <p id="fact"></p>
+ </section>
+</div>
+<section class="split seal" aria-label="Check the result">
+ <div id="status" role="status"></div>
+ <div class="row"><button id="copy">Copy link</button><button id="svg">Save SVG</button><button id="csv">Save CSV</button></div>
+</section>
+<details id="explain" open>
+ <summary>How the pieces fit</summary>
+ <div class="notes">
+   <div><h3>01 &nbsp;Pair up</h3><p id="trace1"></p></div>
+   <div><h3>02 &nbsp;Choose a cycle</h3><p id="trace2"></p></div>
+   <div><h3>03 &nbsp;Separate the marks</h3><p id="trace3"></p></div>
+ </div>
+</details>
+<details id="all">
+ <summary id="alltitle">Every path</summary>
+ <p class="muted" id="hint"></p>
+ <table><thead id="heading"></thead><tbody id="lines"></tbody></table>
+</details>
+<noscript>Enable JavaScript to construct and check a packing. All calculations run on this device.</noscript>
+</main>
+<footer><span>Research draft · 16 December 2026 · Works offline</span>
+<div class="row"><a href="path-offsets.md">Proof</a><a href="rooted-lifts.md">Lifting lemma</a><a href="paths_check.js">Replay</a><a href="../README.md">Notebook</a></div>
+</footer>
+<script id="constructor">
+// Circular positions start at zero. Labels run from 0 to 2m.
+const markedCycles = (() => {
+  const seq = (n, f) => Array.from({length:n}, (_, i) => f(i));
+  const mod = (x, m) => ((x % m) + m) % m;
+  const distance = (x, n) => Math.min(mod(x, n), mod(-x, n));
+  const demand = (ok, msg) => { if (!ok) throw Error(msg); };
+  const key = (a, b, n) => Math.min(a, b)*n + Math.max(a, b);
+
+  // Search over actual positions. Try the two copies of a class first.
+  function offsets(ds) {
+    const m = ds.length, n = 2*m+1;
+    for (let k=0; 2*k<m; k++) {
+      const options = seq(m+1, () => []);
+      for (let x=0; x<m; x++) {
+        const a = 2*x+1, b = 2*mod(x-k, m)+1;
+        for (const t of [b, n-b]) if (t!==a) {
+          options[distance(a-t, n)].push({x, a, b:t});
+        }
+        options[distance(a, n)].push({x, a:0, b:a});
+        if (k) options[distance(a, n)].push({x:(x+k)%m, a:0, b:a});
+      }
+      let layer = new Map([[0, null]]);
+      for (const d of ds) {
+        const next = new Map();
+        for (const [id, prev] of layer) for (const pair of options[d]) {
+          if (id>=m && pair.a===0) continue;
+          const to = (id+pair.x)%m + (id>=m || pair.a===0 ? m : 0);
+          if (!next.has(to)) next.set(to, {pair, prev});
+        }
+        layer = next;
+        if (!layer.size) break;
+      }
+      let tail = !k && layer.has(0) ? layer.get(0) : layer.get(m);
+      if (!tail) continue;
+      const rows = [];
+      for (; tail; tail=tail.prev) rows.push(tail.pair);
+      return {k, rows:rows.reverse()};
+    }
+    throw Error("Could not assign offsets");
+  }
+
+  // Hall's displacement algorithm. Maintain one owner per occupied target.
+  function assign(rows) {
+    const m = rows.length, place = Array(m).fill(-1), owner = Array(m).fill(-1);
+    for (let i=0; i<m; i++) {
+      const used = new Set(place);
+      const [first, second] = seq(m, x=>x).filter(x=>!used.has(x));
+      if (i===m-1) {
+        place[i] = first;
+        break;
+      }
+      let u=first, v=second, j=i;
+      const sum = u+v+rows[i].x;
+      for (let count=0; ; count++) {
+        demand(count<m, "Row insertion loop");
+        const to = (sum-v+m)%m, old = owner[to];
+        demand((u+rows[j].x)%m===to, "Offset changed");
+        owner[to]=j;
+        place[j]=u;
+        if (old<0) break;
+        [u, v, j] = [v, place[old], old];
+      }
+    }
+    demand(new Set(place).size===m && new Set(rows.map(({x},i)=>(place[i]+x)%m)).size===m,
+           "Incomplete permutation");
+    return place;
+  }
+
+  // Each interval contributes a parity equation. Use one extra node to
+  // accept unconstrained variables that occur in just one equation.
+  function signs(m, lines) {
+    const graph = seq(m+1, ()=>[]), rhs = Array(m+1).fill(0);
+    const first = new Map(), flips = new Uint8Array(m*m);
+    const join = (i, j, id) => {
+      graph[i].push([j,id]);
+      graph[j].push([i,id]);
+    };
+    for (const {i, bit, ids} of lines) {
+      rhs[i] = bit;
+      for (const id of ids) {
+        if (first.has(id)) {
+          join(i, first.get(id), id);
+          first.delete(id);
+        } else first.set(id,i);
+      }
+    }
+    for (const [id,i] of first) join(i, m, id);
+    const queue = [m], seen = new Set(queue), tree = [];
+    for (const p of queue) for (const [i,id] of graph[p]) {
+      if (seen.has(i)) continue;
+      seen.add(i);
+      queue.push(i);
+      tree.push([p,i,id]);
+    }
+    demand(tree.length===m-1, "Dependent mark constraints");
+    for (const [p,i,id] of tree.reverse()) {
+      flips[id] = rhs[i];
+      rhs[p] ^= rhs[i];
+    }
+    return flips;
+  }
+
+  function lift(m, byRow) {
+    const n=2*m+1, visits=new Uint8Array(m), used=new Uint8Array(m*m);
+    const lines = [], fold = t => Math.min(t,n-t)-1;
+    const halves = byRow.map(({a,b}, i)=>{
+      const labels = seq(m, j=>mod(i+(j%2 ? -(j+1)/2 : j/2),m));
+      const edges = seq(m-1, j=>{
+        const id=key(labels[j],labels[j+1],m);
+        return [id,used[id]++];
+      });
+      const mark = t => visits[labels[fold(t)]]++ ^ (t>m);
+      const target = mark(a||b);
+      if (a) {
+        let bit=target ^ mark(b);
+        const ids=[], left=fold(a), right=fold(b);
+        for (const [id,sg] of edges.slice(Math.min(left,right),Math.max(left,right))) {
+          ids.push(id);
+          bit ^= sg;
+        }
+        lines.push({i,bit,ids});
+      }
+      return {labels, edges, first:fold(a||b), target};
+    });
+    const flips = signs(m, lines);
+    return halves.map(({labels,edges,first,target})=>{
+      const change = [0];
+      for (const [id,sg] of edges) change.push(change[change.length-1] ^ flips[id] ^ sg);
+      const start = target ^ change[first];
+      const half = labels.map((v,j)=>v+m*(start^change[j]));
+      return [2*m,...half,...half.slice().reverse().map(x=>(x+m)%(2*m))];
+    });
+  }
+
+  function cycles(ds) {
+    const m=ds.length, n=2*m+1;
+    demand(m>0 && ds.every(d=>Number.isInteger(d) && 1<=d && d<=m),"Invalid distance");
+    const {k,rows}=offsets(ds), place=assign(rows), byRow=Array(m);
+    rows.forEach((row,j)=>{byRow[place[j]]=row;});
+    const tours = k ? lift(m,byRow) : seq(m,i=>[2*m,...seq(2*m,j=>mod(i+(j%2 ? -(j+1)/2 : j/2),2*m))]);
+    const edges=new Set(), marks=new Set();
+    const pairs = rows.map(({x,a,b},j)=>{
+      const i=place[j], cycle=tours[i];
+      demand(cycle.length===n && cycle.every(v=>Number.isInteger(v) && v>=0 && v<n)
+             && new Set(cycle).size===n, "Invalid cycle");
+      demand(distance(a-b,n)===ds[j],"Wrong mark separation");
+      cycle.forEach((v,t)=>edges.add(key(v,cycle[(t+1)%n],n)));
+      const A=cycle[a], B=cycle[b];
+      marks.add(A);
+      marks.add(B);
+      return {i,x,a,b,A,B,d:ds[j],cycle};
+    });
+    demand(marks.size===2*m && edges.size===n*m, "Repeated label or edge");
+    const spare=seq(n,x=>x).find(x=>!marks.has(x));
+    return {n,m,k,pairs,spare};
+  }
+
+  // roots[t] is a zero-based position along the t-vertex path.
+  function paths(roots) {
+    const n=roots.length-1, m=(n-1)/2;
+    demand(n>=3 && n%2===1 && seq(n,i=>i+1).every(t=>
+      Number.isInteger(roots[t]) && roots[t]>=0 && roots[t]<t), "Invalid root");
+    const cuts=seq(m,j=>{
+      const length=j+1, s=length+1, t=n-length+1;
+      let left=roots[s];
+      const right=roots[t];
+      if (left+right===0 || left+right===n) left=length-left;
+      return {s,t,left,right};
+    });
+    const result=cycles(cuts.map(({left,right})=>distance(left+right,n)));
+    const edges=new Set(), marks=new Set([result.spare]);
+    result.pairs.forEach((pair,j)=>{
+      const {s,t,left,right}=cuts[j], {cycle,a,b,A,B}=pair;
+      const dir=mod(b-a,n)===left+right ? 1 : -1;
+      const start=a+dir*left;
+      function arc(size, offset, step, mark) {
+        const line=seq(size,q=>cycle[mod(start+q*step,n)]);
+        const path=offset===roots[size] ? line.slice() : line.slice().reverse();
+        demand(path[roots[size]]===mark && new Set(path).size===size,"Wrong path mark");
+        marks.add(mark);
+        for (let e=1; e<size; e++) edges.add(key(path[e-1],path[e],n));
+        return {size,mark,line,path,root:roots[size],offset};
+      }
+      pair.short=arc(s,left,-dir,A);
+      pair.long=arc(t,right,dir,B);
+    });
+    demand(edges.size===n*m && marks.size===n,"Invalid path partition");
+    return result;
+  }
+  return {cycles, paths};
+})();
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const set=(id,value)=>{$(id).textContent=value;};
+const range=n=>Array.from({length:n},(_,i)=>i);
+const pad=x=>String(x).padStart(2,"0");
+const press=(id,value)=>$(id).setAttribute("aria-pressed",String(value));
+const mainIntro=$("intro").textContent;
+const example=[null,0,1,2,3,1,1,2,0,2,4,0,4,0,6,4,7,3];
+let n=17, m=8, at=5, isPath=true, result, roots=example.slice(), ds=[3,7,4,7,1,6,7,6];
+let flash;
+$("order").innerHTML=range(20).map(i=>'<option value="'+(2*i+3)+'">'+(2*i+3)+' points</option>').join("");
+function stamp(){
+  const values=isPath?roots.slice(1).map(v=>v+1):ds;
+  return "#"+[isPath?"paths":"cycles",n,at+1,...values].join(".")+($("fixed").checked?".fixed":"");
+}
+function restore(){
+  const [mode,...parts]=location.hash.slice(1).split(".");
+  const fixed=parts[parts.length-1]==="fixed";
+  if(fixed)parts.pop();
+  const [size,sel,...input]=parts.map(Number);
+  if(!["paths","cycles"].includes(mode)||!Number.isInteger(size)||size<3||size>41||size%2!==1)return false;
+  const half=(size-1)/2, path=mode==="paths";
+  if(!Number.isInteger(sel)||sel<1||sel>half||input.length!==(path?size:half))return false;
+  if(input.some((v,i)=>!Number.isInteger(v)||v<1||v>(path?i+1:half)))return false;
+  isPath=path;n=size;m=half;at=sel-1;$("fixed").checked=fixed;
+  roots=path?[null,...input.map(x=>x-1)]:[null,...range(n).map(i=>Math.floor(i/2))];
+  ds=path?markedCycles.paths(roots).pairs.map(q=>q.d):input;
+  return true;
+}
+function rowText(row,A,B){
+  return row.map(v=>v===A?'<b class="a">'+v+'</b>':v===B?'<b class="b">'+v+'</b>':String(v)).join(' · ');
+}
+function renderList(){
+  set("listtitle",isPath?"Path sizes":"Arc lengths");
+  set("count",m+(m===1?" cycle":" cycles"));
+  const rail=$("list");
+  if(rail.children.length!==m){
+    rail.replaceChildren(...range(m).map(j=>{
+      const el=document.createElement("button");
+      el.addEventListener("click",()=>select(j));
+      return el;
+    }));
+  }
+  result.pairs.forEach(({short,long,d},j)=>{
+    const el=rail.children[j];
+    el.setAttribute("aria-pressed",String(j===at));
+    el.setAttribute("aria-label","Cycle "+(j+1)+(isPath?", paths on "+short.size+" and "+long.size+" points":", distance "+d));
+    const lo=isPath?short.size:d, hi=isPath?long.size:n-d;
+    const frac=isPath?short.offset/(short.size-1):0;
+    const other=isPath?1-long.offset/(long.size-1):0;
+    const mini=(c,f,t)=>'<i class="'+c+'" style="flex:'+f+';--at:'+(t*100)+'%"></i>';
+    el.innerHTML='<span class="number">'+pad(j+1)+'</span><strong class="a">'+lo+
+      '</strong><span class="mini">'+mini("a",isPath?lo-1:lo,frac)+mini("b",isPath?hi-1:hi,other)+
+      '</span><strong class="b">'+hi+'</strong>';
+  });
+  const active=rail.children[at];
+  for(const [a,b] of [["Top","Height"],["Left","Width"]]){
+    const diff=active.getBoundingClientRect()[a.toLowerCase()]-rail.getBoundingClientRect()[a.toLowerCase()];
+    const overflow=diff+active["offset"+b]-rail["client"+b];
+    if(diff<0 || overflow>0)rail["scroll"+a]+=diff<0?diff:overflow;
+  }
+}
+function drawing(q){
+  const fixed=$("fixed").checked, {A,B,d,cycle,a,b}=q;
+  let order, span;
+  if(isPath){
+    order=q.short.line.concat(q.long.line.slice(1,-1).reverse());
+    span=q.short.size-1;
+  }else{
+    const step=(b-a+n)%n===d?1:-1;
+    order=range(n).map(t=>cycle[(a+n+step*t)%n]);
+    span=d;
+  }
+  const style=getComputedStyle(document.documentElement);
+  const color=s=>style.getPropertyValue("--"+s).trim();
+  const red=color("a"), teal=color("b"), ink=color("ink"), bg=color("paper");
+  const point=(j,r=202)=>{
+    const t=2*Math.PI*j/n;
+    return [245+Math.sin(t)*r,245-Math.cos(t)*r].map(x=>+x.toFixed(3));
+  };
+  const coords=(v,r)=>point(fixed?v:order.indexOf(v),r).join(" ");
+  const part=(from,to,c,width,opacity=1)=>
+    '<path d="M'+from+' L'+to+'" fill="none" stroke="'+c+'" opacity="'+opacity+'" stroke-width="'+width+'" stroke-linecap="round"/>';
+  let svg='<title>Cycle '+(at+1)+' on '+n+' points. Marks at '+A+' and '+B+'.</title>';
+  svg+='<circle cx="245" cy="245" r="233" fill="'+color("face")+'"/>';
+  if(fixed){
+    for(let u=0;u<n;u++)for(let v=0;v<u;v++)svg+=part(coords(u),coords(v),color("dust"),.85,Math.min(.65,6/n));
+  }else{
+    svg+='<circle cx="245" cy="245" r="224" stroke="'+color("line")+'" fill="none" stroke-width="1"/>';
+    for(let j=0;j<n;j++)svg+=part(point(j,221).join(" "),point(j,228).join(" "),color("dust"),1);
+    const unit=isPath?"EDGES":"STEPS";
+    svg+='<text x="245" y="199" class="under">CYCLE '+pad(at+1)+'</text>';
+    svg+='<text x="245" y="245" class="big"><tspan fill="'+red+'">'+span+'</tspan><tspan fill="'+ink+'"> + </tspan><tspan fill="'+teal+'">'+(n-span)+'</tspan></text>';
+    svg+='<text x="245" y="295" class="under">'+n+' '+unit+'</text>';
+  }
+  for(let j=0;j<n;j++){
+    const from=coords(order[j]),to=coords(order[(j+1)%n]),c=j<span?red:teal;
+    const cmd=fixed?'L'+to:'A202 202 0 0 1 '+to;
+    svg+='<path d="M'+from+' '+cmd+'" fill="none" stroke="'+c+'" stroke-width="'+(fixed?3.5:6)+'" stroke-linecap="round"/>';
+  }
+  const radius=Math.min(18.7,458/n);
+  for(const v of order){
+    const [x,y]=point(fixed?v:order.indexOf(v)), hit=A===v||B===v;
+    const c=v===A?red:v===B?teal:ink, r=hit?Math.min(radius*1.15,610/n-4):radius;
+    if(v===A)svg+='<circle cx="'+x+'" cy="'+y+'" r="'+(r+4)+'" stroke="'+c+'" stroke-width="1.5" fill="'+bg+'"/>';
+    const attrs='fill="'+(hit?c:bg)+'" stroke="'+c+'" stroke-width="'+(hit?2:1.35)+'"';
+    if(v===B)svg+='<rect x="'+(x-r-4)+'" y="'+(y-r-4)+'" width="'+(2*r+8)+'" height="'+(2*r+8)+'" rx="8" stroke="'+c+'" stroke-width="1.5" fill="'+bg+'"/>';
+    if(v===B)svg+='<rect x="'+(x-r)+'" y="'+(y-r)+'" width="'+(2*r)+'" height="'+(2*r)+'" rx="5" '+attrs+'/>';
+    else svg+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" '+attrs+'/>';
+    svg+='<text x="'+x+'" y="'+y+'" font-size="'+Math.min(19,r*1.03)+'" font-weight="'+(hit?700:500)+'" fill="'+(hit?bg:ink)+'">'+v+'</text>';
+  }
+  $("chart").innerHTML=svg;
+  set("caption",isPath?"Paths meet at "+q.short.line[0]+" and "+q.short.line[span]+". The filled points are their marks.":
+    "The shorter arc has "+d+(d===1?" step":" steps")+" from "+A+" to "+B+".");
+}
+function renderEdit(q){
+  set("active","Cycle "+(at+1)+" of "+m);
+  $("prev").disabled=$("next").disabled=m===1;
+  $("secondGroup").hidden=!isPath;
+  if(isPath){
+    for(const [id,name,side,short] of [["one","first",q.short,true],["two","second",q.long,false]]){
+      set(name,side.size+" points");
+      set(id+"val","Mark "+(side.root+1)+" of "+side.size);
+      $(id).disabled=false;
+      $(id).max=side.size;$(id).value=side.root+1;
+      $(id+"path").innerHTML=rowText(side.path,short?side.mark:null,short?null:side.mark);
+    }
+    set("fact","The two marks land on "+q.A+" and "+q.B+", "+q.d+(q.d===1?" step":" steps")+" apart around this cycle.");
+  }else{
+    set("first","Shorter arc");
+    set("oneval",q.d+(q.d===1?" step":" steps"));
+    $("one").max=m;$("one").value=q.d;$("one").disabled=m===1;
+    $("onepath").innerHTML=rowText(q.cycle,q.A,q.B);
+    set("fact","Each cycle visits all "+n+" points. Change the distance here and the marks on other cycles may move too.");
+  }
+}
+function renderTrace(q){
+  const {k,spare}=result;
+  const distinct=(isPath?n:n-1);
+  const text=isPath?distinct+" distinct roots":"All "+distinct+" marks distinct";
+  $("status").className="";
+  $("status").innerHTML='<strong>✓ &nbsp;'+n*m+' edges checked</strong> &nbsp; · &nbsp; '+text+
+     ' &nbsp; · &nbsp; '+(isPath?"Singleton on ":"Unused label ")+spare;
+  set("trace1",isPath?
+    "Pair paths whose edge counts add to "+n+". Walk "+q.short.offset+" steps from mark "+q.A+" to the shared endpoint "+q.short.line[0]+", then "+q.long.offset+" more to mark "+q.B+". The shorter way around is "+q.d+".":
+    "Each row requests a pair of marks. We can choose the cycles as well as the marks. The two arcs in this one have "+q.d+" and "+(n-q.d)+" edges.");
+  const offsets=result.pairs.map(row=>row.x);
+  set("trace2","Group labels into pairs "+range(Math.min(2,m)).map(i=>i+" and "+(i+m)).join(", ")+(m>2?", and so on":"")+
+     ". Label "+(2*m)+" stands alone. The offsets sum to "+offsets.reduce((a,b)=>a+b,0)+", a multiple of "+m+". This lets us assign each request a different cycle.");
+  set("trace3",(k?"Use pairs of classes "+k+(k===1?" step":" steps")+" apart, except for one mark on "+(n-1)+". Binary equations choose which copy of each class to use. ":
+    "The marks can use different copies of the same class. At most one pair uses label "+(n-1)+". ")+
+    "Here request "+(at+1)+" takes row "+q.i+" with offset "+q.x+" and marks "+q.A+" and "+q.B+".");
+  set("alltitle",isPath?"Every path":"Every cycle");
+  set("hint",isPath?"Read each path from left to right. The highlighted point is its root.":"Return to the first label to close each cycle. The two highlighted points are the marks.");
+  $("heading").innerHTML="<tr>"+(isPath?["Size","Root","Path"]:["No.","Steps","Cycle"]).map(x=>"<th>"+x+"</th>").join("")+"</tr>";
+  const tr=(x,y,z)=>"<tr><td>"+x+"</td><td>"+y+"</td><td class='walk'>"+z+"</td></tr>";
+  $("lines").innerHTML=isPath?allPaths().map(({size,mark,path,which})=>
+    tr(size,mark,which==="one"?'<b>'+mark+'</b>':rowText(path,which==="a"?mark:null,which==="b"?mark:null))).join(""):
+    result.pairs.map(({cycle,A,B,d},j)=>tr(j+1,d,rowText(cycle,A,B))).join("");
+}
+function allPaths(){
+  const out=[{size:1,path:[result.spare],mark:result.spare,root:0,which:"one",pair:0}];
+  result.pairs.forEach(({short,long},j)=>out.push({...short,which:"a",pair:j+1},{...long,which:"b",pair:j+1}));
+  return out.sort((a,b)=>b.size-a.size);
+}
+function show(rebuild=true){
+  try{
+    if(rebuild)result=isPath?markedCycles.paths(roots):markedCycles.cycles(ds);
+    const q=result.pairs[at];
+    press("roots",isPath);press("gaps",!isPath);
+    $("order").value=n;
+    set("intro",isPath?mainIntro:"Choose a distance for each cycle. Use every edge once and put the marks on different points, even when distances repeat.");
+    set("ends",isPath?"Ends":"Ones");
+    set("middle",isPath?"Centers":"Longest");
+    renderList();
+    drawing(q);
+    renderEdit(q);
+    renderTrace(q);
+    $("csv").disabled=$("svg").disabled=false;
+    try{history.replaceState(null,"",stamp());}catch{}
+  }catch(err){
+    $("chart").replaceChildren();
+    $("status").className="error";
+    set("status","Check failed. "+err.message);
+    $("csv").disabled=$("svg").disabled=true;
+    throw err;
+  }
+}
+function select(j){at=(j+m)%m;show(false);}
+$("prev").onclick=()=>select(at-1);
+$("next").onclick=()=>select(at+1);
+$("order").onchange=e=>{
+  n=Number(e.target.value);m=(n-1)/2;at=Math.min(at,m-1);
+  roots=[null,...range(n).map(i=>roots[i+1]??Math.floor(i/2))];
+  ds=range(m).map(i=>Math.min(m,ds[i]||1));
+  show();
+};
+function mode(path){
+  if(isPath===path)return;
+  if(!path)ds=result.pairs.map(r=>r.d);
+  isPath=path;show();
+}
+$("roots").onclick=()=>mode(true);
+$("gaps").onclick=()=>mode(false);
+$("fixed").onchange=()=>show(false);
+for(const id of ["one","two"])$(id).oninput=e=>{
+  const q=result.pairs[at];
+  if(isPath)roots[(id==="one"?q.short:q.long).size]=Number(e.target.value)-1;
+  else ds[at]=Number(e.target.value);
+  show();
+};
+for(const id of ["ends","middle","random"])$(id).onclick=()=>{
+  const choose=k=>id==="ends"?0:id==="middle"?Math.floor(k/2):Math.floor(Math.random()*(k+1));
+  if(isPath)roots=[null,...range(n).map(choose)];
+  else ds=range(m).map(()=>id==="middle"?m:1+choose(m-1));
+  show();
+};
+$("example").onclick=()=>{
+  n=isPath?17:37;m=(n-1)/2;at=isPath?5:0;
+  if(isPath)roots=example.slice();
+  else {ds=[1,...Array(17).fill(5)];roots=[null,...range(n).map(i=>Math.floor(i/2))];}
+  $("fixed").checked=false;
+  show();
+};
+function save(suffix, mime, text){
+  const blob=URL.createObjectURL(new Blob([text],{type:mime}));
+  const a=document.createElement("a");
+  a.download=(isPath?"paths-":"cycles-")+n+"-"+(at+1)+"."+suffix;
+  a.href=blob;a.click();
+  setTimeout(()=>URL.revokeObjectURL(blob),1000);
+}
+$("csv").onclick=()=>{
+  const rows=isPath?[["points","cycle","position_from_one","root_label","labels_in_order"],
+    ...allPaths().map(({size,pair,root,mark,path})=>[size,pair,root+1,mark,path.join(" ")])]:
+    [["cycle","distance","first_mark","second_mark","labels_in_order"],
+    ...result.pairs.map(({cycle,d,A,B},j)=>[j+1,d,A,B,cycle.join(" ")])];
+  save("csv","text/csv;charset=utf-8",rows.map(r=>r.join(",")).join("\r\n")+"\r\n");
+};
+$("svg").onclick=()=>{
+  const bg=getComputedStyle(document.body).backgroundColor;
+  const styles='#chart text{font-family:monospace;text-anchor:middle;dominant-baseline:central}#chart .big{font:56px Georgia,serif;letter-spacing:-3px}#chart .under{font-size:13px;letter-spacing:2px;fill:'+getComputedStyle(document.documentElement).getPropertyValue("--muted")+'}';
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" id="chart" viewBox="0 0 490 490" width="980" height="980"><style>'+styles+'</style><rect width="490" height="490" fill="'+bg+'"/>'+$("chart").innerHTML+'</svg>';
+  save("svg","image/svg+xml",svg);
+};
+const local=location.protocol==="file:";
+const copyLabel=local?"Copy setup":"Copy link";
+set("copy",copyLabel);
+$("copy").title=local?"Paste the copied fragment after paths.html in the address bar.":"Share this exact setup.";
+$("copy").onclick=async()=>{
+  const payload=(local?"":location.origin+location.pathname)+stamp();
+  try{
+    await navigator.clipboard.writeText(payload);
+    set("copy","Copied");clearTimeout(flash);flash=setTimeout(()=>set("copy",copyLabel),1600);
+  }catch{
+    prompt(local?"Copy this fragment and paste after paths.html":"Copy the link",payload);
+  }
+};
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>drawing(result.pairs[at]));
+window.addEventListener("hashchange",()=>{if(restore())show();});
+restore();show();
+</script>
+</body>
+</html>

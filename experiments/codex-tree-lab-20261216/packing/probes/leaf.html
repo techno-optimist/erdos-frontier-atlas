@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>One shared leaf · Erdős Frontier Atlas</title>
+<style>
+*{box-sizing:border-box}
+:root{
+--paper:#f7f6ef;--ink:#142f32;--muted:#506465;--line:#c2cdc5;--faint:#e9ece4;--red:#a03921;
+--soft:#f9e5da;--mint:#d5ece4;--bg:#fffef9;--accent:#006c60;--dot:#dce1da;
+--serif:Georgia,"Times New Roman",serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace
+}
+@media(prefers-color-scheme:dark){
+:root{--paper:#102328;--ink:#f4f5ec;--muted:#b5c8c8;--line:#4c6264;--faint:#1e353b;
+--red:#ffa98b;--soft:#522d24;--mint:#203f39;--bg:#091a1f;--accent:#77dfc9;--dot:#23383c}
+}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1140px,92%);margin:auto;padding:24px 0 72px}
+.mast,.row,nav,.tools,.keybox,.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.mast,.row,.keybox{justify-content:space-between}
+.mast{border-bottom:1px solid var(--ink);padding:0 0 15px;color:var(--muted)}
+.label,.mast,.micro{font:600 12px/1.4 var(--mono);letter-spacing:.085em;text-transform:uppercase}
+.mast span{display:flex;gap:9px;align-items:center}
+.mast svg{width:25px;height:25px;color:var(--accent)}
+h1,h2,h3,p{margin:0}
+h1,h2{font:normal clamp(42px,5vw,70px)/1 var(--serif);letter-spacing:-.045em}
+h1{margin:24px 0 11px}
+h2{font-size:clamp(29px,3.2vw,44px);letter-spacing:-.032em}
+h3{font:normal 25px/1.2 var(--serif);letter-spacing:-.018em}
+.lead{max-width:800px;color:var(--muted);font-size:17px}
+nav{margin:21px 0 16px;gap:7px}
+button,select,input{background:var(--bg);color:var(--ink);font:inherit;font-weight:500;font-size:14px;border:1px solid var(--line);border-radius:6px;padding:8px 13px;min-height:40px;cursor:pointer}
+button:enabled:hover,select:hover,summary:hover{border-color:var(--ink);background:var(--faint)}
+button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true],button[aria-pressed=true]:hover,.primary,.primary:hover:enabled{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.label,.micro{color:var(--muted)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(345px,38%);border:1px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}
+.board{min-width:0;display:flex;flex-direction:column;border-right:1px solid var(--line);background-image:radial-gradient(var(--dot) .9px,transparent .9px);background-size:18px 18px;background-position:2px 2px}
+.bar{padding:16px 20px 0;gap:8px}
+.bar .label{padding:5px;background:var(--bg)}
+.tools{gap:6px}
+.tools button{padding:6px 11px;font-size:13px;min-height:35px}
+#scene{flex:1;display:flex;align-items:center;justify-content:center}
+#tree{display:block;overflow:visible;width:100%;max-height:510px;touch-action:manipulation}
+#tree text{font-family:var(--mono);font-weight:550;user-select:none;pointer-events:none}
+g[role=button]{cursor:pointer}
+g[role=button]:focus-visible{outline:none}
+g[role=button]:hover .node,g[role=button]:focus-visible .node{stroke-width:4;stroke:var(--accent)}
+.keybox{padding:13px 21px;border-top:1px solid var(--line);font-size:13px;background:var(--bg);gap:5px 12px}
+.keybox span{display:inline-flex;align-items:center;gap:7px}
+.keybox i{width:11px;height:11px;border-radius:50%;background:var(--bg);border:1.5px solid var(--ink)}
+.keybox .yes{background:var(--mint);border-color:var(--accent)}
+.keybox .no{background:var(--soft);border-color:var(--red)}
+aside{padding:26px clamp(18px,2.3vw,32px) 25px;display:flex;flex-direction:column}
+aside h2{margin:10px 0 8px}
+aside p,.detail p,.footer{font-size:15px;color:var(--muted)}
+aside .pass,.pass{color:var(--accent)}
+aside .fail,.fail{color:var(--red)}
+#choices{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}
+#choices button{padding:5px 12px;min-height:36px;font:600 14px var(--mono)}
+#choices button[aria-pressed=true]{color:var(--bg)}
+#leafChoice{display:none;max-width:100%}
+#leafChoice option{color:var(--ink)}
+.rule{height:1px;background:var(--line);margin:20px 0}
+aside h3{margin-bottom:8px}
+#guide{margin:21px 0 0;padding:14px 16px;background:var(--faint);border-radius:6px;color:var(--ink);font-size:14px}
+#guide.active{color:var(--accent);background:var(--mint)}
+#score{margin:0 0 12px;display:flex;gap:3px}
+#score i{height:6px;background:var(--faint);border-radius:2px;flex:1}
+#score .ink{background:var(--accent)}
+#score .lost{background:var(--red)}
+#score:empty{display:none}
+#trace{margin-top:10px}
+#target{width:100%;margin-top:12px}
+#summaryKey{padding-top:8px}
+#summaryKey a{color:var(--accent);text-underline-offset:3px}
+#second{margin-top:auto;padding-top:20px}
+#second button{width:100%;text-align:center}
+details{border-bottom:1px solid var(--line)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;font:normal 23px/1.25 var(--serif);padding:17px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:22px var(--mono);color:var(--accent)}
+details[open]>summary:after{content:"−"}
+.detail{padding:0 0 20px;max-width:850px}
+.detail p+p{margin-top:11px}
+#entry{display:none;padding:0 0 18px}
+#entry.open{display:block}
+input{cursor:text;font:14px var(--mono);flex:1;min-width:175px}
+#err{color:var(--red);font-size:14px}
+#entry p{font-size:14px;margin:5px 0 10px}
+#ledger .detail{max-width:none}
+table{border-collapse:collapse;width:100%;font-size:14px}
+thead{font:12px var(--mono);color:var(--muted);text-align:left}
+td,th{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{white-space:nowrap}
+td:last-child,#mapping{font:14px/1.7 var(--mono);overflow-wrap:anywhere}
+#mapping{margin:8px 0}
+#pieces,#labels{margin-top:16px}
+#labels[hidden]{display:none}
+strong{color:var(--ink)}
+.footer{margin-top:22px;font-size:13px;max-width:750px}
+@media(max-width:900px){main{width:94%}.grid{grid-template-columns:1fr 330px}.bar{padding:12px 14px 0}.keybox{justify-content:flex-start}.tools button{padding:6px 8px}aside{padding:18px}}
+@media(max-width:760px){main{padding:17px 0 48px;width:92%}.grid{display:flex;flex-direction:column}.board{border:0;border-bottom:1px solid var(--line)}.mast{font-size:10px;letter-spacing:.035em;gap:4px}.mast svg{width:18px;height:18px}.mast span{gap:6px}aside h2{font-size:33px}.bar{gap:5px}.bar .label{font-size:10px;letter-spacing:0}.tools{gap:4px}.keybox{font-size:12px;padding:10px 12px;gap:6px 10px}.keybox i{width:9px;height:9px}nav{margin-top:15px}nav button{font-size:13px;padding:7px 10px;min-height:37px}h1{margin:18px 0 10px}.lead{font-size:15px}.rule{margin:17px 0}td,th{padding:7px 5px}summary{font-size:21px}#guide{margin-top:14px}#second{padding-top:14px}}
+</style>
+<main>
+<div class="mast">
+<span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6L12 12L21 6M12 12V21"/><g fill="currentColor"><circle cx="3" cy="6" r="2"/><circle cx="21" cy="6" r="2"/><circle cx="12" cy="21" r="2"/><circle cx="12" cy="12" r="2"/></g></svg>Erdős Frontier Atlas</span>
+<span>743 &nbsp; / &nbsp; Tree packing</span>
+</div>
+<h1>One shared leaf</h1>
+<p class="lead">Pack a tree together with a star of every smaller even size. Can the same point be a leaf in all of them? Move one tip and see which packings become possible.</p>
+<nav aria-label="Starting tree">
+<button data-code="3,3,3">Three odd arms</button>
+<button data-code="3,3,2,1">A shorter arm</button>
+<button data-code="triangle">22 vertices</button>
+<button data-code="third">36 vertices</button>
+<button id="custom" aria-expanded="false" aria-controls="entry">Your tree</button>
+</nav>
+<form id="entry">
+<label for="word" class="label">Parent list</label>
+<p>For vertices 2 through <i>n</i>, enter the number of each vertex’s earlier neighbor. Choose an even size from 2 to 36.</p>
+<div class="controls"><input id="word" required autocomplete="off" maxlength="180" spellcheck="false"><button type="submit">Draw tree</button></div>
+<div id="err" role="alert"></div>
+</form>
+<div class="grid">
+<section class="board" aria-label="Tree editor">
+<div class="row bar">
+<span class="label" id="size"></span>
+<div class="tools"><button id="move">Move tip</button><button id="undo">Undo</button><button id="reset">Reset</button></div>
+</div>
+<div id="scene"></div>
+<div class="keybox">
+<span><i class="no"></i>Blocked tip</span>
+<span><i class="yes"></i>Works</span>
+<span><i></i>Interior</span>
+<span id="focus"></span>
+</div>
+</section>
+<aside aria-label="Common leaf test">
+<span class="label" id="total"></span>
+<h2 id="title"></h2>
+<p id="blurb"></p>
+<div id="choices" aria-label="Select a tip"></div>
+<select id="leafChoice" aria-label="Select a tip"></select>
+<div class="rule"></div>
+<section aria-live="polite" aria-atomic="true">
+<h3 id="selected"></h3>
+<div id="score" aria-hidden="true"></div>
+<p id="reason"></p>
+<button id="trace" hidden>Show marks</button><p id="summaryKey"><a id="why" href="#rules">How the test works</a></p>
+</section>
+<p id="guide"></p>
+<select id="target" aria-label="Choose a new neighbor" hidden></select>
+<div id="second"><button id="ledgerLink" class="primary">See the edge partition ↓</button></div>
+</aside>
+</div>
+<details id="ledger">
+<summary>Check every edge</summary>
+<div class="detail">
+<div class="row"><p id="check"></p><button id="download">Save CSV</button></div>
+<div id="labels"><span class="label">Tree vertex → host label</span><div id="mapping"></div></div>
+<table id="pieces"><thead><tr><th>Tree</th><th>Edges in host labels</th></tr></thead><tbody></tbody></table>
+</div>
+</details>
+<details>
+<summary>What are we packing?</summary>
+<div class="detail">
+<p>The host on <i>n</i> points has labels 0 through <i>n</i> − 1. Connect two different points when their labels add to less than <i>n</i>. This is the half-complete graph. For an even size its edge count is <i>n</i>²/4.</p>
+<p>Place the tree drawn above and one star on each of <i>n</i> − 2, <i>n</i> − 4, …, 2 vertices. In a star every edge meets the same center. A packing uses every available edge exactly once. The ordinary packing always exists for this family.</p>
+<p>Now require the tip you picked to land on a point that is a leaf in every tree. It must belong to exactly one edge of each tree, so its degree must be <i>n</i>/2. Only the two middle labels have that degree. They can be exchanged, so we put the shared leaf at label <i>n</i>/2.</p>
+</div>
+</details>
+<details id="rules">
+<summary>How does the tip test work?</summary>
+<div class="detail">
+<p>The single edge always works, as does any tip next to a vertex with at least three neighbors. Otherwise root at the selected tip, then set it and its only neighbor aside. A smaller rooted tree remains.</p>
+<p>Choose marks on that smaller tree. Its root must stay clear, and marked vertices cannot be neighbors. <strong>Rule one</strong> asks for exactly one marked child at each unmarked vertex. <strong>Rule two</strong> needs at least half the vertices marked. It also needs a path from the root to a vertex with at least two marked children. Each unmarked vertex on the path must have a marked child.</p>
+<p>Either rule suffices. The page combines the choices for child branches from the bottom up. It records whether the root is marked, whether a suitable path exists and whether rule one holds. For each combination it keeps a choice with the most marks. A separate search constructs the packing and checks all edges before offering the download.</p>
+<p>These criteria apply to the family on this page. Failure rules out that particular shared leaf. It leaves ordinary packing available.</p>
+</div>
+</details>
+<p class="footer">16 December 2026 &nbsp; · &nbsp; AI-assisted research draft for independent review. The proof and separate checks are in the accompanying files marks.md, pruning.md and forest_check.md. All calculations run in this browser.</p>
+</main>
+<script id="solver">
+"use strict";
+const ids=n=>Array.from({length:n},(_,i)=>i);
+function assert(ok){if(!ok) throw Error("Invalid tree or edge partition");}
+function graph(edges){
+  const n=edges.length+1,a=ids(n).map(()=>[]);
+  assert(n>=2&&n%2===0&&n<=36);
+  for(const [u,v] of edges){
+    assert(u!==v&&Array.isArray(a[u])&&Array.isArray(a[v]));
+    a[u].push(v);a[v].push(u);
+  }
+  rootAt(a,0);
+  return a;
+}
+function rootAt(a,z){
+  const parent=a.map(()=>-1),order=[z],child=a.map(()=>[]);
+  for(const x of order)for(const y of a[x])if(parent[x]!==y){
+    assert(parent[y]<0&&y!==z);
+    parent[y]=x;child[x].push(y);order.push(y);
+  }
+  assert(order.length===a.length);
+  return {parent,order,child};
+}
+// For a single choice of the shared leaf, retain a best marking for each
+// possible root state. Scores are numbers of marked vertices.
+function decision(a,z){
+  assert(a[z].length===1);
+  const w=a[z][0];
+  if(a[w].length!==2)return {ok:true,kind:a.length===2?"edge":"branch"};
+  const {order,child}=rootAt(a,z),dp=[];
+  function keep(t,k,value){
+    if(!t[k]||t[k].marks.length<value.marks.length)t[k]=value;
+  }
+  for(const v of order.slice(2).reverse()){
+    let acc=[{marks:[],path:[],count:0,exact:true}];
+    for(const u of child[v]){
+      const next=[];
+      for(const b of acc)if(b)for(const c of dp[u])if(c){
+        const h=Math.min(2,b.count+Number(c.marked));
+        const path=b.path.length?b.path:c.path;
+        const exact=b.exact&&c.exact;
+        keep(next,4*h+2*Number(!!path.length)+Number(exact),
+             {path,exact,count:h,marks:b.marks.concat(c.marks)});
+      }
+      acc=next;
+    }
+    const table=[];
+    for(const b of acc)if(b)for(const marked of [false,true]){
+      if(marked&&b.count)continue;
+      const exact=b.exact&&(marked||b.count===1);
+      const chain=b.count===2?[]:b.path;
+      const path=(b.count===2||(chain.length&&(marked||b.count>0)))?[v,...chain]:[];
+      keep(table,4*Number(marked)+2*Number(!!path.length)+Number(exact),
+           {marked,path,exact,marks:marked?[v,...b.marks]:b.marks});
+    }
+    dp[v]=table;
+  }
+  const options=dp[order[2]].filter(s=>s&&!s.marked);
+  const exact=options.find(s=>s.exact);
+  const best=options.filter(s=>s.path.length).sort((x,y)=>y.marks.length-x.marks.length)[0];
+  const plan=exact||best;
+  return {ok:!!exact||!!best&&2*best.marks.length>=a.length-2,
+          kind:exact?"exact":best?"path":"none",plan,root:order[2]};
+}
+// Build a witness separately, using blocks of q−1 preliminary deletions
+// followed by a parent and its q remaining children.
+function anchored(a,z){
+  const n=a.length,w=a[z][0],{order,child}=rootAt(a,z),rev=order.slice().reverse();
+  const below=[];
+  for(const v of rev)below[v]=[v,...child[v].flatMap(u=>below[u])];
+  const cache=new Set();
+  function search(live){
+    const half=live.size/2,key=Array.from(live).reduce((s,x)=>s+2**x,0);
+    if(cache.has(key))return null;
+    if(half===1)return [[w,[],[z]]];
+    const near=child[w].filter(x=>live.has(x));
+    if(near.length>=half){
+      const leaves=[z,...near.slice(0,half-1)],last=near[half-1];
+      const skip=rev.filter(x=>live.has(x)&&x!==w&&x!==last&&!leaves.includes(x));
+      return [[w,[...skip,last],leaves]];
+    }
+    for(const v of rev){
+      if(!live.has(v)||v===z||v===w)continue;
+      const sub=below[v].filter(x=>live.has(x)),kids=child[v].filter(x=>live.has(x));
+      for(let q=Math.ceil(sub.length/2);q<=Math.min(kids.length,half-1);q++){
+        const extra=q*2-sub.length,leaves=kids.slice(0,q);
+        const skip=rev.filter(x=>sub.includes(x)&&x!==v&&!leaves.includes(x));
+        const free=new Set(live);
+        for(const x of sub)free.delete(x);
+        const gifts=[];
+        function cut(start){
+          if(gifts.length===extra){
+            const tail=search(free);
+            if(tail)return [[v,[...skip,...gifts],leaves],...tail];
+            return null;
+          }
+          for(let j=start;j<rev.length;j++){
+            const x=rev[j];
+            if(!free.has(x)||below[x].includes(v)||child[x].some(y=>free.has(y)))continue;
+            free.delete(x);gifts.push(x);
+            const ans=cut(j+1);if(ans)return ans;
+            gifts.pop();free.add(x);
+          }
+          return null;
+        }
+        const result=cut(0);if(result)return result;
+      }
+    }
+    cache.add(key);return null;
+  }
+  const blocks=search(new Set(ids(n)));
+  assert(blocks);
+  const p=a.map(()=>-1),centers=[];
+  let offset=0;
+  for(const [v,skip,leaves] of blocks){
+    p[v]=offset;
+    skip.forEach((x,i)=>centers.push(p[x]=offset+1+i));
+    if(v!==w)centers.push(offset);
+    const slots=ids(leaves.length).map(i=>offset+1+i);
+    if(v===w){p[z]=n/2;slots.pop();}
+    for(const x of leaves)if(x!==z){
+      const need=Math.max(-1,...skip.filter(u=>a[x].includes(u)).map(u=>p[u]));
+      if(need>=0){
+        const i=slots.indexOf(need+1);assert(i!==-1);slots.splice(i,1);p[x]=n-1-need;
+      }
+    }
+    for(const x of leaves)if(p[x]<0)p[x]=n-slots.pop();
+    offset+=leaves.length;
+  }
+  return {p,centers};
+}
+function ordinary(a){
+  const n=a.length,leaves=ids(n).filter(x=>a[x].length===1);
+  for(const z of leaves)if(a[a[z][0]].length!==2)return anchored(a,z);
+  const z=leaves[0],w=a[z][0],keep=ids(n).filter(u=>u!==z&&u!==w);
+  const b=keep.map(u=>a[u].filter(v=>keep.includes(v)).map(v=>keep.indexOf(v)));
+  const r=ordinary(b);
+  return {p:ids(n).map(u=>u===z?n-1:u===w?0:1+r.p[keep.indexOf(u)]),
+          centers:[0,...r.centers.map(x=>x+1)]};
+}
+// Check the complete partition in host coordinates before display or export.
+function partition(edges,{p,centers},z){
+  const n=p.length;
+  assert(new Set(p).size===n&&p.every(x=>Number.isInteger(x)&&x>=0&&x<n));
+  assert(centers.length===n/2-1);
+  const free=new Set(),pieces=[];
+  function code(u,v){return Math.min(u,v)*n+Math.max(u,v);}
+  for(let u=0;u<n;u++)for(let v=u+1;v<n-u;v++)free.add(code(u,v));
+  const top=edges.map(([x,y])=>[p[x],p[y]]);
+  for(const [u,v] of top)assert(free.delete(code(u,v)));
+  pieces.push(top);
+  for(const c of centers){
+    const star=[];
+    for(let v=0;v<n;v++)if(free.delete(code(c,v)))star.push([c,v]);
+    assert(star.length===n-2*pieces.length-1);
+    pieces.push(star);
+  }
+  assert(!free.size);
+  if(z!=null)assert(p[z]===n/2&&pieces.every(t=>t.filter(e=>e.includes(n/2)).length===1));
+  return pieces;
+}
+function example(code){
+  const edges=[];
+  function arms(v,...lengths){
+    for(const k of lengths){
+      let x=v;
+      for(let j=0;j<k;j++){const y=edges.length+1;edges.push([x,y]);x=y;}
+    }
+  }
+  if(code==="third"){
+    edges.push([0,1],[0,2],[0,3],[3,4],[4,5]);
+    for(const v of [1,2])arms(v,3,3,3);
+    for(const v of [3,5])arms(v,3,3);
+  }else if(code==="triangle"){
+    edges.push([0,1],[0,2],[0,3]);
+    for(const v of [1,2,3])arms(v,3,3);
+  }else arms(0,...code.split(",").map(Number));
+  return edges;
+}
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let code,initial,edges,z,historyList=[],moving=false,tracing=false,csv="";
+const diagramButtons=document.querySelectorAll("[data-code]");
+function selectTree(name,data){
+  code=name;
+  initial=data;
+  restore();
+}
+function restore(){
+  edges=initial.map(e=>e.slice());z=graph(edges).findIndex(row=>row.length===1);
+  historyList=[];moving=false;render();
+}
+function choose(x){
+  const a=graph(edges);
+  if(moving){
+    if(x!==z&&x!==a[z][0]){
+      historyList.push([edges,z]);
+      edges=edges.map(e=>e.includes(z)?[x,z]:e);
+    }
+  }else if(a[x].length===1)z=x;
+  moving=false;render();
+}
+function layout(a){
+  let best;
+  for(let c=0;c<a.length;c++){
+    const {child,order}=rootAt(a,c);
+    const sizes=[],tips=[],depths=[];
+    for(const u of order.slice().reverse()){
+      sizes[u]=1+child[u].reduce((n,v)=>n+sizes[v],0);
+      tips[u]=Math.max(1,child[u].reduce((n,v)=>n+tips[v],0));
+      depths[u]=Math.max(-1,...child[u].map(v=>depths[v]))+1;
+    }
+    if(child[c].some(v=>sizes[v]>a.length/2))continue;
+    const height=depths[c];
+    // Compare angular layouts and a left-to-right drawing of a rooted tree.
+    for(const mode of [0,1,2]){
+      const pts=[];
+      function draw(v,d,start,end){
+        const t=(start+end)/2;
+        if(mode===2)pts[v]=[d,t];
+        else{
+          const angle=(t-.5/tips[c])*2*Math.PI-Math.PI/2;
+          const radius=mode===0?d:(d===0?0:height*d/(d+depths[v]));
+          pts[v]=[Math.cos(angle)*radius,Math.sin(angle)*radius];
+        }
+        let lo=start;
+        for(const u of child[v]){
+          const hi=lo+(end-start)*tips[u]/tips[v];
+          draw(u,d+1,lo,hi);lo=hi;
+        }
+        if(mode===2&&child[v].length)pts[v][1]=(pts[child[v][0]][1]+pts[child[v].at(-1)][1])/2;
+      }
+      draw(c,0,0,1);
+      if(mode===2&&tips[c]>height)for(const p of pts)p.reverse();
+      for(const [i,size] of [[0,515],[1,367]]){
+        const lo=Math.min(...pts.map(p=>p[i])),hi=Math.max(...pts.map(p=>p[i]));
+        const stretch=mode===2?size/Math.max(.01,hi-lo):Math.min(size/Math.max(.01,hi-lo),320);
+        for(const p of pts)p[i]=(p[i]-(lo+hi)/2)*stretch+(i===0?310:225);
+      }
+      let gap=1000,valid=true;
+      for(const v of order)for(let u=0;u<v;u++)
+        gap=Math.min(gap,Math.hypot(pts[v][0]-pts[u][0],pts[v][1]-pts[u][1]));
+      // Reject a drawing with an edge crossing or a vertex on an unrelated edge.
+      const side=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+      for(const [i,j] of edges){
+        const p=pts[i],q=pts[j],dx=q[0]-p[0],dy=q[1]-p[1];
+        for(const u of order)if(i!==u&&j!==u){
+          const x=pts[u];
+          const t=Math.max(0,Math.min(1,((x[0]-p[0])*dx+(x[1]-p[1])*dy)/(dx*dx+dy*dy)));
+          gap=Math.min(gap,1.65*Math.hypot(p[0]+t*dx-x[0],p[1]+t*dy-x[1]));
+        }
+        for(const [k,l] of edges){
+          const r=pts[k],s=pts[l];
+          if(side(p,q,r)*side(p,q,s)<0&&side(r,s,p)*side(r,s,q)<0)valid=false;
+        }
+      }
+      const score=Math.min(62,gap)*(mode===2?.8:1);
+      if(valid&&(!best||score>best.score))best={pts,score,gap};
+    }
+  }
+  return best;
+}
+function diagram(a,res){
+  const plan=tracing&&res[z].plan,route=plan?plan.path:[];
+  const {pts,gap}=layout(a);
+  const r=Math.min(18,gap*.385),label=Math.min(16,r*1.09);
+  let s='<svg id="tree" viewBox="0 0 620 450" role="group" aria-label="Tree with numbered vertices">';
+  for(const [i,j] of edges){
+    const [x,y]=pts[i],[u,v]=pts[j];
+    const track=route.includes(i)&&route.includes(j);
+    s+='<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+
+       (track||[i,j].includes(z)?'var(--accent)':'var(--muted)')+'" stroke-width="'+(track?6:[i,j].includes(z)?3:1.8)+'"/>';
+  }
+  for(let i=0;i<a.length;i++){
+    const [x,y]=pts[i],tip=a[i].length===1,yes=tip&&res[i].ok;
+    const marked=plan&&plan.marks.includes(i);
+    const color=marked?"var(--bg)":!tip?"var(--ink)":yes?"var(--accent)":"var(--red)";
+    const fill=marked?"var(--ink)":!tip?"var(--bg)":yes?"var(--mint)":"var(--soft)";
+    const pick=moving?(i!==z&&i!==a[z][0]):tip;
+    const name=moving?"Attach to vertex "+(i+1):"Tip "+(i+1)+(yes?" works":" is blocked");
+    s+='<g transform="translate('+x+' '+y+')" '+(pick?'data-index="'+i+'" role="button" tabindex="0" aria-label="'+name+'"':'')+'>';
+    if(i===z)s+='<circle r="'+(r+Math.min(6,gap*.1))+'" fill="none" stroke="'+color+'" stroke-width="2" stroke-dasharray="'+(moving?"4 4":"none")+'"/>';
+    if(pick)s+='<circle r="'+Math.min(gap*.49,34)+'" fill="transparent"/>';
+    s+='<circle class="node" r="'+r+'" fill="'+fill+'" stroke="'+color+'" stroke-width="1.8"/>';
+    s+='<text y=".35em" font-size="'+label+'" text-anchor="middle" fill="'+color+'">'+(i+1)+'</text></g>';
+  }
+  $("scene").innerHTML=s+"</svg>";
+  document.querySelectorAll("[data-index]").forEach(g=>{
+    g.onclick=()=>choose(+g.dataset.index);
+    g.onkeydown=e=>{
+      if(e.key==="Enter"||e.key===" "){
+        e.preventDefault();choose(+g.dataset.index);$("move").focus();
+      }
+    };
+  });
+}
+function ledger(a,ok){
+  const n=a.length,r=ok?anchored(a,z):ordinary(a),pieces=partition(edges,r,ok?z:null);
+  const m=n/2;
+  $("check").textContent=(ok?"Shared leaf at host label "+m+". ":"Ordinary packing. ")+
+     (m===1?"The single edge was checked.":"All "+m*m+" edges checked.");
+  $("mapping").textContent=r.p.map((x,i)=>(i+1)+"→"+x).join("   ·   ");
+  csv="order,host_a,host_b,tree_vertex_a,tree_vertex_b\n";
+  $("pieces").querySelector("tbody").innerHTML=pieces.map((part,i)=>{
+    const pairs=part.map(([x,y],j)=>{
+      csv+=[n-2*i,x,y,i?"":edges[j][0]+1,i?"":edges[j][1]+1].join(",")+"\n";
+      const label=x+"–"+y;
+      return ok&&[x,y].includes(m)?'<strong class="pass">'+label+'</strong>':label;
+    });
+    return "<tr><td>"+(i?"Star ":"Tree ")+(n-2*i)+"</td><td>"+pairs.join(" &nbsp; ")+"</td></tr>";
+  }).join("");
+}
+function render(show=false){
+  tracing=show;
+  const a=graph(edges),n=a.length,leaves=ids(n).filter(x=>a[x].length===1);
+  const results={};for(const v of leaves)results[v]=decision(a,v);
+  const workable=leaves.filter(v=>results[v].ok),d=results[z];
+  for(const b of diagramButtons)b.setAttribute("aria-pressed",b.dataset.code===code&&!historyList.length);
+  $("move").textContent=moving?"Cancel":"Move tip";
+  $("move").disabled=n===2;$("move").setAttribute("aria-pressed",moving);
+  $("reset").disabled=!historyList.length&&z===leaves[0]&&!moving;
+  $("undo").disabled=!historyList.length;
+  $("size").textContent=moving?"Attach tip "+(z+1)+"…":n+" vertices";
+  $("focus").textContent="Selected · "+(z+1);
+  $("total").textContent=workable.length+" of "+leaves.length+" tips work";
+  $("title").textContent=workable.length?"A shared leaf fits":"No shared leaf";
+  $("title").className=workable.length?"pass":"fail";
+  $("blurb").textContent=workable.length?"Each tip with a check can share its point with all the smaller stars.":
+    "Every tip fails the extra condition. The tree and stars still fit together.";
+  const info=i=>(results[i].ok?"✓ ":"× ")+(i+1);
+  $("choices").innerHTML="";$("choices").style.display=leaves.length>10?"none":"flex";
+  $("leafChoice").style.display=leaves.length>10?"block":"none";$("leafChoice").style.marginTop="14px";
+  $("leafChoice").innerHTML="";
+  for(const i of leaves){
+    const b=document.createElement("button");
+    b.textContent=info(i);b.className=results[i].ok?"pass":"fail";
+    b.setAttribute("aria-pressed",i===z);
+    b.setAttribute("aria-label","Tip "+(i+1)+(results[i].ok?" works":" is blocked"));
+    b.onclick=()=>{moving=false;choose(i);};
+    $("choices").append(b);
+    $("leafChoice").add(new Option("Tip "+info(i),i,i===z,i===z));
+  }
+  $("selected").textContent="Tip "+(z+1)+(d.ok?" works":" is blocked");
+  $("score").innerHTML="";
+  const need=n/2-1,neighbor=a[z][0]+1;
+  let reason;
+  if(d.kind==="edge")reason="There is a single edge. Either tip works.";
+  if(d.kind==="branch")reason="Its neighbor, vertex "+neighbor+", has "+a[neighbor-1].length+
+      " branches. Three or more guarantee a packing with this shared tip.";
+  if(d.kind==="none")reason="Set aside "+(z+1)+" and "+neighbor+". From vertex "+(d.root+1)+
+    ", no path can reach two marked children under the marking rule. The one-child rule fails too.";
+  if(d.kind==="exact")reason="Set aside "+(z+1)+" and "+neighbor+". Mark "+d.plan.marks.map(x=>x+1).sort((x,y)=>x-y).join(", ")+
+     ". Each unmarked vertex in the remaining tree has exactly one marked child.";
+  if(d.kind==="path"){
+    const have=d.plan.marks.length;
+    $("score").innerHTML=ids(need).map(i=>'<i class="'+(i<have?"ink":"lost")+'"></i>').join("");
+    reason="Set aside "+(z+1)+" and "+neighbor+". The best marking with a path from vertex "+(d.root+1)+
+     " has "+have+" marks. We need "+need+"."+(d.ok?" The path ends at "+(d.plan.path.at(-1)+1)+".":" The one-child rule also fails.");
+  }
+  $("reason").textContent=reason;
+  $("target").hidden=!moving;
+  $("target").innerHTML='<option value="">Choose a new neighbor</option>';
+  if(moving)for(const i of ids(n))if(i!==z&&i!==a[z][0])$("target").add(new Option("Vertex "+(i+1),i));
+  $("trace").hidden=!d.plan||moving;
+  $("trace").textContent=tracing?"Hide marks":"Show marks";
+  $("trace").setAttribute("aria-pressed",tracing);
+  if(tracing)$("reason").textContent+=" Solid dots mark the chosen vertices."+(d.plan.path.length>1?" A thick line follows the path.":"");
+  $("guide").className=moving?"active":"";
+  $("guide").textContent=moving?"Choose a new neighbor for tip "+(z+1)+" in the drawing. Press Escape to cancel.":
+    n===2?"Choose the other tip or try a larger tree.":
+    code==="3,3,3"&&!historyList.length?"Try Move tip and attach "+(z+1)+" to vertex 1. Watch the number of usable tips.":
+    "Pick another tip to test it, or move this tip to a new neighbor.";
+  diagram(a,results);ledger(a,d.ok);
+}
+for(const b of diagramButtons)b.onclick=()=>{
+  $("entry").classList.remove("open");$("custom").setAttribute("aria-expanded","false");
+  selectTree(b.dataset.code,example(b.dataset.code));
+};
+$("leafChoice").onchange=e=>{moving=false;choose(+e.target.value);};
+$("trace").onclick=()=>render(!tracing);
+$("target").onchange=e=>{if(e.target.value!=="")choose(+e.target.value);};
+$("why").onclick=()=>{$("rules").open=true;};
+$("move").onclick=()=>{moving=!moving;render();};
+$("undo").onclick=()=>{if(historyList.length){[edges,z]=historyList.pop();moving=false;render();}};
+$("reset").onclick=restore;
+$("ledgerLink").onclick=()=>{$("ledger").open=true;$("ledger").scrollIntoView({block:"start"});$("ledger").querySelector("summary").focus({preventScroll:true});};
+$("download").onclick=()=>{
+  const el=document.createElement("a");el.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+  el.download="packing-"+(edges.length+1)+"-tip-"+(z+1)+".csv";el.click();
+  setTimeout(()=>URL.revokeObjectURL(el.href),1000);
+};
+$("custom").onclick=()=>{
+  const show=$("entry").classList.toggle("open");
+  $("custom").setAttribute("aria-expanded",show);$("err").textContent="";
+  if(show){
+    const {parent,order}=rootAt(graph(edges),0);
+    $("word").value=order.slice(1).map(x=>order.indexOf(parent[x])+1).join(" ");$("word").select();
+  }
+};
+$("entry").onsubmit=e=>{
+  e.preventDefault();const word=$("word").value.trim().split(/[\s,]+/);
+  if(!word.length||word.length%2===0||word.length>=36||word.some((s,i)=>!/^[1-9]\d*$/.test(s)||+s>i+1)){
+    $("err").textContent="Enter 1, 3, …, or 35 parents. Each must be a positive whole number smaller than its vertex number.";return;
+  }
+  $("err").textContent="";selectTree("custom",word.map((s,i)=>[+s-1,i+1]));
+};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&moving){moving=false;render();}});
+selectTree("3,3,3",example("3,3,3"));
+</script>
+</html>

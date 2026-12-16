@@ -195,6 +195,11 @@
    "path": "certificates/erdos-104-ten",
    "classification": "certified_local",
    "boundary": "Finite results for review. A003829(10) = 25 with two incidence patterns, an upper bound of 32 on eleven, an independent check of nine and examples on 11 to 13 points. The asymptotic problem is open."
+  },
+  {
+   "path": "certificates/erdos-743-parity",
+   "classification": "certified_local",
+   "boundary": "Finite half-graph decompositions with explicit injections checked in a separate implementation. No assertion for arbitrary orders."
   }
  ],
  "claims": [
@@ -5181,6 +5186,381 @@
      "failure_control": {
       "kind": "embedded",
       "evidence": "Rejects a truncated survivor file, a modified triple breaking regularity and a sampled run. The ten-point step also tests a nonpermutation and a sign error."
+     }
+    }
+   ]
+  },
+  {
+   "id": "erdos-743-k17-parity",
+   "status": "promoted",
+   "statement": "All 175,619,467,974,700,593,963,052,384,651,200 choices of tree shapes of orders 2 through 17 decompose K_17. Both parity halves separately admit every corresponding sequence.",
+   "scope": "Finite computational proof for independent review. The unrestricted tree packing conjecture remains open.",
+   "machine_verdict": "\"shape_sequences\":175619467974700593963052384651200",
+   "publication_bindings": [
+    {
+     "path": "certificates/erdos-743-parity/README.md",
+     "contains": "175,619,467,974,700,593,963,052,384,651,200",
+     "overclaim_guards": [
+      "resolves Erdős #743",
+      "proves the Gyárfás conjecture",
+      "formal proof of Erdős #743"
+     ]
+    }
+   ],
+   "artifacts": [
+    {
+     "path": "certificates/erdos-743-parity/verify.py",
+     "sha256": "09124c086bee496cbf3cb9ef099b31b391bf3d0d5db1be49be12edd4cbcadcda"
+    },
+    {
+     "path": "certificates/erdos-743-parity/replay.cpp",
+     "sha256": "4dae335bb119f76593380b46b3fbf005d340d7d5ffabea7d423269c30c51ca66"
+    },
+    {
+     "path": "certificates/erdos-743-parity/trees.hpp",
+     "sha256": "33bec4b4e776e1154829062aa5405c469b5887821126db9a63018346049dec53"
+    },
+    {
+     "path": "certificates/erdos-743-parity/stream.py",
+     "sha256": "b6404d88f2e81f9cbc8e758ff56819b00ee080f621f744cfe460bace3d395319"
+    },
+    {
+     "path": "certificates/erdos-743-parity/controls.py",
+     "sha256": "47cfeba2ba921638ee9951d86bf992a1446c568b6f38f4a247671bd9143182fe"
+    },
+    {
+     "path": "certificates/erdos-743-parity/hosts15.txt",
+     "sha256": "10391ac8699056bd0bd831871c28076abc6cda25db3a83892d553ddb1fd4cfca"
+    },
+    {
+     "path": "certificates/erdos-743-parity/extra16.txt",
+     "sha256": "0937da48484ba1b69d135fee7770ebce507b4723c34ddb062ca1efe8b5c3b9cd"
+    },
+    {
+     "path": "certificates/erdos-743-parity/receipt.json",
+     "sha256": "3e5184d5d4357cf8c80d19d64e9a92f8d914a133feded78630ddb1ebb00905b6"
+    },
+    {
+     "path": "certificates/erdos-743-parity/verify_odd.py",
+     "sha256": "39d4068227117a632780208e667b9c1ce68b8d2088c9fc7f4913e6e71c647659"
+    },
+    {
+     "path": "certificates/erdos-743-parity/odd.py",
+     "sha256": "d40c20858492ccc3654ec072a923327b3a3cf9c8e4a8f4fd7da827aa209c7c42"
+    },
+    {
+     "path": "certificates/erdos-743-parity/pair.cpp",
+     "sha256": "9b1570192eb70c2ef29ba7a2e0143dbacbd365c4c65ef049c71b579802013868"
+    },
+    {
+     "path": "certificates/erdos-743-parity/upper.hpp",
+     "sha256": "84c2d44508b9def44cf1631745c78fcfa7fa508d0a58c7bc56f0ec6fa7391c3b"
+    },
+    {
+     "path": "certificates/erdos-743-parity/grouped_controls.py",
+     "sha256": "79c937021f3d526d7353fe173806b87a99f420b8128cbd8c78aa3a37758a7b6d"
+    },
+    {
+     "path": "certificates/erdos-743-parity/odd17.json",
+     "sha256": "634cc3b9f7efc1e2beb7058a75a4116900897539a3ac068a7fa436205892beb0"
+    },
+    {
+     "path": "certificates/erdos-743-parity/extra17.txt",
+     "sha256": "ac4b961fa1b7cb1cc2a2d1aea8c723d81227e5d41824b59d626353335ad76b52"
+    },
+    {
+     "path": "certificates/erdos-743-parity/rectangles.txt",
+     "sha256": "a8bebb917b6bf24a05dfdedd2c41ee4ac073c8b85462d225bc967d456a50d785"
+    },
+    {
+     "path": "certificates/erdos-743-parity/splits.txt",
+     "sha256": "d99182925894034afb91c2bf919dd44c874d1287203e4755941c1819b0f8ac8c"
+    }
+   ],
+   "replays": [
+    {
+     "profile": "fast",
+     "certifies_claim": true,
+     "entrypoint": "certificates/erdos-743-parity/verify.py",
+     "argv": [
+      "python3",
+      "-I",
+      "certificates/erdos-743-parity/verify.py",
+      "--through-17"
+     ],
+     "timeout_seconds": 1000,
+     "exit_code": 0,
+     "stdout_contains": [
+      "\"shape_sequences\":175619467974700593963052384651200",
+      "\"order\":17",
+      "\"verified\":true",
+      "PASS verification controls",
+      "receipt-checked: receipt.json",
+      "PASS grouped controls",
+      "receipt-checked: odd17.json"
+     ],
+     "failure_control": {
+      "kind": "embedded",
+      "evidence": "Black-box tests require rejection of broken injections, malformed graphs and incomplete languages even when each individual label appears. A seven-vertex control tests both removal orders, explicit splits and rejection of a single missing pair."
+     }
+    }
+   ]
+  },
+  {
+   "id": "erdos-743-k18-parity",
+   "status": "promoted",
+   "statement": "Every choice of one tree at each order from 2 to 18 decomposes K_18, covering 21,753,456,639,622,238,472,421,409,729,590,190,400 unlabelled shape sequences. H_18 and H_17 separately admit all requests of their respective parity.",
+   "scope": "Finite computational certificate for independent review. No general-order, formalization or priority claim.",
+   "machine_verdict": "\"shape_sequences\":21753456639622238472421409729590190400",
+   "publication_bindings": [
+    {
+     "path": "certificates/erdos-743-parity/README.md",
+     "contains": "21,753,456,639,622,238,472,421,409,729,590,190,400",
+     "overclaim_guards": [
+      "resolves Erdős #743",
+      "proves the Gyárfás conjecture",
+      "formal proof of Erdős #743"
+     ]
+    },
+    {
+     "path": "experiments/codex-tree-lab-20261216/README.md",
+     "contains": "21,753,456,639,622,238,472,421,409,729,590,190,400",
+     "overclaim_guards": [
+      "resolves Erdős #743",
+      "proves the Gyárfás conjecture",
+      "formal proof of Erdős #743"
+     ]
+    },
+    {
+     "path": "README.md",
+     "contains": "21,753,456,639,622,238,472,421,409,729,590,190,400",
+     "overclaim_guards": [
+      "resolves Erdős #743",
+      "proves the Gyárfás conjecture",
+      "formal proof of Erdős #743"
+     ]
+    }
+   ],
+   "artifacts": [
+    {
+     "path": "certificates/erdos-743-parity/verify.py",
+     "sha256": "09124c086bee496cbf3cb9ef099b31b391bf3d0d5db1be49be12edd4cbcadcda"
+    },
+    {
+     "path": "certificates/erdos-743-parity/replay.cpp",
+     "sha256": "4dae335bb119f76593380b46b3fbf005d340d7d5ffabea7d423269c30c51ca66"
+    },
+    {
+     "path": "certificates/erdos-743-parity/trees.hpp",
+     "sha256": "33bec4b4e776e1154829062aa5405c469b5887821126db9a63018346049dec53"
+    },
+    {
+     "path": "certificates/erdos-743-parity/stream.py",
+     "sha256": "b6404d88f2e81f9cbc8e758ff56819b00ee080f621f744cfe460bace3d395319"
+    },
+    {
+     "path": "certificates/erdos-743-parity/controls.py",
+     "sha256": "47cfeba2ba921638ee9951d86bf992a1446c568b6f38f4a247671bd9143182fe"
+    },
+    {
+     "path": "certificates/erdos-743-parity/hosts15.txt",
+     "sha256": "10391ac8699056bd0bd831871c28076abc6cda25db3a83892d553ddb1fd4cfca"
+    },
+    {
+     "path": "certificates/erdos-743-parity/extra16.txt",
+     "sha256": "0937da48484ba1b69d135fee7770ebce507b4723c34ddb062ca1efe8b5c3b9cd"
+    },
+    {
+     "path": "certificates/erdos-743-parity/receipt.json",
+     "sha256": "3e5184d5d4357cf8c80d19d64e9a92f8d914a133feded78630ddb1ebb00905b6"
+    },
+    {
+     "path": "certificates/erdos-743-parity/verify_odd.py",
+     "sha256": "39d4068227117a632780208e667b9c1ce68b8d2088c9fc7f4913e6e71c647659"
+    },
+    {
+     "path": "certificates/erdos-743-parity/odd.py",
+     "sha256": "d40c20858492ccc3654ec072a923327b3a3cf9c8e4a8f4fd7da827aa209c7c42"
+    },
+    {
+     "path": "certificates/erdos-743-parity/pair.cpp",
+     "sha256": "9b1570192eb70c2ef29ba7a2e0143dbacbd365c4c65ef049c71b579802013868"
+    },
+    {
+     "path": "certificates/erdos-743-parity/upper.hpp",
+     "sha256": "84c2d44508b9def44cf1631745c78fcfa7fa508d0a58c7bc56f0ec6fa7391c3b"
+    },
+    {
+     "path": "certificates/erdos-743-parity/grouped_controls.py",
+     "sha256": "79c937021f3d526d7353fe173806b87a99f420b8128cbd8c78aa3a37758a7b6d"
+    },
+    {
+     "path": "certificates/erdos-743-parity/odd17.json",
+     "sha256": "634cc3b9f7efc1e2beb7058a75a4116900897539a3ac068a7fa436205892beb0"
+    },
+    {
+     "path": "certificates/erdos-743-parity/extra17.txt",
+     "sha256": "ac4b961fa1b7cb1cc2a2d1aea8c723d81227e5d41824b59d626353335ad76b52"
+    },
+    {
+     "path": "certificates/erdos-743-parity/rectangles.txt",
+     "sha256": "a8bebb917b6bf24a05dfdedd2c41ee4ac073c8b85462d225bc967d456a50d785"
+    },
+    {
+     "path": "certificates/erdos-743-parity/splits.txt",
+     "sha256": "d99182925894034afb91c2bf919dd44c874d1287203e4755941c1819b0f8ac8c"
+    },
+    {
+     "path": "certificates/erdos-743-parity/even18.json",
+     "sha256": "027174be0c619501277114d05102c906011f7efd2b9191978d2eefc97206ba73"
+    },
+    {
+     "path": "experiments/codex-tree-lab-20261216/packing/leaves18.txt",
+     "sha256": "4537eabc2efd4e9cc28691ebb74c03596a11e9b28c6f46723d603bdda22771c7"
+    },
+    {
+     "path": "experiments/codex-tree-lab-20261216/packing/destinations.txt",
+     "sha256": "c76c3a4c83ebe4d50fa8316203ae805156113965b6ef562f9006dfa053db6566"
+    },
+    {
+     "path": "experiments/codex-tree-lab-20261216/packing/crossing.txt",
+     "sha256": "bd295709a9af0a5ca0aed494382c16bb69d045591b2481a02b719c05c590054c"
+    },
+    {
+     "path": "experiments/codex-tree-lab-20261216/packing/continued.txt",
+     "sha256": "585143596d524224d3b73227c7e96af7623454addf82d87fb93ab21dc28aa761"
+    },
+    {
+     "path": "experiments/codex-tree-lab-20261216/packing/deeper.txt",
+     "sha256": "cba36445d246213560195c52aadea9313fb4e825b563e3daf363e9dddeb323e6"
+    },
+    {
+     "path": "experiments/codex-tree-lab-20261216/packing/harder.txt",
+     "sha256": "193b7b58cb24405aa5dbc849053767bd7f61f477a10dfe360a7b7525b3b30986"
+    },
+    {
+     "path": "experiments/codex-tree-lab-20261216/packing/islands.txt",
+     "sha256": "adc6f198a8ec0c16c10880c225c3477c82c6f08a398f11e2dbeadd22a3120948"
+    },
+    {
+     "path": "experiments/codex-tree-lab-20261216/packing/leaves18.py",
+     "sha256": "cfe2e27e82f21af66b4d2480f227f1fc864e83354d3510091917fd5237ec4e23"
+    },
+    {
+     "path": "experiments/codex-tree-lab-20261216/packing/leaves18.cpp",
+     "sha256": "3880f884cf71f1bf7831f920bc9e46570de9debd7ecfc3a75b8182f0da973aca"
+    },
+    {
+     "path": "experiments/codex-tree-lab-20261216/packing/destinations.py",
+     "sha256": "cc6a41599c0d3315a38611d6d8eefaa45831efec3ebfb3442fc35ae2e29f907a"
+    },
+    {
+     "path": "experiments/codex-tree-lab-20261216/packing/crossing.py",
+     "sha256": "e7252d80013c21999222474112da1128ef23fc483e3fcc0853fa674666c19103"
+    },
+    {
+     "path": "experiments/codex-tree-lab-20261216/packing/crossing.cpp",
+     "sha256": "63b3c01bed15a26bdc74c1d666ac8cb4474db70645627c2a3ee928da103b70a2"
+    },
+    {
+     "path": "experiments/codex-tree-lab-20261216/packing/paired18.hpp",
+     "sha256": "11b3e5684b0abc36c0d8454dba761c471589d49a542cff8516af72bd3ef20217"
+    },
+    {
+     "path": "experiments/codex-tree-lab-20261216/packing/after18.hpp",
+     "sha256": "fb2827258e8301ff5a8f531baf75ff7fc7c42af35b3cc080db2336ad522577ca"
+    },
+    {
+     "path": "experiments/codex-tree-lab-20261216/packing/crossing_controls.cpp",
+     "sha256": "8ce90d07758a6a5d90c3d842811d48ad2df4fec70bfc1ef67405de8aac3c4df6"
+    },
+    {
+     "path": "experiments/codex-tree-lab-20261216/packing/finale.py",
+     "sha256": "c918b521462dcac36ac6b1c3e5de223ea662fdfc3de3406c04ca1685e3b0b637"
+    },
+    {
+     "path": "experiments/codex-tree-lab-20261216/packing/finale.cpp",
+     "sha256": "66464918927d5d2037f6b0607c74b02823bce64113a1f964a0ddd5b9e82d65b1"
+    },
+    {
+     "path": "experiments/codex-tree-lab-20261216/packing/finale_controls.cpp",
+     "sha256": "d08e30b25974635006faaab618c5e77bc9b2aca4e8b1f92c9992d791e87dbefe"
+    },
+    {
+     "path": "experiments/codex-tree-lab-20261216/packing/events18.hpp",
+     "sha256": "9723eafcc7e4197f916cfa334cc3963d4c7b84141bb56dc73237230de1161d69"
+    },
+    {
+     "path": "experiments/codex-tree-lab-20261216/packing/centroids.hpp",
+     "sha256": "7710282f82bcda306b854e0966f7cca296bb587c870defd3453c3a772f84a52c"
+    },
+    {
+     "path": "experiments/codex-tree-lab-20261216/packing/second18.cpp",
+     "sha256": "3b4adcfeb5c05d08b27a4127c2255af4cda6b1e6459a82a6d20220c5b5bbc5cc"
+    },
+    {
+     "path": "experiments/codex-tree-lab-20261216/packing/second_controls.cpp",
+     "sha256": "ad91a26f98aeedb5a54ff5f0528219e48e41c3632d334b2d8754ad6fc8812380"
+    },
+    {
+     "path": "experiments/codex-tree-lab-20261216/packing/event_controls.cpp",
+     "sha256": "4c298f13964fee97b2a95c218990f635fd3ba923bcb617f367faa32bc08a886a"
+    }
+   ],
+   "replays": [
+    {
+     "profile": "fast",
+     "certifies_claim": false,
+     "entrypoint": "experiments/codex-tree-lab-20261216/packing/finale.py",
+     "argv": [
+      "python3",
+      "-I",
+      "experiments/codex-tree-lab-20261216/packing/finale.py",
+      "--controls-only"
+     ],
+     "timeout_seconds": 240,
+     "exit_code": 0,
+     "stdout_contains": [
+      "PASS transposition, parser, injection, tree and shortcut controls",
+      "PASS direct and conditional partition controls",
+      "PASS second reader controls and 146346 distinct centroid ranks",
+      "PASS second reader event controls"
+     ],
+     "failure_control": {
+      "kind": "embedded",
+      "evidence": "Tests reject malformed injections, unauthorized H16 shortcuts, overlapping splits, incomplete unions, wrong third-tree groups and forged end counts. An independent centroid ranking is checked on 146,346 trees and their reversals."
+     }
+    },
+    {
+     "profile": "slow",
+     "certifies_claim": true,
+     "entrypoint": "certificates/erdos-743-parity/verify.py",
+     "argv": [
+      "python3",
+      "-I",
+      "certificates/erdos-743-parity/verify.py",
+      "--through-18"
+     ],
+     "timeout_seconds": 9600,
+     "exit_code": 0,
+     "stdout_contains": [
+      "\"shape_sequences\":21753456639622238472421409729590190400",
+      "\"order\":18",
+      "\"verified\":true",
+      "receipt-checked: receipt.json",
+      "receipt-checked: odd17.json",
+      "receipt-checked: even18.json",
+      "PASS transposition, parser, injection, tree and shortcut controls",
+      "PASS direct and conditional partition controls",
+      "PASS second reader controls and 146346 distinct centroid ranks",
+      "PASS second reader event controls",
+      "PASS 38355 blocks, 9604720 moves, 920 destinations",
+      "PASS 4432 order-12 children",
+      "PASS 2,393,110,440 of 2,393,110,440 pairs, 0 still open"
+     ],
+     "failure_control": {
+      "kind": "embedded",
+      "evidence": "Tests reject malformed injections, unauthorized H16 shortcuts, overlapping splits, incomplete unions, wrong third-tree groups and forged end counts. An independent centroid ranking is checked on 146,346 trees and their reversals."
      }
     }
    ]
