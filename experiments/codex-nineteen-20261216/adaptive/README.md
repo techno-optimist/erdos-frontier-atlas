@@ -24,7 +24,7 @@ These statements describe the witnesses in this file. Additional placements coul
 
 Each tree consists of a center, its neighbors and the leaves attached to each of these neighbors. The digit strings count leaves at successive neighbors. Thus `222222` against `3333` is the example above. The indices are zero-based in the [leaf-extension order](../../../certificates/erdos-743-parity/trees.hpp). The checker recognizes the shapes from their branches without relying on this numbering.
 
-| Red | Blue | Red index | Blue index | Placements | 15-trees needing a union |
+| Red | Blue | Red index | Blue index | Placement records | 15-trees needing a union |
 |---|---|---:|---:|---:|---:|
 | 222222 | 3333 | 42087 | 23735 | 33 | 48 |
 | 33331 | 3333 | 76893 | 23735 | 65 | 52 |
@@ -45,15 +45,16 @@ For a placement of red and blue, let $G$ be its remainder. For a requested 15-tr
 
 The [placements](pairs.txt) give two tree numbers and two parent words per line. The alphabet is `0123456789ABCDEFGHI`, a root points to itself, and a dash marks a vertex the tree does not use. The [checker](check.py) subtracts both trees from the 90 edges of $H_{19}$, tests connectivity and recognizes the branches at the center. The seven high vertices of each remainder form a clique with distinct degrees 14 down to 8. Every other vertex has all neighbors in this clique. Matching the sorted list of nonempty low neighborhoods, after ordering the clique by degree, therefore proves that the remainder and the claimed child are isomorphic up to isolated vertices.
 
-The [lower records](steps.txt) contain 4,175 extra blocks at order 11, 2,207 at order 13 and 593 at order 15, followed by a final copy of the ordinary root. The 593 blocks correspond in order to the lines of the placement file. Their tag `S` tells the [generator](../destinations/frontier_stream.cpp) to retain useful partial continuations even for a 15-tree not settled by a single graph. At the lower levels it can discard incomplete rows. The [independent parity reader](../../../certificates/erdos-743-parity/stream.py) checks every transmitted image, subtracts its edges, identifies its tree and tests the resulting continuations. No search status or list of missing shapes is trusted.
+The [lower records](steps.txt) contain 4,175 extra blocks at order 11, 2,207 at order 13 and 593 at order 15, followed by a final copy of the ordinary root. The 593 blocks correspond in order to the lines of the placement file. There are 589 distinct placement lines and 484 distinct remainders up to relabeling. A repeated placement can refer to different sets of lower continuations. Their tag `S` tells the [generator](../destinations/frontier_stream.cpp) to retain useful partial continuations even for a 15-tree not settled by a single graph. At the lower levels it can discard incomplete rows. The [independent parity reader](../../../certificates/erdos-743-parity/stream.py) checks every transmitted image, subtracts its edges, identifies its tree and tests the resulting continuations. No search status or list of missing shapes is trusted.
 
 Run the following here with Python 3.9 or later and a C++17 compiler. The proof uses the original parity inputs and is independent of the 505-graph computation.
 
 ~~~sh
+python3 -B controls.py
 python3 -IB check.py
 ~~~
 
-The replay passed for all twelve pairs, **29,817 blocks and 4,791,399 injections**. The last column above sums to 206 cases in which the recorded proof uses a union. To check the exclusion separately, run the [degree tests](../fusion/cut/README.md#replay).
+The [short controls](controls.py) check the placement words and reject damaged inputs. The replay passed for all twelve pairs, **29,817 blocks and 4,791,399 injections**. The last column above sums to 206 cases in which the recorded proof uses a union. To check the exclusion separately, run the [degree tests](../fusion/cut/README.md#replay).
 
 ## How the placements were found
 

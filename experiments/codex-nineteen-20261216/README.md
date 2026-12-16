@@ -61,7 +61,7 @@ The [larger-order branch argument](arms/growth.md) goes in another direction. Gi
 
 ## A method fails on 26 pairs. All 26 pack.
 
-A [degree obstruction](fusion/cut/README.md) excludes every one of the 505 destinations for 26 pairs of trees with branches of length two. The most symmetric example has [a hand proof](fusion/cut/symmetric.md). Fourteen pairs are covered by earlier arguments. For the other twelve, [let the fourth tree influence the first two](adaptive/README.md). The independent replay checked 593 upper placements and 4,791,399 lower injections. Every smaller tree is arbitrary.
+A [degree obstruction](fusion/cut/README.md) excludes every one of the 505 destinations for 26 pairs of trees with branches of length two. The most symmetric example has [a hand proof](fusion/cut/symmetric.md). Fourteen pairs are covered by earlier arguments. For the other twelve, [let the fourth tree influence the first two](adaptive/README.md). The independent replay checked 593 upper placement records and 4,791,399 lower injections. Every smaller tree is arbitrary.
 
 The [broom obstruction](escape3/brooms.md) shows why even a large choice of destinations can miss a family of pairs in the changed even graph. It applies regardless of the degrees in the remaining clique.
 
