@@ -39,7 +39,9 @@ The [parity certificate](../../certificates/erdos-743-parity/README.md) covers *
 
 Our [direct two-tree experiment](packing/pair.md) covered 99.22% of the pairs at orders 15 and 14. It kept both smaller half-complete graphs rigid. Allowing a collection of possible residual graphs made the difference. Some placements depend on requests farther down the sequence. The [order-17 search](packing/discovery.md) also changes which tree to place first. The [grouped proof](../../certificates/erdos-743-parity/PAIRS.md) checks every one of the 376,437,089 pairs at orders 17 and 15. [Three diagnostic checks](packing/catalogue.md) compare the tree counts, continuation test and direct placements with separate calculations.
 
-## A full column at order 18
+## Almost all pairs at order 18
+
+The [first 48,775 rectangles](packing/crossing.md) cover **2,392,631,118 of 2,393,110,440 pairs** of the largest even trees. At each covered pair every other order is free. Each of the 479,322 remaining pairs is a target for further search.
 
 [Two leaves suffice](packing/leaves18.md) if the sixteen-vertex request is a star. The eighteen-vertex tree can have any of the 123,867 shapes. All other orders are arbitrary as well. An [additional replay](packing/leaves18.py) checks every continuation.
 
