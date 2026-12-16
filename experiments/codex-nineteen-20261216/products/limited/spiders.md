@@ -4,6 +4,8 @@ A spider has at most one vertex of degree greater than two. It may have as many 
 
 **Take a spider on 19 vertices and another on 17. Every sequence of the remaining trees packs with them into the complete graph on 19 vertices.** The tree of order 18 is arbitrary too. This finite result for review uses the [earlier parity result](../../../../certificates/erdos-743-parity/README.md) and the [high-degree proof](../../../codex-tree-lab-20261216/packing/branches19.md).
 
+[Same count, different trees](../../partitions/index.html) pairs each spider with a shallow tree. The [bijection and intersection](../../partitions/README.md) explain why the two packing results have equal counts but only 110 pairs in common.
+
 ## Counting the two families
 
 A spider with at least three legs has a unique junction. The lengths give a partition of $n-1$ into at least three parts. Use the one-part partition for a path and discard all two-part partitions, since a choice of junction on a path adds no new free tree. This gives 376 shapes on 19 vertices and 223 on 17.

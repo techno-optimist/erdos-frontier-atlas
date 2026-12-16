@@ -10,6 +10,8 @@
 
 This example separates a simultaneous trade from a [sequence of trades](../../arms/growth.md#repeating-the-switch). It concerns one labelled starting packing. It gives neither an obstruction to packing the trees nor a proof of the whole column with arbitrary other trees.
 
+[Leaving extra edges](surplus.md) extends the packing criterion to smaller trees. In the [changed host](changed.md), even the four equal branches still fail the intact-half test. The [boundary case](changed_tie.md) explains when changing one edge loses a placement and gives the first example at order 23.
+
 ## Which moves are allowed?
 
 Begin with a star centered at $x$ with leaf set $A$. Call each other tree with edges a donor. A move transposes $x$ and one other label throughout one donor. The unused edges at the end must give the desired tree on the **same vertex set**, with center $x$ and branches at hubs chosen from $A$. We even allow intermediate overlaps for the lower bound. Our constructions have a complete packing after every row of moves.
