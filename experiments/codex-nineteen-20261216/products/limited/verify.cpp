@@ -21,7 +21,8 @@ struct LeafReader {
     int identify(const Graph& g,int n) {
         int leaves=0;
         for (int mask:g) leaves+=mask && !(mask & (mask-1));
-        check(leaves<=bound,"outside the leaf bound");
+        if (bound) check(leaves<=bound,"outside the leaf bound");
+        else for (int mask:g) check(__builtin_popcount(unsigned(mask))<=3,"degree above three");
         int& index=id[n].at(trees.identify(g,n));
         if (index<0) index=count[n]++;
         check(index<(n==19?matrix.rows:matrix.cols),"too many distinct trees");
@@ -63,7 +64,27 @@ struct LeafReader {
         }
         check(products && cin.get()==EOF && cin.eof() && !cin.bad(),"trailing data");
         cerr<<"verified products "<<products<<" outer "<<first<<" inner "<<second<<endl;
-        check(matrix.count()==uint64_t(matrix.rows)*matrix.cols,"incomplete family");
+        auto size=uint64_t(matrix.rows)*matrix.cols,actual=matrix.count();
+        if (bound) {
+            check(actual==size,"incomplete family");
+            return;
+        }
+        check(size-actual<=25000,"large gap set");
+        vector<int> number[20];
+        for (int n:{17,19}) {
+            check(count[n]==(n==19?matrix.rows:matrix.cols),"incomplete inventory");
+            number[n].resize(count[n]);
+            for (int j=0;j<int(id[n].size());++j)
+                if (id[n][j]>=0) number[n].at(id[n][j])=j;
+        }
+        ostringstream gaps,report;
+        matrix.gaps(gaps);
+        istringstream data(gaps.str());
+        report<<"GAPS\n";
+        int u,v;
+        while (data>>u>>v)
+            report<<number[19].at(u)<<' '<<number[17].at(v)<<'\n';
+        cerr<<report.str();
     }
 };
 }
@@ -71,10 +92,11 @@ struct LeafReader {
 int main(int argc,char** argv) try {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
-    check(argc==5,"usage: verify BANK MAX_LEAVES ROWS COLUMNS < STREAM");
+    check(argc==5,"usage: verify BANK MAX_LEAVES_OR_subcubic ROWS COLUMNS < STREAM");
     auto upper=bank(argv[1],56);
-    int limit=stoi(argv[2]),r=stoi(argv[3]),c=stoi(argv[4]);
-    check(2<=limit && limit<=6 && r>=1 && r<=20000 && c>=1 && c<=7000,"dimensions");
+    bool cubic=string(argv[2])=="subcubic";
+    int limit=cubic?0:stoi(argv[2]),r=stoi(argv[3]),c=stoi(argv[4]);
+    check((cubic || (2<=limit && limit<=6)) && r>=1 && r<=25000 && c>=1 && c<=7000,"dimensions");
     LeafReader(limit,upper,r,c).run();
 } catch (const exception& e) {
     cerr<<"REJECT "<<e.what()<<'\n';

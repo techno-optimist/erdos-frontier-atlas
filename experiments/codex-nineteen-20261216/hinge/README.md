@@ -76,3 +76,9 @@ Take the [505 original destinations](../destinations/BANK.md). The independent s
 Then a [508th graph](COLLISION.md) has the very degree profile that one of the eight pairs needs. It even passes the counts for the clique degrees. A leaf with nowhere to attach explains why that pair still cannot reach this graph. The [adaptive argument](../adaptive/README.md) allows the smaller trees to influence the placements.
 
 All three additional graphs have a seven-clique. The graph at the start of this note has a missing clique edge and is counted separately. A [sample of 378 pairs](SAMPLE.md) shows how to use the four new destinations. These pairs can overlap earlier counts.
+
+## Further tests
+
+* [Six pairs with center leaves](D4SIX.md) and [another forty](D4TAIL.md) give alternative continuations for the [diameter-four calculation](../radial/diameter/README.md). Each supplement includes the common universal proof, so the block counts overlap.
+* [Fifteen pairs of maximum degree three](SUBCUBIC.md) take 759 placements and 628 different remainders. The [individual placement replay](../products/singles.py) also checks 452 other pairs against the earlier destination list.
+* [Why smaller stars may have to form cycles](cycles.md) gives fixed placements at every odd order from 11 on. At order 19 there are eight ways to finish the first example with smaller stars. Each forces two disjoint directed triangles of centers. Moving the two upper trees is a separate question.

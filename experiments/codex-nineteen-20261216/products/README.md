@@ -128,3 +128,7 @@ For the 505-destination runs, add `--gaps` to check the identities of the unreso
 The [driver](check.py) rejects wrong lengths, duplicate or out-of-range entries and any difference between the translated lists. It prints the SHA-256 digest of the common sorted list. Each line consists of the order-19 catalogue number, a space, the order-17 number and an LF, using zero-based decimal numbers in ASCII. The lists stay in memory. Their entries describe this particular computation, so even a matching gap can have a proof by other means.
 
 Run `python3 -IB test_reports.py` for [small controls](test_reports.py) covering both orientations, partial machine words and four deliberately incorrect reports.
+
+## Individual placements
+
+[One list](singles.txt) supplies 452 pairs by catalogue number, with both trees explicitly placed. Run `python3 -IB singles.py` here to recover the trees independently of the parent words, compare shapes, subtract both edge sets and check the remainder in the verified destination list. Add `--subcubic` to replay [15 further pairs](../hinge/SUBCUBIC.md) by adaptive placements. The combined run checks 467 distinct pairs. These may overlap the product counts. The [restricted readers](limited/README.md) also accept a degree-three filter (`subcubic`) and can report uncovered pairs in the original two numberings.

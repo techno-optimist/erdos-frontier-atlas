@@ -19,9 +19,13 @@ struct Section {
     Section(const string& path,int bound,int threads):bank(path),workers(threads) {
         for (int k:{19,17}) {
             for (int i=0;i<int(db.tree[k].size());++i) {
-                int leaves=0;
-                for (int v=0;v<k;++v) leaves+=db.tree[k][i].degree(v)==1;
-                if (leaves<=bound) {
+                int leaves=0,degree=0;
+                for (int v=0;v<k;++v) {
+                    int d=db.tree[k][i].degree(v);
+                    degree=max(degree,d);
+                    leaves+=d==1;
+                }
+                if (bound==0 ? degree<=3 : leaves<=bound) {
                     rank[k].push_back(int(ids[k].size()));
                     ids[k].push_back(i);
                 } else rank[k].push_back(-1);
@@ -103,7 +107,7 @@ struct Section {
         for (auto& r:trials) credit(r);
         trials.clear();
     }
-    void run(istream& f) {
+    void run(istream& f,bool report) {
         cout<<"N19v1\n";
         vector<Trial> batch_data;
         string line;
@@ -118,18 +122,29 @@ struct Section {
         need(bool(cout.put('!').flush()),"proof output");
         cerr<<"seeds "<<tried<<" products "<<sent<<" outer "<<outer
             <<" inner "<<inner<<" missing "<<grid->missing()<<endl;
-        need(!grid->missing(),"not all pairs were covered");
+        if (!report) {
+            need(!grid->missing(),"not all pairs were covered");
+            return;
+        }
+        need(grid->missing()<=25000,"large gap set");
+        ostringstream out;
+        out<<"GAPS\n";
+        gaps_of(*grid,orientation,[&](int i,int j) {
+            out<<ids[19].at(i)<<' '<<ids[17].at(j)<<'\n';
+        });
+        cerr<<out.str();
     }
 };
 }
 
 int main(int argc,char** argv) try {
     ios::sync_with_stdio(false);
-    need(argc==4,"usage: generate BANK MAX_LEAVES THREADS < SEEDS");
-    int bound=stoi(argv[2]),workers=stoi(argv[3]);
-    need(2<=bound && bound<=6 && 1<=workers && workers<=64,"invalid parameters");
+    need(argc==4,"usage: generate BANK MAX_LEAVES_OR_subcubic THREADS < SEEDS");
+    bool cubic=string(argv[2])=="subcubic";
+    int bound=cubic?0:stoi(argv[2]),workers=stoi(argv[3]);
+    need((cubic || (2<=bound && bound<=6)) && 1<=workers && workers<=64,"invalid parameters");
     products::Section section(argv[1],bound,workers);
-    section.run(cin);
+    section.run(cin,cubic);
 } catch (const exception& e) {
     cerr<<"REJECT "<<e.what()<<'\n';
     return 1;
