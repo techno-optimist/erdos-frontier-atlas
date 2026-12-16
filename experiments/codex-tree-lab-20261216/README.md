@@ -77,6 +77,12 @@ Pick independent sets with probability proportional to $\lambda^j$ for size $j$.
 
 The [proposed classification](edge/support.md) uses [finite branching patterns](edge/pattern.md) to predict which probability laws can arise. A [degree-three versus degree-four test](edge/separation.md) shows why scaling alone cannot explain the difference between the two classes. Its finite certificate is checkable with Python integers.
 
+How much can the endpoints move at a fixed midpoint? The [degree-four calculation](edge/twice.md) gives the central penalty as one third in normalized units. The [degree-three bound](edge/coefficient.md) puts the corresponding number between 0.353 and 0.354. The next change of formula occurs at a [price ratio between 2.138 and 2.139](edge/alternating.md). The [width comparison](edge/widths.md) describes when increasing the degree cap helps at **every** interior midpoint away from the center.
+
+## How many faraway vertices can move together?
+
+Mark a pair if the absolute covariance of its two occupancy indicators is at least a fixed $a$ between 0 and $1/4$. These pairs form a graph with no induced cycles of length four or more. The [covariance argument](edge/covariance.md) predicts a sharp transition in their maximum density, including a $\log\log n$ correction. At $\lambda\sim c(\log n)^3$ the difference in counts between the two color classes can have variance of order $n^2$, even though the total count has smaller variance. The [finite tests](edge/covariance.py) check the local formulas and graph property.
+
 ## All choices through order 17
 
 The [parity certificate](../../certificates/erdos-743-parity/README.md) covers **all 175,619,467,974,700,593,963,052,384,651,200 choices** of tree shapes at order 17. It checks each half of the complete graph separately. Run `python3 -IB certificates/erdos-743-parity/verify.py --through-17` from the repository root.
