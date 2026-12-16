@@ -14,6 +14,7 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 DESTINATIONS = HERE.parent / "destinations"
 BANK_DIGESTS = {
+    "bank505.txt": "b82855d48084ec52ef9f78c86bd94669d80b69db62d533ca3d3795dc8900c899",
     "bank120.txt": "2a2c3af8325988078577977cd1b81a5de739900942cdd1e231912dcbfd23552a",
     "bank250.txt": "5cfc8cc1b7fe1b7670301805f7984c2a290f9839a734f13fecbdc6e18984364c",
 }
@@ -29,6 +30,7 @@ SMALL_COUNT = 2458109929
 FULL_COUNT = 15391228566
 FOCUSED_COUNT = 15454049791
 DIRECT_COUNT = 15459522293
+WIDE_COUNT = TOTAL - 365215
 
 
 def read_words(filename, size, digest):
@@ -57,7 +59,13 @@ def get_seeds(mode):
         return data, FOCUSED_COUNT
     data += read_words("direct.xz.txt", 187177,
                        "0e3f2d72ed953e9c57fdfda228d74c344a6cb250482034f1358973a29486dd1c")
-    return data, DIRECT_COUNT
+    if mode == "direct":
+        return data, DIRECT_COUNT
+    data += read_words("joint505.xz.txt", 53130,
+                       "e3b6fc6e5f4b580050c7800e3c1873dc5f80a27af50e28da2a97898bd773836b")
+    if mode != "wide":
+        raise ValueError("unknown seed set")
+    return data, WIDE_COUNT
 
 
 def verify_lower(bank):
@@ -68,8 +76,10 @@ def verify_lower(bank):
         subprocess.run([*python, directory / "verify_bank.py", base,
                         directory / "data120.txt", bank], check=True)
     else:
-        merged = subprocess.check_output([*python, directory / "merge_extensions.py",
-                                          directory / "data120.txt", directory / "extra250.xz.txt"])
+        inputs = [directory / "data120.txt", directory / "extra250.xz.txt"]
+        if bank.name == "bank505.txt":
+            inputs.append(directory / "extra505.xz.txt")
+        merged = subprocess.check_output([*python, directory / "merge_extensions.py", *inputs])
         subprocess.run([*python, directory / "verify_frontier.py", base, "-", bank],
                        input=merged, check=True)
     confirm_bank(bank)
@@ -90,9 +100,13 @@ def check_stream(tmp, bank, words, workers, expected):
     # The two tiny text logs are read after both processes have exited.
     # Never materialize the binary proof.
     cmd = [replay, bank, "-", str(workers), "--stream"]
-    prefixes = bank.name == "bank250.txt"
-    if prefixes:
-        cmd.append("--prefixes")
+    steps = []
+    if bank.name == "bank250.txt":
+        steps = [(278269, TOTAL - 32841231), (515165, FOCUSED_COUNT)]
+    if bank.name == "bank505.txt":
+        steps = [(702342, TOTAL - 714518), (755472, WIDE_COUNT)]
+    if steps:
+        cmd.extend(["--marks", *(str(n) for n, _ in steps)])
     paths = [tmp / "first.log", tmp / "second.log"]
     with paths[0].open("wb") as a, paths[1].open("wb") as b:
         verify = [separate, bank, str(expected)]
@@ -111,9 +125,8 @@ def check_stream(tmp, bank, words, workers, expected):
         print(t.rstrip())
     if first_code or other.returncode:
         raise RuntimeError("replay failed")
-    if prefixes:
-        # Independently count the union at the ends of both earlier word files.
-        steps = [(278269, TOTAL - 32841231), (515165, FOCUSED_COUNT)]
+    if steps:
+        # Both readers count the union again at the two indicated positions.
         marks = re.findall(r"prefix complete rows \d+ columns \d+ certified pairs (\d+)", texts[1])
         if list(map(int, marks)) != [n for _, n in steps]:
             raise RuntimeError("wrong intermediate coverage")
@@ -141,6 +154,8 @@ def main():
                        help="use the enlarged bank and the first targeted search")
     modes.add_argument("--direct", dest="mode", action="store_const", const="direct",
                        help="include joint searches and deeper sampling")
+    modes.add_argument("--wide", dest="mode", action="store_const", const="wide",
+                       help="use 505 destinations and the first 755,472 seeds")
     parser.set_defaults(mode="full")
     parser.add_argument("--words", action="store_true",
                         help="only validate the seed trees, file digests and destination format")
@@ -150,7 +165,8 @@ def main():
     args = parser.parse_args()
     if not 1 <= args.threads <= 64:
         parser.error("choose 1 to 64 workers")
-    bank = DESTINATIONS / ("bank250.txt" if args.mode in ("focused", "direct") else "bank120.txt")
+    size = {"wide": 505, "direct": 250, "focused": 250}.get(args.mode, 120)
+    bank = DESTINATIONS / f"bank{size}.txt"
     confirm_bank(bank)
     seeds, expected = get_seeds(args.mode)
     if args.words:

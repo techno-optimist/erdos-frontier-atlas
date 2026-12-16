@@ -1,17 +1,22 @@
 # Two independent counts of the products
 
-**15,391,228,566 pairs with a proof** out of 15,461,833,695 (99.543%). For each such pair every choice of the smaller trees is allowed. A complete row means that one nineteen-tree works with every seventeen-tree. A complete column is the converse. These are counts of shapes, without labeling weights. They include the earlier twelve high-degree columns.
+**15,459,522,293 pairs with a proof** out of 15,461,833,695 (99.985%). For each such pair every choice of the smaller trees is allowed. A complete row means that one nineteen-tree works with every seventeen-tree. A complete column is the converse. These are counts of shapes, without labeling weights. They include the earlier twelve high-degree columns.
 
 | Replay | Seeds | Products sent | Outer injections | Inner injections | Pairs covered |
 |---|---:|---:|---:|---:|---:|
 | [Short](small.txt) | 4 | 4 | 54,565 | 77,881 | 2,458,109,929 |
-| [Full](middle.txt) | 278,269 | 274,639 | 66,411,067 | 237,792,732 | 15,391,228,566 |
+| [First 120](middle.txt) | 278,269 | 274,639 | 66,411,067 | 237,792,732 | 15,391,228,566 |
+| Same seeds with 250 destinations | 278,269 | 272,100 | 55,516,377 | 233,320,759 | 15,428,992,464 |
+| [Targeted](focused.xz.txt) with 250 | 515,165 | 508,996 | 62,262,373 | 244,670,023 | 15,454,049,791 |
+| [Joint](direct.xz.txt) with 250 | 702,342 | 696,173 | 63,987,051 | 248,183,964 | 15,459,522,293 |
 
-Both readers counted **40,768 complete rows**, **178 complete columns** and **70,605,129 pairs still without a witness here** on the full input. A seed may give no useful product with the particular destinations being checked. These are lower bounds for packing, with no impossibility claim for any remaining pair. The gap count measures only this replay.
+The final row has **203,978 complete rows** and **20,555 complete columns**, leaving **2,311,402 pairs** without a witness here. Both readers agree. The two preceding rows are checkpoints within that replay. With more destinations, the same seeds can generate fewer products because early successes can make later products redundant.
+
+Both readers counted **40,768 complete rows**, **178 complete columns** and **70,605,129 pairs still without a witness here** with the original 120 destinations. A seed may give no useful product with the particular destinations being checked. These are lower bounds for packing, with no impossibility claim for any remaining pair. The gap count measures only this replay.
 
 ## A second search with 250 destinations
 
-The [additional seed list](focused.xz.txt) contributes 236,896 words. With the first list, the search reports **7,783,904 unresolved pairs**, 73,687 complete rows and 4,849 complete columns. The checks of the enlarged lower proof and of the seed trees are complete. The two-reader replay of this larger count is pending. Keep the first replay above as the checked numerical bound until then.
+The [additional seed list](focused.xz.txt) contributes 236,896 words. With the first list, both readers report **7,783,904 unresolved pairs**, 73,687 complete rows and 4,849 complete columns. The checks of the enlarged lower proof and of the seed trees are complete. At the end of the first 278,269 seeds with this bank there were 45,544 complete rows, 766 complete columns and 32,841,231 gaps.
 
 The extra words are Base64 of XZ. Decoding gives 4,737,920 bytes of text with SHA-256 `e252a588d3b6388bf4ca1909cf809290e85a7d293ed4deddc7061d707ff2bb21`. The [driver](check.py) reads the text and joins it after the original words in memory. The combined file has 326,314 nineteen-first words and 188,851 seventeen-first words. The first command checks these trees, the input digests and the format of the destinations. The second checks the lower proof for these destinations and replays the larger product calculation with both readers.
 
@@ -24,7 +29,7 @@ The [search notebook](search.md) explains the choice of seeds, including some le
 
 ## Searching for both trees together
 
-The [joint search](direct.cpp) and a deeper round of sampling add another [187,177 words](direct.xz.txt). The full input now has **702,342 seeds**, of which 418,649 start with order 19 and 283,693 with order 17. The search left **2,311,402 pairs** across 113,977 rows and 28,074 columns. This is a provisional figure pending the two-reader count. All the seed trees and the lower proof for the 250 destinations passed. The latest file expands to 3,743,540 bytes with SHA-256 `0e3f2d72ed953e9c57fdfda228d74c344a6cb250482034f1358973a29486dd1c`.
+The [joint search](direct.cpp) and a deeper round of sampling add another [187,177 words](direct.xz.txt). The full input now has **702,342 seeds**, of which 418,649 start with order 19 and 283,693 with order 17. The search left **2,311,402 pairs** across 113,977 rows and 28,074 columns. The replay verified both checkpoints and the combined total. All the seed trees and the lower proof for the 250 destinations passed. The latest file expands to 3,743,540 bytes with SHA-256 `0e3f2d72ed953e9c57fdfda228d74c344a6cb250482034f1358973a29486dd1c`.
 
 ~~~sh
 python3 -IB check.py --direct --words
@@ -32,6 +37,19 @@ python3 -IB check.py --direct --threads 4
 ~~~
 
 The large run checks the earlier prefixes along the way. A witness can be credited to an earlier prefix only when its actual placements were already available at that point. The [search notebook](search.md) gives a short experiment for any two tree indices.
+
+## 505 destinations
+
+The [wider seed file](joint505.xz.txt) adds 53,130 placements. There are now 755,472 seed words, with 445,326 nineteen-first and 310,146 seventeen-first. The new file expands to 1,062,600 bytes with SHA-256 `e3b6fc6e5f4b580050c7800e3c1873dc5f80a27af50e28da2a97898bd773836b`. The destination list, its lower proof and all the seed trees passed their separate checks.
+
+The search left 714,518 gaps after the original 702,342 seeds and 365,215 after the additional words. These numbers are provisional until the full two-reader check completes. The verified headline above uses only the first 250 destinations.
+
+~~~sh
+python3 -IB check.py --wide --words
+python3 -IB check.py --wide --threads 4
+~~~
+
+The `N19v2` stream uses the same two markers here. They request counts at 702,342 and 755,472 seeds, including the latter even when it is the last seed in the file. The readers also check the final totals after the end marker.
 
 ## Pick two trees
 

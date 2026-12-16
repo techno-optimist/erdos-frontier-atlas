@@ -62,6 +62,7 @@ struct Replay {
     Graph root=half(19);
     int orientation=19,workers;
     bool trace,prefixes;
+    Word mark1=278269,mark2=515165;
     Word products=0,firsts=0,seconds=0,tried=0;
     Replay(string path,int workers,bool trace,bool prefixes):
         bank(path),workers(workers),trace(trace),prefixes(prefixes) {
@@ -171,7 +172,7 @@ struct Replay {
             if (!trials.empty() && (trials.front().k!=r.k || trials.size()>=128)) batch(trials);
             trials.push_back(std::move(r));
             Word size=tried+trials.size();
-            bool snapshot=prefixes && (size==278269 || size==515165);
+            bool snapshot=prefixes && (size==mark1 || size==mark2);
             if (snapshot || size%10000==0) {
                 batch(trials);
                 stats();
@@ -180,6 +181,7 @@ struct Replay {
         }
         batch(trials);
         need(f.eof() && !f.bad() && tried,"bad seed file");
+        need(!prefixes || tried>=mark2,"missing checkpoint");
         if (trace) need(bool(cout.put('!').flush()),"proof output");
         stats();
         int rows=grid.full_rows(),cols=grid.full_cols();
@@ -232,16 +234,24 @@ int main(int argc,char** argv) try {
             <<b<<" 17-first seed trees"<<endl;
         return 0;
     }
-    need(argc>=4,"usage: replay BANK SEEDS THREADS [--stream] [--prefixes]");
+    need(argc>=4,"usage: replay BANK SEEDS THREADS [--stream] [--prefixes | --marks A B]");
     bool stream=false,prefixes=false;
+    int a=0,b=0;
     for (int i=4;i<argc;++i) {
         if (string(argv[i])=="--stream") stream=true;
-        else if (string(argv[i])=="--prefixes") prefixes=true;
+        else if (!prefixes && string(argv[i])=="--prefixes") prefixes=true;
+        else if (!prefixes && string(argv[i])=="--marks" && i+2<argc) {
+            a=number(argv[++i]);
+            b=number(argv[++i]);
+            need(a>0 && b>a,"invalid checkpoint order");
+            prefixes=true;
+        }
         else throw runtime_error("unknown argument");
     }
     int workers=number(argv[3]);
     need(workers>0 && workers<=64,"thread count");
     products::Replay replay(argv[1],workers,stream,prefixes);
+    if (a) { replay.mark1=a; replay.mark2=b; }
     if (string(argv[2])=="-") replay.run(cin);
     else {
         ifstream file(argv[2]);
