@@ -10,6 +10,8 @@ Start with the [order-18 certificate](../../certificates/erdos-743-parity/README
 
 [Why parity keeps coming back](split/README.md) asks what happens if we assign different orders to independent groups of edges. If the two largest orders are separated, two particular lists of trees force both the grouping and the hosts, at every order.
 
+The [few-leaf calculation](products/limited/README.md) covers **every pair with at most four leaves on each tree**. All 131,846 pairs fit using 1,259 instructions. The checker counts the eligible trees a second way using planted trees.
+
 ## What the new trades cover
 
 * **19 choices at order 17.** Start from the twelve high-degree cases. [Double stars](double.md) add four choices and [two branches on a star](arms/README.md) add three more. Each of these arguments lets the other trees vary freely. [Explore the double stars](double.html) offline.

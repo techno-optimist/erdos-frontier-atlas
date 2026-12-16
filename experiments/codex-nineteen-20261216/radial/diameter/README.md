@@ -4,6 +4,8 @@
 
 [Open the offline pair map](index.html) to choose two shapes, inspect the branches and jump to the argument for that pair. Keep [map.js](map.js) and [explore.js](explore.js) beside the page.
 
+A smaller instance appears in [Uyar's Lean verification at order 15](https://aliuyar.dev/math/gyarfas-lehel-tree-packing/), with the diameter condition on the trees at orders 15 and 13. Here the host has order 19 and the restrictions are on the 19-tree and 17-tree. The Atlas calculation uses finite placement certificates with Python and C++ replay.
+
 ## Where the zeros matter
 
 The center of a tree of diameter four is unique. Delete it. The remaining components are stars rooted at neighbors of the center, including isolated vertices. At least two of the stars have an edge. Conversely any such collection gives exactly one shape. Thus the partitions of $n-1$ with at least two parts greater than one count this family. They give 367 shapes for $n=19$ and 215 for $n=17$.

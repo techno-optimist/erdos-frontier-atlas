@@ -14,6 +14,10 @@ The final row has **203,978 complete rows** and **20,555 complete columns**, lea
 
 Both readers counted **40,768 complete rows**, **178 complete columns** and **70,605,129 pairs still without a witness here** with the original 120 destinations. A seed may give no useful product with the particular destinations being checked. These are lower bounds for packing, with no impossibility claim for any remaining pair. The gap count measures only this replay.
 
+## A smaller rectangle with no gaps
+
+The [two trees with few leaves](limited/README.md) have a shorter replay of their own. With at most four leaves each, the orders 19 and 17 give 461 rows and 286 columns. The 1,259 instructions cover all their combinations. This check accepts no columns in advance.
+
 ## A second search with 250 destinations
 
 The [additional seed list](focused.xz.txt) contributes 236,896 words. With the first list, both readers report **7,783,904 unresolved pairs**, 73,687 complete rows and 4,849 complete columns. The checks of the enlarged lower proof and of the seed trees are complete. At the end of the first 278,269 seeds with this bank there were 45,544 complete rows, 766 complete columns and 32,841,231 gaps.

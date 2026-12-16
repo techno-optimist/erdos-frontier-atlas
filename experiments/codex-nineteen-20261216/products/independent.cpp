@@ -210,6 +210,7 @@ struct Reader {
 };
 }
 
+#ifndef ATLAS_PRODUCT_LIBRARY
 int main(int argc,char **argv) try {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
@@ -226,3 +227,4 @@ int main(int argc,char **argv) try {
     cerr<<"REJECT "<<e.what()<<'\n';
     return 1;
 }
+#endif

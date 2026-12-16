@@ -90,7 +90,7 @@ struct Replay {
         Inside(db,bank,r.g,36-r.k,std::move(wanted),r.b).run();
     }
 
-    void emit(const Trial& r) const {
+    static void emit(const Trial& r,const Bank& bank) {
         cout.put(r.strict?'H':r.k==19?'X':'Y');
         if (!r.strict) {
             cout.put(char(r.g.n));
@@ -136,7 +136,7 @@ struct Replay {
         ++products;
         firsts+=r.a.size();
         seconds+=r.b.size();
-        if (trace) emit(r);
+        if (trace) emit(r,bank);
     }
 
     void batch(vector<Trial>& trials) {
@@ -216,6 +216,7 @@ void tests() {
 }
 }
 
+#ifndef ATLAS_PRODUCT_LIBRARY
 int main(int argc,char** argv) try {
     ios::sync_with_stdio(false);
     products::tests();
@@ -262,3 +263,4 @@ int main(int argc,char** argv) try {
     cerr<<"REJECT "<<e.what()<<'\n';
     return 1;
 }
+#endif
