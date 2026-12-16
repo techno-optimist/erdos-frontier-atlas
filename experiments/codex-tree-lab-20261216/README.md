@@ -22,13 +22,15 @@ Our [direct two-tree experiment](packing/pair.md) covered 99.22% of the pairs at
 ## Read the arguments
 
 - [Eleven tests suffice and ten cannot](packing/probes/ELEVEN.md) for recognizing universal hosts on eleven vertices. There are exactly 162 minimum suites. The [smaller census](packing/probes/README.md) explains a forced order of star deletions.
+- [15,817 ways to host the five odd trees](packing/probes/WIDE.md) describes the census up to thirteen vertices. A [specific graph](packing/probes/THIRTEEN.md) defeats a tempting recursive test. The [triangular array](packing/probes/HUBS.md) explains what that test can guarantee.
+- [When can tree placements commute?](packing/probes/COMMUTE.md) A strategy for stars, subdivided stars and one path works at every odd order. Two paths and two subdivided stars force dependence on the order of play from thirteen vertices on, even though all six orders can be played online.
 - [Removing a complete star from two trees](packing/merge.md) gives a test that works at arbitrary order.
 - [Which trees leave a smaller half-complete graph?](packing/chain.md) A weighted core and a two-ended rule recognize the trees that can be peeled off in one step. The [counting argument](packing/chain_count.md) uses integer partitions to estimate how rapidly that class grows.
 - [A single degree-three tree](witness/README.md) has 17,568 consecutive breaks in log-concavity. The two neighboring ranks go the other way.
 - [Consecutive failures of log-concavity](curvature/README.md) gives a construction of degree-three trees and a proposed local limit argument. Two integer computations test the key curvature inequality.
 - [Where can the first peak occur?](peak/README.md) relates a limiting question to the mean of a finite tree. An [edge inequality](edge/README.md) places the proposed endpoint between 0.4728 and 0.473308.
 - [When is the size of a random independent set asymptotically normal?](edge/README.md#a-sharp-normality-threshold) The proposed universal cutoff for forests is about 15.674 in the activity parameter, with equality included.
-- [Strict log-concavity in forests](edge/martingale.md) gives a proposed lower bound of 0.8385 for the right endpoint. The examples above put it below 0.884.
+- [Strict log-concavity in forests](edge/martingale.md) gives a proposed lower bound of 0.8385 for the right endpoint. The [small-activity argument](edge/small.md) includes every rank starting at one. The examples above put the endpoint below 0.884.
 
 ## Where the old map needs a date
 
