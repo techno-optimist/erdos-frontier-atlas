@@ -4,6 +4,19 @@
 
 Start with the [order-18 certificate](../../certificates/erdos-743-parity/README.md) and the [twelve shapes at order 19](../codex-tree-lab-20261216/packing/branches19.md). The target is the remaining choices at order 19 for [P743](../../views/graph/P743.md), surface `S:gap:743:207194b8`. This notebook is work in progress.
 
+## What the new trades cover
+
+* **19 choices at order 17.** Start from the twelve high-degree cases. [Double stars](double.md) add four choices and [two branches on a star](arms/README.md) add three more. Each of these arguments lets the other trees vary freely. [Explore the double stars](double.html) offline.
+* **38,708 choices at order 19.** [Four edges to try](escape/README.md) derives four alternative divisions of the complete graph and an infinite family under a lower-order hypothesis. A wider calculation adds 379 spanning shapes to the 38,329 strict removals. The order-17 tree is unrestricted here.
+
+These lists overlap, and neither condition is necessary for a packing. The counts describe particular constructions. For the new checks run the following from this folder, in addition to the lower replays linked in the notes.
+
+~~~sh
+python3 -IB arms/check.py
+node escape/escape.js --list
+node escape/windows.js --wide --detail
+~~~
+
 ## Two ways in
 
 On points numbered 0 through 18, the pairs whose sum is less than 19 form a graph with 90 edges. Call it $H_{19}$. The remaining 81 edges already admit all even requests by the [previous replay](../../certificates/erdos-743-parity/README.md). Can we put every list of odd trees in the 90 edges?
