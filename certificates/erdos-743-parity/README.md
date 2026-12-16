@@ -4,6 +4,8 @@
 
 This is an AI-assisted computational proof for independent review. We give the reduction, a compact list of graphs, a program that constructs explicit injections, and a separate checker that proves coverage directly from the injections. No formalization or priority claim is intended.
 
+[Build an example on 18 points](../../experiments/codex-tree-lab-20261216/packing/eighteen.html). Download this self-contained page and open it in a recent browser. Select a tree at each size and inspect the owner of each of the 153 edges. The page verifies the chosen packing. The replay below covers all choices.
+
 ## Check it
 
 From this directory with Python 3.9+ and a C++17 compiler (`c++`, GCC or Clang) run

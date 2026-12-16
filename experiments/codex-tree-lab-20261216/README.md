@@ -4,18 +4,26 @@
 
 A tree has one fewer edge than it has vertices. That small fact leads in two directions.
 
-* **Put the edges back together.** Choose one tree on each of 1 through 17 vertices. There are exactly 136 edges to draw between 17 points. Can we arrange the labels so that each pair of points gets one edge? Try the [seven-vertex obstruction](packing/obstruction.md) to see why the order of the choices matters.
+* **Put the edges back together.** Choose one tree on each of 1 through 18 vertices. There are exactly 153 edges to draw between 18 points. Can we arrange the labels so that each pair of points gets one edge? Try the [seven-vertex obstruction](packing/obstruction.md) to see why the order of the choices matters.
 * **Keep vertices apart.** Choose some vertices of a tree so that no two are neighbors. Count those choices separately for each size. Even if the counts rise to one peak and fall away, the rate of decline can still speed up and slow down. How long can a run of the wrong curvature last?
 
 ## Try your own packing
 
-[Every edge once](packing/seventeen.html) runs offline. Download the HTML file and open it in a recent browser. Choose any of the 48,629 trees on seventeen vertices, then change any smaller tree. The diagram and the edge map show which tree uses each pair. Save all 136 edges as CSV or the picture as SVG.
+[Every edge once](packing/eighteen.html) lets you choose any of the 123,867 trees of order 18, and any one at each smaller size. Download the file, open it offline in a recent browser and give the search tables a few seconds to load. The page checks each tree and all 153 edges. Save the packing as CSV or the diagram as SVG.
+
+In the opening example, switch the 14-vertex tree to shape 2. The other shapes stay the same. How many edges move to a different tree? Watch the largest tree as the solver switches from placement 84 to placement 2. **Deep search** shows an example where the 16-vertex tree goes first.
+
+The [order-18 page check](packing/eighteen_check.js) compares all twelve embedded proof inputs byte for byte, checks all the shape catalogues by a separate encoding and tests every route type. From here run `node packing/eighteen_check.js --joint` to include three continuations for every conditional pair. Add `--every` to cover each individual tree shape at least once. That longer test can take hours. The [data helper](packing/eighteen_data.py) refreshes the page from the inputs with `--write`. See [the optional lookup hints](packing/hints18.md) and [the browser check of every rectangle](packing/rows18.md). The page tests are separate from [the proof for all choices](packing/complete.md).
+
+### Smaller editions
+
+[The 17-point edition](packing/seventeen.html) runs offline. Download the HTML file and open it in a recent browser. Choose any of the 48,629 trees on seventeen vertices, then change any smaller tree. The diagram and the edge map show which tree uses each pair. Save all 136 edges as CSV or the picture as SVG.
 
 Try **Hard case**, select the thirteen-vertex tree and switch from shape 13 to shape 156. The two largest odd shapes stay the same. For shape 13 the search needs the fifth stored placement of that pair. For shape 156 the first one works. The page shows which route through the proof found your packing.
 
 The [page check](packing/seventeen_check.js) compares all five embedded data files byte for byte against the certificate, exercises each route and checks the shapes independently. Run `node packing/seventeen_check.js` from this directory with Node 18 or later. Add `--every` for a longer test covering every shape at each size at least once. This tests individual packings. The certificate below establishes simultaneous coverage of all choices. The page stores the five text files in order, separated by zero bytes, compressed with gzip and encoded in base64. [A small helper](packing/page_data.py) checks those files and can refresh the data block with `--write`.
 
-The [smaller order-15 edition](packing/fifteen.html) needs only the original host list. Both pages number the shapes starting at 1, in the order obtained by adding one leaf and keeping the first occurrence of each isomorphism class. The research programs count from 0. [The order-15 test](packing/fifteen_check.js) runs under Node without packages and checks 7,744 sequences, including each individual shape. The full coverage argument is separate.
+The [smaller order-15 edition](packing/fifteen.html) needs only the original host list. All three pages number the shapes starting at 1, in the order obtained by adding one leaf and keeping the first occurrence of each isomorphism class. The research programs count from 0. [The order-15 test](packing/fifteen_check.js) runs under Node without packages and checks 7,744 sequences, including each individual shape. The full coverage argument is separate.
 
 ## Move a single tip
 
@@ -67,7 +75,11 @@ Our [direct two-tree experiment](packing/pair.md) covered 99.22% of the pairs at
 
 ## All choices through order 18
 
-The [two-reader replay](packing/complete.md) covers all **2,393,110,440 pairs** of trees of orders 18 and 16. Together with the independent odd half, this gives **21,753,456,639,622,238,472,421,409,729,590,190,400** shape sequences on the 153 edges of the complete graph of order 18. From the repository root run `python3 -IB certificates/erdos-743-parity/verify.py --through-18`. This is a finite computational result for review. The general conjecture remains open.
+[Check the partitions](packing/h18_audit.py) with `python3 -IB packing/h18_audit.py` from here for a quick, separate structural check. It examines all the direct and conditional partitions. The full replay also needs the rectangle injections, the continuations, the star case and the coverage check.
+
+A [further search](packing/bonus.md) raised the number of distinct verified 49-edge graphs from 920 to **1,907**. The extra 987 have their own replay. The main proof still uses the smaller list.
+
+The [two pair readers and the separate star check](packing/complete.md) cover all **2,393,110,440 pairs** of trees of orders 18 and 16. Together with the independent odd half, this gives **21,753,456,639,622,238,472,421,409,729,590,190,400** shape sequences on the 153 edges of the complete graph of order 18. From the repository root run `python3 -IB certificates/erdos-743-parity/verify.py --through-18`. This is a finite computational result for review. The general conjecture remains open.
 
 ### How the gaps closed
 

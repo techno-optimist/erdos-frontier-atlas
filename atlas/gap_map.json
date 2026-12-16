@@ -5443,7 +5443,7 @@
      "Atlas 2026-12-16, certificates/erdos-743-parity/, independent replay of both halves through 15",
      "Atlas 2026-12-16, certificates/erdos-743-parity/, independent replay of both halves through 16",
      "Atlas 2026-12-16, certificates/erdos-743-parity/, independent replay of both halves through 17",
-     "Atlas 2026-12-16, certificates/erdos-743-parity/verify.py --through-18, two-reader verification of 2,393,110,440 even pairs including the separate 16-star proof"
+     "Atlas 2026-12-16, certificates/erdos-743-parity/verify.py --through-18, two pair readers plus a shared 16-star check cover 2,393,110,440 even pairs"
     ]
    },
    "evidence": [
