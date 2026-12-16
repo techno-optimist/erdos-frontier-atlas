@@ -15,7 +15,7 @@ For the first identity a root carries a multiset of rooted branches. Thus $R(x)=
 
 For the second, mark a vertex or an undirected edge of an unrooted tree. Exactly one of these objects is its center, obtained by peeling the leaves from both ends until one vertex or two adjacent vertices remain. A vertex mark away from the center determines the first edge toward the center, directed inward. An edge mark away from the center determines that edge directed outward. For a central edge the two possible orientations both arise from marks on its endpoint vertices. This is reversible and respects isomorphism. Thus trees with vertex or edge marks count unmarked trees plus trees with a directed edge. Cutting a marked edge produces an unordered pair of rooted trees in the undirected case and an ordered pair in the directed case. The difference gives the stated correction for two identical halves.
 
-There are 48,629 shapes at order 17 and 123,867 at order 18. This last **inventory** is useful for search. The packing certificate here stops at order 17.
+There are 48,629 shapes at order 17 and 123,867 at order 18. These counts check the **inventory**. The separate [order-18 certificate](complete.md) verifies that every request packs.
 
 ## Does the continuation test accept precisely the complete languages?
 
