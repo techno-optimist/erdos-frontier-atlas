@@ -17,9 +17,9 @@ The follow-up notes go further. A [weighted martingale argument](martingale.md) 
 
 A [periodic correction](period.md) records whole contributions from leaves and two-vertex paths. A [sharper check of the same table](annuli.md) gives $\mu_{15.6736}\ge0.841014\alpha$. Interpolating to the critical activity and applying the [local limit](local.md) yields the proposed interval
 $$
-               0.8410141\le b_{\rm lc}<0.884.
+               0.8410141\le b_{\rm lc}<0.88275.
 $$
-The lower bound includes all integer ranks from one through $\lfloor0.8410141\alpha\rfloor$ in every sufficiently large forest. See the [low ranks](small.md) for the part near zero.
+The upper bound uses the [off-center curvature test](../curvature/shift.md). The lower bound includes all integer ranks from one through $\lfloor0.8410141\alpha\rfloor$ in every sufficiently large forest. See the [low ranks](small.md) for the part near zero.
 
 ## A sharp normality threshold
 

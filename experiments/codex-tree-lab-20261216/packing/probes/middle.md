@@ -4,7 +4,7 @@ Consider the half-complete graph $H_n$ on labels $0,\ldots,n-1$. Distinct labels
 
 Take an arbitrary tree $T$ of order $2m$ and stars of all smaller even orders. Their $m^2$ edges fill $H_{2m}$ exactly if they pack. Deleting a middle vertex of degree $m$ leaves $H_{2m-1}$. Could we shorten each tree by one leaf, pack the odd orders, then restore every deleted leaf at that one new vertex? Equivalently, can we pack with one host vertex a leaf in every tree?
 
-**Ordinary packing always works.** We give a direct proof below. The common-leaf requirement is stricter. For instance, a spider with three arms of lengths $3,3,3$ packs with the smaller stars in $H_{10}$ but cannot have a common leaf. The [forced order of the stars](pruning.md) gives an exact recursive test and two infinite families of obstructions. [Three odd arms](trident.md) gives a direct placement and a second proof for spiders with three odd arms of length at least three.
+**Ordinary packing always works.** We give a direct proof below. The common-leaf requirement is stricter. For instance, a spider with three arms of lengths $3,3,3$ packs with the smaller stars in $H_{10}$ but cannot have a common leaf. The [forced order of the stars](pruning.md) gives an exact recursive test and two infinite families of obstructions. A [marking criterion](marks.md) decides all possible common leaves of a given tree in linear time. [Three odd arms](trident.md) gives a direct placement and a second proof for spiders with three odd arms of length at least three.
 
 Nothing here settles arbitrary choices of the smaller trees. For background, [Gyárfás and Lehel, Theorem 1](https://users.renyi.hu/~gyarfas/Cikkek/10_GyarfasLehel_PackingTreesOfDifferentOrderIntoKn.pdf) cover at most two nonstars in the complete graph. [Fishburn's abstract](https://onlinelibrary.wiley.com/doi/abs/10.1002/jgt.3190070309) describes special tree classes for half-complete hosts. [Uyar](https://aliuyar.dev/math/gyarfas-lehel-tree-packing/) treats same-parity lookahead and particular paired-spider families. No priority is claimed here.
 
@@ -76,4 +76,4 @@ Run `python3 -IB twig.py` for this [compressed search](twig.py), which also chec
 | 30 | 2,144 | 356 | 12 |
 | 32 | 5,611 | 738 | 21 |
 
-Thus 22 is the first even order requiring the second obstruction. The [two families](pruning.md) explain every failure through order 32. Completeness beyond this range is open here.
+Thus 22 is the first even order requiring the second obstruction. The [two families](pruning.md) explain every failure through order 32. The [linear-time test](marks.md) extends this conclusion to order 34 and finds a first additional obstruction at order 36.

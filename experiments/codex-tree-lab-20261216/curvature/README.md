@@ -1,6 +1,6 @@
 # Long runs of strict log-convexity in tree independence sequences
 
-For a concrete [17,568-rank run](../witness/README.md), no asymptotic theorem is needed. A [complementary lower bound](../edge/annuli.md) puts the proposed endpoint of guaranteed strict log-concavity in $[0.8410141,0.884)$. The [peak problem](../peak/README.md) uses a different statistic.
+For a concrete [17,568-rank run](../witness/README.md), no asymptotic theorem is needed. A [complementary lower bound](../edge/annuli.md) puts the proposed endpoint of guaranteed strict log-concavity in $[0.8410141,0.88275)$. The [peak problem](../peak/README.md) uses a different statistic.
 
 Research draft, 16 December 2026 · [Erdős 993](https://www.erdosproblems.com/993) · `S:triage:993`
 
@@ -11,6 +11,8 @@ For a graph with $N$ vertices write $i_k$ for the number of independent sets of 
 1. There are trees of **maximum degree three** with $\Omega(N^{0.65})$ consecutive breaks, uniformly at ranks $(0.934555628\ldots+o(1))\alpha$. They consist of three binary trees joined to one vertex, with each terminal vertex stretched into a path of eight vertices.
 2. Trees of **maximum degree seven** can have $\Omega(N^{0.63})$ consecutive breaks below $0.884\alpha$. In particular the right endpoint $b_{\rm lc}$ from [Fang, Lu, Nevo, Yao and Zheng, §9](https://arxiv.org/pdf/2609.20961#page=17) is less than $0.884$, both for forests and for trees.
 3. For every $\varepsilon>0$ there is a **fixed** odd $n$ such that for all sufficiently large $h$ the tree $T(2^h1^n)$ of [Galvin, Questions 3.1–3.2](https://arxiv.org/pdf/2502.10654#page=7) has $\Omega_\varepsilon(N^{1-\varepsilon})$ consecutive breaks. Their relative ranks tend to a constant strictly below one, depending on $n$. The exponent statement uses no numerical certificate.
+
+An [off-center test](shift.md) improves the degree-seven bound to $\Omega(N^{0.633})$ consecutive breaks below $0.88275\alpha$. With maximum degree three it gives $\Omega(N^{0.64})$ consecutive breaks below $0.91195\alpha$.
 
 Here $N$ runs through the orders of the constructed trees. There is no effective first height in these statements. All three conclusions concern log-concavity. None contradicts unimodality.
 
@@ -34,6 +36,7 @@ Run from this folder with Python 3.9 or later. No network, compiler or third-par
 python3 -IB curvature.py
 python3 -IB moments.py
 python3 -IB controls.py
+python3 -IB shift.py
 ```
 
 The computation certifies finite inequalities. The passage to all sufficiently large heights is mathematical and needs independent review. These are AI-assisted proposals, with no priority or formal-verification claim.
