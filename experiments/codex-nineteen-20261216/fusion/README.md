@@ -7,7 +7,9 @@ chosen tree of order `j` be repartitioned into a prescribed
 spanning tree `R` of order `n` and a prescribed old tree `T`
 of order `j`?
 
-This question has an exact local test. It allows us to choose the
+The [earlier star merger](../../codex-tree-lab-20261216/packing/merge.md) gives the exact criterion in terms of leaf neighbors. Here we give another proof and count the lists that pass it. The [three-test census](joint.md) also measures how much two additional constructions contribute after accounting for overlap.
+
+The test allows us to choose the
 shape of the old tree to be replaced, called the **surrogate**.
 If a lower-order packing theorem is available, we can ask for this
 surrogate in place of `T` and then perform the construction in
