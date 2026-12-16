@@ -10,6 +10,20 @@ The first destination is the half graph of order 15. On these labels the adjacen
 
 One other destination replaces masks 991 and 127 at positions 5 and 8, counting from zero, by 1759 and 95. It also replaces the mask 31 at position 10 by 63. This moves one edge from the pair (5, 8) to (5, 10). It changes two vertex degrees while preserving the high-degree clique. The two 56-edge graphs cover the same requested sequences, and different placements can reach them.
 
+## From 250 to 505
+
+The [505 destinations](bank505.txt) keep the earlier 250 in order and add 255 more. Across the entire bank, 87 graphs have 15 incident vertices, 410 have 16 and eight have 17. The 250 graphs use 59 distinct nonzero masks below the clique. The 505 use 62. Only masks 5, 45 and 67 were new. Keeping this number small lets the [joint search](../products/direct.cpp) track all mask choices, including zero, in one machine word.
+
+The first 54 additions already had complete coverage in the lower search. For graphs with gaps, we tried to place particular 15- and 13-trees together, leaving a certified host for the 11-tree and below. Taking just the first tree away supplies a new candidate graph for order 13. Testing these candidates on other requests and increasing the search limits provided another 210 successes. We left nine out to keep the number of masks small.
+
+The [second increment](extra505.xz.txt) keeps only the new destinations, their required children and the children of those records. It adds 9,967 blocks at order 11, 68,254 at order 13 and 255 at order 15. Its 12,685,447 uncompressed bytes have SHA-256 `094b6881c3391ab5b00b9e935b22858f3fb3d1416b41030c26dd6b2161ce999c`. The full merged text has 22,725,994 bytes and SHA-256 `7b1c5ca35e202a901d1cc2b68709361e35781763eef60a1717283e85cec14b67`. The replay checked **135,581 blocks and 40,573,671 injections**. Every destination accepts every suffix. The number of top pairs that can reach this bank is a separate question.
+
+~~~sh
+set -o pipefail
+python3 -IB merge_extensions.py data120.txt extra250.xz.txt extra505.xz.txt |
+  python3 -IB verify_frontier.py ../../../certificates/erdos-743-parity - bank505.txt
+~~~
+
 ## From 120 to 250
 
 The [larger list](bank250.txt) includes the [first 120](bank120.txt) in their original order. There are 47 graphs on 15 vertices, 196 on 16 and seven on 17. Each of the 250 graphs works with all smaller odd requests. The proof allows the placement of a tree to depend on later requests.

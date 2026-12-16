@@ -120,7 +120,7 @@ struct Grid {
             for (int j=0;j<stride;++j) bits[i*stride+j]|=mask[j];
         }
     }
-    uint64_t count() const {
+    uint64_t count(bool snapshot=false) const {
         uint64_t result=0;
         vector<uint64_t> common(stride,~uint64_t(0));
         int full=0;
@@ -136,6 +136,7 @@ struct Grid {
         }
         int complete=0;
         for (auto w:common) complete+=__builtin_popcountll(w);
+        if (snapshot) cerr<<"prefix ";
         cerr<<"complete rows "<<full<<" columns "<<complete
             <<" certified pairs "<<result<<endl;
         return result;
@@ -191,8 +192,16 @@ struct Reader {
     }
     void run(uint64_t expected) {
         string header;
-        check(bool(getline(cin,header)) && header=="N19v1","header");
-        for (int kind;(kind=byte_in())!='!';) read(kind);
+        check(bool(getline(cin,header)) && (header=="N19v1" || header=="N19v2"),"header");
+        int snapshots=0;
+        for (int kind;(kind=byte_in())!='!';) {
+            if (kind=='|' && header=="N19v2") {
+                check(++snapshots<=2 && products,"bad checkpoint");
+                stats();
+                grid.count(true);
+            } else read(kind);
+        }
+        if (header=="N19v2") check(snapshots==2,"missing checkpoints");
         check(products && cin.get()==EOF && cin.eof() && !cin.bad(),"trailing data");
         stats();
         auto actual=grid.count();

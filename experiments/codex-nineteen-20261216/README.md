@@ -14,7 +14,7 @@ Start with the [order-18 certificate](../../certificates/erdos-743-parity/README
 * **38,708 choices at order 19.** [Four edges to try](escape/README.md) derives four alternative divisions of the complete graph and an infinite family under a lower-order hypothesis. A wider calculation adds 379 spanning shapes to the 38,329 strict removals. The order-17 tree is unrestricted here.
 * **At most three nonleaves in the spanning tree.** [Grow a second group of leaves](three/README.md) covers all 73 shapes of this type, including the 19 that cannot be removed strictly. The smaller requests are arbitrary. The proof combines trades, incidence counting and short integer-partition tables.
 * **All seven positive splits on a three-edge path.** Hang 15 leaves from its two ends, with at least one leaf at each end. The [distance-three argument](four/README.md) and its two continuations now handle every such spanning tree. Six of the seven fall outside strict removal.
-* **Choose the even packing.** Using [one changed edge](escape2/README.md) makes 6,149 extra spanning shapes available for at least 2,392,116,772 pairs of even trees at orders 18 and 16. This is a different pair count. [A broom argument](escape3/star.md) and fourteen direct placements finish all remaining cases of that split with a star at order 16. If instead the even packing is given, [four alternatives are optimal](escape2/row_limit.md) under the specified permutations.
+* **Choose the even packing.** Using [one changed edge](escape2/README.md) makes 6,149 extra spanning shapes available for at least 2,392,116,772 pairs of even trees at orders 18 and 16. This is a different pair count. [A broom argument](escape3/star.md) and fourteen direct placements finish all remaining cases of that split with a star at order 16. [Merging a star in this changed half](escape3/join.md) gives a reduction for arbitrary orders and covers 2,868,236 pairs at orders 18 and 16. If instead the even packing is given, [four alternatives are optimal](escape2/row_limit.md) under the specified permutations.
 
 These lists overlap. None of the conditions is necessary for a packing. The counts describe particular constructions. For the new checks run the following from this folder, in addition to the lower replays linked in the notes.
 
@@ -43,7 +43,7 @@ A different route begins with any packing on 18 points. Add the nineteenth as th
 
 [One donor](fusion/README.md) gives an exact test for replacing a single smaller request and then using all the new spokes. Every spanning tree has a suitable partner at each of orders 17 and 18. Yet only [0.292212% of lists](fusion/census.md) meet this test at order 19. A [proposed asymptotic](fusion/asymptotic.md) explains the gap and predicts the typical order of a successful donor.
 
-[The missing spokes](fusion/index.html) lets you cut both trees and try the join on the remaining labels. [A second construction](fusion/multi.md) uses two copies of a nine-vertex tree. It covers 334,716 pairs at orders 19 and 17 with the order-18 tree and all smaller requests arbitrary.
+[The missing spokes](fusion/index.html) lets you cut both trees and try the join on the remaining labels. [A second construction](fusion/multi.md) uses two copies of a nine-vertex tree. It covers 334,716 pairs at orders 19 and 17 with the order-18 tree and all smaller requests arbitrary. Combining the single, adjacent and two-copy tests covers [0.297066261% of complete lists](fusion/joint.md) after removing overlap.
 
 ## Starting references
 
@@ -53,9 +53,9 @@ A different route begins with any packing on 18 points. Add the nineteenth as th
 
 ## After the two largest odd trees
 
-The [250 verified destinations](destinations/BANK.md) each accept every choice of trees on 15, 13, 11, 9, 7, 5 and 3 vertices. Each has 56 edges. Varying these graphs gives more ways to land after removing the two largest odd trees. The proof for the destinations is independent of how often we can reach them. The first full pair count uses only the original 120 entries.
+The [505 verified destinations](destinations/BANK.md) each accept every choice of trees on 15, 13, 11, 9, 7, 5 and 3 vertices. Each has 56 edges. Varying these graphs gives more ways to land after removing the two largest odd trees. The proof for the destinations is independent of how often we can reach them. The first full pair count uses only the original 120 entries.
 
-[Two independent counts](products/README.md) show how to compose placements through a common middle graph. The short replay exercises both removal orders and the shortcut through the previous order-17 proof. The first full input has 278,269 middle graphs specified by tree placements. The [targeted search](products/search.md) adds 236,896 seeds for replay with all 250 destinations. Open [Pick two trees](products/pairs.html) locally to explore 192 example placements and download the edge lists.
+[Two independent counts](products/README.md) show how to compose placements through a common middle graph. The short replay exercises both removal orders and the shortcut through the previous order-17 proof. The first full input has 278,269 middle graphs specified by tree placements. The [targeted search](products/search.md) adds 236,896 seeds for replay with all 250 destinations. The [joint search](products/search.md#ask-for-a-particular-pair) and deeper sampling add another 187,177. All 702,342 words passed the tree checks. The new count of 2,311,402 unresolved pairs awaits the two-reader replay. Open [Pick two trees](products/pairs.html) locally to explore 192 example placements and download the edge lists.
 
 The [larger-order branch argument](arms/growth.md) goes in another direction. Given a packing with a star two orders below the largest tree, how many branches can we grow on that star? Its starting-packing hypothesis is essential to the argument.
 

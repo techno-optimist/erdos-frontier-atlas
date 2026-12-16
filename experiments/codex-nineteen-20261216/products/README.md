@@ -22,6 +22,17 @@ python3 -IB check.py --focused --threads 4
 
 The [search notebook](search.md) explains the choice of seeds, including some less successful experiments.
 
+## Searching for both trees together
+
+The [joint search](direct.cpp) and a deeper round of sampling add another [187,177 words](direct.xz.txt). The full input now has **702,342 seeds**, of which 418,649 start with order 19 and 283,693 with order 17. The search left **2,311,402 pairs** across 113,977 rows and 28,074 columns. This is a provisional figure pending the two-reader count. All the seed trees and the lower proof for the 250 destinations passed. The latest file expands to 3,743,540 bytes with SHA-256 `0e3f2d72ed953e9c57fdfda228d74c344a6cb250482034f1358973a29486dd1c`.
+
+~~~sh
+python3 -IB check.py --direct --words
+python3 -IB check.py --direct --threads 4
+~~~
+
+The large run checks the earlier prefixes along the way. A witness can be credited to an earlier prefix only when its actual placements were already available at that point. The [search notebook](search.md) gives a short experiment for any two tree indices.
+
 ## Pick two trees
 
 Open [the offline page](pairs.html) locally. The last three seeds in the short test each offer eight outside and eight inside choices. The triangle has a square for every edge. Move around with the arrow keys or point to an edge to see which tree uses it. Download the edge list for any of the 192 combinations. Smaller trees are stars in the drawings. The lower certificates establish the broader choice of arbitrary smaller trees.
@@ -80,3 +91,5 @@ All labels are zero-based. The header is the ASCII text `N19v1` followed by a ne
 * A `B` is followed by a two-byte little-endian destination number and one image byte per destination vertex.
 
 Each product has one or more `A` records, then one or more `B` records unless the tag was `H`, then a period. The stream ends with an exclamation mark and immediate end of file. No tree number is supplied to the reader.
+
+With the 250 destinations the driver requests `N19v2`, the same format with two extra separators `|` between products or before the final exclamation mark. These ask the second reader to count its own matrix after 278,269 and 515,165 seeds. No placements or counts are carried by the separators. The driver compares both prefix totals with fixed expectations and also compares the final numbers of full rows, full columns, covered pairs, products and injections from the two runs.

@@ -61,10 +61,10 @@ struct Replay {
     Grid grid{317955,48629};
     Graph root=half(19);
     int orientation=19,workers;
-    bool trace;
+    bool trace,prefixes;
     Word products=0,firsts=0,seconds=0,tried=0;
-    Replay(string path,int workers,bool trace):
-        bank(path),workers(workers),trace(trace) {
+    Replay(string path,int workers,bool trace,bool prefixes):
+        bank(path),workers(workers),trace(trace),prefixes(prefixes) {
         need(db.tree[19].size()==317955 && db.tree[17].size()==48629,"catalogue size");
         // Separate proof of the twelve high-degree columns.
         Words preset(grid.count());
@@ -72,7 +72,7 @@ struct Replay {
             for (int j=0;j<17;++j) if (db.tree[17][i].degree(j)>=13) mark(preset,i);
         for (int i=0;i<317955;++i) grid.add(i,preset);
         need(grid.missing()==Word(317955)*(48629-12),"preset count");
-        if (trace) cout<<"N19v1\n";
+        if (trace) cout<<(prefixes?"N19v2\n":"N19v1\n");
     }
 
     void find(Trial& r) const {
@@ -170,7 +170,13 @@ struct Replay {
             Trial r(line);
             if (!trials.empty() && (trials.front().k!=r.k || trials.size()>=128)) batch(trials);
             trials.push_back(std::move(r));
-            if ((tried+trials.size())%10000==0) { batch(trials); stats(); }
+            Word size=tried+trials.size();
+            bool snapshot=prefixes && (size==278269 || size==515165);
+            if (snapshot || size%10000==0) {
+                batch(trials);
+                stats();
+                if (snapshot && trace) cout.put('|');
+            }
         }
         batch(trials);
         need(f.eof() && !f.bad() && tried,"bad seed file");
@@ -226,15 +232,16 @@ int main(int argc,char** argv) try {
             <<b<<" 17-first seed trees"<<endl;
         return 0;
     }
-    need(argc>=4,"usage: replay BANK SEEDS THREADS [--stream]");
-    bool stream=false;
+    need(argc>=4,"usage: replay BANK SEEDS THREADS [--stream] [--prefixes]");
+    bool stream=false,prefixes=false;
     for (int i=4;i<argc;++i) {
         if (string(argv[i])=="--stream") stream=true;
+        else if (string(argv[i])=="--prefixes") prefixes=true;
         else throw runtime_error("unknown argument");
     }
     int workers=number(argv[3]);
     need(workers>0 && workers<=64,"thread count");
-    products::Replay replay(argv[1],workers,stream);
+    products::Replay replay(argv[1],workers,stream,prefixes);
     if (string(argv[2])=="-") replay.run(cin);
     else {
         ifstream file(argv[2]);
