@@ -52,7 +52,7 @@ def check(controls_only=False, third=False, fifth=False):
     build = runpy.run_path(str(HERE / "crossing.py"))["build"]
     with TemporaryDirectory() as name:
         tmp = Path(name)
-        for src in ("crossing_controls", "finale_controls", "second_controls"):
+        for src in ("crossing_controls", "finale_controls", "second_controls", "event_controls"):
             subprocess.run([str(build(src, tmp, CERT))], check=True)
         if controls_only:
             return

@@ -8,7 +8,7 @@ The last step was to let a *third* tree change where the first two go. Suppose t
 
 ## How much evidence is needed?
 
-There are $123{,}867\times 19{,}320=2{,}393{,}110{,}440$ ordered pairs $(R,B)$. A large rectangle of pairs can use the very same middle graph. The proof records 155,457 rectangles in both removal orders, 77,420 direct placements of specific pairs and 8,427 conditional placements for 324 pairs.
+There are $123{,}867\times 19{,}320=2{,}393{,}110{,}440$ ordered pairs $(R,B)$. A large rectangle of pairs can use the very same middle graph. The proof records 155,457 rectangles in both removal orders, 77,420 direct placements of specific pairs and 8,427 conditional records for 324 pairs.
 
 | Input in replay order | Rectangles | Direct | Conditional | Pairs still open |
 |---|---:|---:|---:|---:|
@@ -53,6 +53,8 @@ A union of several placements is sufficient for the proof. The search did not tr
 * A [control](second_controls.cpp) compares this numbering with the leaf-extension catalogue on all 146,346 shapes at orders 14, 16 and 18 and on their label reversals. It checks for both collisions and unused numbers.
 
 The seven clique members in a direct destination have degrees 13 through 7. Every other vertex has degree at most seven and is specified by its set of clique neighbors. A degree-seven vertex outside the clique is adjacent to all seven, so it is a true twin of the degree-seven clique member. Either choice works. An early check requiring *exactly* seven vertices of degree at least seven incorrectly rejected 198 of the 920 verified destinations.
+
+The [event controls](event_controls.cpp) also test the stream directly, including an unauthorized shortcut, overlapping edges, incomplete unions, mixed pairs and a forged final count.
 
 The readers share the witnesses, validated lower banks and the star proof. They do not independently discover the witnesses. Both must accept. The replay checks a finite statement and needs independent review. It gives no conclusion for arbitrary orders.
 
