@@ -195,6 +195,11 @@
    "path": "certificates/erdos-104-ten",
    "classification": "certified_local",
    "boundary": "Finite results for review. A003829(10) = 25 with two incidence patterns, an upper bound of 32 on eleven, an independent check of nine and examples on 11 to 13 points. The asymptotic problem is open."
+  },
+  {
+   "path": "certificates/erdos-743-parity",
+   "classification": "certified_local",
+   "boundary": "Finite half-graph decompositions with explicit injections checked in a separate implementation. No assertion for arbitrary orders."
   }
  ],
  "claims": [
@@ -5181,6 +5186,79 @@
      "failure_control": {
       "kind": "embedded",
       "evidence": "Rejects a truncated survivor file, a modified triple breaking regularity and a sampled run. The ten-point step also tests a nonpermutation and a sign error."
+     }
+    }
+   ]
+  },
+  {
+   "id": "erdos-743-k15-parity",
+   "status": "promoted",
+   "statement": "All 186,926,208,111,617,864,072,040 choices of tree shapes of orders 2 through 15 decompose K_15. Both parity halves separately admit every corresponding sequence.",
+   "scope": "Finite computational proof for independent review. The unrestricted tree packing conjecture remains open.",
+   "machine_verdict": "\"shape_sequences\":186926208111617864072040",
+   "publication_bindings": [
+    {
+     "path": "certificates/erdos-743-parity/README.md",
+     "contains": "186,926,208,111,617,864,072,040",
+     "overclaim_guards": [
+      "resolves Erdős #743",
+      "proves the Gyárfás conjecture",
+      "formal proof of Erdős #743"
+     ]
+    }
+   ],
+   "artifacts": [
+    {
+     "path": "certificates/erdos-743-parity/verify.py",
+     "sha256": "3d6aff752c95830168b7bbba276878688b36440b0057c97f4ae86f7815abb96d"
+    },
+    {
+     "path": "certificates/erdos-743-parity/replay.cpp",
+     "sha256": "223822d3f8d3727367e66e0215bea28bce365559e7868f8fb8125a1aacce80d1"
+    },
+    {
+     "path": "certificates/erdos-743-parity/trees.hpp",
+     "sha256": "33bec4b4e776e1154829062aa5405c469b5887821126db9a63018346049dec53"
+    },
+    {
+     "path": "certificates/erdos-743-parity/stream.py",
+     "sha256": "5af1d10e0b7083f2f51bbfb981c42258415c2d7cdcab057cefb27b252558c8eb"
+    },
+    {
+     "path": "certificates/erdos-743-parity/controls.py",
+     "sha256": "47cfeba2ba921638ee9951d86bf992a1446c568b6f38f4a247671bd9143182fe"
+    },
+    {
+     "path": "certificates/erdos-743-parity/hosts15.txt",
+     "sha256": "10391ac8699056bd0bd831871c28076abc6cda25db3a83892d553ddb1fd4cfca"
+    },
+    {
+     "path": "certificates/erdos-743-parity/receipt.json",
+     "sha256": "1076708a406d42daab6d2e4a3157122e6a0481c30efd948165dbb89789473d43"
+    }
+   ],
+   "replays": [
+    {
+     "profile": "fast",
+     "certifies_claim": true,
+     "entrypoint": "certificates/erdos-743-parity/verify.py",
+     "argv": [
+      "python3",
+      "-I",
+      "certificates/erdos-743-parity/verify.py"
+     ],
+     "timeout_seconds": 600,
+     "exit_code": 0,
+     "stdout_contains": [
+      "\"shape_sequences\":186926208111617864072040",
+      "\"order\":15",
+      "\"verified\":true",
+      "PASS verification controls",
+      "receipt-checked: receipt.json"
+     ],
+     "failure_control": {
+      "kind": "embedded",
+      "evidence": "Black-box tests require rejection of broken injections, malformed graphs and incomplete languages even when each individual label appears. An adaptive positive control must pass."
      }
     }
    ]

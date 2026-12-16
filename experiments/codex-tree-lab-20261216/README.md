@@ -7,6 +7,12 @@ A tree has one fewer edge than it has vertices. That small fact leads in two dir
 * **Put the edges back together.** Choose one tree on each of 1 through 15 vertices. There are exactly 105 edges to draw between 15 points. Can we arrange the labels so that each pair of points gets one edge? Try the [seven-vertex obstruction](packing/obstruction.md) to see why the order of the choices matters.
 * **Keep vertices apart.** Choose some vertices of a tree so that no two are neighbors. Count those choices separately for each size. Even if the counts rise to one peak and fall away, the rate of decline can still speed up and slow down. How long can a run of the wrong curvature last?
 
+## All choices through order 15
+
+The [parity certificate](../../certificates/erdos-743-parity/README.md) covers **all 186,926,208,111,617,864,072,040 choices** of tree shapes at order 15. It checks each half of the complete graph separately. Run `python3 -IB certificates/erdos-743-parity/verify.py` from the repository root.
+
+Our [direct two-tree experiment](packing/pair.md) covered 99.22% of the pairs at orders 15 and 14. It kept both smaller half-complete graphs rigid. Allowing a collection of possible residual graphs made the difference. Some placements depend on requests farther down the sequence.
+
 ## Read the arguments
 
 - [Eleven tests suffice and ten cannot](packing/probes/ELEVEN.md) for recognizing universal hosts on eleven vertices. The [smaller census](packing/probes/README.md) explains a forced order of star deletions.

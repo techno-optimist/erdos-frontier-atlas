@@ -184,6 +184,7 @@ Every promoted claim replays in one command; the fastest way to learn the receip
 - `erdos-552-n12-n16`: `python3 -I certificates/erdos-552/verify.py`
 - `erdos-699-rowsweep-1e8`: `python3 -I certificates/erdos-699/verify.py --quick`
 - `erdos-743-k10-packing`: `python3 -I certificates/erdos-743/verify.py --quick`
+- `erdos-743-k15-parity`: `python3 -I certificates/erdos-743-parity/verify.py`
 - `erdos-854-a389839-16`: `python3 -I certificates/erdos-854/verify.py --full`
 - `erdos-854-a389839-2-15`: `python3 -I certificates/erdos-854/verify.py`
 - `erdos-864-a389182-new`: `python3 -I certificates/erdos-864/verify.py --full`
