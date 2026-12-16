@@ -1,5 +1,7 @@
 # Changing one edge in the even host
 
+**Complete for this host.** The [next step](supplement.md) reduces the 7,481 gaps below to 157, and [the final step](finish.md) checks all 4,493 outstanding triples. This gives **every one of the 2,393,110,440 even pairs** with arbitrary smaller even trees. See [what this adds at order 19](../escape/extended.md).
+
 **Computational lower bound for review.** For at least **2,393,102,959 of the 2,393,110,440** pairs of free trees on 18 and 16 vertices, the [changed host](../escape2/README.md) accepts the pair with every choice of the smaller even trees. This leaves **7,481** pairs without a complete witness in this computation. At least 122,272 choices of the 18-tree admit every smaller request. At least 17,111 choices of the 16-tree impose no restriction on the other orders.
 
 The changed host $E_1$ starts with edges between distinct labels summing to less than 18 on $0,\ldots,18$. Move the edge from 1 to 16 so it now joins 1 to 18. The complementary edges of $K_{19}$ give exactly [move I](../escape/README.md) on the odd side. So any of the 6,149 additional spanning shapes for that move works with **any** smaller odd trees and **any** of the covered even pairs and their suffixes. These counts can overlap other constructions. Unrestricted order 19 remains open in this calculation.

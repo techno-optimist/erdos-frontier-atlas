@@ -333,4 +333,5 @@ function run() {
   if (flags.includes('--list')) for (const key of output) console.log(key);
 }
 
-run();
+if (require.main === module) run();
+module.exports = {optionSets, placements, intersect};

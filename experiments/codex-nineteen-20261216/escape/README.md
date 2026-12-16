@@ -1,5 +1,7 @@
 # Four edges to try at order 19
 
+**Follow-up.** The [changed even host](../escape3/finish.md) now takes every even request. [Combining the two choices](extended.md) gives 44,797 spanning shapes, including all those below.
+
 **Finite result for review.** For each of **38,708** specified shapes of the tree on 19 vertices, every sequence of smaller trees packs with it in $K_{19}$. No condition on the tree of order 17 is needed. Of these shapes, 38,329 allow the usual single removal from a half-complete graph. Another 379 work by changing the division of the edges after seeing the smaller packings.
 
 The counts refer to the constructions here. Other methods can overlap this list or go further. This note gives neither an obstruction for the remaining shapes nor a general solution to [Erdős problem 743](https://www.erdosproblems.com/743).

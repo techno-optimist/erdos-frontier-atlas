@@ -1,5 +1,7 @@
 # One change of split for 99.958% of the largest even pairs
 
+**Follow-up.** The [later computation](../escape3/README.md) and [final continuation](../escape3/finish.md) close every gap for this changed host. The calculation below records the first bound and the two original checks.
+
 **Finite experiment for review.** A single alternative to the usual parity split works for at least **2,392,116,772** of the **2,393,110,440** ordered pairs of trees on 18 and 16 vertices, with every smaller even request allowed. For **100,509** of the 123,867 shapes at order 18 there is no condition at all on the smaller even trees.
 
 Consequently any of the **6,149** additional spanning trees for [move I](../escape/README.md) packs in $K_{19}$ with any of those pairs and **all** other requests. This can be useful even with a difficult order-17 tree. The counts describe the construction and can overlap other methods. The 993,668 missing pairs are gaps in one witness list. They do not establish any impossibility.
