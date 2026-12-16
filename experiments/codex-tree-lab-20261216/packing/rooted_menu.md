@@ -53,4 +53,4 @@ For a custom request give one quoted parenthesis word for each order starting at
 /tmp/rooted_menu --pack '(())' '((()))' '(()()())' '(()(()()))'
 ~~~
 
-This mode searches the same splits for actual edges. It checks the rooted shapes, distinct roots and exact edge coverage before reporting success. The result is finite. This calculation alone gives no guarantee at ten or beyond.
+This mode searches the same splits for actual edges. It checks the rooted shapes, distinct roots and exact edge coverage before reporting success. The result is finite. For the next order, the [ten-vertex calculation](rooted_ten.md) adds star extensions and direct packings. The sharp exchange count at ten remains open in this notebook.

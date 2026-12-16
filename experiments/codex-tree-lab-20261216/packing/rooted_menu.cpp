@@ -1,5 +1,7 @@
 // Rooted tree packing through order nine. See rooted_menu.md.
 // Compile with -std=c++17 -O3 -I../../../certificates/erdos-743-parity
+// rooted_ten.cpp defines ROOTED_MENU_LIBRARY before including this file.
+// It reuses the catalogue, word reader and half-graph tables in one translation unit.
 #include "trees.hpp"
 #include <set>
 
@@ -349,7 +351,7 @@ vector<Word> oneExchange(const Labels& s) {
     return out;
 }
 
-void verify(int n,bool one) {
+[[maybe_unused]] void verify(int n,bool one) {
     const int baseline[]={0,0,0,0,0,3,43,826,22069,461820};
     const int missing[]={0,0,0,0,0,0,0,1,5,69};
     Labels s(n);
@@ -363,7 +365,7 @@ void verify(int n,bool one) {
     need(int(gaps.size())==(one?missing[n]:0),"unexpected gap count");
 }
 
-int readTree(int k,const string& word) {
+Code readWord(int k,const string& word) {
     need(int(word.size())==2*k,"wrong tree size");
     vector<int> stack;
     int n=0;
@@ -379,7 +381,7 @@ int readTree(int k,const string& word) {
         }
     }
     need(n==k && stack.empty(),"unbalanced parentheses");
-    return db.id[k].at(rooted(h,0,0));
+    return rooted(h,0,0);
 }
 
 void checkAndPrint(const Labels& s,const Witness& w,const Request& q) {
@@ -407,7 +409,7 @@ void checkAndPrint(const Labels& s,const Witness& w,const Request& q) {
     need(covered==s.full && roots==below(s.n),"incomplete packing");
 }
 
-void construct(int n,const Request& q) {
+[[maybe_unused]] void construct(int n,const Request& q) {
     Labels s(n);
     int ordinal=0;
     for (Word h:s.menu()) {
@@ -437,6 +439,7 @@ void construct(int n,const Request& q) {
 
 } // namespace
 
+#ifndef ROOTED_MENU_LIBRARY
 int main(int argc,char** argv) try {
     string mode=argc>1?argv[1]:"";
     if (argc==1 || (argc==2 && mode=="--one")) {
@@ -444,7 +447,7 @@ int main(int argc,char** argv) try {
     } else if (mode=="--pack") {
         need(argc<=10,"through order nine only");
         Request q{};
-        for (int k=2;k<argc;k++) q[k]=readTree(k,argv[k]);
+        for (int k=2;k<argc;k++) q[k]=db.id[k].at(readWord(k,argv[k]));
         construct(argc-1,q);
     } else if (mode=="--example" && argc==3) {
         string token=argv[2];
@@ -463,3 +466,4 @@ int main(int argc,char** argv) try {
     cerr<<"Rejected: "<<e.what()<<"\n";
     return 1;
 }
+#endif
