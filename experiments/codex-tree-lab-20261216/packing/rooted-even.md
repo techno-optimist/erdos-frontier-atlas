@@ -1,13 +1,17 @@
-# Arbitrary roots on every even-order path
+# Prescribe every root of one parity
 
 Consider a list $P_1,\ldots,P_{2m}$ with a prescribed root on each path.
 At [odd final orders](path-offsets.md) every choice of roots works.
 Here is an infinite family at even final orders.
 
-**Theorem.** Give all $m$ even-order paths arbitrary roots, independently.
-On every odd-order path except the singleton specify a root at a common
-distance $p-1$ from an end, for any fixed $p=1,2,3$. Then there is a
+**Theorem.** Either of the following conditions guarantees a
 [rooted packing](rooted.md) into $K_{2m}$.
+
+* Give all even-order paths arbitrary roots. On every odd-order path
+  except the singleton put the root at a common distance $p-1$
+  from an end, with $p=1,2,3$.
+* Give all odd-order paths arbitrary roots. On every even-order path
+  put the root at a common distance $p-1$ from an end, with $p=1,2$.
 
 Thus one can prescribe every even-order root even when all odd orders
 must use endpoints. There is also a construction with all odd orders
@@ -17,7 +21,8 @@ uses an endpoint.
 
 ## 1. Two choices of displacement
 
-For $m\le6$ one can [check the cases directly](even.md). Suppose
+For $m\le6$ one can [check the cases directly](even.md). We prove
+the first case for larger orders and then reverse the roles. Suppose
 $m\ge7$. Use the [projected paths and independent switches](rooted-lifts.md)
 with the label $\infty$ deleted. Each of the $m$ Hamilton paths on
 $2m$ labels visits the classes
@@ -104,7 +109,31 @@ on the following path. This must be the **only** odd-position edge
 of that next interval, since the first interval had just one edge.
 But $m-2\ge5$ and an interval incident to $p\le3$ reaching that edge
 also includes edge 3. This contradiction proves independence and the
-theorem.
+first case.
+
+## 4. Arbitrary roots at the odd orders
+
+Use the same cuts. Put the second-fragment roots at position $p$
+from the right, so they are all in distinct classes $i+A$.
+In each first fragment with $a>0$ let $q_a$ be the position from
+the left of the desired root when using the nearer end, so
+$1\le q_a\le a+1\le m$. There is no collision at the cut because
+the second root has physical position $2m+1-p>m$.
+
+For even $m$ we need at most one first root whose folded position is
+$m+1-p$. For $p=1$ this can occur only at $a=m-1$. For $p=2$ it
+can occur only at $a=m-2,m-1$. In the latter row, if $q_a=m-1$,
+reverse the first fragment. This changes the physical position to
+$m+1$, folding to $m$. It is still strictly before the second root.
+
+Use the displacement of each chosen first root, adding one dummy
+displacement at $a=0$ to make the sum zero. Hall's assignment makes
+all first-root classes distinct. Give them sign 1 and the second
+roots sign 0. In all the relative sign equations the intervals are
+again incident to position $p$ on the projected path. For even $m$
+the adjustment above excludes equal intervals in opposite paths,
+and for odd $m$ the same first-interval argument applies. This proves
+the second case.
 
 ## Construction and replay
 
@@ -115,7 +144,8 @@ smaller cases use direct row search. Every output is checked against
 all prescribed roots and all edges of $K_{2m}$.
 
 Testing every even-order root up to reversal and each $p$ separately
-through $n=14$ gives $17,739$ cases. This count includes coincidences
+through $n=14$ gives $17,739$ cases. Reversing the roles of the two
+parities adds $11,826$ cases. These counts include coincidences
 between $p$ choices in tiny orders. The program tests all $120,960$
-displacement lists and $p$ choices at $n=16$, and constructs $324$
+displacement lists and $p$ choices at $n=16$, and constructs $540$
 additional fixed-seed placements through $n=200$.
