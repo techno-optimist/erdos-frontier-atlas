@@ -71,7 +71,7 @@ struct Stream {
         string level, kind, field;
         Graph graph;
         need(bool(in >> level >> kind) && number(level) == k &&
-             (kind == "U" || kind == "P"), "invalid extension line");
+             (kind == "U" || kind == "P" || (k == 15 && kind == "S")), "invalid extension line");
         while (in >> field && field != ":") {
             need(graph.n < limit, "too many vertices");
             graph.a[graph.n++] = number(field);
@@ -100,12 +100,14 @@ struct Stream {
         for (size_t t = 0; t < row.size(); ++t) {
             if (!row[t].full) {
                 full = false;
-                continue;
+                // S rows may cooperate across multiple order-15 hosts.
+                // Keep useful fragments even for an incomplete first shape.
+                if (kind != "S") continue;
             }
-            ready[t/64] |= uint64_t(1) << (t%64);
+            if (row[t].full) ready[t/64] |= uint64_t(1) << (t%64);
             for (const auto& e : row[t].moves) move(e.child, e.injection);
         }
-        need(full || kind == "P",
+        need(full || kind != "U",
              "incomplete extension at order " + to_string(k) +
              ", graph " + to_string(levels[k].size()));
         levels[k].push_back({graph, serial++, full, std::move(ready)});

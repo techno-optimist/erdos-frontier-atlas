@@ -59,6 +59,12 @@ The [505 verified destinations](destinations/BANK.md) each accept every choice o
 
 The [larger-order branch argument](arms/growth.md) goes in another direction. Given a packing with a star two orders below the largest tree, how many branches can we grow on that star? Its starting-packing hypothesis is essential to the argument.
 
+## A method fails on 26 pairs. All 26 pack.
+
+A [degree obstruction](fusion/cut/README.md) excludes every one of the 505 destinations for 26 pairs of trees with branches of length two. The most symmetric example has [a hand proof](fusion/cut/symmetric.md). Fourteen pairs are covered by earlier arguments. For the other twelve, [let the fourth tree influence the first two](adaptive/README.md). The independent replay checked 593 upper placements and 4,791,399 lower injections. Every smaller tree is arbitrary.
+
+The [broom obstruction](escape3/brooms.md) shows why even a large choice of destinations can miss a family of pairs in the changed even graph. It applies regardless of the degrees in the remaining clique.
+
 ## When two paths compete
 
 [A small counterexample](paths/README.md) accepts each individual path test and fails when two paths are requested together. The obstruction leads to a counting test for the leftover graphs. A separate constructive check covers all 6,400 mixtures of smaller odd paths and stars for a selected ten-by-ten grid of the two largest odd trees. These examples make no assumption about the even trees.
