@@ -1,8 +1,6 @@
 # Two trees of diameter four
 
-**78,726 of the 78,905 pairs have checked proofs.** There are now candidate certificates for the last **179**. The full continuation replay is pending. The two offline pages display the proposed assignment, including those 179 cases.
-
-Take one tree on each of 1 through 19 vertices. The aim is to pack all of them into the complete graph on 19 vertices when both largest odd trees have diameter at most four.
+**The two largest odd trees can both have diameter at most four.** Take one tree on each of 1 through 19 vertices. Impose conditions only on the trees of orders 19 and 17. If both have diameter at most four, the trees partition the edges of the complete graph on 19 vertices. This is a finite certificate for independent review.
 
 [Open the offline pair map](index.html) to choose two shapes, inspect the branches and jump to the argument for that pair. Keep [map.js](map.js) and [explore.js](explore.js) beside the page.
 
@@ -24,10 +22,10 @@ The counts below are disjoint. For each pair credit the first applicable line.
 | [Two branches](../../arms/README.md) with loads $(2,2),(4,1),(4,2)$ in the 17-tree | 477 |
 | [Neither tree has leaves at the center](../README.md) | 3,744 |
 | [Direct placements](direct.xz.txt) in the usual odd half | 28,831 |
-| [Adaptive placements](#adaptive-placements), pending replay | 179 |
+| [Adaptive placements](#adaptive-placements) | 179 |
 | **Diameter exactly four** | **78,905** |
 
-For **diameter at most four** include one star and eight double stars at order 19, one star and seven double stars at order 17. The extra pairs follow from the argument for at most three nonleaves, the high-degree result and the [double-star proof](../../double.md). This gives a rectangle of $376\cdot223=83,848$ pairs with 179 awaiting replay. These counts can overlap the [product calculation](../../products/README.md).
+For **diameter at most four** include one star and eight double stars at order 19, one star and seven double stars at order 17. The extra pairs follow from the argument for at most three nonleaves, the high-degree result and the [double-star proof](../../double.md). This gives a rectangle of $376\cdot223=83,848$ pairs with no gaps. These counts can overlap the [product calculation](../../products/README.md).
 
 ## Checking the chain
 
@@ -44,6 +42,8 @@ Of 29,010 new cases, the [joint search](../../products/direct.cpp) found 27,797 
 For the last **179** pairs the proof can use different placements of the two trees for different smaller requests. Each [record](extra.txt) gives the two branch codes and the two parent words. Removing both trees from the odd half leaves exactly 56 edges. Each record corresponds in order to a graph and a list of child graphs in the [continuation file](extra.xz.txt).
 
 The checker verifies the two shapes, subtracts their 34 edges and compares the remainder with the recorded graph, up to relabeling. It uses the [same test as in the smaller family](../README.md) to check the lower choices. Start with all the graphs for that pair. For **each** tree on 15 vertices collect **all** verified child graphs reached by removing that tree. Repeat with those available children for every request at 13, then 11 and so on. A successful path can be chosen after the entire list is known. This order of the quantifiers matters. An early choice can depend on the later trees. All even requests still fit in the other half.
+
+The last batch replays **40,253 blocks and 13,579,466 injections**. For 134 of the 179 pairs, at least one request at order 15 uses a union in the replay. Counting once for each pair and 15-tree gives 705 such instances. The regenerated map matches the checked-in data byte for byte.
 
 For example, try [`33331` and `2221110`](edges.html#33331/2221110). The first search kept 27 possible remainders. Its initial test left 27 of the 7,741 trees at order 15 unresolved. Considering the 13-tree together with the 15-tree lowered this to six. Searching a longer list of 235 remainders left one case, which the joint test closed. There are 34 retained layouts for this pair. The counts describe that search, with no claim of minimality.
 
