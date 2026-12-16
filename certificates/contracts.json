@@ -5191,15 +5191,15 @@
    ]
   },
   {
-   "id": "erdos-743-k15-parity",
+   "id": "erdos-743-k16-parity",
    "status": "promoted",
-   "statement": "All 186,926,208,111,617,864,072,040 choices of tree shapes of orders 2 through 15 decompose K_15. Both parity halves separately admit every corresponding sequence.",
+   "statement": "All 3,611,414,340,716,457,133,871,812,800 choices of tree shapes of orders 2 through 16 decompose K_16. Both parity halves separately admit every corresponding sequence.",
    "scope": "Finite computational proof for independent review. The unrestricted tree packing conjecture remains open.",
-   "machine_verdict": "\"shape_sequences\":186926208111617864072040",
+   "machine_verdict": "\"shape_sequences\":3611414340716457133871812800",
    "publication_bindings": [
     {
      "path": "certificates/erdos-743-parity/README.md",
-     "contains": "186,926,208,111,617,864,072,040",
+     "contains": "3,611,414,340,716,457,133,871,812,800",
      "overclaim_guards": [
       "resolves Erdős #743",
       "proves the Gyárfás conjecture",
@@ -5210,11 +5210,11 @@
    "artifacts": [
     {
      "path": "certificates/erdos-743-parity/verify.py",
-     "sha256": "3d6aff752c95830168b7bbba276878688b36440b0057c97f4ae86f7815abb96d"
+     "sha256": "3ab94e61c1db70c03c35c7af508b28428ba7737e547f458c29bc1e669b852d8d"
     },
     {
      "path": "certificates/erdos-743-parity/replay.cpp",
-     "sha256": "223822d3f8d3727367e66e0215bea28bce365559e7868f8fb8125a1aacce80d1"
+     "sha256": "e7cb8e85f365ac60e88726cd3227936135ac34464cdf9f1e0c3fd3d2c33dd98a"
     },
     {
      "path": "certificates/erdos-743-parity/trees.hpp",
@@ -5222,7 +5222,7 @@
     },
     {
      "path": "certificates/erdos-743-parity/stream.py",
-     "sha256": "5af1d10e0b7083f2f51bbfb981c42258415c2d7cdcab057cefb27b252558c8eb"
+     "sha256": "c37b9eed55c4585f826dc8b6a3d70b8c99bcce3d38115c0e06a7825f95a1fa05"
     },
     {
      "path": "certificates/erdos-743-parity/controls.py",
@@ -5233,8 +5233,12 @@
      "sha256": "10391ac8699056bd0bd831871c28076abc6cda25db3a83892d553ddb1fd4cfca"
     },
     {
+     "path": "certificates/erdos-743-parity/extra16.txt",
+     "sha256": "0937da48484ba1b69d135fee7770ebce507b4723c34ddb062ca1efe8b5c3b9cd"
+    },
+    {
      "path": "certificates/erdos-743-parity/receipt.json",
-     "sha256": "1076708a406d42daab6d2e4a3157122e6a0481c30efd948165dbb89789473d43"
+     "sha256": "3e5184d5d4357cf8c80d19d64e9a92f8d914a133feded78630ddb1ebb00905b6"
     }
    ],
    "replays": [
@@ -5250,8 +5254,8 @@
      "timeout_seconds": 600,
      "exit_code": 0,
      "stdout_contains": [
-      "\"shape_sequences\":186926208111617864072040",
-      "\"order\":15",
+      "\"shape_sequences\":3611414340716457133871812800",
+      "\"order\":16",
       "\"verified\":true",
       "PASS verification controls",
       "receipt-checked: receipt.json"

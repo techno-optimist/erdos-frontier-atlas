@@ -131,7 +131,8 @@ struct Proof {
     Catalogue db;
     deque<State> levels[limit+1];
     map<array<Mask,limit>,int> ids[limit+1];
-    int supplied[limit+1]{};
+    int supplied[limit+1]{}, base[limit+1]{};
+    vector<vector<int>> selected[limit+1];
     explicit Proof(int k):top(k),db(k) {}
 
     int add(int k,const Graph& g,bool all) {
@@ -142,7 +143,7 @@ struct Proof {
         return it->second;
     }
 
-    void load(istream& in) {
+    void load(istream& in,const vector<string>& paths) {
         add(0,Graph{},true);
         add(1,Graph{},true);
         string s;
@@ -164,6 +165,36 @@ struct Proof {
             need(row.eof() && g.n>=k && g.edges()==k*k/4,"state size");
             Arr perm;
             add(k,g.sorted(perm),mode=="U");
+        }
+        for (int k=0;k<=top;++k) base[k]=int(levels[k].size());
+        for (const auto& path:paths) {
+            ifstream extra(path);
+            need(bool(extra),"cannot open extension");
+            while (getline(extra,s)) {
+                if (s.empty() || s[0]=='#') continue;
+                istringstream row(s);
+                string level,mode,token;
+                need(bool(row>>level>>mode),"bad extra state");
+                int k=number(level);
+                need(k>=8 && k<=top && (mode=="U"||mode=="P"),"extra state header");
+                Graph g;
+                while (row>>token && token!=":") {
+                    int v=number(token);
+                    need(g.n<limit && v,"extra vertex");
+                    g.a[g.n++]=v;
+                }
+                need(token==":" && g.n>=k && g.edges()==k*k/4,"bad extra graph");
+                Arr perm;
+                levels[k].emplace_back(g.sorted(perm),mode=="U",int(db.tree[k].size()));
+                vector<int> choice;
+                while (row>>token) {
+                    int z=number(token);
+                    need(z<int(levels[k-2].size()),"invalid child");
+                    choice.push_back(z);
+                }
+                need(!choice.empty(),"missing child list");
+                selected[k].push_back(std::move(choice));
+            }
         }
         for (int k=0;k<=top;++k) {
             supplied[k]=int(levels[k].size());
@@ -223,8 +254,14 @@ struct Proof {
             for (int j=0;j<supplied[k];++j) {
                 auto& state=levels[k][j];
                 if (k>=8) {
-                    for (int z=0;z<supplied[k-2];++z)
+                    auto inspect=[&](int z) {
                         Inverse(state,levels[k-2][z].graph,z,k,db,levels[k-2]).run();
+                    };
+                    if (j<base[k]) {
+                        for (int z=0;z<base[k-2];++z) inspect(z);
+                    } else {
+                        for (int z:selected[k][j-base[k]]) inspect(z);
+                    }
                 }
                 if (k<=9 && state.requested) {
                     Arr word{};
@@ -265,9 +302,64 @@ struct Proof {
         return true;
     }
 
+    // Reduce the stream for larger instances. For each first shape, keep
+    // the first continuation to a full grandchild for each second shape.
+    // Where none is immediate, retain every relevant alternative. A graph
+    // can be reached from many first shapes, so take the UNION of its needs.
+    void trim(int k) {
+        using Words=vector<uint64_t>;
+        auto& layer=levels[k-2];
+        int n=int(db.tree[k-2].size()), w=(n+63)/64;
+        vector<Words> ready(layer.size(),Words(w)),keep=ready;
+        Words all(w,~uint64_t(0));
+        if (n%64) all.back()=(uint64_t(1)<<(n%64))-1;
+        for (int z=0;z<int(layer.size());++z) {
+            if (layer[z].requested) keep[z]=all;
+            for (int t=0;t<n;++t) for (const auto& e:layer[z].moves[t]) {
+                if (levels[k-4][e.child].full) {
+                    ready[z][t/64]|=uint64_t(1)<<(t%64);
+                    break;
+                }
+            }
+        }
+        for (auto& row:levels[k].back().moves) {
+            Words left=all;
+            vector<char> used(row.size());
+            for (int i=0;i<int(row.size());++i) {
+                int z=row[i].child;
+                bool finished=true;
+                for (int j=0;j<w;++j) {
+                    auto hit=left[j]&ready[z][j];
+                    if (hit) { used[i]=1; keep[z][j]|=hit; left[j]^=hit; }
+                    if (left[j]) finished=false;
+                }
+                if (finished) break;
+            }
+            for (int j=0;j<w;++j) for (auto b=left[j];b;b&=b-1) {
+                int bit=__builtin_ctzll(b);
+                for (int i=0;i<int(row.size());++i) {
+                    int z=row[i].child;
+                    if (layer[z].moves[64*j+bit].empty()) continue;
+                    keep[z][j]|=uint64_t(1)<<bit;
+                    used[i]=1;
+                }
+            }
+            int r=0;
+            for (int i=0;i<int(row.size());++i) if (used[i]) {
+                if (i!=r) swap(row[i],row[r]);
+                ++r;
+            }
+            row.resize(r);
+        }
+        for (int z=0;z<int(layer.size());++z) for (int j=0;j<n;++j)
+            if (!((keep[z][j/64]>>(j%64))&1))
+                vector<Edge>().swap(layer[z].moves[j]);
+    }
+
     void check() {
         int serial=0;
         for (int k=0;k<=top;++k) {
+            if (k+2>=16 && k+2<=top && k+2>=top-1) trim(k+2);
             int full=0;
             long long arcs=0;
             for (int i=0;i<int(levels[k].size());++i) {
@@ -308,17 +400,17 @@ struct Proof {
 
 int main(int argc,char** argv) try {
     ios::sync_with_stdio(false);
-    need(argc==3 || (argc==4 && string(argv[3])=="--emit"),
-         "usage: replay ORDER HOSTS.txt [--emit]");
+    bool emit=argc>1 && string(argv[argc-1])=="--emit";
+    need(argc>=3+emit,"usage: replay ORDER HOSTS.txt [EXTRA.txt ...] [--emit]");
     int k=number(argv[1]);
     need(k>=10 && k<=18,"order outside supported range");
     ifstream data(argv[2]);
     need(bool(data),"cannot read host list");
     Proof p(k);
-    p.load(data);
+    p.load(data,vector<string>(argv+3,argv+argc-emit));
     p.generate();
     p.check();
-    if (argc==4) p.write(cout);
+    if (emit) p.write(cout);
     return 0;
 } catch (const exception& e) {
     cerr<<"Rejected: "<<e.what()<<"\n";

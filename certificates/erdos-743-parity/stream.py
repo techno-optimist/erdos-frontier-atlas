@@ -149,22 +149,62 @@ def half(k):
 
 
 class Block:
-    def __init__(self, k, fields, count):
+    def __init__(self, k, fields):
         self.k = k
         self.adj, self.edges = graph(k, fields)
-        self.moves = [None] * count
+        self.moves = {}
+        self.safe = 0
 
     def add(self, shape, child):
-        if self.moves[shape] is None:
+        if shape not in self.moves:
             self.moves[shape] = set()
         self.moves[shape].add(child)
 
-    def close(self):
-        self.moves = [tuple(sorted(s)) if s else () for s in self.moves]
+    def close(self, language):
+        # A bit at position t means that, after requesting t, every suffix
+        # can be completed. The choice of child may depend on the suffix.
+        for t, dest in list(self.moves.items()):
+            if language.accepts(self.k - 2, tuple(sorted(dest))):
+                self.safe |= 1 << t
+                del self.moves[t]
+
+
+class Language:
+    """Universality from sets of earlier blocks. All sets are level-homogeneous."""
+    def __init__(self, blocks, shapes):
+        self.blocks = blocks
+        self.all = [(1 << len(row)) - 1 for row in shapes]
+
+    def accepts(self, k, state):
+        if not state:
+            return False
+        if len(state) == 1:
+            return self.blocks[state[0]].safe == self.all[k]
+        return self.union(k, state)
+
+    @lru_cache(maxsize=65536)
+    def union(self, k, state):
+        # For each first letter, one member may already cover all tails.
+        # Only uncovered letters require an explicit union of destinations.
+        holes = self.all[k]
+        for i in state:
+            holes &= ~self.blocks[i].safe
+            if not holes:
+                return True
+        while holes:
+            t = (holes & -holes).bit_length() - 1
+            holes &= holes - 1
+            target = set()
+            for i in state:
+                target.update(self.blocks[i].moves.get(t, ()))
+            if not self.accepts(k - 2, tuple(sorted(target))):
+                return False
+        return True
 
 
 def parse(stream, limit, rooted, shapes):
     blocks = []
+    language = Language(blocks, shapes)
     last = [None] * (limit + 1)
     arcs = 0
     current = -1
@@ -177,10 +217,10 @@ def parse(stream, limit, rooted, shapes):
                         or (k < 2 and k == current)):
                     raise ValueError("invalid level sequence")
                 if blocks:
-                    blocks[-1].close()
+                    blocks[-1].close(language)
                 current = k
                 last[k] = len(blocks)
-                blocks.append(Block(k, fields[2:], len(shapes[k])))
+                blocks.append(Block(k, fields[2:]))
             elif len(fields) == 2 and blocks:
                 child_id = number(fields[0])
                 if child_id >= len(blocks) - 1 or blocks[child_id].k != current - 2:
@@ -195,58 +235,28 @@ def parse(stream, limit, rooted, shapes):
             raise ValueError(f"line {line}: {exc}") from exc
     if current != limit:
         raise ValueError("missing proof levels")
-    blocks[-1].close()
+    blocks[-1].close(language)
     for k in (limit - 1, limit):
         if blocks[last[k]].adj != half(k):
             raise ValueError(f"last graph at level {k} is not H_{k}")
-    return blocks, last, arcs
-
-
-def check_words(blocks, last, limit):
-    """Return the number of states checked, or report an uncovered prefix."""
-    @lru_cache(maxsize=None)
-    def missing(k, state):
-        # A nonempty set at a base level accepts the empty word.
-        if k < 2:
-            return None
-        rows = [blocks[i].moves for i in state]
-        for label, column in enumerate(zip(*rows)):
-            # If one child already accepts every suffix, this whole column
-            # succeeds. Otherwise recurse on the exact union, preserving all
-            # alternatives in case they cover different words.
-            if len(column) == 1:
-                target = column[0]
-            else:
-                target = tuple(sorted(set().union(*column)))
-            if not target:
-                return f"order {k}, shape {label} -> no continuation"
-            if len(target) > 1 and any(missing(k - 2, (i,)) is None for i in target):
-                continue
-            reason = missing(k - 2, target)
-            if reason is not None:
-                return f"order {k}, shape {label} -> {reason}"
-        return None
-
     for k in (limit - 1, limit):
-        reason = missing(k, (last[k],))
-        if reason is not None:
-            raise ValueError(reason)
-    return missing.cache_info().currsize
+        if not language.accepts(k, (last[k],)):
+            raise ValueError(f"no continuation for some request at H_{k}")
+    return len(blocks), arcs, language.union.cache_info().misses
 
 
 def verify(stream, limit):
     if not 2 <= limit <= MAX_ORDER:
         raise ValueError(f"expected order 2 through {MAX_ORDER}")
     rooted, shapes = catalogue(limit)
-    blocks, last, arcs = parse(stream, limit, rooted, shapes)
-    states = check_words(blocks, last, limit)
-    return (f"ACCEPT K={limit} blocks={len(blocks)} arcs={arcs} states={states}\n"
+    blocks, arcs, unions = parse(stream, limit, rooted, shapes)
+    return (f"ACCEPT K={limit} blocks={blocks} arcs={arcs} unions={unions}\n"
             f"Tree counts from 2 to {limit}: " + " ".join(str(len(s)) for s in shapes[2:]))
 
 
 if __name__ == "__main__":
     if len(sys.argv) != 2 or not sys.argv[1].isascii() or not sys.argv[1].isdigit():
-        sys.exit("usage: python3 verify.py ORDER < proof")
+        sys.exit("usage: python3 stream.py ORDER < proof")
     try:
         print(verify(sys.stdin.buffer, int(sys.argv[1])))
     except ValueError as error:

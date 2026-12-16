@@ -1,9 +1,7 @@
 {
-  "order": 15,
-  "hosts_sha256": "10391ac8699056bd0bd831871c28076abc6cda25db3a83892d553ddb1fd4cfca",
-  "blocks": 20539,
-  "arcs": 862644,
-  "states": 40932,
+  "order": 16,
+  "blocks": 32949,
+  "arcs": 4452316,
   "tree_counts": [
     1,
     1,
@@ -18,8 +16,14 @@
     551,
     1301,
     3159,
-    7741
+    7741,
+    19320
   ],
-  "shape_sequences": 186926208111617864072040,
-  "verified": true
+  "shape_sequences": 3611414340716457133871812800,
+  "verified": true,
+  "inputs": {
+    "hosts15.txt": "10391ac8699056bd0bd831871c28076abc6cda25db3a83892d553ddb1fd4cfca",
+    "extra16.txt": "0937da48484ba1b69d135fee7770ebce507b4723c34ddb062ca1efe8b5c3b9cd"
+  },
+  "unions": 30959
 }

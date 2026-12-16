@@ -13,9 +13,9 @@ A tree has one fewer edge than it has vertices. That small fact leads in two dir
 
 The page embeds the checked order-15 host list. It numbers the shapes starting at 1, in the order obtained by adding one leaf and keeping the first occurrence of each isomorphism class. The research programs count from 0. [The page test](packing/fifteen_check.js) runs under Node without packages and checks 7,744 sequences, including each individual shape. The full coverage argument is separate.
 
-## All choices through order 15
+## All choices through order 16
 
-The [parity certificate](../../certificates/erdos-743-parity/README.md) covers **all 186,926,208,111,617,864,072,040 choices** of tree shapes at order 15. It checks each half of the complete graph separately. Run `python3 -IB certificates/erdos-743-parity/verify.py` from the repository root.
+The [parity certificate](../../certificates/erdos-743-parity/README.md) covers **all 3,611,414,340,716,457,133,871,812,800 choices** of tree shapes at order 16. It checks each half of the complete graph separately. Run `python3 -IB certificates/erdos-743-parity/verify.py` from the repository root.
 
 Our [direct two-tree experiment](packing/pair.md) covered 99.22% of the pairs at orders 15 and 14. It kept both smaller half-complete graphs rigid. Allowing a collection of possible residual graphs made the difference. Some placements depend on requests farther down the sequence.
 

@@ -104,7 +104,7 @@ def parse_board_rows(readme_text):
     def _reanchor(cell):
         """Rewrite repo-root-relative markdown links so they work from book/."""
         for top in ("certificates/", "atlas/", "tools/", "views/", "observatory/",
-                    "progress/", "tests/", "book/"):
+                    "progress/", "tests/", "book/", "experiments/"):
             cell = cell.replace(f"]({top}", f"](../{top}")
         return cell
 

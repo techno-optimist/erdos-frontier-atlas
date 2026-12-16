@@ -5418,8 +5418,8 @@
    "quantity": "largest n for which the Gyarfas tree packing conjecture is verified for ALL tuples (T_2..T_n) -- K_n as the edge-disjoint union of trees with |V(T_k)|=k",
    "kind": "verified_range",
    "lower": {
-    "value": "15",
-    "source": "Atlas parity certificate, certificates/erdos-743-parity/. The independent checker verifies every injection and both full languages of requests, covering 186,926,208,111,617,864,072,040 shape sequences at order 15. For context see Uyar through 14 and Guichard and Massman through 11.",
+    "value": "16",
+    "source": "Atlas parity certificate, certificates/erdos-743-parity/. The independent checker verifies every injection and both full languages of requests, covering 3,611,414,340,716,457,133,871,812,800 shape sequences at order 16. For context see Uyar through 14 and Guichard and Massman through 11.",
     "year": 2026
    },
    "upper": null,
@@ -5440,15 +5440,16 @@
      "our own uncapped sweep, certificates/erdos-743/",
      "Guichard and Massman (1990), https://combinatorialpress.com/jcmcc-articles/volume-008/a-note-on-packing-complete-graphs-with-trees/",
      "Ali Uyar, https://aliuyar.dev/math/gyarfas-lehel-tree-packing/ (reports Lean proofs through 14, partial at 15)",
-     "Atlas 2026-12-16, certificates/erdos-743-parity/, independent replay of both halves through 15"
+     "Atlas 2026-12-16, certificates/erdos-743-parity/, independent replay of both halves through 15",
+     "Atlas 2026-12-16, certificates/erdos-743-parity/, independent replay of both halves through 16"
     ]
    },
    "evidence": [
     {
      "type": "implementation",
-     "artifact": "certificates/erdos-743-parity/ -- all choices through 15, independently checked injections and shape-language coverage",
+     "artifact": "certificates/erdos-743-parity/ -- all choices through 16, independently checked injections and shape-language coverage",
      "date": "2026-12-16",
-     "contract": "erdos-743-k15-parity"
+     "contract": "erdos-743-k16-parity"
     }
    ],
    "confidence": "C2"

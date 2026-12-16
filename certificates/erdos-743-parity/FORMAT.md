@@ -4,10 +4,10 @@ Run the checker from this directory with Python 3.9 or newer. It needs only the 
 
 ```sh
 python3 -IB controls.py
-python3 -IB stream.py 15 < proof.txt
+python3 -IB stream.py 16 < proof.txt
 ```
 
-The checker reports `ACCEPT` and exits with status zero only after checking both halves. An error identifies the offending line or a prefix of tree shapes for which the supplied proof has no continuation. The shape numbers are local to this checker. A failed certificate says nothing about whether another packing exists.
+The checker reports `ACCEPT` and exits with status zero only after checking both halves. An error identifies the offending line or a root that fails the continuation test. The shape numbers are local to this checker. A failed certificate says nothing about whether another packing exists.
 
 ## What the stream asserts
 
@@ -33,7 +33,7 @@ Consequently the possible shapes are precisely the multisets of rooted branches 
 
 ## Why the whole word matters
 
-Each graph is a state of a nondeterministic finite automaton. For a fixed prefix of requested shapes, keep the set of **all** blocks reachable after that prefix. Initially this set contains just the appropriate half graph. For each possible next shape take the union of matching destinations over the current set. This is exactly the set reachable after the longer prefix. Reject any empty set, including at a base level. Accept a nonempty set at level zero or one. At every higher level every possible shape must lead to acceptance. Equal sets at the same level share the same suffix problem, which the checker memoizes. One shortcut keeps the number of such sets small. If a single member of a set accepts every suffix, that whole set accepts. If none does, the checker still tests the union.
+Each graph is a state of a nondeterministic finite automaton. For a fixed prefix of requested shapes, keep the set of **all** blocks reachable after that prefix. Initially this set contains just the appropriate half graph. For each possible next shape take the union of matching destinations over the current set. This is exactly the set reachable after the longer prefix. Reject any empty set, including at a base level. Accept a nonempty set at level zero or one. At every higher level every possible shape must lead to acceptance. Equal sets at the same level share the same suffix problem, which the checker memoizes. The checker stores a bit for each first letter whose destinations from a given block accept all remaining suffixes. It computes those bits when the block closes, since the destinations are all earlier, closed blocks. For any set of blocks, take the bitwise OR of the masks. Each covered letter is safe because one member already handles every suffix starting with that letter. For such a member and letter the list of destinations can be discarded. Each missing letter requires the full union calculation above, and all its destinations have been retained. At levels zero and one the alphabet and mask are empty and every nonempty set succeeds. Induction up the levels proves this implementation equivalent to checking the entire language. The `unions` count records cache misses for sets of two or more blocks.
 
 This argument allows the placement of an earlier tree to depend on later choices. Checking each order in isolation would lose the dependence. Requiring a single earlier placement to work for every suffix would impose an extra restriction.
 
