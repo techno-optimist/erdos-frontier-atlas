@@ -4,7 +4,19 @@
 
 Together with the [star result](leaves19.md) this gives two complete columns of the order-19 table, leaving every other order free. Each column contains 142,232,419,047,298,707,222,002,289,386,412,408,000 sequences of unlabelled shapes. There are 48,629 columns. This does not settle order 19.
 
-The main trick is to let a leaf of the **even** tree supply the extra edge for the **odd** near-star. First try this swap. Then, for the shapes where it can fail, change the host of the even trees.
+There is a short proof from the star result. The longer computation below establishes a different guarantee. Once the shortened spanning tree and the smaller odd trees are placed as in Section 1, we can keep **all those edges fixed**, even when a pendant path has to be restored at the last label. It lets a leaf of an even tree supply the extra edge for the odd near-star.
+
+## Short proof with no new search
+
+Use the actual two moves of the [star construction](leaves19.md). The center $x$ of the seventeen-star is one of two labels added to a copy of $H_{17}$. Its sixteen leaves are the seventeen old labels except one, say $w$. In the first move $w$ is the attachment of the pendant path. In the second it is the parent of the leaf placed at $x$.
+
+Consider the smaller trees in this copy of $H_{17}$. If every leaf edge of a tree meets $w$, the tree is a star centered at $w$. Indeed a vertex farthest from $w$ is a leaf and its incident edge must reach $w$. If $w$ is absent there is no obstruction at all. The trees of orders 15 and 13 cannot both be stars at $w$, since this would use 26 incident edges but only 16 are available. Thus one of them has a leaf $u$ and parent $v$ both different from $w$.
+
+Move the leaf of that tree from $u$ to $x$, taking edge $xv$ from the star. Give the star $uv$ in return. It still has $xu$ and now lacks $xv$, exactly the near-star. No other edge changes. This proves the result even with the split into $H_{19}$ and $H_{18}$ preserved. The same argument works for order $n\ge9$ whenever the corresponding two moves work. Stars of orders $n-4,n-6$ at the same label would need $(n-5)+(n-7)$ edges there, and the shortened spanning tree needs at least one more. This exceeds $n-3$.
+
+## A stronger restriction on which edges can change
+
+For this version we insist on fixing all the old odd trees but allow the even host to change. The constructions below first give a general reduction, then a replayable calculation for the last shapes.
 
 ## 1. Add two labels
 
@@ -28,7 +40,7 @@ In each row the remaining edges form $H_{18}$ with one spare label. One check is
 
 If $T_{19}$ has **no leaf with a degree-two neighbor**, the [order-19 star replay](leaves19.md) gives a choice of $U$ in $H_{17}$ with the two leaves attached at 0 and some $q$. We use precisely this part of the earlier result, including its dependence on the smaller odd trees. We have $q\ne16$ because vertex 16 has degree one in $U$ and would have degree two after receiving a leaf. Thus one of the first two rows applies.
 
-Otherwise remove a leaf and its degree-two neighbor. In the resulting $U$, let $w$ denote the label of the vertex where we must restore this pendant path. The last two rows solve everything except **$w=16$**. Changing the choice of pendant path can sometimes avoid that label, but our proof allows it.
+Otherwise remove a leaf and its degree-two neighbor. In the resulting $U$, let $w$ denote the label of the vertex where we must restore this pendant path. The last two rows solve everything except **$w=16$**. Without the requirement to keep the smaller odd trees fixed this last case is particularly simple. In $H_{17}$ vertex 16 has just one incident edge, already used by $U$, so either edge of the three-vertex tree works in the swap of the short proof.
 
 ## 2. Borrow a leaf from the next tree
 

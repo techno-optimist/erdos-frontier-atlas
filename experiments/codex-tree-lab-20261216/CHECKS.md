@@ -17,7 +17,7 @@ Add `--list` to print individual commands, which run in this directory. The [run
 |---|---|---|
 | Unrooted trees through 18 | **All** choices of one tree at each size. The finite proof uses the two halves of the complete graph. | [Main certificate](../../certificates/erdos-743-parity/README.md) and [proof format](../../certificates/erdos-743-parity/FORMAT.md). The proof suite runs all three stages. |
 | Unrooted trees at 19 | All choices with a **star at 17**. This research extension uses the main certificate. | [Extra replay](packing/leaves19.md). Omit the direct records to see the seven gaps. |
-| Move one leaf at order 17 | All choices through 19 with a **near-star at 17**. | [Third command](packing/shift19.md#5-replay) in the proof suite checks coverage and rejects a missing pair. |
+| Move one leaf at order 17 | All choices through 19 with a **near-star at 17**. | [Short proof](packing/shift19.md) by a leaf swap. The third command in the proof suite verifies a second construction keeping the smaller odd trees fixed. |
 | Rooted trees through 10 | All prescribed root orbits. No requirement to use a fixed split. | [C++ replay and example](packing/rooted_ten.md#replay-or-build-one-packing). |
 | Rooted paths | A proposed construction at every odd order, plus a finite computation at even orders through 20. | [Odd construction and independent search](packing/path-offsets.md) and [even replay](packing/even.md). |
 | Revealing stars one by one | Sharp lookahead when only the spanning tree can be a nonstar. | [Adversarial game](packing/anticipation.md#replay) through 9 alongside the general argument. |

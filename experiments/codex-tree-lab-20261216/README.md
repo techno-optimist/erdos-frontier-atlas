@@ -135,7 +135,7 @@ In the even half, subdivide every edge of a tree and attach an extra leaf at a v
 
 [Seven holdouts at order 19](packing/leaves19.md) covers **all** choices through 19 when the tree on 17 vertices is a star. The last seven pairs of large trees needed a change in strategy. We let the 13-vertex tree choose how to place the earlier trees. The [extra replay](packing/leaves19.py) checks the extension after the order-18 proof.
 
-[Move one leaf off the star](packing/shift19.md) proves the same conclusion when the 17-vertex tree has fifteen edges at one center and a single extra edge. For most shapes of the 18-vertex tree, one of its leaves supplies the extra edge. The [near-star replay](packing/shift19.py) checks the remaining cases, including 482,975 explicit pairs.
+[Move one leaf off the star](packing/shift19.md) proves the same conclusion when the 17-vertex tree has fifteen edges at one center and a single extra edge. A short proof borrows one leaf from a smaller odd tree. To keep all the old odd placements fixed we can instead change how the even trees fit. The [near-star replay](packing/shift19.py) checks this second argument, including 482,975 explicit pairs.
 
 ## Read the arguments
 
