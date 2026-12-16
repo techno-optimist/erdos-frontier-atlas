@@ -15,6 +15,12 @@ All finite decimals here are rationals. These bounds have different consequences
 
 The follow-up notes go further. A [weighted martingale argument](martingale.md) and a third edge table extend the lower bound on $b_{\rm lc}$ to **0.8385**. Combined with the rank-one through $17\alpha/25$ result in [Levit’s barrier log-concavity preprint](https://arxiv.org/abs/2610.22098), the proposed extension gives strict log-concavity at **all ranks from one through $\lfloor0.8385\alpha\rfloor$** for sufficiently large forests.
 
+A [periodic correction](period.md) records whole contributions from leaves and two-vertex paths. A [sharper check of the same table](annuli.md) gives $\mu_{15.6736}\ge0.841014\alpha$. Interpolating to the critical activity and applying the [local limit](local.md) yields the proposed interval
+$$
+               0.8410141\le b_{\rm lc}<0.884.
+$$
+The lower bound includes all integer ranks from one through $\lfloor0.8410141\alpha\rfloor$ in every sufficiently large forest. See the [low ranks](small.md) for the part near zero.
+
 ## A sharp normality threshold
 
 The argument also led to a separate proposed theorem. At a fixed activity $\lambda>0$, standardized independent-set sizes converge to a Gaussian in every sequence of growing forests exactly when
@@ -26,6 +32,7 @@ $$
 - [Trees with tailored terminal paths](window.md) have a non-Gaussian limit at every fixed activity above $\lambda_5$.
 - [Two cubic inequalities](cutoff.md) use the integer number of children to extend the positive result up to $\lambda_5$ from below.
 - [The critical case](critical.md) includes equality by a separate variance-concentration argument.
+- [A local limit](local.md) controls every fixed lattice difference through the critical activity. At equality the variance can have [order $n\log n$](sharp.md), even with maximum degree six.
 
 This threshold concerns convergence in distribution. It does not identify the optimal interval of coefficient log-concavity.
 
@@ -102,6 +109,10 @@ python3 -IB threshold.py
 python3 -IB window.py
 python3 -IB cubic.py
 python3 -IB mesh.py
+python3 -IB period.py
+python3 -IB period_alt.py
+python3 -IB annuli.py
+python3 -IB local_check.py
 ~~~
 
 The first checker certifies 24,401 terminal intervals for $\lambda=1$ and 45,189 for $\lambda=12$. The second uses a different enclosure of the left side and a different logarithm expansion. See the [second check](slope.md) for its error estimates.
