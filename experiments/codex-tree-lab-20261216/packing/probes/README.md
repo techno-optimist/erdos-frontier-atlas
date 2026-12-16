@@ -4,7 +4,9 @@ The [eleven-test theorem](ELEVEN.md) gives an exact recognition result on eleven
 
 The [census up to thirteen active vertices](WIDE.md) finds 15,817 universal graphs for the five odd orders through eleven. The [triangular array](HUBS.md) handles two families of shapes at all odd orders, and a [four-request obstruction](COMMUTE.md) limits how far the same concrete states can be reused. A [thirteen-vertex counterexample](THIRTEEN.md) separates the two-shape test from arbitrary requests.
 
-Two all-order results also apply to the even half. [Trading edges across rounds](EXCHANGE.md) lets an online player accept stars and certain spiders with branches of length four. [The common-leaf obstruction](middle.md) shows how a three-armed spider can defeat a natural induction while still admitting an explicit packing.
+Two all-order results also apply to the even half. [Trading edges across rounds](EXCHANGE.md) lets an online player accept stars and certain spiders with branches of length four. [The common-leaf test](middle.md) characterizes exactly which largest trees permit this induction when all smaller requests are stars. The ordinary packing works for all such requests.
+
+The [forest ordering lemma](HOLES.md) permits two arbitrary once-subdivided trees among ordinary and subdivided stars on the odd side. For a different strategy the [fixed-table construction](fan.md) reaches a sharp asymptotic density for two levels of branching. The [fixed forward rows](gold.md) give a different sharp tradeoff when ordinary stars are absent.
 
 These are computational research notes on the odd orders in [Erdős problem 743](https://www.erdosproblems.com/743). They study a particular way of dividing the edges. A failure here says nothing against the conjecture on the complete graph.
 
