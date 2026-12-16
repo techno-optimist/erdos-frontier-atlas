@@ -4,6 +4,8 @@ The [eleven-test theorem](ELEVEN.md) gives an exact recognition result on eleven
 
 The [census up to thirteen active vertices](WIDE.md) finds 15,817 universal graphs for the five odd orders through eleven. The [triangular array](HUBS.md) handles two families of shapes at all odd orders, and a [four-request obstruction](COMMUTE.md) limits how far the same concrete states can be reused. A [thirteen-vertex counterexample](THIRTEEN.md) separates the two-shape test from arbitrary requests.
 
+Two all-order results also apply to the even half. [Trading edges across rounds](EXCHANGE.md) lets an online player accept stars and certain spiders with branches of length four. [The common-leaf obstruction](middle.md) shows how a three-armed spider can defeat a natural induction while still admitting an explicit packing.
+
 These are computational research notes on the odd orders in [Erdős problem 743](https://www.erdosproblems.com/743). They study a particular way of dividing the edges. A failure here says nothing against the conjecture on the complete graph.
 
 For odd $k=2q+1$, call a finite simple graph **universal at order $k$** if every choice of trees of orders $3,5,\ldots,k$ partitions its edges. It has exactly $q(q+1)$ edges. We ignore isolated vertices. Unused vertices in the host are allowed in each individual tree. Reusing a vertex in two different trees is also allowed. Reusing an edge is forbidden.
