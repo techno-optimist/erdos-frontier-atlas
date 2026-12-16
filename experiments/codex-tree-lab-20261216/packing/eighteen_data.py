@@ -2,6 +2,7 @@
 import argparse
 import base64
 import gzip
+import zlib
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -14,7 +15,14 @@ def update(html, name, expected, write):
     tag = f'<script id="{name}" type="text/plain">'
     head, body = html.split(tag)
     block, tail = body.split("</script>", 1)
+    # Keep existing compression and line breaks on a no-op refresh. The
+    # certificate pins the uncompressed bytes, which are portable across zlib versions.
     if write:
+        try:
+            current = gzip.decompress(base64.b64decode("".join(block.split()), validate=True))
+        except (ValueError, OSError, EOFError, zlib.error):
+            current = None
+    if write and current != expected:
         packed = gzip.compress(expected, compresslevel=9, mtime=0) if expected else b""
         encoded = base64.b64encode(packed).decode("ascii")
         block = "\n" + "".join(encoded[i:i+128] + "\n" for i in range(0, len(encoded), 128))
