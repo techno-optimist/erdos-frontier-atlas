@@ -14,9 +14,9 @@ struct Trial {
     int k;
     List a,b;
     bool strict;
-    explicit Trial(const string& s):word(s) {
+    explicit Trial(const string& s,Graph h=half(19)):word(s) {
         need(s.size()==19,"wrong seed length");
-        Graph h=half(19),tree;
+        Graph tree;
         int roots=0;
         k=0;
         for (int i=0;i<19;++i) if (s[i]!='-') {

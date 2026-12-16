@@ -5,7 +5,9 @@
 
 int main(int argc,char** argv) try {
     bool translate=argc==2 && string(argv[1])=="--translate";
-    need(argc==1 || translate,"usage: ranks [--translate]");
+    bool reverse_order=argc==2 && string(argv[1])=="--reverse";
+    translate=translate || reverse_order;
+    need(argc==1 || translate,"usage: ranks [--translate|--reverse]");
     auto& status=translate?cerr:cout;
     vector<int> number[20];
     Catalogue db(19);
@@ -28,7 +30,8 @@ int main(int argc,char** argv) try {
             int a=inv.identify(g,k);
             need(!seen.at(a) && inv.identify(reverse,k)==a,"inconsistent rank");
             seen[a]=true;
-            number[k][a]=count;
+            if (reverse_order) number[k][count]=a;
+            else number[k][a]=count;
             if (k==17 && degree>=13) high.push_back(a);
             ++count;
         }

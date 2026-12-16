@@ -132,3 +132,7 @@ Run `python3 -IB test_reports.py` for [small controls](test_reports.py) covering
 ## Individual placements
 
 [One list](singles.txt) supplies 452 pairs by catalogue number, with both trees explicitly placed. Run `python3 -IB singles.py` here to recover the trees independently of the parent words, compare shapes, subtract both edge sets and check the remainder in the verified destination list. Add `--subcubic` to replay [15 further pairs](../hinge/SUBCUBIC.md) by adaptive placements. The combined run checks 467 distinct pairs. These may overlap the product counts. The [restricted readers](limited/README.md) also accept a degree-three filter (`subcubic`) and can report uncovered pairs in the original two numberings.
+
+## Reopening individual pairs
+
+[Two further searches](after.md) use a sparse representation of the remaining question list. The second one uses the [changed even host](../escape3/finish.md), so an upper placement can move edges between the two halves. Both stages can be checked in minutes from an exact incoming list. Generating that list from scratch requires the long replay. Add `--progress` to `check.py` for counters during a long run.

@@ -122,7 +122,25 @@ def compare_reports(raw, translator, expected):
     return left
 
 
-def check_stream(tmp, bank, words, workers, expected, report=False):
+def diagnostics(stream, progress):
+    if not progress:
+        return stream.read()
+    # Only the summary counters go to the terminal. Leave the full list
+    # of missing pairs in memory for the comparison after both programs exit.
+    data = bytearray()
+    while True:
+        line = stream.readline()
+        if not line:
+            break
+        data.extend(line)
+        if line == b"GAPS\n":
+            data.extend(stream.read())
+            break
+        print(line.decode("ascii", "replace").rstrip(), file=sys.stderr, flush=True)
+    return bytes(data)
+
+
+def check_stream(tmp, bank, words, workers, expected, report=False, progress=False):
     replay = compile_program(tmp, "replay")
     separate = compile_program(tmp, "independent")
     subprocess.run([replay, "--controls"], check=True)
@@ -149,7 +167,7 @@ def check_stream(tmp, bank, words, workers, expected, report=False):
                               stderr=subprocess.PIPE) as producer:
             with subprocess.Popen(verify, stdin=producer.stdout, stderr=subprocess.PIPE) as other:
                 producer.stdout.close()
-                logs = [readers.submit(p.stderr.read) for p in (producer, other)]
+                logs = [readers.submit(diagnostics, p.stderr, progress) for p in (producer, other)]
                 try:
                     with producer.stdin as pipe:
                         pipe.write(words)
@@ -206,6 +224,8 @@ def main():
                         help="compare all remaining pairs too, for the 505-graph modes")
     parser.add_argument("--words", action="store_true",
                         help="only validate the seed trees, file digests and destination format")
+    parser.add_argument("--progress", action="store_true",
+                        help="print counters to stderr during a long run")
     parser.add_argument("--threads", type=int, default=2)
     parser.add_argument("--products-only", action="store_true",
                         help="assume the linked lower-order prerequisites, including the destination list")
@@ -228,7 +248,7 @@ def main():
     with tempfile.TemporaryDirectory() as work:
         tmp = Path(work)
         subprocess.run([compile_program(tmp, "ranks")], check=True)
-        check_stream(tmp, bank, seeds, args.threads, expected, args.gaps)
+        check_stream(tmp, bank, seeds, args.threads, expected, args.gaps, args.progress)
         confirm_bank(bank)
 
 

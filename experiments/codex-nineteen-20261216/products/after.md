@@ -1,0 +1,47 @@
+# Two more searches on the remaining pairs
+
+**Conditional replay.** Both readers agree on the extension below when started from the same specified 190,615 pairs. A replay to identify each member of that starting set independently is in progress. Missing pairs are undecided. There is no negative answer here to the order-19 problem.
+
+## What changed
+
+Each instruction gives the parent word of one tree. Subtract its edges from the host, try other embeddings of the middle graph, then remove the second tree while leaving a [verified destination](../destinations/BANK.md) for orders 15 down to 3. As in the [original proof](README.md), a middle graph combines many possible first trees with many possible second trees. A copy of the ordinary 17-vertex half graph after placing the 19-tree is enough for every choice at order 17.
+
+The [first batch](sweep505.xz.txt) uses the ordinary odd host. The [second](changed.xz.txt) uses a different host on the same labels. Start with distinct labels of sum less than 19, delete the edge from 0 to 17 and add the edge from 2 to 17. Reverse the labels of its complement by $i\mapsto18-i$. This gives the [changed even graph](../escape3/finish.md), now verified for every even request. The choice of host can depend on the pair. Both choices allow arbitrary smaller requests.
+
+A useful first instruction for the changed host is `0000000000000000020`. It takes a star centered at 0 and routes one leaf through vertex 2. The remaining graph is the ordinary 17-vertex half graph and two isolates. Searching all embeddings of this remainder tests much more than the one example.
+
+| Host | Starting pairs | Instructions | Products | First injections | Second injections | Still open |
+|---|---:|---:|---:|---:|---:|---:|
+| Ordinary | 190,615 | 50,433 | 50,265 | 76,060 | 97,805 | 77,640 |
+| Changed | 77,640 | 17,960 | 8,551 | 12,526 | 23,610 | 53,032 |
+
+In discovery the second search started from a partially completed first search. The replay starts it only after the entire first batch. It also includes the 17-vertex shortcut. The two readers close a further 835 pairs compared with the combined discovery list of 53,867. Discovery scores and the order in which we generated the instructions have no role in the proof.
+
+## How to check
+
+Run these commands here after checking the [parity certificate](../../../certificates/erdos-743-parity/README.md), the [high-degree columns](../../codex-tree-lab-20261216/packing/branches19.md) and the [changed even graph](../escape3/finish.md). The ordinary extension up to 77,640 does not depend on the changed even graph. See [the main replay](README.md#replay) for memory and compiler requirements.
+
+~~~sh
+python3 -IB test_after.py
+python3 -IB after.py --threads 4 --write-start initial.xz --write-final remaining.xz
+~~~
+
+[The driver](after.py) runs the lower destination check and the two full readers on the extended list of 816,526 words. It then compares the identities of every uncovered pair and checks their digest. To repeat only the last stages after verifying the initial list and the destinations, use
+
+~~~sh
+python3 -IB after.py --threads 4 --from-start initial.xz --products-only
+~~~
+
+An input cache is an explicit assumption. The full run needs no cache. The optional output files use XZ compression, with one line per pair in increasing lexicographic order of numeric IDs. They must have fresh filenames.
+
+[One reader](after.cpp) indexes the outstanding pairs from both sides. On each positive injection it checks the edge sets and crosses out just the covered pairs. [The other reader](after_check.cpp) gets the initial questions independently in its own numbering. It reads the actual vertex maps, subtracts edges, checks the tree shapes by centroid rank and updates its own sets of column indices. It does not receive the first reader's decisions on which pairs to credit. The driver demands agreement on injection counts and the exact remaining sets, checking the conversion of every input in both directions. Both programs use the same verified graph list. The [small controls](test_after.py) include a host mismatch, repeated input, a damaged image, truncation and trailing data.
+
+### Digests
+
+Hash the **uncompressed** ASCII lines, each consisting of two unsigned decimal catalogue IDs separated by one space and terminated by LF.
+
+| Pairs | SHA-256 |
+|---:|---|
+| 190,615 | `833bec81d7b7783256db2ceaefc7c3eb36c4a4b94c762dc993a24f5997de3911` |
+| 77,640 | `d686b8f948f2138506d90ee6bfdcb89f1d2e41650a01dd73201db092d6cd8990` |
+| 53,032 | `a51517f074e2be37e8dc9f6a78e8f9672fd6c4cac0a0098a17426ef6f49327c0` |
