@@ -49,6 +49,8 @@ Our [direct two-tree experiment](packing/pair.md) covered 99.22% of the pairs at
 
 The [first 48,775 rectangles](packing/crossing.md) cover **2,392,631,118 of 2,393,110,440 pairs** of the largest even trees. At each covered pair every other order is free. A [targeted pass](packing/crossing.md#a-second-pass) reduces the remaining count from 479,322 to 198,852.
 
+In [Let the third tree decide](packing/deeper.md), 72 pairs get their own choices of placements depending on the fourteen-vertex tree. Together with more two-tree splits and the star proof, the third pass leaves **11,950 pairs**.
+
 [Two leaves suffice](packing/leaves18.md) if the sixteen-vertex request is a star. The eighteen-vertex tree can have any of the 123,867 shapes. All other orders are arbitrary as well. An [additional replay](packing/leaves18.py) checks every continuation.
 
 [920 possible destinations](packing/destinations.md) each handle every sequence of even orders from fourteen down. Removing the largest two even trees and leaving any one of these graphs is sufficient for that half. A [second split](packing/joint.md) gives the order-sixteen tree to a different host together with all odd orders through fifteen. It handles all 149,556,120 pairs of the two largest shapes on that side.
