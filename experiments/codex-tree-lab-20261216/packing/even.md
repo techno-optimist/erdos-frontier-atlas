@@ -7,6 +7,9 @@ Hamilton paths work for every choice, by changing their cuts and the
 directions of the fragments. Together with the [odd-order proof](path-offsets.md)
 this covers every order through 20.
 
+For a family with arbitrary even-order roots and no upper limit on $n$,
+see the [displacement construction](rooted-even.md).
+
 This is a finite result, with [source](even.cpp) and no auxiliary data.
 For a single list the [Python constructor](walecki.py) can be used
 independently.
