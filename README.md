@@ -29,7 +29,9 @@ Two rules shape everything here:
 
 | To… | Read or run |
 |---|---|
-| Explore the December tree experiments | [Interactive index](experiments/codex-tree-lab-20261216/index.html) · [Trees, twice](experiments/codex-tree-lab-20261216/README.md) · [Replay guide](experiments/codex-tree-lab-20261216/CHECKS.md) · [Every edge once](experiments/codex-tree-lab-20261216/packing/eighteen.html) · [The forbidden turn](experiments/codex-tree-lab-20261216/edge/shape.html) · [The switching tree](experiments/codex-tree-lab-20261216/mean/switches.html) · [A slower fall](experiments/codex-tree-lab-20261216/witness/fall.html) |
+| Explore the December tree experiments | [Trees, twice](experiments/codex-tree-lab-20261216/README.md) · [Interactive index](experiments/codex-tree-lab-20261216/index.html) · [Replay guide](experiments/codex-tree-lab-20261216/CHECKS.md). Open the HTML files locally. |
+| Pack trees and mark roots | [Every edge once](experiments/codex-tree-lab-20261216/packing/eighteen.html) · [Borrow a leaf](experiments/codex-tree-lab-20261216/packing/swap.html) · [A place for every mark](experiments/codex-tree-lab-20261216/packing/paths.html) · [Twelve cases at order 19](experiments/codex-tree-lab-20261216/packing/branches19.md) |
+| Explore independent sets in trees | [The forbidden turn](experiments/codex-tree-lab-20261216/edge/shape.html) · [The switching tree](experiments/codex-tree-lab-20261216/mean/switches.html) · [A slower fall](experiments/codex-tree-lab-20261216/witness/fall.html) |
 | Explore the December 2026 research drafts | [Ten hours with Erdős](reader/README.md) · [results by problem](reader/results.md) · [audit notes](reader/audit.md) · [offline notebook and papers](reader/downloads/README.md) · [replay guide](reader/replay.md) |
 | See what AI-assisted tools and results exist | [Tool index](atlas/tools.json) · [AI-assisted results](atlas/ai_results.json) · [claim feeds](#ai-assisted-discovery-across-mathematics) |
 | See what we checked ourselves | [Our own results](#our-own-results) · [certificates](certificates/README.md) · [claim contracts](certificates/contracts.json) |
