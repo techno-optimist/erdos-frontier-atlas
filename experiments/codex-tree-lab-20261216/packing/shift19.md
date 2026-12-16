@@ -54,7 +54,9 @@ Back at order 19, take $x=A$, $s=B$ and $w=16$. Before adding $x$ the even host 
 
 ## 3. The 64 shapes left to check
 
-A spanning star at order 18 already gives a [classical reduction](merge.md) using $K_{18}$. With exactly two parents of leaves, the tree consists of a path between the two parents and $a,b$ leaves at the ends. Indeed every branch off that path eventually gives a leaf, whose parent must be an endpoint. There are 64 choices with $1\le a\le b$ and $a+b\le16$. This includes the ordinary path.
+If the eighteen-tree is a star, it consumes every edge at position 0 in the regular $H_{18}$. The smaller even trees avoid that position. If every leaf edge in each of the sixteen- and fourteen-trees met position 1, both would be stars there, requiring 28 edges where only 15 remain. Use a leaf avoiding 1 in one of these smaller trees for the swap in Section 2. This keeps every old odd edge fixed. The [classical reduction](merge.md) also proves existence without this last guarantee.
+
+With exactly two parents of leaves, the tree consists of a path between the two parents and $a,b$ leaves at the ends. Indeed every branch off that path eventually gives a leaf, whose parent must be an endpoint. There are 64 choices with $1\le a\le b$ and $a+b\le16$. This includes the ordinary path.
 
 For the exceptional attachment $w=16$, after using $16A,AB$ the remaining graph $R$ has 97 edges. They are $D$, all edges from $B$ to $S$, and all edges from $A$ to $[0,15]$.
 
