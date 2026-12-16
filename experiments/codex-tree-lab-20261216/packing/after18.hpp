@@ -62,6 +62,7 @@ vector<Mask> split_key(const Graph& graph) {
 class Further {
     const Catalogue& trees;
     const vector<Graph>& end12;
+    Events proof;
     set<vector<Mask>> destinations;
     map<Cell,vector<bool>> options;
     unordered_set<uint64_t> complete;
@@ -72,7 +73,8 @@ class Further {
 
 public:
     Further(const Catalogue& tree_db,const vector<Graph>& end14,
-            const vector<Graph>& smaller):trees(tree_db),end12(smaller) {
+            const vector<Graph>& smaller, Events trace={}):
+            trees(tree_db),end12(smaller),proof(trace) {
         for (const Graph& g:end14) destinations.insert(split_key(g));
         for (const auto& g:end12)
             need(g.n>=12 && g.n<=18 && g.edges()==36,"bad 12-child");
@@ -84,6 +86,9 @@ public:
         Cell key=p.cell(trees);
         need(destinations.count(split_key(p.piece[0])),"unknown destination");
         complete.insert(id(key));
+        proof.marker('D');
+        proof.graph(p.piece[1]);
+        proof.graph(p.piece[2]);
         ++singles;
     }
 
@@ -92,6 +97,9 @@ public:
     void third(const string& word,istream& row) {
         Partition p(word);
         Cell key=p.cell(trees);
+        proof.marker('C');
+        proof.graph(p.piece[1]);
+        proof.graph(p.piece[2]);
         auto& reached=options[key];
         reached.resize(trees.tree[14].size());
         const Graph& host=p.piece[0];
@@ -99,17 +107,20 @@ public:
         string token;
         while (row>>token) {
             ++count;
-            const Graph& child=end12.at(number(token));
+            int child_id=number(token);
+            const Graph& child=end12.at(child_id);
             auto accept=[&](int i,const Arr& image) {
                 if (reached.at(i)) return;
                 Code code=shape(subtract(host,child,image),14);
                 need(code && trees.id[14].at(code)==i,"wrong third shape");
+                proof.image('T',child,image,child_id);
                 reached[i]=true;
                 ++moves;
             };
             Embeddings(host,child,14,trees,accept).run();
         }
         need(count>0,"missing third choices");
+        proof.marker('E');
         ++thirds;
     }
 

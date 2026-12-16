@@ -1,4 +1,4 @@
-"""Check H18 through the fifth pass. Run the odd-side proof separately."""
+"""Check H18, streaming witnesses to an independent second reader. Run the odd-side proof separately."""
 from argparse import ArgumentParser
 from pathlib import Path
 import runpy
@@ -10,6 +10,7 @@ HERE = Path(__file__).resolve().parent
 CERT = HERE.parents[2] / "certificates" / "erdos-743-parity"
 PASS3 = ["crossing.txt", "continued.txt", "deeper.txt"]
 PASS5 = PASS3 + ["harder.txt"]
+FINAL = PASS5 + ["islands.txt"]
 PAIRS = 123867 * 19320
 
 
@@ -28,7 +29,18 @@ def replay(build, tmp, files):
     upper, lower = verify(CERT, also=True)
     cmd = [str(build("finale", tmp, CERT)), str(bank(tmp, 14, upper)),
            str(bank(tmp, 12, lower)), *(str(HERE / file) for file in files)]
-    result = subprocess.run(cmd, stdout=subprocess.PIPE, text=True, check=True)
+    if files == FINAL:
+        check = [str(build("second18", tmp, CERT)), *cmd[1:3]]
+        with subprocess.Popen([*cmd, "--emit"], stdout=subprocess.PIPE) as producer:
+            try:
+                result = subprocess.run(check, stdin=producer.stdout, stdout=subprocess.PIPE,
+                                        text=True, check=True)
+            finally:
+                producer.stdout.close()
+            if producer.wait():
+                raise RuntimeError("first reader failed")
+    else:
+        result = subprocess.run(cmd, stdout=subprocess.PIPE, text=True, check=True)
     missing, stars = map(int, result.stdout.split())
     if not (0 <= missing <= PAIRS-123867 and 0 <= stars <= 123867):
         raise ValueError("invalid missing counts")
@@ -36,16 +48,17 @@ def replay(build, tmp, files):
     return missing
 
 
-def check(controls_only=False, third=False):
+def check(controls_only=False, third=False, fifth=False):
     build = runpy.run_path(str(HERE / "crossing.py"))["build"]
     with TemporaryDirectory() as name:
         tmp = Path(name)
-        for src in ("crossing_controls", "finale_controls"):
+        for src in ("crossing_controls", "finale_controls", "second_controls"):
             subprocess.run([str(build(src, tmp, CERT))], check=True)
         if controls_only:
             return
-        missing = replay(build, tmp, PASS3 if third else PASS5)
-        if missing != (11950 if third else 110):
+        files = PASS3 if third else PASS5 if fifth else FINAL
+        missing = replay(build, tmp, files)
+        if missing != (11950 if third else 110 if fifth else 0):
             raise ValueError(f"incorrect missing count {missing}")
         print(f"PASS {PAIRS-missing:,} of {PAIRS:,} pairs, {missing:,} still open")
 
@@ -53,6 +66,8 @@ def check(controls_only=False, third=False):
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--controls-only", action="store_true")
-    parser.add_argument("--third", action="store_true", help="stop after the third pass")
+    stage = parser.add_mutually_exclusive_group()
+    stage.add_argument("--third", action="store_true", help="stop after the third pass")
+    stage.add_argument("--fifth", action="store_true", help="stop after the fifth pass")
     args = parser.parse_args()
-    check(args.controls_only, args.third)
+    check(args.controls_only, args.third, args.fifth)

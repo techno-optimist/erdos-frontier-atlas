@@ -57,8 +57,11 @@ int main(int argc, char** argv) try {
     ifstream bank14(argv[1]), bank12(argv[2]);
     paired::Generator gen(bank14);
     auto small=paired::read12(bank12);
-    paired::Reviewer checker(gen.trees,gen.lower);
-    paired::Further extra(gen.trees,gen.lower,small);
+    bool stream=string(argv[argc-1])=="--emit";
+    if (stream) --argc;
+    paired::Events proof(stream ? &cout : nullptr);
+    paired::Reviewer checker(gen.trees,gen.lower,proof);
+    paired::Further extra(gen.trees,gen.lower,small,proof);
     for (int j=3;j<argc;++j) {
         ifstream in(argv[j]);
         need(bool(in),"cannot open routes");
@@ -79,7 +82,9 @@ int main(int argc, char** argv) try {
             ++missing;
         }
     });
-    cout<<missing<<" "<<stars<<"\n";
+    proof.marker('#');
+    cout<<missing<<" "<<stars<<"\n"<<flush;
+    need(bool(cout),"proof output failed");
     return 0;
 } catch (const exception& e) {
     cerr<<"Rejected: "<<e.what()<<"\n";

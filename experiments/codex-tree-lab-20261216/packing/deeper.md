@@ -57,7 +57,7 @@ From this directory use Python 3.9+ and C++17 with GCC or Clang. The full replay
 ~~~sh
 python3 -IB finale.py --controls-only
 python3 -IB finale.py --third
-python3 -IB finale.py
+python3 -IB finale.py --fifth
 python3 -IB union_check.py --cert ../../../certificates/erdos-743-parity --routes deeper.txt
 python3 -IB union_check.py --cert ../../../certificates/erdos-743-parity --routes harder.txt
 ~~~

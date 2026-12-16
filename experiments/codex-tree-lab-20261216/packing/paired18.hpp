@@ -2,6 +2,7 @@
 // Requires the appropriate H16 and order-fourteen checks before use.
 #pragma once
 #include "trees.hpp"
+#include "events18.hpp"
 
 namespace paired {
 using IDs=vector<int>;
@@ -105,6 +106,7 @@ class Reviewer {
     const Catalogue& db;
     const vector<Graph>& lower;
     const Graph root=half(18);
+    Events proof;
     Matrix grid;
     Graph middle;
     int k=0;
@@ -120,8 +122,8 @@ class Reviewer {
         return db.id[size].at(c);
     }
 public:
-    Reviewer(const Catalogue& trees, const vector<Graph>& bank):
-        db(trees),lower(bank),grid(trees.tree[18].size(),trees.tree[16].size()) {
+    Reviewer(const Catalogue& trees, const vector<Graph>& bank, Events trace={}):
+        db(trees),lower(bank),proof(trace),grid(trees.tree[18].size(),trees.tree[16].size()) {
         need(db.tree[18].size()==123867 && db.tree[16].size()==19320,
              "incomplete tree inventory");
         for (const auto& g:lower) need(g.edges()==49,"wrong child size");
@@ -131,6 +133,8 @@ public:
         need(!k && (size==16 || size==18), "bad first order");
         need(g.n>=34-size && g.n<=18 && g.edges()==82-size,
              "bad middle graph");
+        proof.marker(size==18?'X':'Y');
+        proof.graph(g);
         middle=g;
         k=size;
         after=false;
@@ -142,6 +146,7 @@ public:
         need(k && !after,"first move out of order");
         int i=identify(subtract(root,middle,image),k);
         if (grid.active(i)) rows.push_back(i);
+        proof.image('I',middle,image);
         ++first;
     }
 
@@ -161,17 +166,20 @@ public:
         need(k && after,"second move out of order");
         int i=identify(subtract(middle,lower.at(id),image),34-k);
         columns.at(i/64)|=uint64_t(1)<<(i%64);
+        proof.image('J',lower.at(id),image,id);
         ++second;
     }
 
     void shortcut() {
         need(k==18 && after && middle.n==16 && middle.a==half(16).a,
              "unverified shortcut");
+        proof.marker('H');
         columns=pending;
     }
 
     void finish() {
         need(k && after,"missing phase");
+        proof.marker('E');
         grid.cover(rows,columns);
         ++nr;
         k=0;
