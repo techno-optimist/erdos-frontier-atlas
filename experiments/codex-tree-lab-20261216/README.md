@@ -39,11 +39,17 @@ The ordinary odd/even split fails on five points. In fact [every fixed split](pa
 
 **Paths at odd order.** [The distance construction](packing/path-offsets.md) allows arbitrary roots at every odd order. It actually starts with any list of distances, one for each Hamilton cycle. The cycles partition the edges and all marked endpoints are disjoint. [The lifting argument](packing/rooted-lifts.md) uses a system of binary equations to separate the marks. The [prime case](packing/walecki.md) has extra freedom to forbid rotations. At even final orders we can [choose all the roots of one parity independently](packing/rooted-even.md) if the other paths are marked the same small distance from an end. A [construction with two added edges](packing/anchors.md) covers center roots at all orders and gives a way to extend arbitrary roots on the shorter paths. A [separate finite replay](packing/even.md) covers every even order through 20, including all 13,168,189,440,000 profiles at order 20 up to path reversal.
 
-How many ordinary path decompositions do we need in reserve to cover every possible choice of roots? The [entropy calculation](packing/layouts.md) shows that at 101 vertices, even 350 million would be too few. A degree argument also gives a lower bound on how many root choices **every** decomposition supports.
+How many ordinary path decompositions do we need in reserve to cover every possible choice of roots? The [entropy calculation](packing/layouts.md) shows that at 101 vertices, even 350 million would be too few. A degree argument also gives a lower bound on how many root choices **every** decomposition supports. In the other direction, the [proposed upper bound](packing/odd-portfolio.md) gives $6.34^n$ layouts for all sufficiently large odd $n$, or [$2.32^n$ at primes](packing/portfolio.md). To cover a fraction tending to one, both arguments give the same sharp exponential rate $e/2$ at odd orders.
 
 If only the largest tree can be a nonstar, how much must the player see before committing to the next placement? The [lookahead argument](packing/anticipation.md) gives the exact answer $\lfloor(n-3)/2\rfloor$ future requests. The [alternative construction](packing/rooted.md) starts from a connected order of the largest tree.
 
 Three more proposed constructions give distinct roots for entire families. [Arbitrarily rooted double stars](packing/rooted-double.md) allow two simultaneous sets of marks. [A triangular assignment](packing/rooted-blocks.md) gives any number of sets for a family of diameter-four trees. [Reordering the batches](packing/rooted-batches.md) gives unequal arm sizes and a recognition algorithm.
+
+## What can one star buy?
+
+A [star below the top of the list](packing/rooted-spokes.md) can extend any packing of a shorter list if enough attachment points are interchangeable. This suggests a question about a **random** tree. How many vertices can play precisely the same role after removing a short branch?
+
+In a uniform labeled tree on $n$ vertices, the [proposed answer](packing/rooted-orbits.md) is about $3\log n/(4+\log 24)$ for the largest such group. Repeated branching in **fours** gives that constant. The [fluctuations](packing/rooted-scales.md) depend on the arithmetic of the possible group sizes. For a [uniform plane tree](packing/rooted-plane.md) a different mechanism wins. With probability tending to one, the largest group consists simply of leaves with the same parent. These are asymptotic research drafts with separate finite checks.
 
 ## Move a single tip
 
