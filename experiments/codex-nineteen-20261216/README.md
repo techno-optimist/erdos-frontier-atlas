@@ -4,6 +4,10 @@
 
 Start with the [order-18 certificate](../../certificates/erdos-743-parity/README.md) and the [twelve shapes at order 19](../codex-tree-lab-20261216/packing/branches19.md). The target is the remaining choices at order 19 for [P743](../../views/graph/P743.md), surface `S:gap:743:207194b8`. This notebook is work in progress.
 
+**The first full [two-reader replay](products/README.md) covers 15,391,228,566 of 15,461,833,695 pairs of trees at orders 19 and 17 (99.543%).** The smaller trees are arbitrary. Both readers found 40,768 complete rows at order 19 and 178 complete columns at order 17. That leaves 70,605,129 pairs without a proof from this run. The following arguments explore some of the same territory, so the counts cannot simply be added.
+
+[Why parity keeps coming back](split/README.md) asks what happens if we assign different orders to independent groups of edges. If the two largest orders are separated, two particular lists of trees force both the grouping and the hosts, at every order.
+
 ## What the new trades cover
 
 * **19 choices at order 17.** Start from the twelve high-degree cases. [Double stars](double.md) add four choices and [two branches on a star](arms/README.md) add three more. Each of these arguments lets the other trees vary freely. [Explore the double stars](double.html) offline.
@@ -35,7 +39,7 @@ A different route begins with any packing on 18 points. Add the nineteenth as th
 
 The [first 120 destinations](destinations/BANK.md) each accept every choice of trees on 15, 13, 11, 9, 7, 5 and 3 vertices. Each has 56 edges. Varying these graphs gives more ways to land after removing the two largest odd trees. The proof for the destinations is independent of how often we can reach them.
 
-[Two independent counts](products/README.md) show how to compose placements through a common middle graph. The short replay exercises both removal orders and the shortcut through the previous order-17 proof. The full count is in progress. Open [Pick two trees](products/pairs.html) locally to explore 192 example placements and download the edge lists.
+[Two independent counts](products/README.md) show how to compose placements through a common middle graph. The short replay exercises both removal orders and the shortcut through the previous order-17 proof. The full input has 278,269 middle graphs specified by tree placements. Open [Pick two trees](products/pairs.html) locally to explore 192 example placements and download the edge lists.
 
 The [larger-order branch argument](arms/growth.md) goes in another direction. Given a packing with a star two orders below the largest tree, how many branches can we grow on that star? Its starting-packing hypothesis is essential to the argument.
 

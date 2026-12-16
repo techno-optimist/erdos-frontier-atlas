@@ -21,7 +21,7 @@ def confirm_bank():
 
 TOTAL = 317955 * 48629
 SMALL_COUNT = 2458109929
-FULL_COUNT = None  # Discovery run. No asserted total for the longer file yet.
+FULL_COUNT = 15391228566
 
 
 def compile_program(tmp, name):
@@ -43,7 +43,7 @@ def check_stream(tmp, test, workers, expected):
     with paths[0].open("wb") as a, paths[1].open("wb") as b:
         with subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=a) as producer:
             try:
-                verify = [separate, BANK] + ([str(expected)] if expected is not None else [])
+                verify = [separate, BANK] + [str(expected)]
                 other = subprocess.run(verify,
                                        stdin=producer.stdout, stderr=b)
             finally:
@@ -61,7 +61,7 @@ def check_stream(tmp, test, workers, expected):
         raise RuntimeError('missing totals')
     actual = int(totals[0][0][2])
     if (totals[0] != totals[1] or len(totals[0]) != 1 or
-            (expected is not None and actual != expected) or counts[0][-1] != counts[1][-1]):
+            actual != expected or counts[0][-1] != counts[1][-1]):
         raise RuntimeError("inconsistent replay totals")
     print(f"Readers agree on {actual:,} pairs, {TOTAL-actual:,} without a witness here")
 

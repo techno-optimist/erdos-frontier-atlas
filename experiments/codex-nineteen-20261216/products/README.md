@@ -1,6 +1,13 @@
 # Two independent counts of the products
 
-**Research in progress.** The [short test](small.txt) has four seeds in the two removal orders. It covers **2,458,109,929** pairs including the twelve high-degree columns. The [long run](middle.txt) contains 278,269 seeds. Its independent count is in progress. Neither the number of seeds nor a search log establishes a coverage total.
+**15,391,228,566 pairs with a proof** out of 15,461,833,695 (99.543%). For each such pair every choice of the smaller trees is allowed. A complete row means that one nineteen-tree works with every seventeen-tree. A complete column is the converse. These are counts of shapes, without labeling weights. They include the earlier twelve high-degree columns.
+
+| Replay | Seeds | Products sent | Outer injections | Inner injections | Pairs covered |
+|---|---:|---:|---:|---:|---:|
+| [Short](small.txt) | 4 | 4 | 54,565 | 77,881 | 2,458,109,929 |
+| [Full](middle.txt) | 278,269 | 274,639 | 66,411,067 | 237,792,732 | 15,391,228,566 |
+
+Both readers counted **40,768 complete rows**, **178 complete columns** and **70,605,129 pairs still without a witness here** on the full input. A seed may give no useful product with the particular destinations being checked. These are lower bounds for packing, with no impossibility claim for any remaining pair. The gap count measures only this replay.
 
 ## Pick two trees
 
@@ -38,7 +45,7 @@ python3 -IB check.py --small
 python3 -IB check.py --threads 3
 ~~~
 
-The [driver](check.py) verifies the [lower destinations](../destinations/BANK.md), checks the tree numberings, runs controls and pipes the positive witnesses between readers. It checks the destination list against its digest before and after use. Pass `--products-only` to assume the verified list when testing changes to the readers. The long run is an exploratory count until its result has been pinned. The short run requires the reported total.
+The [driver](check.py) verifies the [lower destinations](../destinations/BANK.md), checks the tree numberings, runs controls and pipes the positive witnesses between readers. It checks the destination list against its digest before and after use. Pass `--products-only` to assume the verified list when testing changes to the readers. Both runs require the stated pair counts. The first full replay took about 29 minutes with three producer threads and one separate reader on the test machine. The seed file has SHA-256 `c4dfe29e20c5cbd7c16b3fc6e1c33b0d17d11eb0baf4c47c415c37f195e2875a`.
 
 Two separate earlier results are prerequisites. Run the [parity replay through 18](../../../certificates/erdos-743-parity/README.md) for $H_{17}$ and for the complementary even orders, and the [three checks for the twelve columns](../../codex-tree-lab-20261216/packing/branches19.md#replay). No other shortcut is used here. In particular, the [flexible division into two hosts](../escape/README.md) and the [new trades](../double.md) are outside these counts.
 
