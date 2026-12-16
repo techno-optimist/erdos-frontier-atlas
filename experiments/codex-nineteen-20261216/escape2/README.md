@@ -4,7 +4,7 @@
 
 Consequently any of the **6,149** additional spanning trees for [move I](../escape/README.md) packs in $K_{19}$ with any of those pairs and **all** other requests. This can be useful even with a difficult order-17 tree. The counts describe the construction and can overlap other methods. The 993,668 missing pairs are gaps in one witness list. They do not establish any impossibility.
 
-**Follow-up.** [The last sixteen cases with a 16-star](../escape3/star.md) are now covered. The tables below describe the earlier scans so that each step can be checked on its own.
+**Follow-up.** [The last sixteen cases with a 16-star](../escape3/star.md) are now covered. A [larger replay](../escape3/README.md) reduces the remaining count to 7,481 pairs, including new placements that depend on the 14-tree. The tables below describe the earlier scans so that each step can be checked on its own.
 
 There is a distinction between the following two questions.
 

@@ -14,7 +14,8 @@ Start with the [order-18 certificate](../../certificates/erdos-743-parity/README
 * **38,708 choices at order 19.** [Four edges to try](escape/README.md) derives four alternative divisions of the complete graph and an infinite family under a lower-order hypothesis. A wider calculation adds 379 spanning shapes to the 38,329 strict removals. The order-17 tree is unrestricted here.
 * **At most three nonleaves in the spanning tree.** [Grow a second group of leaves](three/README.md) covers all 73 shapes of this type, including the 19 that cannot be removed strictly. The smaller requests are arbitrary. The proof combines trades, incidence counting and short integer-partition tables.
 * **All seven positive splits on a three-edge path.** Hang 15 leaves from its two ends, with at least one leaf at each end. The [distance-three argument](four/README.md) and its two continuations now handle every such spanning tree. Six of the seven fall outside strict removal.
-* **Choose the even packing.** Using [one changed edge](escape2/README.md) makes 6,149 extra spanning shapes available for at least 2,392,116,772 pairs of even trees at orders 18 and 16. This is a different pair count. [A broom argument](escape3/star.md) and fourteen direct placements finish all remaining cases of that split with a star at order 16. [Merging a star in this changed half](escape3/join.md) gives a reduction for arbitrary orders and covers 2,868,236 pairs at orders 18 and 16. If instead the even packing is given, [four alternatives are optimal](escape2/row_limit.md) under the specified permutations.
+* **A center with three branches carrying 10, 3 and 2 leaves.** [Growing branches](fusion/grow/nineteen.md) starts with any decomposition at order 18 and preserves every old shape. A [uniform version](fusion/grow/README.md) lets the number of branches grow with the order. It assumes the smaller packing is given.
+* **Choose the even packing.** Using [one changed edge](escape2/README.md) makes 6,149 extra spanning shapes available for at least [2,393,102,959 of 2,393,110,440 pairs](escape3/README.md) of even trees at orders 18 and 16. A further 7,481 pairs remain undecided in this calculation. This is a different pair count. [A broom argument](escape3/star.md) and fourteen direct placements finish all remaining cases of that split with a star at order 16. [Merging a star in this changed half](escape3/join.md) gives a reduction for arbitrary orders and covers 2,868,236 pairs at orders 18 and 16. If instead the even packing is given, [four alternatives are optimal](escape2/row_limit.md) under the specified permutations.
 
 These lists overlap. None of the conditions is necessary for a packing. The counts describe particular constructions. For the new checks run the following from this folder, in addition to the lower replays linked in the notes.
 
@@ -25,6 +26,7 @@ python3 -IB four/check.py
 python3 -B four/bridge.py
 python3 -B four/one_leaf.py
 python3 -IB four/moves.py
+python3 -IB fusion/grow/check.py
 python3 -IB escape2/row_limit.py
 python3 -IB split/check.py --through 9
 node escape/escape.js --list

@@ -65,4 +65,4 @@ At order 18 we group trees by the sets of degrees they require or offer, countin
 | 4 | 9 |
 | 2 | 1 |
 
-Different rows can overlap on the same sequence. At order 16 the predicate also overlaps the [earlier rectangle coverage](../escape2/README.md) heavily.
+Different rows can overlap on the same sequence. At order 16 the predicate also overlaps the [earlier rectangle coverage](../escape2/README.md) heavily. It gives 4,389 additional pairs after excluding the already established 16-star column.
