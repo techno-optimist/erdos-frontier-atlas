@@ -10,6 +10,22 @@ The first destination is the half graph of order 15. On these labels the adjacen
 
 One other destination replaces masks 991 and 127 at positions 5 and 8, counting from zero, by 1759 and 95. It also replaces the mask 31 at position 10 by 63. This moves one edge from the pair (5, 8) to (5, 10). It changes two vertex degrees while preserving the high-degree clique. The two 56-edge graphs cover the same requested sequences, and different placements can reach them.
 
+## From 120 to 250
+
+The [larger list](bank250.txt) includes the [first 120](bank120.txt) in their original order. There are 47 graphs on 15 vertices, 196 on 16 and seven on 17. Each of the 250 graphs works with all smaller odd requests. The proof allows the placement of a tree to depend on later requests.
+
+The [additional records](extra250.xz.txt) use ordinary Base64 around an XZ stream. [The merger](merge_extensions.py) decodes them and appends each level to its older records, keeping a single final marker. It sends the result down a pipe. The expanded additional records occupy 6,521,238 bytes with SHA-256 `80d0086cd4a605a252f924113f1dfe77382efeb1145342fd405d12eb34117b71`. The SHA-256 of the full merged text is `2cc9f88db3f9345c5a0f810b2a0fab0463812370f3527310c3ebf251a1f37309`. The optional [packing utility](archive.py) round-trips this format.
+
+Run the following in this directory with Bash or Zsh, Python 3.9 or later with LZMA support and a C++17 compiler.
+
+~~~sh
+set -o pipefail
+python3 -IB merge_extensions.py data120.txt extra250.xz.txt |
+  python3 -IB verify_frontier.py ../../../certificates/erdos-743-parity - bank250.txt
+~~~
+
+The [generator](frontier_stream.cpp) and [separate reader](verify_frontier.py) checked **57,105 blocks and 18,918,629 injections**, in about nine minutes on the test machine. The reader checks all 250 entries against the stream, including their distinctness and the continuation condition. It can also test partial destinations by checking the claimed subset of possible 15-trees. No partial top-level destination is needed for this count. The earlier 120-graph replay below is still available on its own.
+
 ## Why the list is enough
 
 Every line of the bank is a labelled graph. A bit in its adjacency mask is one edge to the vertex at that bit number. Each graph begins with a clique of seven vertices of degrees 14 down to 8. The remaining labels form an independent set. Thus the multiset of their masks determines the graph up to isomorphism. This format lets a placement search share the work of assigning the first seven vertices, then branch on the remaining masks.

@@ -42,7 +42,7 @@ A different route begins with any packing on 18 points. Add the nineteenth as th
 
 ## After the two largest odd trees
 
-The [first 120 destinations](destinations/BANK.md) each accept every choice of trees on 15, 13, 11, 9, 7, 5 and 3 vertices. Each has 56 edges. Varying these graphs gives more ways to land after removing the two largest odd trees. The proof for the destinations is independent of how often we can reach them.
+The [250 verified destinations](destinations/BANK.md) each accept every choice of trees on 15, 13, 11, 9, 7, 5 and 3 vertices. Each has 56 edges. Varying these graphs gives more ways to land after removing the two largest odd trees. The proof for the destinations is independent of how often we can reach them. The first full pair count uses only the original 120 entries.
 
 [Two independent counts](products/README.md) show how to compose placements through a common middle graph. The short replay exercises both removal orders and the shortcut through the previous order-17 proof. The full input has 278,269 middle graphs specified by tree placements. Open [Pick two trees](products/pairs.html) locally to explore 192 example placements and download the edge lists.
 
