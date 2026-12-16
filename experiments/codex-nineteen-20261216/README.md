@@ -43,6 +43,8 @@ A different route begins with any packing on 18 points. Add the nineteenth as th
 
 [One donor](fusion/README.md) gives an exact test for replacing a single smaller request and then using all the new spokes. Every spanning tree has a suitable partner at each of orders 17 and 18. Yet only [0.292212% of lists](fusion/census.md) meet this test at order 19. A [proposed asymptotic](fusion/asymptotic.md) explains the gap and predicts the typical order of a successful donor.
 
+[The missing spokes](fusion/index.html) lets you cut both trees and try the join on the remaining labels. [A second construction](fusion/multi.md) uses two copies of a nine-vertex tree. It covers 334,716 pairs at orders 19 and 17 with the order-18 tree and all smaller requests arbitrary.
+
 ## Starting references
 
 * [Gyárfás and Lehel](https://users.renyi.hu/~gyarfas/Cikkek/10_GyarfasLehel_PackingTreesOfDifferentOrderIntoKn.pdf) for the original setting.

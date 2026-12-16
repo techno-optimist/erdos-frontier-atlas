@@ -19,6 +19,29 @@ spanning shape at each of orders 17 and 18. Across complete lists
 the chance of finding a donor is small. [How small?](asymptotic.md)
 gives an asymptotic argument for uniformly sampled unlabelled trees.
 
+[Letting several requests share the spokes](multi.md) gives a
+sufficient condition for a related move. Two separate checks count
+a construction on two copies of a nine-vertex tree.
+
+## Try the boundary
+
+Open [The missing spokes](index.html) as an offline file. The two
+requests have 18 spokes together. The middle drawing shows the
+edges left after cutting them. Begin with the order-18 donor, then
+choose **Try one short**. All the required degrees still match.
+The old edges now meet too many vertices. Select a label to trace
+the edges across the drawings. The export includes the source of
+every edge in the two requests.
+
+The [JavaScript check](check.js) tests all 114 settings. It verifies
+56 successful splits and 58 shortfalls at the displayed centers.
+It checks the tree shapes and exports, rejects a changed decision
+or missing edge, and tests the drawings for crossings, adjacent
+labels and edges too close to other vertices. Run `node check.js`.
+The optional [browser test](browser.py) uses Playwright and Chromium
+at five widths offline. Run `python3 -B browser.py`, setting
+`CHROMIUM_PATH` for a custom executable.
+
 ## Criterion
 
 Let `2 ≤ j ≤ n−1`. If `R` is a star, take the spokes for `R`
