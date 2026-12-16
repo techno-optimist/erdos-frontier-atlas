@@ -49,6 +49,12 @@ Fix a cutoff much earlier in the sequence, at 88.275% of the largest possible in
 
 For degree at most three a [test using twelve moments](edge/high.md) gives the proposed sharp order for every fixed fraction from 91.1942% up to, but excluding, 100%. The [entropy bound](edge/entropy.md) predicts how quickly the exponent approaches one.
 
+## Can two peaks be far apart?
+
+Pick independent sets with probability proportional to $\lambda^j$ for size $j$. Consider the shortfall from the maximum size, in units of $n/\log\log n$. The [transition argument](edge/phase.md) predicts a change as $\lambda$ passes through $(\log n)^3$. For a fixed positive power of $\log n$ below three, every limiting distribution is concentrated at one point. At the transition, the [largest possible separation](edge/diameter.md) between two peaks depends on the multiplier in front of $(\log n)^3$.
+
+The [proposed classification](edge/support.md) uses [finite branching patterns](edge/pattern.md) to predict which probability laws can arise. A [degree-three versus degree-four test](edge/separation.md) shows why scaling alone cannot explain the difference between the two classes. Its finite certificate is checkable with Python integers.
+
 ## All choices through order 17
 
 The [parity certificate](../../certificates/erdos-743-parity/README.md) covers **all 175,619,467,974,700,593,963,052,384,651,200 choices** of tree shapes at order 17. It checks each half of the complete graph separately. Run `python3 -IB certificates/erdos-743-parity/verify.py --through-17` from the repository root.

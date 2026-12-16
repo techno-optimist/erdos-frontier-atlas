@@ -58,6 +58,14 @@ These are proposed mathematical arguments. The replays check the indicated finit
 
 The [ordered construction](ordered.md) proposes the sharp leading constant $h_{\Delta-1}/6$ for runs anywhere, for each fixed cap $\Delta\ge3$ and with no cap. Its key step is to control the distribution of the shortfall $\alpha-X$. Connecting two trees by a single edge can almost forbid just one of four pairs of root states. A chain of such edges lets a designer specify a limiting distribution.
 
+## When the activity is fixed in advance
+
+Suppose $\lambda_n$ is of order $(\log n)^3$. Can the scaled shortfall have two separated peaks, and how far apart can they be? The [transition](phase.md) and [diameter bound](diameter.md) give matching estimates. A [further restriction](skew.md) pins down where a widest interval has to sit.
+
+For the full question, start with [which laws are possible](support.md). The proposed answer uses an optimization over [small branching patterns](pattern.md) and an integral. One consequence at $\lambda_n\sim(\log n)^3$ is that if the limiting support spans two different points, its [upper endpoint is less than four times its lower one](ratios.md), and a factor above two really occurs.
+
+[Allowing a fourth neighbor](separation.md) changes the possible laws even when distances are rescaled to remove the degree-dependent growth constant. This uses an integer certificate for 541,802 grid comparisons. For other parameters, the [finite approximation](finite.md) gives a general procedure with error bounds.
+
 ## A sum that cancels on edges
 
 Fix $q=\lambda/(1+\lambda)$ and root each component. Let $t_v$ be the probability that $v$ is occupied in its descendant subtree and $x_v$ the probability in the entire tree. Put $X_v=x_{\mathrm{parent}(v)}$ at a nonroot and $X_v=0$ at a root. Conditioning on the parent gives
@@ -146,6 +154,11 @@ python3 -IB structure.py
 python3 -IB high.py
 python3 -IB entropy.py
 python3 -IB ordered.py
+python3 -IB phase.py
+python3 -IB pattern.py
+python3 -IB ratios.py
+python3 -IB separation.py
+python3 -IB finite.py
 python3 -IB ../curvature/shift.py
 python3 -IB ../curvature/cross.py
 ~~~
