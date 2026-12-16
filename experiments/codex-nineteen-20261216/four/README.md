@@ -5,6 +5,40 @@ Take a path of three edges and hang leaves at its two ends. Write
 the other. In particular, `B(4,11)` has degrees 5, 2, 2, 12 along
 its core.
 
+## All seven positive splits
+
+At order 19 each of the seven possible positive splits of the 15
+leaves works with **any** smaller requests. We can interchange
+the two ends. The table groups the cases by the smaller load.
+
+| Leaves on the smaller end | Argument |
+|---|---|
+| 1 | [Strict removal](../../codex-tree-lab-20261216/packing/chain.md) |
+| 2 and 7 | [One movable leaf](one_leaf.md) |
+| 3 and 6 | [A second use for the two-vertex tree](bridge.md) |
+| 4 and 5 | The proof below |
+
+Read the arguments in the order 4 and 5, then 3 and 6, then 2 and 7.
+They all use the same color notation. The last two proofs may
+change one request before applying the order-18 theorem. The
+stronger assertion below about a fixed decomposition applies to
+the two stated loads.
+
+The [edge checker](moves.py) is separate from the arithmetic tests.
+On one example at order 18 it constructs 63 exact decompositions,
+checks every tree and rejects a duplicated edge. These examples
+illustrate the trades. The counting arguments are still needed to
+establish their availability in general.
+
+~~~sh
+python3 -IB check.py
+python3 -B bridge.py
+python3 -B one_leaf.py
+python3 -IB moves.py
+~~~
+
+## Lifting from any decomposition
+
 **Claim.** Every decomposition of `K18` into trees of orders 2 through
 18 can be changed into a decomposition of `K19` keeping their shapes
 and adding either **B(4,11)** or **B(5,10)**. This is an existence

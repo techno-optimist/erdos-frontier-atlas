@@ -13,7 +13,7 @@ Start with the [order-18 certificate](../../certificates/erdos-743-parity/README
 * **19 choices at order 17.** Start from the twelve high-degree cases. [Double stars](double.md) add four choices and [two branches on a star](arms/README.md) add three more. Each of these arguments lets the other trees vary freely. [Explore the double stars](double.html) offline.
 * **38,708 choices at order 19.** [Four edges to try](escape/README.md) derives four alternative divisions of the complete graph and an infinite family under a lower-order hypothesis. A wider calculation adds 379 spanning shapes to the 38,329 strict removals. The order-17 tree is unrestricted here.
 * **At most three nonleaves in the spanning tree.** [Grow a second group of leaves](three/README.md) covers all 73 shapes of this type, including the 19 that cannot be removed strictly. The smaller requests are arbitrary. The proof combines trades, incidence counting and short integer-partition tables.
-* **Two spanning trees with four nonleaves.** On a path of three edges, attach 4 and 11 leaves at the ends, or 5 and 10. [The distance-three argument](four/README.md) grows either tree from any packing of orders 2 through 18. Both lie outside strict removal.
+* **All seven positive splits on a three-edge path.** Hang 15 leaves from its two ends, with at least one leaf at each end. The [distance-three argument](four/README.md) and its two continuations now handle every such spanning tree. Six of the seven fall outside strict removal.
 * **Choose the even packing.** Using [one changed edge](escape2/README.md) makes 6,149 extra spanning shapes available for at least 2,392,116,772 pairs of even trees at orders 18 and 16. This is a different pair count. [A broom argument](escape3/star.md) and fourteen direct placements finish all remaining cases of that split with a star at order 16. If instead the even packing is given, [four alternatives are optimal](escape2/row_limit.md) under the specified permutations.
 
 These lists overlap. None of the conditions is necessary for a packing. The counts describe particular constructions. For the new checks run the following from this folder, in addition to the lower replays linked in the notes.
@@ -22,6 +22,9 @@ These lists overlap. None of the conditions is necessary for a packing. The coun
 python3 -IB arms/check.py
 python3 -IB three/check.py
 python3 -IB four/check.py
+python3 -B four/bridge.py
+python3 -B four/one_leaf.py
+python3 -IB four/moves.py
 python3 -IB escape2/row_limit.py
 python3 -IB split/check.py --through 9
 node escape/escape.js --list
