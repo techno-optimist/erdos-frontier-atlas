@@ -89,6 +89,8 @@ When the leaf $z$ has degree-two neighbor $w$ and $x$ is the other neighbor of $
 
 [marks.py](marks.py) implements this test. Run `python3 -IB marks.py` for comparison with the [explicit block search](pruning.py) at every leaf of each unlabelled tree of even order through 16.
 
+A [separate check](forest_check.md) enumerates rooted forests directly. Try the [interactive editor](leaf.html) to move a tip, or run `node leaf_check.js` for its [edge replay](leaf_check.js). The editor rebuilds the decision table for each selected root. Its separate block search constructs actual placements and can cost more time than the decision alone.
+
 ## A third obstruction at order 36
 
 The [two explicit families](pruning.md) do not exhaust the possibilities. Start with edges $01,02,03,34,45$. At each of vertices $1,2$ attach three paths of length three. At each of $3,5$ attach two paths of length three. All ten paths use fresh vertices. This gives $6+30=36$ vertices. Adjacent branch vertices rule out the bipartition condition, and the five branch vertices rule out the three-way triangle condition. Both the marking test and the original block search find no common leaf. The ordinary packing is verified separately in the same replay.

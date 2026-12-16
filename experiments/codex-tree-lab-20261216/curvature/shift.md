@@ -1,6 +1,6 @@
 # Earlier breaks by testing away from the center
 
-The maximum of the log-curvature in the [branching construction](limit.md) can occur away from its nominal center. Testing at a displaced point and changing the terminal and attached trees gives these stronger proposed bounds for infinitely many orders $N$.
+We can test log-curvature away from the nominal center of the [branching construction](limit.md). Testing at a displaced point and changing the terminal and attached trees gives these stronger proposed bounds for infinitely many orders $N$.
 
 | Maximum degree | Consecutive strict breaks | All those ranks eventually below |
 |---|---|---|

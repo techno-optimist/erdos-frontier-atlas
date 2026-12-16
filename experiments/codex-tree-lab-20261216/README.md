@@ -17,6 +17,12 @@ The [page check](packing/seventeen_check.js) compares all five embedded data fil
 
 The [smaller order-15 edition](packing/fifteen.html) needs only the original host list. Both pages number the shapes starting at 1, in the order obtained by adding one leaf and keeping the first occurrence of each isomorphism class. The research programs count from 0. [The order-15 test](packing/fifteen_check.js) runs under Node without packages and checks 7,744 sequences, including each individual shape. The full coverage argument is separate.
 
+## Move a single tip
+
+[One shared leaf](packing/probes/leaf.html) tests a stronger condition. Pack the tree on screen and a star of each smaller even size into the half-complete graph. Can the same point be a leaf in every tree? Try moving tip 4 to vertex 1, or see why all ten tips of the 36-vertex example are blocked. Enter your own tree, trace a marking and download the verified edge partition.
+
+The [editor replay](packing/probes/leaf_check.js) checks all 177,321 tip choices through order 16 against the census totals and checks each successful partition edge by edge. An [independent forest check](packing/probes/forest_check.md) compares the marking test with literal deletion for 102,485 rooted forests.
+
 ## Follow the falling counts
 
 [A slower fall](witness/fall.html) shows a tree whose count of independent sets drops by a factor of about 79 at each step. Explore the fourteen heights, compare the two states of the center, or download the samples. A [second integer calculation](witness/stride.md) verifies the page data and the drop factors.
