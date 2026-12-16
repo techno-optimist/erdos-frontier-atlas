@@ -21,6 +21,7 @@ PAGES = (
 PROOF = (
     "../../certificates/erdos-743-parity/verify.py --through-18",
     "packing/leaves19.py",
+    "packing/shift19.py",
 )
 
 
