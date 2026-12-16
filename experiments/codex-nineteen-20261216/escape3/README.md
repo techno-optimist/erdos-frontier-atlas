@@ -6,6 +6,10 @@
 
 The changed host $E_1$ starts with edges between distinct labels summing to less than 18 on $0,\ldots,18$. Move the edge from 1 to 16 so it now joins 1 to 18. The complementary edges of $K_{19}$ give exactly [move I](../escape/README.md) on the odd side. So any of the 6,149 additional spanning shapes for that move works with **any** smaller odd trees and **any** of the covered even pairs and their suffixes. These counts can overlap other constructions. Unrestricted order 19 remains open in this calculation.
 
+## A different changed host
+
+[Two interchangeable leaves](twins.md) link the first move at order 16 to the third move at order 18. The smaller changed host accepts every even request through 16. This handles every case of the third move with an 18-star, and a separate test gives the entire 16-star column. The third move has its own unresolved cases.
+
 ## A barrier to a single destination
 
 The [broom argument](brooms.md) gives **4,822** pairs where using any of the [920 verified 14-hosts](../../codex-tree-lab-20261216/packing/destinations.md) is impossible, regardless of the search budget. A 7-clique and an independent complement are already too restrictive. Yet this calculation resolves **3,852** of those pairs by letting the placements depend on the 14-tree.
