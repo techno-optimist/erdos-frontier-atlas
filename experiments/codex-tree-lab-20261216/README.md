@@ -13,6 +13,10 @@ A tree has one fewer edge than it has vertices. That small fact leads in two dir
 
 The page embeds the checked order-15 host list. It numbers the shapes starting at 1, in the order obtained by adding one leaf and keeping the first occurrence of each isomorphism class. The research programs count from 0. [The page test](packing/fifteen_check.js) runs under Node without packages and checks 7,744 sequences, including each individual shape. The full coverage argument is separate.
 
+## Follow the falling counts
+
+[A slower fall](witness/fall.html) shows a tree whose count of independent sets drops by a factor of about 79 at each step. Explore the fourteen heights, compare the two states of the center, or download the samples. A [second integer calculation](witness/stride.md) verifies the page data and the drop factors.
+
 ## All choices through order 17
 
 The [parity certificate](../../certificates/erdos-743-parity/README.md) covers **all 175,619,467,974,700,593,963,052,384,651,200 choices** of tree shapes at order 17. It checks each half of the complete graph separately. Run `python3 -IB certificates/erdos-743-parity/verify.py --through-17` from the repository root.

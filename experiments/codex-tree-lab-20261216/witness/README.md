@@ -21,6 +21,10 @@ Start from a path of **eight vertices** rooted at an endpoint. Repeat $h$ times 
 | 24 | 452984830 | 234881023 | 219504545 | 219515656 | 11112 |
 | 25 | 905969662 | 469762047 | 439008832 | 439026399 | 17568 |
 
+## Explore the ratios
+
+[A slower fall](fall.html) shows all fourteen heights offline. The [independent integer replay](stride.md) checks the page data and proves that every step in each listed block reduces the count by a factor strictly between 78 and 80. This fast decrease is compatible with an increasing ratio of consecutive counts.
+
 ## Replay
 
 [conditional.cpp](conditional.cpp) requires a C++17 compiler supporting unsigned 128-bit integers, such as Clang or GCC. From this folder the fast build checks all fourteen rows in a few seconds on a recent laptop.
