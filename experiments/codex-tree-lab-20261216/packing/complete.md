@@ -2,7 +2,7 @@
 
 [Tree packing](../../../certificates/erdos-743-parity/README.md) · [Erdős 743](https://www.erdosproblems.com/743) · 16 December 2026
 
-**Proposed finite certificate.** On labels $0,\ldots,17$ join two distinct vertices if their sum is less than 18. The resulting $H_{18}$ has 81 edges. The claim is that **any** choice of one tree of each even order from 2 through 18 partitions these edges. The [odd proof](../../../certificates/erdos-743-parity/PAIRS.md) covers the other 72 edges independently, by mapping label $i$ of $H_{17}$ to $17-i$.
+**Finite computational certificate for review.** On labels $0,\ldots,17$ join two distinct vertices if their sum is less than 18. The resulting $H_{18}$ has 81 edges. The claim is that **any** choice of one tree of each even order from 2 through 18 partitions these edges. The [odd proof](../../../certificates/erdos-743-parity/PAIRS.md) covers the other 72 edges independently, by mapping label $i$ of $H_{17}$ to $17-i$.
 
 The last step was to let a *third* tree change where the first two go. Suppose the only thing we know about a request is its trees $R,B,T$ on 18, 16 and 14 vertices. If we can place those three together and leave a graph accepting every smaller request, we are done. Their placements can depend on all three shapes. This avoids needing a single position for $(R,B)$ that works for every $T$.
 
@@ -18,7 +18,7 @@ There are $123{,}867\times 19{,}320=2{,}393{,}110{,}440$ ordered pairs $(R,B)$. 
 | [Fourth and fifth](harder.txt) | 1,734 | 8,799 | 1,424 | 110 |
 | [Last unions](islands.txt) | 0 | 0 | 6,446 | 0 |
 
-The first two counts use rectangles alone. The last three include the [separate proof](leaves18.md) for the column where $B$ is the star. The last column gives the target counts for the replays. A gap here means a missing witness for this particular collection.
+The first two counts use rectangles alone. The last three include the [separate proof](leaves18.md) for the column where $B$ is the star. The last column gives the observed counts in the replays. A gap here means a missing witness for this particular collection.
 
 1. **Rectangles.** Remove either $R$ or $B$, leaving a middle graph. Embed one of the [920 verified destinations](destinations.md) in that graph so that the difference is the other tree. Any successful first move can be combined with any successful second move in the *same* middle graph. One particular middle graph is $H_{16}$, which already handles all subsequent even requests. See the [encoding of X and Y](crossing.md).
 2. **Direct placements.** A coloring of the edges exhibits $R$ and $B$ together. The remaining 49 edges must give a verified destination, up to isomorphism and isolated vertices. See the [encoding of D and C](deeper.md#how-to-read-a-row).
@@ -55,6 +55,8 @@ A union of several placements is sufficient for the proof. The search did not tr
 The seven clique members in a direct destination have degrees 13 through 7. Every other vertex has degree at most seven and is specified by its set of clique neighbors. A degree-seven vertex outside the clique is adjacent to all seven, so it is a true twin of the degree-seven clique member. Either choice works. An early check requiring *exactly* seven vertices of degree at least seven incorrectly rejected 198 of the 920 verified destinations.
 
 The [event controls](event_controls.cpp) also test the stream directly, including an unauthorized shortcut, overlapping edges, incomplete unions, mixed pairs and a forged final count.
+
+The two checks agreed on 72,690,494 first placements, 51,081,967 second placements, 77,420 direct splits and 1,023,516 third placements. Before accounting for the separate star proof, 607 cells remained, all in the order-16 star column. The complete replay took about 25 minutes in the original run. Timing depends on the machine.
 
 The readers share the witnesses, validated lower banks and the star proof. They do not independently discover the witnesses. Both must accept. The replay checks a finite statement and needs independent review. It gives no conclusion for arbitrary orders.
 

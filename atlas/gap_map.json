@@ -5418,14 +5418,14 @@
    "quantity": "largest n for which the Gyarfas tree packing conjecture is verified for ALL tuples (T_2..T_n) -- K_n as the edge-disjoint union of trees with |V(T_k)|=k",
    "kind": "verified_range",
    "lower": {
-    "value": "17",
-    "source": "Atlas parity certificate, certificates/erdos-743-parity/. The independent checker verifies every injection and both full languages of requests, covering 175,619,467,974,700,593,963,052,384,651,200 shape sequences at order 17. For context see Uyar through 14 and Guichard and Massman through 11.",
+    "value": "18",
+    "source": "Atlas parity certificate, certificates/erdos-743-parity/. Checked placements and continuation languages cover 21,753,456,639,622,238,472,421,409,729,590,190,400 shape sequences at order 18. The order-18 pair matrix is also replayed by a separate reader using centroid ranks. For context see Uyar through 14 and Guichard and Massman through 11.",
     "year": 2026
    },
    "upper": null,
    "witness_side": "lower",
-   "witness_object": "One packing for every tuple, represented by checked placements followed by accepting chains of injections in both parity halves.",
-   "witness_verifier": "Verify the two largest odd trees in either order or by direct splits. Subtract embedded child graphs, recognize remaining trees, and verify the union of continuation languages against an independently generated full tree catalogue.",
+   "witness_object": "For every tuple, compatible sequences of tree placements on the two complementary parity hosts. For 324 pairs the top two even placements may depend on the requested 14-tree.",
+   "witness_verifier": "Subtract actual images of smaller graphs, identify the remaining trees and check coverage of all request sequences. At order 18 two readers verify rectangles, direct splits and complete third-tree unions. A separate construction handles the 16-star.",
    "witness_feasibility": "hard",
    "exact_feasibility": "cell",
    "status": "open",
@@ -5442,15 +5442,16 @@
      "Ali Uyar, https://aliuyar.dev/math/gyarfas-lehel-tree-packing/ (reports Lean proofs through 14, partial at 15)",
      "Atlas 2026-12-16, certificates/erdos-743-parity/, independent replay of both halves through 15",
      "Atlas 2026-12-16, certificates/erdos-743-parity/, independent replay of both halves through 16",
-     "Atlas 2026-12-16, certificates/erdos-743-parity/, independent replay of both halves through 17"
+     "Atlas 2026-12-16, certificates/erdos-743-parity/, independent replay of both halves through 17",
+     "Atlas 2026-12-16, certificates/erdos-743-parity/verify.py --through-18, two-reader verification of 2,393,110,440 even pairs including the separate 16-star proof"
     ]
    },
    "evidence": [
     {
      "type": "implementation",
-     "artifact": "certificates/erdos-743-parity/ -- all choices through 17, independently checked injections and shape-language coverage",
+     "artifact": "certificates/erdos-743-parity/ -- complementary half-graph decompositions through 18, all tree shape sequences, exact controls and two order-18 readers",
      "date": "2026-12-16",
-     "contract": "erdos-743-k17-parity"
+     "contract": "erdos-743-k18-parity"
     }
    ],
    "confidence": "C2"
