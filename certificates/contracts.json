@@ -5191,15 +5191,15 @@
    ]
   },
   {
-   "id": "erdos-743-k16-parity",
+   "id": "erdos-743-k17-parity",
    "status": "promoted",
-   "statement": "All 3,611,414,340,716,457,133,871,812,800 choices of tree shapes of orders 2 through 16 decompose K_16. Both parity halves separately admit every corresponding sequence.",
+   "statement": "All 175,619,467,974,700,593,963,052,384,651,200 choices of tree shapes of orders 2 through 17 decompose K_17. Both parity halves separately admit every corresponding sequence.",
    "scope": "Finite computational proof for independent review. The unrestricted tree packing conjecture remains open.",
-   "machine_verdict": "\"shape_sequences\":3611414340716457133871812800",
+   "machine_verdict": "\"shape_sequences\":175619467974700593963052384651200",
    "publication_bindings": [
     {
      "path": "certificates/erdos-743-parity/README.md",
-     "contains": "3,611,414,340,716,457,133,871,812,800",
+     "contains": "175,619,467,974,700,593,963,052,384,651,200",
      "overclaim_guards": [
       "resolves Erdős #743",
       "proves the Gyárfás conjecture",
@@ -5210,11 +5210,11 @@
    "artifacts": [
     {
      "path": "certificates/erdos-743-parity/verify.py",
-     "sha256": "3ab94e61c1db70c03c35c7af508b28428ba7737e547f458c29bc1e669b852d8d"
+     "sha256": "9cad3b0415972c5b3c8fbba9d98010718fdd18f581c305465ce04439bec63354"
     },
     {
      "path": "certificates/erdos-743-parity/replay.cpp",
-     "sha256": "e7cb8e85f365ac60e88726cd3227936135ac34464cdf9f1e0c3fd3d2c33dd98a"
+     "sha256": "4dae335bb119f76593380b46b3fbf005d340d7d5ffabea7d423269c30c51ca66"
     },
     {
      "path": "certificates/erdos-743-parity/trees.hpp",
@@ -5222,7 +5222,7 @@
     },
     {
      "path": "certificates/erdos-743-parity/stream.py",
-     "sha256": "c37b9eed55c4585f826dc8b6a3d70b8c99bcce3d38115c0e06a7825f95a1fa05"
+     "sha256": "b6404d88f2e81f9cbc8e758ff56819b00ee080f621f744cfe460bace3d395319"
     },
     {
      "path": "certificates/erdos-743-parity/controls.py",
@@ -5239,6 +5239,42 @@
     {
      "path": "certificates/erdos-743-parity/receipt.json",
      "sha256": "3e5184d5d4357cf8c80d19d64e9a92f8d914a133feded78630ddb1ebb00905b6"
+    },
+    {
+     "path": "certificates/erdos-743-parity/verify_odd.py",
+     "sha256": "39d4068227117a632780208e667b9c1ce68b8d2088c9fc7f4913e6e71c647659"
+    },
+    {
+     "path": "certificates/erdos-743-parity/odd.py",
+     "sha256": "d40c20858492ccc3654ec072a923327b3a3cf9c8e4a8f4fd7da827aa209c7c42"
+    },
+    {
+     "path": "certificates/erdos-743-parity/pair.cpp",
+     "sha256": "9b1570192eb70c2ef29ba7a2e0143dbacbd365c4c65ef049c71b579802013868"
+    },
+    {
+     "path": "certificates/erdos-743-parity/upper.hpp",
+     "sha256": "84c2d44508b9def44cf1631745c78fcfa7fa508d0a58c7bc56f0ec6fa7391c3b"
+    },
+    {
+     "path": "certificates/erdos-743-parity/grouped_controls.py",
+     "sha256": "79c937021f3d526d7353fe173806b87a99f420b8128cbd8c78aa3a37758a7b6d"
+    },
+    {
+     "path": "certificates/erdos-743-parity/odd17.json",
+     "sha256": "634cc3b9f7efc1e2beb7058a75a4116900897539a3ac068a7fa436205892beb0"
+    },
+    {
+     "path": "certificates/erdos-743-parity/extra17.txt",
+     "sha256": "ac4b961fa1b7cb1cc2a2d1aea8c723d81227e5d41824b59d626353335ad76b52"
+    },
+    {
+     "path": "certificates/erdos-743-parity/rectangles.txt",
+     "sha256": "a8bebb917b6bf24a05dfdedd2c41ee4ac073c8b85462d225bc967d456a50d785"
+    },
+    {
+     "path": "certificates/erdos-743-parity/splits.txt",
+     "sha256": "d99182925894034afb91c2bf919dd44c874d1287203e4755941c1819b0f8ac8c"
     }
    ],
    "replays": [
@@ -5249,20 +5285,23 @@
      "argv": [
       "python3",
       "-I",
-      "certificates/erdos-743-parity/verify.py"
+      "certificates/erdos-743-parity/verify.py",
+      "--through-17"
      ],
-     "timeout_seconds": 600,
+     "timeout_seconds": 1000,
      "exit_code": 0,
      "stdout_contains": [
-      "\"shape_sequences\":3611414340716457133871812800",
-      "\"order\":16",
+      "\"shape_sequences\":175619467974700593963052384651200",
+      "\"order\":17",
       "\"verified\":true",
       "PASS verification controls",
-      "receipt-checked: receipt.json"
+      "receipt-checked: receipt.json",
+      "PASS grouped controls",
+      "receipt-checked: odd17.json"
      ],
      "failure_control": {
       "kind": "embedded",
-      "evidence": "Black-box tests require rejection of broken injections, malformed graphs and incomplete languages even when each individual label appears. An adaptive positive control must pass."
+      "evidence": "Black-box tests require rejection of broken injections, malformed graphs and incomplete languages even when each individual label appears. A seven-vertex control tests both removal orders, explicit splits and rejection of a single missing pair."
      }
     }
    ]

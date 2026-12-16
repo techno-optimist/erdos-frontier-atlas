@@ -31,28 +31,24 @@ struct State {
 
 // Enumerate embeddings of a proposed child into a parent, labeling each
 // arc by the tree LEFT OVER. Use twins only as a search optimization.
-struct Inverse {
-    State& parent;
+template<class Accept>
+struct Embeddings {
+    const Graph& parent;
     const Graph& b;
-    int child, k;
+    int k;
     const unordered_map<Code,int>& index;
+    Accept& accept;
     Graph h;
-    const deque<State>& children;
     Arr where{}, same{};
     array<Mask,limit> eligible{}, earlier{};
-    Inverse(State& p, const Graph& g, int id, int level, const Catalogue& db, const deque<State>& lower)
-        :parent(p),b(g),child(id),k(level),index(db.id[k]),h(p.graph),children(lower) {}
+    Embeddings(const Graph& a, const Graph& g, int level, const Catalogue& db, Accept& use)
+        :parent(a),b(g),k(level),index(db.id[k]),accept(use),h(a) {}
 
     void visit(int j, Mask used, int slack) {
         if (j==b.n) {
             Code c=shape(h,k);
             if (!c) return;
-            auto& row=parent.moves[index.at(c)];
-            if (!row.empty() && (row.back().child==child ||
-                                 children[row.front().child].requested)) return;
-            string image;
-            for (int i=0;i<j;++i) image+=labels[where[i]];
-            row.push_back({child,image});
+            accept(index.at(c),where);
             return;
         }
         Mask choices=eligible[j] & ~used;
@@ -61,7 +57,7 @@ struct Inverse {
         while (choices) {
             int v=take(choices);
             if (earlier[v] & ~used) continue;
-            int rest=slack-(parent.graph.degree(v)==b.degree(j));
+            int rest=slack-(parent.degree(v)==b.degree(j));
             if (rest<0) continue;
             where[j]=v;
             for (Mask e=b.a[j] & below(j);e;) h.erase(v,where[take(e)]);
@@ -70,7 +66,7 @@ struct Inverse {
         }
     }
     void run() {
-        if (h.n<b.n) return;
+        if (h.n<b.n || h.n<k) return;
         for (int i=0;i<h.n;++i) {
             for (int j=0;j<h.n;++j)
                 if (h.degree(j)>=b.degree(i)+(h.n==k)) eligible[i]|=bit(j);
@@ -255,7 +251,15 @@ struct Proof {
                 auto& state=levels[k][j];
                 if (k>=8) {
                     auto inspect=[&](int z) {
-                        Inverse(state,levels[k-2][z].graph,z,k,db,levels[k-2]).run();
+                        auto offer=[&](int t,const Arr& where) {
+                            auto& row=state.moves[t];
+                            if (!row.empty() && (row.back().child==z ||
+                                      levels[k-2][row.front().child].requested)) return;
+                            string image;
+                            for (int i=0;i<levels[k-2][z].graph.n;++i) image+=labels[where[i]];
+                            row.push_back({z,image});
+                        };
+                        Embeddings(state.graph,levels[k-2][z].graph,k,db,offer).run();
                     };
                     if (j<base[k]) {
                         for (int z=0;z<base[k-2];++z) inspect(z);
@@ -398,6 +402,7 @@ struct Proof {
     }
 };
 
+#ifndef PARITY_LIBRARY
 int main(int argc,char** argv) try {
     ios::sync_with_stdio(false);
     bool emit=argc>1 && string(argv[argc-1])=="--emit";
@@ -416,3 +421,4 @@ int main(int argc,char** argv) try {
     cerr<<"Rejected: "<<e.what()<<"\n";
     return 1;
 }
+#endif

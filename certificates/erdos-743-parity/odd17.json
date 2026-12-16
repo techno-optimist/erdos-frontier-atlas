@@ -1,0 +1,36 @@
+{
+  "arcs": 2264947,
+  "blocks": 22841,
+  "first": 792320,
+  "odd": 17,
+  "pairs": 376437089,
+  "rectangles": 22747,
+  "second": 5418202,
+  "splits": 3269,
+  "tree_counts": [
+    1,
+    1,
+    2,
+    3,
+    6,
+    11,
+    23,
+    47,
+    106,
+    235,
+    551,
+    1301,
+    3159,
+    7741,
+    19320,
+    48629
+  ],
+  "verified": true,
+  "odd_sequences": 178504579771798665,
+  "inputs": {
+    "hosts15.txt": "10391ac8699056bd0bd831871c28076abc6cda25db3a83892d553ddb1fd4cfca",
+    "extra17.txt": "ac4b961fa1b7cb1cc2a2d1aea8c723d81227e5d41824b59d626353335ad76b52",
+    "rectangles.txt": "a8bebb917b6bf24a05dfdedd2c41ee4ac073c8b85462d225bc967d456a50d785",
+    "splits.txt": "d99182925894034afb91c2bf919dd44c874d1287203e4755941c1819b0f8ac8c"
+  }
+}

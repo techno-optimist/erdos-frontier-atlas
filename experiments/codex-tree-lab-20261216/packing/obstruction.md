@@ -1,6 +1,6 @@
 # When the star has nowhere to go
 
-A tempting induction for [tree packing](../README.md) splits a complete graph into two parts. Number the vertices from zero. Give the pairs with sum at least $n-1$ to the trees of the same parity as $n$ and the remaining pairs to the other trees. Reversing the labels on the first $n-1$ vertices makes the second part a smaller copy of the first. Write $H_n$ for the first graph. This is the half-complete graph method of Fishburn, also used in [Uyar, `2](https://aliuyar.dev/math/gyarfas-lehel-tree-packing/).
+A tempting induction for [tree packing](../README.md) splits a complete graph into two parts. Number the vertices from zero. Give the pairs with sum at least $n-1$ to the trees of the same parity as $n$ and the remaining pairs to the other trees. Reversing the labels on the first $n-1$ vertices makes the second part a smaller copy of the first. Write $H_n$ for the first graph. This is the half-complete graph method of Fishburn, also used in [Uyar](https://aliuyar.dev/math/gyarfas-lehel-tree-packing/).
 
 Suppose we instead place the spanning tree first. Repeatedly remove a leaf from the tree, recording its neighbor. Give all the other edges from that leaf to later vertices to one of two piles, alternating piles. The two piles have the right edge counts. Each can be partitioned into stars of the prescribed orders, centered at the successive leaves in that pile. Does that suffice to fit *every* list of trees of those orders?
 

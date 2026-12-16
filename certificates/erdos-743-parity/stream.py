@@ -99,7 +99,7 @@ def number(token):
     return int(token)
 
 
-def graph(k, fields):
+def graph(k, fields, count=None):
     adj = tuple(map(number, fields))
     n = len(adj)
     if k < 2:
@@ -117,7 +117,7 @@ def graph(k, fields):
                 raise ValueError("asymmetric masks")
             if mask & (1 << j):
                 edges.append((i, j))
-    if len(edges) != k * k // 4:
+    if len(edges) != (k * k // 4 if count is None else count):
         raise ValueError("wrong number of edges")
     return adj, edges
 
@@ -242,14 +242,15 @@ def parse(stream, limit, rooted, shapes):
     for k in (limit - 1, limit):
         if not language.accepts(k, (last[k],)):
             raise ValueError(f"no continuation for some request at H_{k}")
-    return len(blocks), arcs, language.union.cache_info().misses
+    return blocks, arcs, language
 
 
 def verify(stream, limit):
     if not 2 <= limit <= MAX_ORDER:
         raise ValueError(f"expected order 2 through {MAX_ORDER}")
     rooted, shapes = catalogue(limit)
-    blocks, arcs, unions = parse(stream, limit, rooted, shapes)
+    states, arcs, language = parse(stream, limit, rooted, shapes)
+    blocks, unions = len(states), language.union.cache_info().misses
     return (f"ACCEPT K={limit} blocks={blocks} arcs={arcs} unions={unions}\n"
             f"Tree counts from 2 to {limit}: " + " ".join(str(len(s)) for s in shapes[2:]))
 

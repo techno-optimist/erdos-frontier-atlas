@@ -1,6 +1,6 @@
-# Tree packing through order 16
+# Tree packing through order 17
 
-**Finite computational result.** Every choice of unlabelled trees $T_2,\ldots,T_{16}$ with $|V(T_j)|=j$ decomposes $K_{16}$ into edge-disjoint copies of those trees. This covers **3,611,414,340,716,457,133,871,812,800** shape sequences. A one-vertex tree can be placed anywhere. The general [Erdős problem 743](https://www.erdosproblems.com/743) remains open.
+**Finite computational result.** Every choice of unlabelled trees $T_2,\ldots,T_{17}$ with $|V(T_j)|=j$ decomposes $K_{17}$ into edge-disjoint copies of those trees. This covers **175,619,467,974,700,593,963,052,384,651,200** shape sequences. A one-vertex tree can be placed anywhere. The general [Erdős problem 743](https://www.erdosproblems.com/743) remains open.
 
 This is an AI-assisted computational proof for independent review. We give the reduction, a compact list of graphs, a program that constructs explicit injections, and a separate checker that proves coverage directly from the injections. No formalization or priority claim is intended.
 
@@ -9,18 +9,22 @@ This is an AI-assisted computational proof for independent review. We give the r
 From this directory with Python 3.9+ and a C++17 compiler (`c++`, GCC or Clang) run
 
 ```sh
-python3 -IB verify.py
+python3 -IB verify.py --through-17
 ```
 
-A local run took about two minutes. The program uses a temporary build directory and streams the proof between processes. The [receipt](receipt.json) pins both graph lists, inventory, and replay counts. For an inspection of just the underlying proof, the following pipeline works in Bash.
+Allow several minutes. The program builds in a temporary directory and streams the proof between processes. It first runs the [order-16 replay](verify.py) and then the [odd extension](verify_odd.py). Running either script without arguments verifies just its own part. The [first receipt](receipt.json) and [second receipt](odd17.json) pin the input files, inventory and replay counts.
+
+To inspect the two underlying proofs, these pipelines work in Bash.
 
 ```sh
 set -o pipefail
 c++ -O3 -std=c++17 replay.cpp -o /tmp/parity-replay
 /tmp/parity-replay 16 hosts15.txt extra16.txt --emit | python3 -IB stream.py 16
+c++ -O3 -std=c++17 pair.cpp -o /tmp/parity-pair
+/tmp/parity-pair hosts15.txt extra17.txt rectangles.txt splits.txt | python3 -IB odd.py 17
 ```
 
-The last program accepts only after checking **4,452,316 injections** among **32,949 blocks**. It does not read the graph list or rely on a success message from C++. To inspect the independent negative controls separately run `python3 -IB controls.py`. See the [stream specification and checker argument](FORMAT.md).
+The order-16 proof checks 4,452,316 injections among 32,949 blocks. The odd extension checks 2,264,947 lower injections among 22,841 blocks. It then checks 792,320 first and 5,418,202 second placements over 22,747 rectangles, plus 3,269 direct splits. Each checker reads the witness stream independently of the input graph lists. Both scripts run negative controls. See the [stream specification](FORMAT.md) and [grouped proof](PAIRS.md).
 
 ## Divide the edges once
 
@@ -30,10 +34,10 @@ The two computations prove that **each** of the following tasks is possible for 
 
 | Host | Orders of trees | Edges |
 |---|---|---:|
+| $H_{17}$ | 17, 15, 13, 11, 9, 7, 5, 3 | 72 |
 | $H_{16}$ | 16, 14, 12, 10, 8, 6, 4, 2 | 64 |
-| $H_{15}$ | 15, 13, 11, 9, 7, 5, 3 | 56 |
 
-Use the identity map on the first host and $i\mapsto 15-i$ on the second. The mapped pairs in the second have sum at least 16 and exhaust the complement. This proves the result on all 120 edges.
+Use the identity map on the first host and $i\mapsto 16-i$ on the second. The mapped pairs in the second have sum at least 17 and exhaust the complement. This proves the result on all 136 edges.
 
 It also proves every smaller order. To deduce universality of $H_{k-2}$, request the largest star in $H_k$ together with any desired smaller shapes. For $k\ge3$ that star has to use vertex zero as its center. All smaller trees of positive size in edges must therefore use the indicated copy of $H_{k-2}$. Iterate and combine consecutive halves.
 
@@ -43,9 +47,11 @@ Think of a graph as the edges still available. To remove a tree with $k$ vertice
 
 At one order a decision may depend on the next few shapes. Suppose a particular largest tree can leave either of two hosts. The first can handle a path next but fails on a star. The second can handle the star. Neither host has to work for every remaining sequence. Keep both and check that **their union of possible continuations** covers every request. The proof uses precisely this rule throughout. Every accepted sequence admits one coherent chain of injections. Composing them places its trees in the original labels.
 
-[`hosts15.txt`](hosts15.txt) supplies the base graphs. Each row consists of a level, `U` or `P`, and decimal adjacency masks in vertex order. A `U` row requests verification of all continuations. A `P` row may supply only some. These are instructions to the builder, never assumptions of the checker. Among the 220 supplied graphs at level 13 only 28 are needed as individually complete in the generated proof. Incompleteness of a recorded set of moves need not mean that its graph is incapable of further packings.
+[`hosts15.txt`](hosts15.txt) supplies the base graphs. Each row consists of a level, `U` or `P`, and decimal adjacency masks in vertex order. A `U` row requests verification of all continuations. A `P` row may supply only some. These are instructions to the builder, never assumptions of the checker. In the base proof, among the 220 supplied graphs at level 13 only 28 are needed as individually complete in the generated proof. Incompleteness of a recorded set of moves need not mean that its graph is incapable of further packings.
 
 [`extra16.txt`](extra16.txt) extends the even levels. The colon separates the graph from a list of possible children two levels below. Their indices count from zero within a level, with the base graphs first. The builder may restrict its search to those children. For the first two requests at orders 16 and 14, it prunes redundant choices when a child has a verified continuation for every remaining request. It keeps alternatives where needed. All the surviving moves must still pass the independent check.
+
+The last step groups pairs of odd trees. There are $48{,}629$ choices at order 17 and $7{,}741$ at order 15. An intermediate graph witnesses a whole rectangle of pairs by composing two sets of injections. For some pairs the smaller tree is removed first. Of 376,437,089 pairs, only 3,077 remain outside these rectangles. Their direct splits permit a real choice of continuation at order 13. See [how this works](PAIRS.md) and the [search notebook](../../experiments/codex-tree-lab-20261216/packing/discovery.md).
 
 For the [interactive example](../../experiments/codex-tree-lab-20261216/packing/fifteen.html), replay just the base with `/tmp/parity-replay 15 hosts15.txt --emit | python3 -IB stream.py 15`. This checks all 186,926,208,111,617,864,072,040 choices at order fifteen.
 

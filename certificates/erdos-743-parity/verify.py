@@ -47,9 +47,20 @@ def replay(order):
 
 
 if __name__ == "__main__":
-    require(len(sys.argv) == 1, "this replay takes no arguments")
+    require(sys.argv[1:] in ([], ["--through-17"]), "usage: verify.py [--through-17]")
     evidence = replay(ORDER)
     expected = json.loads((HERE / "receipt.json").read_text())
     require(evidence == expected, f"receipt mismatch: {evidence!r}")
     print(json.dumps(evidence, sort_keys=True, separators=(",", ":")))
     print("receipt-checked: receipt.json")
+    if sys.argv[1:]:
+        # The order-16 replay establishes H_16 and H_15. Combining H_16
+        # with the independently replayed H_17 covers consecutive orders.
+        sp.run([sys.executable, "-IB", str(HERE / "verify_odd.py")], check=True)
+        odd = json.loads((HERE / "odd17.json").read_text())
+        counts = odd["tree_counts"]
+        require(counts[:-1] == evidence["tree_counts"], "catalogue disagreement")
+        require(prod(counts[::2]) * odd["odd_sequences"] == prod(counts),
+                "parity product mismatch")
+        print(json.dumps(dict(order=17, shape_sequences=prod(counts), verified=True),
+                         sort_keys=True, separators=(",", ":")))

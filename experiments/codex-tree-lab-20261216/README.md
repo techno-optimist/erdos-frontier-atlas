@@ -13,11 +13,11 @@ A tree has one fewer edge than it has vertices. That small fact leads in two dir
 
 The page embeds the checked order-15 host list. It numbers the shapes starting at 1, in the order obtained by adding one leaf and keeping the first occurrence of each isomorphism class. The research programs count from 0. [The page test](packing/fifteen_check.js) runs under Node without packages and checks 7,744 sequences, including each individual shape. The full coverage argument is separate.
 
-## All choices through order 16
+## All choices through order 17
 
-The [parity certificate](../../certificates/erdos-743-parity/README.md) covers **all 3,611,414,340,716,457,133,871,812,800 choices** of tree shapes at order 16. It checks each half of the complete graph separately. Run `python3 -IB certificates/erdos-743-parity/verify.py` from the repository root.
+The [parity certificate](../../certificates/erdos-743-parity/README.md) covers **all 175,619,467,974,700,593,963,052,384,651,200 choices** of tree shapes at order 17. It checks each half of the complete graph separately. Run `python3 -IB certificates/erdos-743-parity/verify.py --through-17` from the repository root.
 
-Our [direct two-tree experiment](packing/pair.md) covered 99.22% of the pairs at orders 15 and 14. It kept both smaller half-complete graphs rigid. Allowing a collection of possible residual graphs made the difference. Some placements depend on requests farther down the sequence.
+Our [direct two-tree experiment](packing/pair.md) covered 99.22% of the pairs at orders 15 and 14. It kept both smaller half-complete graphs rigid. Allowing a collection of possible residual graphs made the difference. Some placements depend on requests farther down the sequence. The [order-17 search](packing/discovery.md) also changes which tree to place first. The [grouped proof](../../certificates/erdos-743-parity/PAIRS.md) checks every one of the 376,437,089 pairs at orders 17 and 15.
 
 ## Read the arguments
 

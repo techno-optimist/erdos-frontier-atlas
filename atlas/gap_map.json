@@ -5418,14 +5418,14 @@
    "quantity": "largest n for which the Gyarfas tree packing conjecture is verified for ALL tuples (T_2..T_n) -- K_n as the edge-disjoint union of trees with |V(T_k)|=k",
    "kind": "verified_range",
    "lower": {
-    "value": "16",
-    "source": "Atlas parity certificate, certificates/erdos-743-parity/. The independent checker verifies every injection and both full languages of requests, covering 3,611,414,340,716,457,133,871,812,800 shape sequences at order 16. For context see Uyar through 14 and Guichard and Massman through 11.",
+    "value": "17",
+    "source": "Atlas parity certificate, certificates/erdos-743-parity/. The independent checker verifies every injection and both full languages of requests, covering 175,619,467,974,700,593,963,052,384,651,200 shape sequences at order 17. For context see Uyar through 14 and Guichard and Massman through 11.",
     "year": 2026
    },
    "upper": null,
    "witness_side": "lower",
-   "witness_object": "One packing for every tuple, represented by an accepting chain of injections in each of the two parity halves.",
-   "witness_verifier": "Subtract each embedded child graph, recognize the remaining tree, and verify the union of continuation languages against an independently generated full tree catalogue.",
+   "witness_object": "One packing for every tuple, represented by checked placements followed by accepting chains of injections in both parity halves.",
+   "witness_verifier": "Verify the two largest odd trees in either order or by direct splits. Subtract embedded child graphs, recognize remaining trees, and verify the union of continuation languages against an independently generated full tree catalogue.",
    "witness_feasibility": "hard",
    "exact_feasibility": "cell",
    "status": "open",
@@ -5441,15 +5441,16 @@
      "Guichard and Massman (1990), https://combinatorialpress.com/jcmcc-articles/volume-008/a-note-on-packing-complete-graphs-with-trees/",
      "Ali Uyar, https://aliuyar.dev/math/gyarfas-lehel-tree-packing/ (reports Lean proofs through 14, partial at 15)",
      "Atlas 2026-12-16, certificates/erdos-743-parity/, independent replay of both halves through 15",
-     "Atlas 2026-12-16, certificates/erdos-743-parity/, independent replay of both halves through 16"
+     "Atlas 2026-12-16, certificates/erdos-743-parity/, independent replay of both halves through 16",
+     "Atlas 2026-12-16, certificates/erdos-743-parity/, independent replay of both halves through 17"
     ]
    },
    "evidence": [
     {
      "type": "implementation",
-     "artifact": "certificates/erdos-743-parity/ -- all choices through 16, independently checked injections and shape-language coverage",
+     "artifact": "certificates/erdos-743-parity/ -- all choices through 17, independently checked injections and shape-language coverage",
      "date": "2026-12-16",
-     "contract": "erdos-743-k16-parity"
+     "contract": "erdos-743-k17-parity"
     }
    ],
    "confidence": "C2"
