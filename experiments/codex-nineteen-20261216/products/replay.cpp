@@ -163,8 +163,7 @@ struct Replay {
         cerr<<"seeds "<<tried<<" products "<<products<<" outer "<<firsts<<" inner "<<seconds
             <<" missing "<<grid.missing()<<endl;
     }
-    void run(const string& file) {
-        ifstream f(file);
+    void run(istream& f) {
         string line;
         vector<Trial> trials;
         while (getline(f,line)) {
@@ -213,6 +212,20 @@ int main(int argc,char** argv) try {
     ios::sync_with_stdio(false);
     products::tests();
     if (argc==2 && string(argv[1])=="--controls") return 0;
+    if (argc==3 && string(argv[1])=="--words") {
+        products::Bank bank(argv[2]);
+        string line;
+        size_t a=0,b=0;
+        while (getline(cin,line)) {
+            products::Trial trial(line);
+            if (trial.k==19) ++a;
+            else ++b;
+        }
+        need(cin.eof() && !cin.bad() && a+b,"bad input");
+        cerr<<"PASS "<<bank.pieces.size()<<" destinations, "<<a<<" 19-first, "
+            <<b<<" 17-first seed trees"<<endl;
+        return 0;
+    }
     need(argc>=4,"usage: replay BANK SEEDS THREADS [--stream]");
     bool stream=false;
     for (int i=4;i<argc;++i) {
@@ -222,7 +235,12 @@ int main(int argc,char** argv) try {
     int workers=number(argv[3]);
     need(workers>0 && workers<=64,"thread count");
     products::Replay replay(argv[1],workers,stream);
-    replay.run(argv[2]);
+    if (string(argv[2])=="-") replay.run(cin);
+    else {
+        ifstream file(argv[2]);
+        need(bool(file),"missing seed file");
+        replay.run(file);
+    }
 } catch (const exception& e) {
     cerr<<"REJECT "<<e.what()<<'\n';
     return 1;

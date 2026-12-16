@@ -9,6 +9,19 @@
 
 Both readers counted **40,768 complete rows**, **178 complete columns** and **70,605,129 pairs still without a witness here** on the full input. A seed may give no useful product with the particular destinations being checked. These are lower bounds for packing, with no impossibility claim for any remaining pair. The gap count measures only this replay.
 
+## A second search with 250 destinations
+
+The [additional seed list](focused.xz.txt) contributes 236,896 words. With the first list, the search reports **7,783,904 unresolved pairs**, 73,687 complete rows and 4,849 complete columns. The checks of the enlarged lower proof and of the seed trees are complete. The two-reader replay of this larger count is pending. Keep the first replay above as the checked numerical bound until then.
+
+The extra words are Base64 of XZ. Decoding gives 4,737,920 bytes of text with SHA-256 `e252a588d3b6388bf4ca1909cf809290e85a7d293ed4deddc7061d707ff2bb21`. The [driver](check.py) reads the text and joins it after the original words in memory. The combined file has 326,314 nineteen-first words and 188,851 seventeen-first words. The first command checks these trees, the input digests and the format of the destinations. The second checks the lower proof for these destinations and replays the larger product calculation with both readers.
+
+~~~sh
+python3 -IB check.py --focused --words
+python3 -IB check.py --focused --threads 4
+~~~
+
+The [search notebook](search.md) explains the choice of seeds, including some less successful experiments.
+
 ## Pick two trees
 
 Open [the offline page](pairs.html) locally. The last three seeds in the short test each offer eight outside and eight inside choices. The triangle has a square for every edge. Move around with the arrow keys or point to an edge to see which tree uses it. Download the edge list for any of the 192 combinations. Smaller trees are stars in the drawings. The lower certificates establish the broader choice of arbitrary smaller trees.
