@@ -4,10 +4,10 @@ We can test log-curvature away from the nominal center of the [branching constru
 
 | Maximum degree | Consecutive strict breaks | All those ranks eventually below |
 |---|---|---|
-| 3 | $\Omega(N^{0.64})$ | $0.91195\alpha$ |
-| 7 | $\Omega(N^{0.633})$ | $0.88275\alpha$ |
+| 3 | $\Omega(N^{0.64})$ | $0.911942\alpha$ |
+| 7 | $\Omega(N^{0.633})$ | $0.882748\alpha$ |
 
-In particular $b_{\rm lc}<0.88275$ for trees and for forests, in the notation of [Fang et al., §9](https://arxiv.org/pdf/2609.20961#page=17). The subcubic construction trades a little of the [earlier example's](trees.md) exponent for a shift in rank. The starting height is ineffective.
+In particular $b_{\rm lc}<0.882748$ for trees and for forests, in the notation of [Fang et al., §9](https://arxiv.org/pdf/2609.20961#page=17). The subcubic construction trades a little of the [earlier example's](trees.md) exponent for a shift in rank. The starting height is ineffective.
 
 ## A small change in the Fourier test
 

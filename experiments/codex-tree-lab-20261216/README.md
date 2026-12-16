@@ -23,6 +23,10 @@ The [smaller order-15 edition](packing/fifteen.html) needs only the original hos
 
 The [editor replay](packing/probes/leaf_check.js) checks all 177,321 tip choices through order 16 against the census totals and checks each successful partition edge by edge. An [independent forest check](packing/probes/forest_check.md) compares the marking test with literal deletion for 102,485 rooted forests.
 
+## Can you make six?
+
+[The missing count](packing/probes/pivot.html) starts with a 13-vertex tree, colored so neighbors always have different colors. Flip any whole piece. The count jumps from five to seven. Even if you move the cut, six stays out of reach. Choose 14 vertices to make six with one cut, then try 16 to find two consecutive gaps. The [proof](packing/probes/paritygap.md) predicts the smallest tree for any gap length and deletion budget. The [interactive checks](packing/probes/pivot_check.js) compare the solver with exhaustive colorings and deletion sets.
+
 ## Follow the falling counts
 
 [A slower fall](witness/fall.html) shows a tree whose count of independent sets drops by a factor of about 79 at each step. Explore the fourteen heights, compare the two states of the center, or download the samples. A [second integer calculation](witness/stride.md) verifies the page data and the drop factors.
@@ -31,7 +35,7 @@ The [editor replay](packing/probes/leaf_check.js) checks all 177,321 tip choices
 
 [The longest run of breaks](curvature/runs.md) is proposed to have order **$n/\log\log n$** in forests on $n$ vertices. The [upper argument](curvature/runs-upper.md) works for all forests, including ties in the inequality. For the [lower argument](curvature/runs-lower.md), trees of maximum degree three suffice at every sufficiently large order. [Three improvements](curvature/constant.md) bring the proposed lower constant above 0.01357, with an upper constant below 0.11553. These proofs are research drafts. The exact checks cover their finite calculations.
 
-Fix a cutoff much earlier in the sequence, at 88.275% of the largest possible independent-set size. Now the [proposed growth exponent](edge/fraction.md) drops to **between 0.63368 and 0.63549**. A [second numerical check](curvature/cross.md) shows why it helps to look off center. At the center of each of the two calibrated distributions the curvature has the wrong sign. A small displacement reverses it.
+Fix a cutoff much earlier in the sequence, at 88.275% of the largest possible independent-set size. Now the [proposed growth exponent](edge/fraction.md) drops to **between 0.63368 and 0.63549**. The [proposed sharp order](edge/defect.md) is $(n/\log n)^\beta$ with this exponent $\beta$. A [bounded-degree version](edge/glue.md) distinguishes the thresholds for connected trees and forests. A [second numerical check](curvature/cross.md) shows why it helps to look off center. At the center of each of the two calibrated distributions the curvature has the wrong sign. A small displacement reverses it.
 
 ## All choices through order 17
 
@@ -47,6 +51,8 @@ The [first 48,775 rectangles](packing/crossing.md) cover **2,392,631,118 of 2,39
 
 [920 possible destinations](packing/destinations.md) each handle every sequence of even orders from fourteen down. Removing the largest two even trees and leaving any one of these graphs is sufficient for that half. A [second split](packing/joint.md) gives the order-sixteen tree to a different host together with all odd orders through fifteen. It handles all 149,556,120 pairs of the two largest shapes on that side.
 
+A [counting obstruction](packing/incidence.md) explains why a tempting switch fails. If the two largest orders stay together and the third goes to the other side, no single host on 18 vertices can handle all requests assigned to the first side under that split. One can still [choose a different split](packing/exchange.md) for different requests.
+
 ## Read the arguments
 
 - [Eleven tests suffice and ten cannot](packing/probes/ELEVEN.md) for recognizing universal hosts on eleven vertices. There are exactly 162 minimum suites. The [smaller census](packing/probes/README.md) explains a forced order of star deletions.
@@ -61,7 +67,7 @@ The [first 48,775 rectangles](packing/crossing.md) cover **2,392,631,118 of 2,39
 - [Where can the first peak occur?](peak/README.md) relates a limiting question to the mean of a finite tree. An [edge inequality](edge/README.md) places the proposed endpoint between 0.4728 and 0.473308.
 - [When is the size of a random independent set asymptotically normal?](edge/README.md#a-sharp-normality-threshold) The proposed universal cutoff for forests is about 15.674 in the activity parameter, with equality included.
 - [Where normality and log-concavity part ways](edge/beyond.md) proposes a strict separation between the log-concavity endpoint and the worst mean at the critical activity. [A radial construction](edge/mean_cap.md) and the lower estimate pin that mean ratio down to within 0.000081.
-- [Strict log-concavity in forests](edge/annuli.md) gives a proposed lower bound of **0.8410141** for the right endpoint. The [small-activity argument](edge/small.md) starts at rank one. The [local normal limit](edge/local.md) includes the critical activity, where variance can be [of order $n\log n$](edge/sharp.md). An [off-center calculation](curvature/shift.md) puts it below **0.88275**.
+- [Strict log-concavity in forests](edge/annuli.md) gives a proposed lower bound of **0.8410141** for the right endpoint. The [small-activity argument](edge/small.md) starts at rank one. The [local normal limit](edge/local.md) includes the critical activity, where variance can be [of order $n\log n$](edge/sharp.md). An [off-center calculation](curvature/shift.md) puts it below **0.882748**.
 
 ## Where the old map needs a date
 

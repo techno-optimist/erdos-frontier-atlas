@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>The missing count · Erdős Frontier Atlas</title>
+<style>
+/* Preserve the Atlas figure style from leaf.html. Design variance 5, motion 2,
+   density 5. Circle fills and dashed outlines encode mathematical states. */
+*{box-sizing:border-box}
+:root{
+ --paper:#f7f6ef;--ink:#142f32;--muted:#506465;--line:#c2cdc5;--faint:#e9ece4;
+ --red:#a03921;--soft:#f9e5da;--mint:#d5ece4;--bg:#fffef9;--accent:#006c60;--dot:#dce1da;
+ --edge:#758e88;--serif:Georgia,"Times New Roman",serif;
+ --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+@media(prefers-color-scheme:dark){
+ :root{
+  --paper:#102328;--ink:#f4f5ec;--muted:#b5c8c8;--line:#4c6264;--faint:#1e353b;
+  --red:#ffa98b;--soft:#522d24;--mint:#203f39;--bg:#091a1f;--accent:#77dfc9;--dot:#23383c;
+  --edge:#95b1a9
+ }
+}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1140px,92%);margin:auto;padding:24px 0 58px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font:normal clamp(30px,3.25vw,43px)/1.1 var(--serif);letter-spacing:-.034em}
+h1{font-size:clamp(43px,5.4vw,71px);letter-spacing:-.048em;margin:22px 0 8px}
+h3{font-size:25px;letter-spacing:-.02em}
+p{color:var(--muted);max-width:74ch}
+strong{color:var(--ink)}
+.lead{font-size:17px;max-width:86ch}
+button,select{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:7px 12px;min-height:39px;font:inherit;font-weight:500;font-size:14px;line-height:1.3;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+button:enabled:hover,select:hover{background:var(--faint);border-color:var(--ink)}
+button:enabled:active{transform:translateY(1px)}
+button:disabled{cursor:default;opacity:.45}
+button[aria-pressed=true],button[aria-pressed=true]:hover,.primary,.primary:enabled:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.primary:enabled:hover{background:var(--accent);border-color:var(--accent)}
+button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+[hidden]{display:none!important}
+.row,.mast,.cluster,.toolbar,.legend,.group,.current,.equation,.navrow{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.row,.mast,.toolbar,.current,.navrow{justify-content:space-between}
+.mast,.label{font:600 12px/1.4 var(--mono);color:var(--muted);letter-spacing:.085em;text-transform:uppercase}
+.mast{padding-bottom:15px;border-bottom:1px solid var(--ink)}
+.mast span{display:flex;gap:9px;align-items:center}
+.mast svg{width:25px;height:25px;color:var(--accent)}
+.navrow{margin:22px 0 15px;gap:12px 20px}
+.cluster{gap:6px}
+.cluster .label{margin-right:7px}
+.cluster button{min-width:39px}
+.examples button{min-width:45px}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(352px,1fr);border:1px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}
+.board{display:flex;flex-direction:column;min-width:0;border-right:1px solid var(--line)}
+.toolbar{padding:17px 19px 6px;gap:7px}
+.toolbar button{font-size:13px;min-height:35px;padding:7px 11px}
+.hint{font-size:14px;min-height:31px;padding:2px 20px 8px;max-width:none}
+.panel{flex:1;display:grid;align-items:center;position:relative;background-image:radial-gradient(var(--dot) .9px,transparent 1px);background-size:18px 18px;background-position:4px 4px}
+#tree{width:100%;display:block;height:clamp(315px,29vw,365px);touch-action:manipulation}
+#tree.large{height:clamp(435px,40vw,490px)}
+#tree text{font-family:var(--mono);font-weight:600;pointer-events:none;user-select:none}
+#tree line{stroke:var(--edge);stroke-width:2;stroke-linecap:round}
+#tree line.broken{stroke:var(--red);stroke-width:1.6;stroke-dasharray:4 6;opacity:.6}
+#tree line.hot{stroke:var(--accent);stroke-width:3}
+#tree .point{cursor:pointer;outline:none}
+#tree .node{stroke-width:2;stroke:var(--ink);fill:var(--bg);transition:fill .16s}
+#tree .filled .node{stroke:var(--accent);fill:var(--accent)}
+#tree .gone .node{stroke:var(--red);fill:var(--soft);stroke-dasharray:4 3}
+#tree text{fill:var(--ink)}
+#tree .filled text{fill:var(--bg)}
+#tree .gone text{fill:var(--red)}
+#tree .ring{fill:none;stroke-width:2;stroke:transparent}
+#tree .point:focus-visible .ring,#tree .point:hover .ring{stroke:var(--ink)}
+#tree .point.hot .ring{stroke:var(--accent);opacity:.85}
+.legend{gap:15px;font-size:14px}
+.legend span,.key{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.mark{height:13px;width:13px;display:inline-block;border:2px solid var(--ink);background:var(--bg);border-radius:50%}
+.mark.teal{background:var(--accent);border-color:var(--accent)}
+.mark.red{background:var(--soft);border-color:var(--red);border-style:dashed}
+.current{padding:13px 20px;border-top:1px solid var(--line);min-height:69px}
+#jump{color:var(--accent);border-color:var(--accent);font-weight:600;min-height:38px}
+#jump:hover{background:var(--mint)}
+.current output{font-weight:600}
+#picker{display:none}
+.tealtext{color:var(--accent)}
+.redtext{color:var(--red)}
+aside{padding:24px clamp(19px,2.3vw,30px) 22px;min-width:0;display:flex;flex-direction:column;gap:14px}
+aside p,.experiment p,.formula p,details p{font-size:15px}
+.review{display:flex;align-items:baseline;gap:12px;justify-content:space-between}
+.review h2{font-size:clamp(30px,3vw,39px)}
+#delta{font:600 13px var(--mono);white-space:nowrap}
+#note{margin-top:8px}
+.sizes{margin-top:4px}
+.sizes .row{gap:4px;align-items:baseline}
+.sizes h3{font-size:23px}
+#band{display:grid;grid-template-columns:repeat(var(--cols,7),minmax(0,1fr));gap:5px;margin:12px 0}
+#band button{font:600 14px/1 var(--mono);min-height:38px;padding:0;position:relative}
+#band .here{color:var(--accent);background:var(--mint);border-color:var(--mint)}
+#band .other{color:var(--ink);background:var(--bg);border-color:var(--edge)}
+#band .gap{color:var(--red);background:var(--soft);border:1px dashed var(--red)}
+#band .out{background:var(--faint);color:var(--muted);border-color:transparent;font-weight:400}
+#band .now{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+#band .target{box-shadow:inset 0 0 0 2px var(--ink)}
+#band .gap.target{box-shadow:inset 0 0 0 1px var(--red)}
+#band .now.target{box-shadow:inset 0 0 0 2px var(--bg);outline:1px solid var(--accent)}
+#band button:enabled:hover{border-color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+#band button:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.bandsKey{display:grid;grid-template-columns:auto auto;justify-content:start;gap:5px 19px;font-size:13px;color:var(--muted)}
+.key i{display:inline-block;width:13px;height:13px;border:1px solid var(--edge);border-radius:3px;background:var(--bg)}
+.key .here{background:var(--mint);border-color:var(--accent)}
+.key .gap{background:var(--soft);border:1px dashed var(--red)}
+.key .out{background:var(--faint);border-color:var(--line)}
+.instruction{font-size:14px}
+.action{display:grid;gap:10px;margin-top:auto}
+.action button{width:100%;min-height:43px;font-size:15px}
+#reach{font-size:14px;padding-top:11px;border-top:1px solid var(--line)}
+.experiment,.formula{padding:31px 0 26px}
+.experiment h2,.formula h2{font-size:clamp(29px,3.15vw,39px);margin-bottom:10px}
+.experiment .explain{max-width:79ch;margin-bottom:18px}
+.experiment .options{display:flex;flex-wrap:wrap;gap:9px 22px;align-items:center}
+.options label{display:inline-flex;gap:9px;align-items:center;color:var(--muted);font-size:14px}
+.options select{min-width:65px}
+#swingSummary{color:var(--ink);margin-top:13px;max-width:none}
+.directions{width:100%;margin-top:14px;table-layout:fixed;border-collapse:collapse}
+.directions th,.directions td{padding:9px 10px;text-align:left}
+.directions th{font-size:13px;font-weight:500;color:var(--muted)}
+.directions thead{border-bottom:1px solid var(--line)}
+.directions tbody th{font:600 15px var(--mono);color:var(--ink)}
+.directions tbody tr{border-bottom:1px solid var(--line)}
+.directions tbody tr.active{background:var(--faint)}
+.directions th:first-child{width:14%}
+.directions th:last-child{width:32%}
+.directions button{min-height:37px;width:100%;font:600 14px/1.15 var(--mono);padding:7px 8px;display:flex;justify-content:space-between;align-items:center;gap:5px}
+.directions .relation{font-size:12px;font-weight:500;color:var(--muted)}
+.directions button[aria-pressed=true] .relation{color:var(--bg)}
+.directions .none{font-size:14px;color:var(--muted)}
+.directions .pivot{background:var(--mint);color:var(--accent);border-color:var(--accent)}
+.directions .pivot:hover{background:var(--accent);color:var(--bg)}
+.directions .pivot:hover .relation{color:var(--bg)}
+.directions .via{width:min(55px,100%);justify-content:center;color:var(--accent);padding-inline:3px}
+.directions tr.return .via{border-color:var(--accent);background:var(--mint)}
+#edgeNote{font-size:14px;margin:11px 0 0;max-width:92ch}
+#pivotDetail{font-size:14px;margin:13px 0 0;max-width:92ch}
+.formula{border-top:1px solid var(--ink)}
+.formula .options{display:flex;gap:14px 24px;align-items:center;flex-wrap:wrap;margin:18px 0 14px}
+.equation{padding:19px 0 13px;align-items:baseline;gap:10px 20px;font:normal clamp(21px,2.8vw,34px)/1.4 var(--serif);letter-spacing:-.025em}
+.equation sup{font-size:.63em;line-height:0}
+.equation output{color:var(--accent)}
+.formula p{max-width:87ch}
+.calculation{margin-top:9px}
+details{border-top:1px solid var(--line)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;list-style:none;font:normal 24px/1.22 var(--serif);padding:16px 0}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--accent);font:24px var(--mono)}
+details[open] summary:after{content:"−"}
+details p{margin-bottom:13px;max-width:86ch}
+footer{font-size:13px;color:var(--muted);max-width:91ch;margin-top:20px}
+.sr{position:absolute;overflow:hidden;white-space:nowrap;width:1px;height:1px;clip-path:inset(50%);margin:-1px}
+@media(max-width:930px){
+ main{width:94%}.grid{grid-template-columns:minmax(0,1fr) 341px}
+ .toolbar{padding:13px 14px 5px}.toolbar button{padding:7px 9px}
+ .hint{padding:4px 15px 9px}.current{padding:11px 15px}
+ aside{padding:19px 17px}.legend{gap:12px}
+ .directions th:first-child{width:13%}
+}
+@media(max-width:780px){
+ main{width:92%;padding:17px 0 44px}
+ .mast{font-size:10px;letter-spacing:.04em;gap:4px}.mast span{gap:6px}.mast svg{width:19px;height:19px}
+ h1{margin:17px 0 8px}.lead{font-size:16px;line-height:1.45}
+ .grid{display:flex;flex-direction:column}.board{border:0;border-bottom:1px solid var(--line)}
+ .navrow{margin:16px 0 13px;gap:9px}.cluster{gap:5px}.cluster .label{margin-right:3px}
+ .cluster button{min-height:37px;min-width:36px;padding:6px 10px}
+ .examples button{min-width:39px}.label{font-size:11px;letter-spacing:.04em}
+ .toolbar{padding:12px 12px 4px}.toolbar button{font-size:13px;padding:6px 9px}
+ .hint{padding:4px 13px 10px;line-height:1.4}
+ #tree{height:clamp(282px,80vw,390px)}
+ #tree.large{height:clamp(356px,99vw,465px)}
+ .current{min-height:54px;padding:10px 13px;gap:7px 10px}
+ .legend{font-size:13px;gap:11px}.mark{width:11px;height:11px}
+ aside{padding:19px 17px;gap:13px}
+ .bandsKey{grid-template-columns:repeat(2,1fr);gap:6px 10px}
+ .experiment,.formula{padding:23px 0 21px}
+ .directions th,.directions td{padding:8px 5px}
+ .directions th{font-size:12px}
+ .directions .relation{display:none}
+ .directions button{justify-content:center;font-size:14px;min-height:41px}
+ .directions th:first-child{width:16%}
+ .directions th:last-child{width:31%}
+ .directions .none{font-size:13px}
+ .equation{display:block}.equation output{display:block}
+ .formula .options{gap:10px 14px}
+ .options label{gap:6px}
+}
+@media(max-width:450px){
+ .mast{font-size:9.5px}.mast svg{width:17px;height:17px}
+ .navrow>.cluster{width:100%;justify-content:flex-start}
+ .navrow .label{margin-right:auto}.cluster{gap:4px}.navrow button{padding-inline:7px}
+ .toolbar button{min-width:0;font-size:12px;padding:6px 8px}
+ .toolbar{gap:6px}.current{padding:10px}
+ .legend{gap:8px}.legend span{gap:4px}
+ #jump{padding-inline:8px;font-size:13px;min-height:36px}
+ .directions th,.directions td{padding:8px 3px}.directions .none{font-size:12px}
+ .directions th:first-child{width:15%}
+ #band{gap:4px}#band button{min-height:36px;font-size:13px}
+ .bandsKey{font-size:12px}.experiment .options{gap:8px 15px}
+ #picker{display:flex;justify-content:center;align-items:center;gap:10px;font-size:14px;padding:4px 0 10px}
+ #picker select{margin-left:6px}
+}
+@media(max-width:365px){
+ .mast svg{display:none}.mast{font-size:9px}.cluster button{min-width:33px}
+ .toolbar{padding-inline:8px}.toolbar button{font-size:12px;padding-inline:6px}
+ .legend{font-size:12px}.legend span{gap:3px}
+ .bandsKey{gap:6px 4px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<header class="mast">
+<span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6L12 12L21 6M12 12V21"/><g fill="currentColor"><circle cx="3" cy="6" r="2"/><circle cx="21" cy="6" r="2"/><circle cx="12" cy="21" r="2"/><circle cx="12" cy="12" r="2"/></g></svg>Erdős Frontier Atlas</span>
+<span>743 &nbsp; / &nbsp; Tree packing</span>
+</header>
+<h1>The missing count</h1>
+<p class="lead">Give neighbors opposite colors. How many filled circles can you make by removing vertices and flipping whole pieces?</p>
+<noscript>This experiment needs JavaScript. The theorem and proof are in the accompanying file paritygap.md.</noscript>
+
+<section id="lab" aria-label="Experiment">
+<div class="navrow">
+<nav class="cluster examples" aria-label="Example by number of vertices">
+<span class="label" id="verticesLabel">Vertices</span>
+<button data-n="4">4</button><button data-n="13">13</button><button data-n="14">14</button>
+<button data-n="16">16</button><button data-n="40">40</button><button data-n="49">49</button>
+</nav>
+<div class="cluster" role="group" aria-label="Maximum number of deletions">
+<span class="label">Deletion limit</span>
+<button data-budget="0">0</button><button data-budget="1">1</button>
+<button data-budget="2">2</button><button data-budget="3">3</button>
+</div>
+</div>
+<div class="grid" id="experiment">
+<figure class="board" aria-label="Interactive tree">
+<div class="toolbar">
+<div class="cluster" role="group" aria-label="Action on a vertex">
+<button id="flip">Flip piece</button><button id="remove">Remove or restore</button>
+</div>
+<div class="cluster"><button id="undo">Undo</button><button id="reset">Reset</button></div>
+</div>
+<p id="hint" class="hint"></p>
+<div class="panel">
+<svg xmlns="http://www.w3.org/2000/svg" id="tree" role="group" aria-label="Tree"></svg>
+</div>
+<div id="picker" hidden><label for="vertex">Vertex<select id="vertex"></select></label><button id="choose">Flip piece</button></div>
+<figcaption class="current">
+<div class="legend">
+<span><i class="mark teal"></i><output id="filled" class="tealtext">5</output> filled</span>
+<span><i class="mark"></i><output id="open">7</output> open</span>
+<span><i class="mark red"></i><output id="removed" class="redtext">1</output> removed</span>
+</div>
+<button id="jump">Jump to 7</button>
+</figcaption>
+</figure>
+<aside aria-label="Reachable counts">
+<div aria-live="polite" aria-atomic="true">
+<div class="review"><h2 id="verdict">6 is missing</h2><span id="delta"></span></div>
+<p id="note"></p>
+</div>
+<div class="sizes">
+<div class="row"><h3>Filled circles</h3><span id="limits" class="label"></span></div>
+<div id="band" role="group" aria-label="Choose a count"></div>
+<div class="bandsKey">
+<span class="key"><i class="here"></i>With this cut</span>
+<span class="key"><i></i>With other cuts</span>
+<span class="key"><i class="gap"></i>Missing</span>
+<span class="key"><i class="out"></i>Out of range</span>
+</div>
+</div>
+<p class="instruction">Choose a count. If it works, the tree shows one way to make it.</p>
+<div class="action">
+<p id="reach"></p>
+<button id="solve" class="primary"></button>
+</div>
+</aside>
+</div>
+<span class="sr" role="status" id="message"></span>
+</section>
+
+<section class="experiment" id="signs">
+<h2>Which branches can change the sign?</h2>
+<p class="explain">Remove just one vertex. Each neighbor starts a branch. A branch is <strong>pivotal</strong> if flipping it alone can take the count from below the target to above it, with all other branches fixed.</p>
+<div class="options">
+<label for="pivot">Test at vertex <select id="pivot"></select></label>
+<label for="goal">Target count <select id="goal"></select></label>
+<button id="center">Use the center</button>
+</div>
+<p id="swingSummary" aria-live="polite"></p>
+<table class="directions">
+<thead><tr><th scope="col">Via</th><th scope="col">One branch</th><th scope="col">All others</th><th scope="col">Flip this branch</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<p id="pivotDetail"></p>
+<p id="edgeNote" aria-live="polite"></p>
+<p class="calculation">Choose a neighbor in the <strong>Via</strong> column to look back along that edge. Select a count to draw the coloring with just the test vertex removed. This raises the deletion limit to one if needed.</p>
+<p class="calculation"><strong>One branch</strong> fills vertices of the original tree’s larger color class on the indicated branch, and the opposite class elsewhere. <strong>All others</strong> reverses every color. The last column checks <strong>all</strong> ways of coloring the other branches for a crossing.</p>
+</section>
+
+<section class="formula">
+<h2>How small can the tree be?</h2>
+<p>A count is missing when it lies between the two original color sizes and stays impossible after any allowed deletions. For a forest, start with a fixed coloring and allow every remaining piece to flip independently.</p>
+<p class="calculation">The smallest number of vertices that can force <i>L</i> consecutive missing counts with up to <i>k</i> deletions is</p>
+<div class="equation"><span>(3<sup><i>k</i> + 2</sup> − 1) / 2 + (<i>L</i> − 1) · 3<sup><i>k</i></sup></span><output id="minimum" aria-live="polite"></output></div>
+<div class="options">
+<label for="k">Deletions <i>k</i> <select id="k"></select></label>
+<label for="length">Gap length <i>L</i> <select id="length"></select></label>
+<button id="draw" class="primary">Draw this tree</button>
+</div>
+<p id="builder"></p>
+</section>
+
+<details>
+<summary>Why do three branches matter?</summary>
+<p>Take a tree and a count that stays missing when at least one deletion is allowed. Delete a vertex and choose one of the two colorings on each remaining branch. Write a minus sign below the target and a plus sign above it. Equality is impossible. Choosing the smaller original class everywhere gives a minus, and choosing the larger everywhere gives a plus. So some branch must be pivotal.</p>
+<p>At either end of an edge, read the sign in the <strong>One branch</strong> column toward the other end. It matches the <strong>All others</strong> sign looking back. The two settings agree off the endpoints. The surviving endpoint has the same fill status in both settings because neighbors were originally opposite.</p>
+<p>Suppose every vertex has just one or two pivotal branches. With only one, its row has signs (+, −) and every other row has (−, +). With two, switching either one alone from the all-minus choice must give the same sign. Otherwise only one switch would matter. So the two pivotal rows have equal signs within each row, and all other rows have (−, +).</p>
+<p>Keep just the edges where the signs from both ends match. Every vertex now has degree zero or two. Any remaining edge would belong to a cycle, impossible in a tree. So every vertex has just one pivotal branch. There is then one plus per vertex in the first count column, but only one per edge. A tree has one fewer edge than vertices.</p>
+<p>So some vertex has at least three pivotal directions. Holding the rest fixed, each of those branches inherits the missing interval with one fewer deletion. That is where the factor of three comes from. The full proof, including the matching examples, is in paritygap.md.</p>
+</details>
+<details>
+<summary>Why does six return at 14 vertices?</summary>
+<p>With the center removed in the 13-vertex tree, each branch contributes one or three filled vertices. Three odd numbers never add to six. On the 14-vertex tree the extra leaf can contribute one more, turning five into six.</p>
+<p>There is also a general rule. With one deletion allowed on fewer than 16 vertices, a missing count must be exactly half the number left after one deletion. That is possible at 13 but impossible at 14, no matter how the tree is shaped. The proof is in paritygap.md.</p>
+</details>
+<details>
+<summary>How are the counts checked?</summary>
+<p>For the current cut, each connected piece contributes one of two numbers of filled circles. Add the possible contributions in every combination. For all cuts at once, work from the tips inward and keep each possible filled count for every root color and deletion total. A removed root allows any child color. Two surviving neighbors must have opposite colors.</p>
+<p>Each attainable count keeps an example. Selecting a count preserves the current cut when possible. Otherwise it uses the fewest removals needed. Restoring a vertex may reverse neighboring pieces to keep the coloring legal.</p>
+</details>
+<details>
+<summary>Where does this help tree packing?</summary>
+<p>In a construction for Erdős problem 743, earlier placements can forbid certain pairs of ranks. Those forbidden pairs form a forest. A color class supplies ranks with no forbidden pair inside it. If a class has exactly the size of a requested branch, the branch can take those ranks in order, whatever its shape.</p>
+<p>Set-aside ranks can serve as single leaves at the prescribed root. A missing count can obstruct this particular way of assigning branches. Other placements may still succeed.</p>
+</details>
+<footer>16 December 2026 &nbsp; · &nbsp; AI-assisted research draft for independent review. The accompanying files are paritygap.md, ternary.md and pivot_check.js. All calculations run in this browser.</footer>
+</main>
+<script id="solver">
+"use strict";
+const Pivot = (() => {
+  const seq = n => Array.from({length:n}, (_, i) => i);
+  const bit = i => 1n << BigInt(i);
+  const has = (mask, i) => Boolean(mask & bit(i));
+  function count(mask) {
+    let n = 0;
+    for (; mask; mask &= mask - 1n) n++;
+    return n;
+  }
+  const minimum = (k, L) => (3**(k+2) - 1)/2 + (L-1)*3**k;
+  const settings = {4:[0,1], 13:[1,1], 14:[1,1,true], 16:[1,2], 40:[2,1], 49:[2,2]};
+  function graph(parents) {
+    const n = parents.length;
+    if (n<1 || n>49 || parents[0]!==-1) throw Error("Expected a rooted tree on 1 to 49 vertices.");
+    const adj = seq(n).map(()=>[]), children = seq(n).map(()=>[]), depth = [0];
+    let x = 1n;
+    for (let i=1; i<n; i++) {
+      const p = parents[i];
+      if (!Number.isInteger(p) || p<0 || p>=i) throw Error("Each parent must be earlier in the list.");
+      adj[p].push(i); adj[i].push(p); children[p].push(i);
+      depth.push(depth[p]+1);
+      if (depth[i]%2===0) x |= bit(i);
+    }
+    const all = bit(n)-1n;
+    if (2*count(x)<n) x = all ^ x;
+    return {n, parents, adj, children, depth, all, x, lo:n-count(x), hi:count(x)};
+  }
+  function build(k, L, extra=false) {
+    if (!Number.isInteger(k) || k<0 || !Number.isInteger(L) || L<1 ||
+        minimum(k,L)+Number(extra)>49) throw Error("Choose a tree on at most 49 vertices.");
+    const parents = [-1];
+    let layer = [0];
+    for (let d=0; d<=k; d++) {
+      const next = [];
+      for (const i of layer) {
+        for (let j=0; j<(d===k ? L+2 : 3); j++) {
+          next.push(parents.length);
+          parents.push(i);
+        }
+      }
+      layer = next;
+    }
+    if (extra) parents.push(0);
+    const goal = (minimum(k,L)-k-L+1)/2;
+    return {...graph(parents), k, L, goal, extra};
+  }
+
+  // Each state is an actual coloring. Use two disjoint masks for removed
+  // and filled vertices. Every other vertex is open.
+  function check(t, w) {
+    if (w.fill<0n || w.cut<0n || (w.fill|w.cut)>t.all || (w.fill&w.cut))
+      throw Error("Conflicting vertex states.");
+    for (let i=1; i<t.n; i++) {
+      const p=t.parents[i];
+      if (!has(w.cut,i) && !has(w.cut,p) && has(w.fill,i)===has(w.fill,p))
+        throw Error("Equal colors on adjacent vertices.");
+    }
+    return w;
+  }
+  function solutions(t, limit=3) {
+    // Each subtree keeps one witness per root state, exact deletion count
+    // and filled count. The vertex numbers place parents before children.
+    const dp = [];
+    for (let i=t.n-1; i>=0; i--) {
+      let table = [{root:0, used:0, size:0, cut:0n, fill:0n},
+                   {root:1, used:0, size:1, cut:0n, fill:bit(i)}];
+      if (limit>0) table.push({root:2, used:1, size:0, cut:bit(i), fill:0n});
+      for (const j of t.children[i]) {
+        const next = new Map();
+        for (const a of table) for (const b of dp[j]) {
+          const used=a.used+b.used, size=a.size+b.size;
+          if (used>limit || (a.root===b.root && a.root!==2)) continue;
+          const key = ((a.root*(limit+1)+used)*(t.n+1))+size;
+          if (!next.has(key)) next.set(key, {root:a.root, used, size,
+            cut:a.cut|b.cut, fill:a.fill|b.fill});
+        }
+        table = Array.from(next.values());
+      }
+      dp[i] = table;
+    }
+    const best = new Map();
+    for (const w of dp[0]) {
+      if (!best.has(w.size) || best.get(w.size).used>w.used) best.set(w.size, w);
+    }
+    return best;
+  }
+  function gaps(t, best, budget) {
+    return seq(t.n+1).filter(g=>g>=t.lo && g<=t.hi && (!best.has(g) || best.get(g).used>budget));
+  }
+  function parts(t, cut) {
+    let seen = cut;
+    const out = [];
+    for (let r=0; r<t.n; r++) if (!has(seen,r)) {
+      let mask = bit(r);
+      const queue=[r]; seen |= mask;
+      for (const v of queue) for (const u of t.adj[v]) if (!has(seen,u)) {
+        queue.push(u);
+        seen |= bit(u); mask |= bit(u);
+      }
+      const x = t.x&mask, y = mask^x;
+      out.push({mask, x, y});
+    }
+    return out;
+  }
+  function orientations(pieces) {
+    // During each merge, equal totals may retain either witness.
+    let result = new Map([[0,0n]]);
+    for (const part of pieces) {
+      const next = new Map();
+      for (const [n,mask] of result) for (const m of [part.y,part.x]) {
+        const total = n+count(m);
+        if (!next.has(total)) next.set(total, mask|m);
+      }
+      result = next;
+    }
+    return result;
+  }
+  function repaint(t, w, cut) {
+    // For each rejoined piece, keep whichever of its two orientations
+    // changes fewer of the surviving colors.
+    let fill = 0n;
+    for (const p of parts(t,cut)) {
+      const old = p.mask & ~w.cut;
+      fill |= count((p.x^w.fill)&old) < count((p.y^w.fill)&old) ? p.x : p.y;
+    }
+    return {cut,fill};
+  }
+  function edit(t, w, i, mode, budget) {
+    if (mode==="flip") {
+      const p = parts(t,w.cut).find(a=>has(a.mask,i));
+      return p ? {cut:w.cut, fill:w.fill^p.mask} : null;
+    }
+    if (has(w.cut,i)) return repaint(t,w,w.cut^bit(i));
+    if (budget===1) return repaint(t,w,bit(i));
+    if (count(w.cut)>=budget) return null;
+    return {cut:w.cut|bit(i),fill:w.fill&~bit(i)};
+  }
+  function crossing(pieces, part, g) {
+    const pair = [part.x,part.y].sort((a,b)=>count(a)-count(b));
+    const low = count(pair[0]), high = count(pair[1]);
+    if (high-low<2) return null;
+    const rest = orientations(pieces.filter(p=>p!==part));
+    let best = null;
+    for (const [subtotal,mask] of rest) {
+      const a=subtotal+low, b=subtotal+high;
+      if (a<g && g<b && (!best || Math.abs(a+b-2*g)<best.distance)) {
+        best={a,b,left:mask|pair[0],right:mask|pair[1],distance:Math.abs(a+b-2*g)};
+      }
+    }
+    return best;
+  }
+  function signs(t, v, g) {
+    const cut = bit(v), pieces=parts(t,cut);
+    const live=t.all^cut;
+    return t.adj[v].map(u=>{
+      const p=pieces.find(a=>has(a.mask,u));
+      const one=(live^(t.x&live))^p.mask;
+      const others=live^one;
+      return {via:u, one,others, piece:p.mask, cross:crossing(pieces,p,g)};
+    });
+  }
+  function start(t) {
+    const cut = t.k===0 ? 0n : 1n;
+    const pieces = parts(t,cut);
+    const same = orientations(pieces);
+    if (same.has(t.goal)) return {cut,fill:same.get(t.goal)};
+    for (const p of pieces) {
+      const span = crossing(pieces,p,t.goal);
+      if (span) return {cut,fill:span.left};
+    }
+    return {cut,fill:same.values().next().value};
+  }
+  function nextMove(t, w, g, preferred=0n) {
+    const pieces = parts(t,w.cut), now=count(w.fill);
+    // After following a table crossing, keep jumping on that same branch.
+    const i=pieces.findIndex(p=>p.mask===preferred);
+    if (i>0) pieces.unshift(...pieces.splice(i,1));
+    for (const p of pieces) {
+      const fill=w.fill^p.mask;
+      if ((count(fill)-g)*(now-g)<0) return {label:"Jump to "+count(fill),fill,piece:p.mask};
+    }
+    for (const p of pieces) {
+      const span=crossing(pieces,p,g);
+      if (span) return {label:"Set up jump",fill:span.left};
+    }
+    return {label:"Flip all",fill:(t.all^w.cut)^w.fill};
+  }
+  function layout(t, width, height) {
+    // The final vertices are equally spaced around a ring. Each parent
+    // lies on the bisector of its own sector. Use an ellipse on wide screens.
+    const polar = Array(t.n);
+    const main = t.extra ? t.children[0].slice(0,-1) : t.children[0];
+    const level = Math.max(...t.depth);
+    function place(i,a,span) {
+      const d=t.depth[i], r=d===0 ? 0 : d/level;
+      polar[i] = [r*Math.cos(a),r*Math.sin(a)];
+      const kids = i===0 ? main : t.children[i];
+      kids.forEach((u,k)=>place(u,i===0 ? a+k*span/kids.length :
+        a+((k+.5)/kids.length-.5)*span, span/kids.length));
+    }
+    place(0,-Math.PI/2,2*Math.PI);
+    if (t.extra) polar[t.n-1]=[0,.53];
+    const xs=polar.map(p=>p[0]), ys=polar.map(p=>p[1]);
+    const box=(axis)=>[Math.min(...axis),Math.max(...axis)];
+    const [a,b]=box(xs), [c,d]=box(ys);
+    const padding = t.n>25 ? Math.min(22,width*.057) : Math.min(32,width*.08);
+    if (t.n===49 && width<400) {
+      polar.forEach((p,i)=>{
+        if (t.depth[i]===level && i%2) {p[0]*=.915;p[1]*=.915;}
+      });
+    }
+    const sx=(width-2*padding)/(b-a), sy=(height-2*padding)/(d-c);
+    const xy=polar.map(([x,y])=>[width/2+(x-(a+b)/2)*Math.min(sx,sy*1.75),
+      height/2+(y-(c+d)/2)*Math.min(sy,sx*1.5)]);
+    let distance=Infinity;
+    for (let i=0;i<t.n;i++) for (let j=0;j<i;j++)
+      distance=Math.min(distance, Math.hypot(xy[i][0]-xy[j][0],xy[i][1]-xy[j][1]));
+    const radius=Math.min(t.n>25?14:width<430?15:19, distance*.39, padding-5);
+    return {xy, radius, distance};
+  }
+  return {seq,bit,has,count,minimum,settings,graph,build,check,solutions,gaps,parts,
+    orientations,repaint,edit,crossing,signs,start,nextMove,layout};
+})();
+</script>
+<script id="interface">
+"use strict";
+(() => {
+  const $ = id => document.getElementById(id);
+  const P = Pivot;
+  const count = P.count, has = P.has, bit = P.bit;
+  let tree, best, w, limit, target, probe, mode, selected, highlight, across;
+  let history = [], move, directions, action;
+  const exampleButtons = document.querySelectorAll("[data-n]");
+  const budgetButtons = document.querySelectorAll("[data-budget]");
+  const isSame = (a,b) => a.cut===b.cut && a.fill===b.fill;
+  function options(id,n,start) {
+    $(id).innerHTML=P.seq(n).map(i=>'<option>'+(i+start)+'</option>').join("");
+  }
+  function ranges(values) {
+    const out = [];
+    for (let i=0; i<values.length; i++) {
+      let j=i;
+      while (j+1<values.length && values[j+1]===values[j]+1) j++;
+      out.push(i===j ? String(values[i]) : j===i+1 ? values[i]+", "+values[j] : values[i]+"–"+values[j]);
+      i=j;
+    }
+    return out.join(", ");
+  }
+  const deletions = k => k===1 ? "1 deletion" : k+" deletions";
+  const filled = i => has(w.fill,i);
+  const gone = i => has(w.cut,i);
+  const sign = n => n===target ? "=" : n<target ? "−" : "+";
+  const compare = n => n===target ? "at target" : n<target ? "below" : "above";
+  const pressed = (el,flag) => el.setAttribute("aria-pressed",String(flag));
+  function record() {
+    history.push({w,limit,target,probe,mode,selected,highlight,across});
+    if (history.length>60) history.shift();
+  }
+  function onStage() {
+    const rect=$("experiment").getBoundingClientRect();
+    if (rect.top < -30 || rect.top > window.innerHeight*.42) {
+      $("lab").scrollIntoView({block:"start"});
+    }
+  }
+  function load(k,L,extra=false) {
+    tree = P.build(k,L,extra);
+    best = P.solutions(tree);
+    options("pivot",tree.n,1); options("goal",tree.n+1,0); options("vertex",tree.n,1);
+    $("k").value=String(k); $("length").value=String(L);
+    formula();
+    reset();
+  }
+  function reset() {
+    limit=tree.k; target=tree.goal; probe=0; mode="flip"; selected=0; across=null;
+    w=P.start(tree); highlight=0n; history=[];
+    render();
+  }
+  function matchProbe() {
+    if (count(w.cut)===1) {
+      const next=P.seq(tree.n).find(gone);
+      if (next!==probe) across=null;
+      probe=next;
+    }
+  }
+  function changeLimit(k) {
+    if (k===limit) return;
+    record();
+    limit=k;
+    let cut=w.cut;
+    while (count(cut)>k) cut &= cut-1n;
+    if (cut!==w.cut) w=P.repaint(tree,w,cut);
+    highlight=0n;
+    matchProbe(); render();
+  }
+  function chooseVertex(i) {
+    const next=P.edit(tree,w,i,mode,limit);
+    if (!next) {
+      const msg=mode==="flip" ? "This vertex is removed. Choose Remove or restore to put it back." :
+        limit===0 ? "Raise the deletion limit to remove a vertex." :
+        "The limit is full. Restore a dashed vertex first or raise the limit.";
+      $("hint").textContent=msg; $("message").textContent=msg;
+      return;
+    }
+    record();
+    selected=i;
+    w=next;
+    highlight=0n;
+    matchProbe(); render();
+  }
+  function chooseCount(g) {
+    record();
+    target=g;
+    const fixed=P.orientations(P.parts(tree,w.cut));
+    if (fixed.has(g)) {
+      if (count(w.fill)!==g) w={cut:w.cut,fill:fixed.get(g)};
+    } else if (best.has(g) && best.get(g).used<=limit) w=best.get(g);
+    highlight=0n; mode="flip";
+    matchProbe(); render();
+  }
+
+  function paint() {
+    const canvas=$("tree");
+    const width=canvas.clientWidth || 600, height=canvas.clientHeight || 350;
+    const {xy,radius:r,distance}=P.layout(tree,width,height);
+    const hit=Math.min(Math.max(r+7,21),distance/2);
+    const size=Math.min(16,Math.max(9.5,r*.84));
+    const ring=Math.min(r+4,distance/2-1);
+    canvas.setAttribute("viewBox","0 0 "+width+" "+height);
+    canvas.setAttribute("aria-label",tree.n+" vertices. "+
+      (mode==="flip" ? "Flip a piece." : "Remove or restore a vertex.")+
+      " Use the arrow keys to move, then Enter or Space.");
+    let svg="";
+    for (let i=1; i<tree.n; i++) {
+      const p=tree.parents[i], [x,y]=xy[i], [u,v]=xy[p];
+      const state=gone(i)||gone(p) ? "broken" : has(highlight,i)&&has(highlight,p) ? "hot" : "";
+      svg+='<line class="'+state+'" x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'"/>';
+    }
+    xy.forEach(([x,y],i)=>{
+      const status=gone(i) ? "removed" : filled(i) ? "filled" : "open";
+      const label="Vertex "+(i+1)+", "+status+". "+(mode==="flip" ?
+        (gone(i) ? "Choose Remove or restore to put this vertex back." : "Flip its connected piece.") :
+        (gone(i)?"Restore it.":"Remove it."));
+      const cls=(gone(i) ? "gone" : status)+(has(highlight,i) ? " hot" : "");
+      svg+='<g id="v'+i+'" class="point '+cls+'" data-i="'+i+'" role="button" aria-label="'+label+
+        '" tabindex="'+(selected===i?0:-1)+'" transform="translate('+x+' '+y+')">'+
+        '<title>'+label+'</title><circle fill="transparent" r="'+hit+'"/>'+
+        '<circle class="ring" r="'+ring+'"/><circle class="node" r="'+r+'"/>'+
+        '<text text-anchor="middle" dy=".35em" font-size="'+size+'">'+(i+1)+'</text></g>';
+    });
+    canvas.innerHTML=svg;
+  }
+  function graphControls() {
+    pressed($("flip"),mode==="flip"); pressed($("remove"),mode==="remove");
+    $("undo").disabled=!history.length;
+    $("filled").textContent=count(w.fill);
+    $("open").textContent=tree.n-count(w.cut)-count(w.fill);
+    $("removed").textContent=count(w.cut);
+    $("tree").classList.toggle("large",tree.n>25);
+    $("picker").hidden=tree.n<=25;
+    $("vertex").value=String(selected+1);
+    $("choose").textContent=mode==="flip" ? "Flip piece" : gone(selected) ? "Restore" : "Remove";
+    $("hint").textContent=mode==="flip" ?
+      "Select a live circle to flip every color in its piece." :
+      limit===0 ? "Raise the deletion limit before removing a vertex." :
+      limit===1 ? "Select a circle to move the cut. Select the dashed circle to restore it." :
+      "Select a circle to remove it, or a dashed circle to restore it.";
+    move=P.nextMove(tree,w,target,highlight);
+    $("jump").textContent=move.label;
+    $("jump").title=move.label==="Set up jump" ? "Find a coloring one flip away from crossing the target." :
+      move.piece ? "Flip a single piece across the target." : "Reverse both colors in all pieces.";
+  }
+  function columnCount() {
+    const width=$("band").clientWidth || 340;
+    const max=Math.min(10,Math.max(5,Math.floor((width+5)/36)));
+    return Math.ceil((tree.n+1)/Math.ceil((tree.n+1)/max));
+  }
+  function showBand() {
+    const current=P.orientations(P.parts(tree,w.cut));
+    const possible=i=>best.has(i)&&best.get(i).used<=limit;
+    const skipped=P.gaps(tree,best,limit);
+    const now=count(w.fill);
+    const status=i=>current.has(i) ? "here" : possible(i) ? "other" :
+      skipped.includes(i) ? "gap" : "out";
+    const names={here:"possible with this cut",other:"possible with another cut",
+      gap:"missing",out:"impossible and outside the original range"};
+    $("band").style.setProperty("--cols",columnCount());
+    $("band").innerHTML=P.seq(tree.n+1).map(i=>{
+      const state=status(i), label=i+" filled, "+names[state]+(i===now?", current coloring":"");
+      return '<button id="b'+i+'" class="'+state+(i===now?" now":"")+(target===i?" target":"")+
+        '" data-count="'+i+'" tabindex="'+(target===i?0:-1)+'" aria-pressed="'+(target===i)+
+        '" title="'+label+'" aria-label="'+label+'">'+i+'</button>';
+    }).join("");
+    $("limits").textContent="Target "+target;
+    $("delta").textContent=now+(now<target?" < ":now>target?" > ":" = ")+target;
+    const label=target===now ? " reached" : possible(target) ? " is possible" :
+      skipped.includes(target) ? " is missing" : " is outside";
+    $("verdict").textContent=target+label;
+    $("verdict").className=possible(target)?"tealtext":"redtext";
+    let note="The intact tree gives "+tree.lo+" or "+tree.hi+" filled. ";
+    if (target===now) {
+      note+=tree.extra && target===6 && tree.n===14 ?
+        "The extra leaf makes six possible. Compare the tree on 13 vertices." :
+        "This coloring uses "+deletions(count(w.cut))+".";
+    } else if (possible(target)) {
+      note+=current.has(target) ? "The same cut can reach "+target+" by switching colors." :
+        "Another cut can reach "+target+" within the limit.";
+    } else if (skipped.includes(target)) {
+      note+=limit===0 ? "With every vertex kept, the only move is to flip the whole tree." :
+        limit===1 ? "Even removing any one vertex leaves "+target+" out of reach." :
+        "Removing up to "+limit+" vertices still leaves "+target+" out of reach.";
+    } else note+="This count is impossible here and lies outside those bounds, so it is not a gap.";
+    $("note").textContent=note;
+    $("reach").innerHTML="<strong>With this cut</strong> &nbsp;"+
+      ranges(Array.from(current.keys()).sort((a,b)=>a-b))+
+      "<br><strong>Missing from "+tree.lo+" to "+tree.hi+"</strong> &nbsp;"+
+      (skipped.length ? ranges(skipped) : "none");
+    let caption;
+    if (target!==now && best.has(target)) {
+      const k=best.get(target).used;
+      caption=k>limit ? "Make "+target+" with "+deletions(k) : "Show "+target+" filled";
+      action=()=>{
+        if (k>limit) {
+          record(); limit=k; w=best.get(target); mode="flip"; highlight=0n;
+          matchProbe(); render();
+        } else chooseCount(target);
+      };
+    } else if (target===tree.goal && tree.n===14) {
+      caption="Compare with 13 vertices"; action=()=>load(...P.settings[13]);
+    } else if (target===tree.goal && now===target && best.get(target).used>0) {
+      caption="Try "+deletions(best.get(target).used-1);
+      action=()=>changeLimit(best.get(target).used-1);
+    } else {
+      caption="Reset this example"; action=reset;
+    }
+    $("solve").textContent=caption;
+  }
+  function inspect() {
+    $("goal").value=String(target);
+    $("pivot").value=String(probe+1);
+    $("center").disabled=probe===0;
+    directions=P.signs(tree,probe,target);
+    const number=directions.filter(d=>d.cross).length;
+    const singleCut=bit(probe);
+    const cap=limit===0 ? " This comparison requires one deletion." :
+      P.orientations(P.parts(tree,singleCut)).has(target) ? " The same cut can also reach the target exactly." :
+      best.has(target)&&best.get(target).used<=limit ? " Reaching the target requires a different cut." : "";
+    $("swingSummary").textContent="At vertex "+(probe+1)+", "+number+" of "+directions.length+
+      (directions.length===1 ? " direction is" : " directions are")+" pivotal for "+target+"."+cap;
+    function entry(row,kind,fill) {
+      const n=count(fill);
+      return '<button id="'+kind+row+'" data-direction="'+row+'" data-kind="'+kind+
+        '" aria-label="Via '+(directions[row].via+1)+', '+(kind==="one" ? "one branch" : "all others")+
+        ', '+n+' filled, '+compare(n)+'" aria-pressed="'+isSame(w,{cut:singleCut,fill})+
+        '"><span>'+n+' '+sign(n)+'</span><span class="relation">'+compare(n)+'</span></button>';
+    }
+    $("rows").innerHTML=directions.map((d,i)=>{
+      const a=d.cross;
+      const swing=a ? '<button id="cross'+i+'" class="pivot" data-direction="'+i+
+        '" data-kind="cross" aria-label="Via '+(d.via+1)+', switch between '+a.a+' and '+a.b+
+        ' filled"><span>'+a.a+' ↔ '+a.b+'</span><span class="relation">crosses</span></button>' :
+        '<span class="none">No crossing</span>';
+      const via='<button id="via'+i+'" class="via" data-direction="'+i+
+        '" data-kind="via" aria-label="Look back from vertex '+(d.via+1)+' toward '+(probe+1)+'">'+(d.via+1)+'</button>';
+      return '<tr class="'+(highlight===d.piece?'active ':'')+(across===d.via?'return':'')+
+        '"><th scope="row">'+via+'</th>'+
+        '<td>'+entry(i,"one",d.one)+'</td><td>'+entry(i,"others",d.others)+'</td><td>'+swing+'</td></tr>';
+    }).join("");
+    const d=directions.find(v=>v.piece===highlight&&v.cross)||directions.find(v=>v.cross);
+    if (d) {
+      const first=count(d.cross.left&d.piece), last=count(d.cross.right&d.piece);
+      const rest=d.cross.a-first;
+      $("pivotDetail").innerHTML="<strong>Via "+(d.via+1)+"</strong> &nbsp; Hold the other branches at "+
+        rest+" filled. This branch changes from "+first+" to "+last+", taking the total from "+
+        d.cross.a+" to "+d.cross.b+".";
+    } else {
+      $("pivotDetail").textContent="No single branch at this vertex can jump strictly across "+target+
+        ". Try another vertex or target.";
+    }
+    const row=directions.find(v=>v.via===across)||directions[0];
+    const a=count(row.one), b=count(row.others);
+    $("edgeNote").innerHTML="<strong>Edge "+(probe+1)+" to "+(row.via+1)+"</strong> &nbsp; "+
+      "Viewed from "+(probe+1)+", the two counts are "+a+" ("+sign(a)+") and "+b+" ("+sign(b)+"). "+
+      "Look back from "+(row.via+1)+" and they swap places.";
+  }
+  function formula() {
+    const k=Number($("k").value), L=Number($("length").value), n=P.minimum(k,L);
+    const a=(n-k-L+1)/2;
+    $("minimum").textContent="= "+n+" vertices";
+    $("builder").textContent="The smallest example skips "+
+      (L===1 ? "just "+a : a+" through "+(a+L-1))+". "+
+      (n>49 ? "The drawing area handles up to 49 vertices. Choose a smaller limit or gap." :
+       "Every leaf is "+(k+1)+(k===0?" edge":" edges")+" from the center. The last branches have "+
+       (L+2)+" leaves each.");
+    $("draw").disabled=n>49;
+  }
+  function render() {
+    P.check(tree,w);
+    if (count(w.cut)>limit) throw Error("Deletion limit exceeded.");
+    const active=document.activeElement?.id;
+    exampleButtons.forEach(b=>pressed(b,Number(b.dataset.n)===tree.n));
+    $("verticesLabel").textContent=tree.n in P.settings ? "Vertices" : tree.n+" vertices";
+    budgetButtons.forEach(b=>pressed(b,Number(b.dataset.budget)===limit));
+    graphControls(); paint(); showBand(); inspect();
+    $("message").textContent=tree.n+" vertices. "+count(w.fill)+" filled, "+count(w.cut)+
+      " removed. Target "+target+".";
+    if (active && $(active) && document.activeElement!==$(active)) $(active).focus({preventScroll:true});
+  }
+  function pickDirection(i,kind) {
+    const d=directions[i], cut=bit(probe);
+    if (kind==="via") {
+      across=probe; probe=d.via; highlight=0n;
+      inspect(); paint();
+      $("via"+directions.findIndex(v=>v.via===across)).focus({preventScroll:true});
+      return;
+    }
+    record();
+    if (kind==="cross") {
+      const c=d.cross, onLeft=isSame(w,{cut,fill:c.left});
+      w={cut,fill:onLeft ? c.right : c.left};
+    } else w={cut,fill:d[kind]};
+    mode="flip"; highlight=d.piece; limit=Math.max(limit,1); selected=d.via; across=d.via;
+    render();
+    $("jump").focus({preventScroll:true}); onStage();
+  }
+  function keyMove(event, selector, n, columns, id) {
+    const item=event.target.closest(selector);
+    if (!item) return;
+    const i=Number(item.id.slice(1));
+    const offsets={ArrowLeft:-1,ArrowRight:1,ArrowUp:-columns,ArrowDown:columns};
+    const j=event.key==="Home" ? 0 : event.key==="End" ? n-1 :
+      event.key in offsets ? Math.max(0,Math.min(n-1,i+offsets[event.key])) : null;
+    if (j===null) return;
+    event.preventDefault();
+    item.setAttribute("tabindex","-1");
+    $(id+j).setAttribute("tabindex","0"); $(id+j).focus();
+    if (id==="v") {selected=j; graphControls();}
+  }
+  exampleButtons.forEach(b=>b.onclick=()=>load(...P.settings[b.dataset.n]));
+  budgetButtons.forEach(b=>b.onclick=()=>changeLimit(Number(b.dataset.budget)));
+  for (const m of ["flip","remove"]) $(m).onclick=()=>{mode=m;highlight=0n;render();};
+  $("undo").onclick=()=>{
+    if (!history.length) return;
+    ({w,limit,target,probe,mode,selected,highlight,across}=history.pop());
+    render();
+  };
+  $("reset").onclick=reset;
+  $("solve").onclick=()=>{action();onStage();};
+  $("jump").onclick=()=>{
+    record();w={cut:w.cut,fill:move.fill};highlight=move.piece||0n;mode="flip";render();
+  };
+  $("tree").onclick=e=>{
+    const p=e.target.closest("[data-i]");
+    if (p) chooseVertex(Number(p.dataset.i));
+  };
+  $("tree").onkeydown=e=>{
+    const p=e.target.closest("[data-i]");
+    if (p && (e.key==="Enter" || e.key===" ")) {
+      e.preventDefault(); chooseVertex(Number(p.dataset.i));
+    } else keyMove(e,"[data-i]",tree.n,1,"v");
+  };
+  $("vertex").onchange=()=>{selected=Number($("vertex").value)-1;graphControls();};
+  $("choose").onclick=()=>chooseVertex(selected);
+  $("band").onclick=e=>{
+    const p=e.target.closest("[data-count]");
+    if (p) chooseCount(Number(p.dataset.count));
+  };
+  $("band").onkeydown=e=>keyMove(e,"[data-count]",tree.n+1,columnCount(),"b");
+  $("rows").onclick=e=>{
+    const p=e.target.closest("[data-direction]");
+    if (p) pickDirection(Number(p.dataset.direction),p.dataset.kind);
+  };
+  $("pivot").onchange=()=>{probe=Number($("pivot").value)-1;across=null;highlight=0n;inspect();paint();};
+  $("center").onclick=()=>{probe=0;across=null;highlight=0n;inspect();paint();};
+  $("goal").onchange=()=>{record();target=Number($("goal").value);highlight=0n;render();};
+  options("k",6,0); options("length",6,1);
+  $("k").onchange=formula; $("length").onchange=formula;
+  $("draw").onclick=()=>{load(Number($("k").value),Number($("length").value));onStage();};
+  let pending;
+  window.addEventListener("resize",()=>{
+    cancelAnimationFrame(pending);
+    pending=requestAnimationFrame(()=>{
+      const active=document.activeElement?.id;
+      paint();
+      $("band").style.setProperty("--cols",columnCount());
+      if (active && $(active) && document.activeElement!==$(active)) $(active).focus({preventScroll:true});
+    });
+  });
+  load(...P.settings[13]);
+})();
+</script>
+</body>
+</html>

@@ -23,7 +23,7 @@ $$
                          0.63368<\beta<0.63549 .
 $$
 
-The same numerical enclosure holds throughout the displayed fraction interval. The value of $\beta$ is implicit and the bounds leave a power of a logarithm between them. The lower construction here has unbounded degree. See the [mean-cutoff result](powers.md) for related bounded-degree examples with an explicit activity, and the [global result](../curvature/runs.md) when no fraction cutoff is imposed.
+The same numerical enclosure holds throughout the displayed fraction interval. The value of $\beta$ is implicit. The bounds in this note leave a power of a logarithm between them. The [next argument](defect.md) closes this gap. The lower construction here has unbounded degree. See the [mean-cutoff result](powers.md) for related bounded-degree examples with an explicit activity, and the [global result](../curvature/runs.md) when no fraction cutoff is imposed.
 
 ## 1. Approximating the infimum
 

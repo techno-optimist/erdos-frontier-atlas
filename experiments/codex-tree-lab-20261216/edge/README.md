@@ -17,7 +17,7 @@ The follow-up notes go further. A [weighted martingale argument](martingale.md) 
 
 A [periodic correction](period.md) records whole contributions from leaves and two-vertex paths. A [sharper check of the same table](annuli.md) gives $\mu_{15.6736}\ge0.841014\alpha$. Interpolating to the critical activity and applying the [local limit](local.md) yields the proposed interval
 $$
-               0.8410141\le b_{\rm lc}<0.88275.
+               0.8410141\le b_{\rm lc}<0.882748.
 $$
 The upper bound uses the [off-center curvature test](../curvature/shift.md). The lower bound includes all integer ranks from one through $\lfloor0.8410141\alpha\rfloor$ in every sufficiently large forest. See the [low ranks](small.md) for the part near zero.
 
@@ -49,6 +49,8 @@ Three follow-up arguments link the limit law to the size and location of a block
 - Fixing the [maximum degree](degree.md) changes the proposed threshold. For degree three, for instance, the universal Gaussian regime extends to about 28.14214. The [variance calculation](powers.md) gives its growth on either side of each threshold.
 - Even above the threshold, the [profile argument](profiles.md) predicts that any limiting standardized size distribution has a strictly positive, smooth density. It controls successive differences of the actual probabilities. This is what lets a sign calculation for a density tell us about neighboring integer counts.
 - For [a fixed fraction of the maximum rank](fraction.md), the proposed exponent depends on the activity where the smallest normalized mean reaches that fraction. The example at 88.275% uses a [whole interval of positive curvature](arc.md) and a [separate check at three points](../curvature/cross.md).
+
+The [mean gap estimate](defect.md) sharpens the last result to $(n/\log n)^\beta$ up to constant factors. A useful separate prediction holds for every compact interval of positive activities. No finite tree attains the infimum mean ratio there. Restricting to trees of at most $m$ vertices costs order $1/m$. A [bounded-degree construction](bounded.md) and [reconnection argument](glue.md) also give sharp run lengths with any fixed maximum degree bound at least seven, with the corresponding variational exponent.
 
 These are proposed mathematical arguments. The replays check the indicated finite claims and numerical inequalities.
 

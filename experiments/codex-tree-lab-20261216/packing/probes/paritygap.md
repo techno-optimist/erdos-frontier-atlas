@@ -40,7 +40,7 @@ Suppose $k\ge1$ and a tree has an interval of $L$ missing counts including $g$. 
 
 Call a direction at $v$ **pivotal** if switching just its component can change this sign for some choices elsewhere. The count then crosses the entire missing interval. Subtract the fixed contribution from elsewhere. This component must itself have $L$ consecutive missing counts at budget $k-1$, since we spent just one deletion on $v$.
 
-For an ordered edge $vu$ let $s_{vu}$ be the sign at $v$ with only the direction $u$ selected. The reverse entry $s_{uv}$ also equals the sign at $v$ with every direction except $u$ selected. The latter coloring and the one defining $s_{uv}$ agree away from the endpoints, and exchanging which endpoint is deleted changes the count by at most one. They cannot straddle $g$.
+For an ordered edge $vu$ let $s_{vu}$ be the sign at $v$ with only the direction $u$ selected. The reverse entry $s_{uv}$ also equals the sign at $v$ with every direction except $u$ selected. The latter coloring and the one defining $s_{uv}$ agree away from the endpoints. The surviving endpoint contributes $[u\in Y]$ after deleting $v$ and $[v\in X]$ after deleting $u$. These are equal because $uv$ is an edge.
 
 At a vertex with one pivotal direction, that edge has sign entries $(+,-)$ as viewed from the vertex. All other edges there have $(-,+)$. At a vertex with exactly two pivotal directions, the sign is a function of two bits, negative at $00$ and positive at $11$. Its values at $01$ and $10$ must coincide since otherwise only one bit matters. Thus the two pivotal edges both have equal sign entries, and the other edges have $(-,+)$.
 
@@ -129,5 +129,7 @@ $$
 Since $(A-3)/2=2d-3$ and $D$ is an integer, this proves the discrepancy claim.
 
 ## Replay
+
+Try [The missing count](pivot.html) offline. The page uses a tree recursion for the attainable counts. Run `node pivot_check.js` to compare it against all 286,016 colorings in a small catalogue and all 41,529 allowed deletion sets in the fifteen examples.
 
 Run `python3 -IBO paritygap.py` alongside [ternary.py](ternary.py). For one deletion the script builds all distinct coloring tables of rooted trees through order 16. Every nontrivial rooted tree is obtained by joining a branch to a smaller rooted tree, and only these tables enter that operation. The union of missing counts over all trees at each order is empty through 12, then $\{6\}$, empty, $\{7\}$ and $\{7,8\}$ at 13 through 16. The script also checks the discrepancy claim and the stated gap with both neighboring counts attained for $3\le d\le9$ through height six, and through height seven for $d=3,4$. It verifies lower examples for the leaf threshold at every order from four through 200. The proof is independent of these finite tests.
