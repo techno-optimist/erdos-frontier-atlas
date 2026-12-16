@@ -20,6 +20,33 @@ Let the red tree have a center with six neighbors, each with two leaves of its o
 
 These statements describe the witnesses in this file. Additional placements could reduce the dependence on later requests. There is no requirement to pack online. All trees are given before any placement is made.
 
+## Seven ways through
+
+Open [Seven ways through](index.html) offline to see how the labels on the 19- and 17-trees change. Case numbers, 13-tree numbers and placement numbers on the page start at one. The 15-tree rank is the zero-based index in the replay's centroid enumeration. The downloaded JSON records the first two trees on shared labels and the remaining 56 edges. The smaller requests have their own local labels.
+
+In case 6 (rank 95), placement 05 handles 1,284 of 1,301 trees. The 17 exceptions require six additional placements in this table. The following seven requests each force a distinct choice. All seven placements together suffice.
+
+| 13-tree | 1 | 366 | 752 | 847 | 1,072 | 1,182 | 1,296 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Only recorded placement | 05 | 32 | 25 | 08 | 28 | 02 | 07 |
+
+Case 44 (rank 6,719) rewards a different argument. Tree 935 requires placement 17. The menus for 1,072, 1,092 and 1,261 are {02, 05}, {05, 32} and {02, 32}. Meeting all three sides of this triangle takes two more placements. The set {02, 05, 17} covers all 1,301.
+
+For each of the other 47 cases, the verifier finds as many pairwise disjoint menus as there are placements in a smallest cover. A choice can meet at most one of those menus. The matching upper bounds come from checking that the displayed sets hit every menu.
+
+| Minimum in this table | 2 | 3 | 4 | 5 | 7 |
+|---|---:|---:|---:|---:|---:|
+| Cases | 23 | 20 | 1 | 3 | 1 |
+
+[Regenerate the table](table.py) with the same lower replay, then [test all 62,448 cells](page_check.js) with Node. The optional [browser checks](browser.py) use Playwright with Chromium. These commands use Bash.
+
+~~~sh
+set -eo pipefail
+python3 -B table.py | grep '^const TABLE=' | cmp - <(grep '^const TABLE=' index.html)
+node page_check.js
+python3 -B browser.py
+~~~
+
 ## The twelve families
 
 Each tree consists of a center, its neighbors and the leaves attached to each of these neighbors. The digit strings count leaves at successive neighbors. Thus `222222` against `3333` is the example above. The indices are zero-based in the [leaf-extension order](../../../certificates/erdos-743-parity/trees.hpp). The checker recognizes the shapes from their branches without relying on this numbering.
