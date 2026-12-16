@@ -42,11 +42,15 @@ The large run checks the earlier prefixes along the way. A witness can be credit
 
 The [wider seed file](joint505.xz.txt) adds 53,130 placements. There are now 755,472 seed words, with 445,326 nineteen-first and 310,146 seventeen-first. The new file expands to 1,062,600 bytes with SHA-256 `e3b6fc6e5f4b580050c7800e3c1873dc5f80a27af50e28da2a97898bd773836b`. The destination list, its lower proof and all the seed trees passed their separate checks.
 
-The search left 714,518 gaps after the original 702,342 seeds and 365,215 after the additional words. These numbers are provisional until the full two-reader check completes. The verified headline above uses only the first 250 destinations.
+The [second search](second505.xz.txt) adds another 61,054 placements, bringing the total to 816,526 words. Of these, 491,855 remove the 19-tree first and 324,671 remove the 17-tree first. The new file expands to 1,221,080 bytes with SHA-256 `158f5de3ba35b107b54f6130011534b60531e3b4bbeafac2e146381a06fa3a60`.
+
+The search left 714,518 gaps after the original 702,342 seeds, 365,215 at 755,472 and 190,615 at 816,526. These numbers are provisional until the full two-reader check completes. The verified headline above uses only the first 250 destinations.
 
 ~~~sh
 python3 -IB check.py --wide --words
 python3 -IB check.py --wide --threads 4
+python3 -IB check.py --extended --words
+python3 -IB check.py --extended --threads 4
 ~~~
 
 The `N19v2` stream uses the same two markers here. They request counts at 702,342 and 755,472 seeds, including the latter even when it is the last seed in the file. The readers also check the final totals after the end marker.

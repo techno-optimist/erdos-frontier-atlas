@@ -63,6 +63,10 @@ def get_seeds(mode):
         return data, DIRECT_COUNT
     data += read_words("joint505.xz.txt", 53130,
                        "e3b6fc6e5f4b580050c7800e3c1873dc5f80a27af50e28da2a97898bd773836b")
+    if mode == "extended":
+        data += read_words("second505.xz.txt", 61054,
+                           "158f5de3ba35b107b54f6130011534b60531e3b4bbeafac2e146381a06fa3a60")
+        return data, TOTAL - 190615
     if mode != "wide":
         raise ValueError("unknown seed set")
     return data, WIDE_COUNT
@@ -156,6 +160,8 @@ def main():
                        help="include joint searches and deeper sampling")
     modes.add_argument("--wide", dest="mode", action="store_const", const="wide",
                        help="use 505 destinations and the first 755,472 seeds")
+    modes.add_argument("--extended", dest="mode", action="store_const", const="extended",
+                       help="include the second joint search with 505 destinations")
     parser.set_defaults(mode="full")
     parser.add_argument("--words", action="store_true",
                         help="only validate the seed trees, file digests and destination format")
@@ -165,7 +171,7 @@ def main():
     args = parser.parse_args()
     if not 1 <= args.threads <= 64:
         parser.error("choose 1 to 64 workers")
-    size = {"wide": 505, "direct": 250, "focused": 250}.get(args.mode, 120)
+    size = {"extended": 505, "wide": 505, "direct": 250, "focused": 250}.get(args.mode, 120)
     bank = DESTINATIONS / f"bank{size}.txt"
     confirm_bank(bank)
     seeds, expected = get_seeds(args.mode)

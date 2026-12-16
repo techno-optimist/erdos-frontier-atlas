@@ -12,6 +12,8 @@ The last two lists give different graphs to try. [Four choices are optimal](../.
 
 These statements concern the availability of moves. To prove a packing for a particular pair of odd trees using a list, one still needs to handle those trees and the other odd requests in **each** of the corresponding complements. This note adds no counts to the [pair search](../../products/search.md).
 
+Two related constructions keep the smaller orders together. [Moving a whole block](stars/README.md) lets an entire packed graph supply a star. [Reversing the second placement](reverse/README.md) splits a branch on the spanning tree, with explicit examples at orders 19 and 20.
+
 ## The rows
 
 Let $H_m$ join distinct labels with sum below $m$ on $0,\dots,m-1$. Start with **any given** decomposition of $H_m$ into trees of orders $m,m-2,\ldots$ and add one spare isolated vertex $u_0$. Write $A$ for the largest tree. Set $h=\lfloor(m-1)/2\rfloor$ and $p=m-h$.
