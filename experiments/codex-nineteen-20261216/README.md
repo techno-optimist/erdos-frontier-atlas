@@ -65,6 +65,8 @@ The [larger-order branch argument](arms/growth.md) goes in another direction. Gi
 
 A [degree obstruction](fusion/cut/README.md) excludes every one of the 505 destinations for 26 pairs of trees with branches of length two. The most symmetric example has [a hand proof](fusion/cut/symmetric.md). Fourteen pairs are covered by earlier arguments. For the other twelve, [let the fourth tree influence the first two](adaptive/README.md). The independent replay checked 593 upper placement records and 4,791,399 lower injections. Every smaller tree is arbitrary. Try [Seven ways through](adaptive/index.html) to see how one of the smaller trees can force a choice of labels on the two largest.
 
+For the entire [height-two family without center leaves](radial/README.md), 4,532 of 4,698 pairs now have proofs with every other tree arbitrary. This includes 48 explicit changes to the division of the edges for [three pairs](radial/README.md#two-rows).
+
 The [broom obstruction](escape3/brooms.md) shows why even a large choice of destinations can miss a family of pairs in the changed even graph. It applies regardless of the degrees in the remaining clique.
 
 ## When two paths compete

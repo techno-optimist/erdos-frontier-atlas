@@ -107,7 +107,7 @@ def placements(lines):
         yield pair, key(host)
 
 
-def read(reader, source, targets, inspect=None):
+def read(reader, source, targets, inspect=None, required=REQUIRED):
     rooted, shapes = reader.catalogue(15)
     blocks, arcs, language = reader.parse(source, 15, rooted, shapes)
     tops = [i for i, b in enumerate(blocks) if b.k == 15]
@@ -118,7 +118,7 @@ def read(reader, source, targets, inspect=None):
         if key(blocks[i].adj) != masks:
             raise ValueError(f"wrong residual graph for {pair}")
         groups[pair].append(i)
-    if set(groups) != REQUIRED:
+    if set(groups) != required:
         raise ValueError("missing pair")
     for pair, rows in groups.items():
         gaps = language.all[15]
