@@ -1,5 +1,6 @@
 """Replay both product readers, streaming actual injections through a pipe."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import base64
 import lzma
 from hashlib import sha256
@@ -97,11 +98,35 @@ def compile_program(tmp, name):
     return binary
 
 
-def check_stream(tmp, bank, words, workers, expected):
+def compare_reports(raw, translator, expected):
+    """Convert only after both programs have finished their independent work."""
+    size = TOTAL - expected
+    if len(raw) != 2 or any(len(t.splitlines()) != size for t in raw):
+        raise ValueError("inconsistent gap list sizes")
+    second = subprocess.check_output([translator, "--translate"], input=raw[1])
+
+    def pairs(data):
+        rows = sorted(tuple(map(int, line.split())) for line in data.splitlines())
+        if len(rows) != size or any(not (0 <= x < 317955 and 0 <= y < 48629)
+                                    for x, y in rows):
+            raise ValueError("invalid gap list")
+        if any(a == b for a, b in zip(rows, rows[1:])):
+            raise ValueError("duplicate gap")
+        return rows
+
+    left = pairs(raw[0])
+    if left != pairs(second):
+        raise ValueError("gap lists differ")
+    data = b"".join(f"{x} {y}\n".encode("ascii") for x, y in left)
+    print("Readers agree on each remaining pair. SHA-256", sha256(data).hexdigest())
+    return left
+
+
+def check_stream(tmp, bank, words, workers, expected, report=False):
     replay = compile_program(tmp, "replay")
     separate = compile_program(tmp, "independent")
     subprocess.run([replay, "--controls"], check=True)
-    # The two tiny text logs are read after both processes have exited.
+    subprocess.run([separate, "--controls"], check=True)
     # Never materialize the binary proof.
     cmd = [replay, bank, "-", str(workers), "--stream"]
     steps = []
@@ -111,12 +136,20 @@ def check_stream(tmp, bank, words, workers, expected):
         steps = [(702342, TOTAL - 714518), (755472, WIDE_COUNT)]
     if steps:
         cmd.extend(["--marks", *(str(n) for n, _ in steps)])
-    paths = [tmp / "first.log", tmp / "second.log"]
-    with paths[0].open("wb") as a, paths[1].open("wb") as b:
-        verify = [separate, bank, str(expected)]
-        with subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=a) as producer:
-            with subprocess.Popen(verify, stdin=producer.stdout, stderr=b) as other:
+    verify = [separate, bank, str(expected)]
+    if report:
+        if TOTAL - expected > 500000:
+            raise ValueError("sparse report requires at most 500,000 gaps")
+        cmd.append("--gaps")
+        verify.append("--gaps")
+
+    # Drain both diagnostic streams concurrently, even while sending seeds.
+    with ThreadPoolExecutor(max_workers=2) as readers:
+        with subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                              stderr=subprocess.PIPE) as producer:
+            with subprocess.Popen(verify, stdin=producer.stdout, stderr=subprocess.PIPE) as other:
                 producer.stdout.close()
+                logs = [readers.submit(p.stderr.read) for p in (producer, other)]
                 try:
                     with producer.stdin as pipe:
                         pipe.write(words)
@@ -124,7 +157,8 @@ def check_stream(tmp, bank, words, workers, expected):
                     pass  # Report both logs and check both exit codes below.
                 first_code = producer.wait()
                 other.wait()
-    texts = [p.read_text() for p in paths]
+                parts = [job.result().partition(b"GAPS\n") for job in logs]
+    texts = [head.decode() for head, _, _ in parts]
     for t in texts:
         print(t.rstrip())
     if first_code or other.returncode:
@@ -147,6 +181,11 @@ def check_stream(tmp, bank, words, workers, expected):
             actual != expected or counts[0][-1] != counts[1][-1]):
         raise RuntimeError("inconsistent replay totals")
     print(f"Readers agree on {actual:,} pairs, {TOTAL-actual:,} without a witness here")
+    if report:
+        if not all(marker for _, marker, _ in parts):
+            raise RuntimeError("missing gap report")
+        return compare_reports([data for _, _, data in parts], tmp / "ranks", expected)
+    return None
 
 
 def main():
@@ -163,12 +202,16 @@ def main():
     modes.add_argument("--extended", dest="mode", action="store_const", const="extended",
                        help="include the second joint search with 505 destinations")
     parser.set_defaults(mode="full")
+    parser.add_argument("--gaps", action="store_true",
+                        help="compare all remaining pairs too, for the 505-graph modes")
     parser.add_argument("--words", action="store_true",
                         help="only validate the seed trees, file digests and destination format")
     parser.add_argument("--threads", type=int, default=2)
     parser.add_argument("--products-only", action="store_true",
                         help="assume the linked lower-order prerequisites, including the destination list")
     args = parser.parse_args()
+    if args.gaps and (args.mode not in ("wide", "extended") or args.words):
+        parser.error("--gaps needs --wide or --extended without --words")
     if not 1 <= args.threads <= 64:
         parser.error("choose 1 to 64 workers")
     size = {"extended": 505, "wide": 505, "direct": 250, "focused": 250}.get(args.mode, 120)
@@ -185,7 +228,7 @@ def main():
     with tempfile.TemporaryDirectory() as work:
         tmp = Path(work)
         subprocess.run([compile_program(tmp, "ranks")], check=True)
-        check_stream(tmp, bank, seeds, args.threads, expected)
+        check_stream(tmp, bank, seeds, args.threads, expected, args.gaps)
         confirm_bank(bank)
 
 

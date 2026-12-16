@@ -191,6 +191,18 @@ struct Replay {
     }
 };
 
+template<class F>
+void gaps_of(const Grid& grid,int k,F emit) {
+    for (int i=0;i<grid.height();++i) if (grid.active(i)) {
+        Words mask(grid.count());
+        grid.ask(i,mask);
+        for (int j=0;j<int(mask.size());++j) for (auto b=mask[j];b;b&=b-1) {
+            int t=64*j+__builtin_ctzll(b);
+            emit(k==19?i:t,k==19?t:i);
+        }
+    }
+}
+
 void tests() {
     Grid grid(193,129);
     for (int i=0;i<193;++i) {
@@ -201,6 +213,13 @@ void tests() {
     }
     for (int pass=0;pass<2;++pass) {
         grid.flip();
+        vector<bool> seen(193*129);
+        gaps_of(grid,pass?19:17,[&](int i,int j) {
+            need(i>=0 && i<193 && j>=0 && j<129 && !seen[129*i+j],"invalid gap");
+            seen[129*i+j]=true;
+        });
+        for (int i=0;i<193;++i) for (int j=0;j<129;++j)
+            need(seen[129*i+j]==((13*i+7*j)%11>=4),"gap test");
         for (int i=0;i<193;++i) for (int j=0;j<129;++j)
             need(grid.missing(pass?i:j,pass?j:i)==((13*i+7*j)%11>=4),"transpose test");
     }
@@ -235,11 +254,12 @@ int main(int argc,char** argv) try {
             <<b<<" 17-first seed trees"<<endl;
         return 0;
     }
-    need(argc>=4,"usage: replay BANK SEEDS THREADS [--stream] [--prefixes | --marks A B]");
-    bool stream=false,prefixes=false;
+    need(argc>=4,"usage: replay BANK SEEDS THREADS [--stream] [--gaps] [--prefixes | --marks A B]");
+    bool stream=false,prefixes=false,gaps=false;
     int a=0,b=0;
     for (int i=4;i<argc;++i) {
         if (string(argv[i])=="--stream") stream=true;
+        else if (string(argv[i])=="--gaps") gaps=true;
         else if (!prefixes && string(argv[i])=="--prefixes") prefixes=true;
         else if (!prefixes && string(argv[i])=="--marks" && i+2<argc) {
             a=number(argv[++i]);
@@ -258,6 +278,16 @@ int main(int argc,char** argv) try {
         ifstream file(argv[2]);
         need(bool(file),"missing seed file");
         replay.run(file);
+    }
+    if (gaps) {
+        auto& grid=replay.grid;
+        need(grid.missing()<=500000,"too many gaps for a sparse report");
+        ostringstream out;
+        out<<"GAPS\n";
+        products::gaps_of(grid,replay.orientation,[&](int x,int y) {
+            out<<x<<' '<<y<<'\n';
+        });
+        cerr<<out.str();
     }
 } catch (const exception& e) {
     cerr<<"REJECT "<<e.what()<<'\n';

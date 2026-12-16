@@ -120,6 +120,16 @@ struct Grid {
             for (int j=0;j<stride;++j) bits[i*stride+j]|=mask[j];
         }
     }
+    void gaps(ostream& out) const {
+        for (int i=0;i<rows;++i) for (int j=0;j<stride;++j) {
+            auto free=~bits[i*stride+j];
+            while (free) {
+                int col=64*j+__builtin_ctzll(free);
+                if (col<cols) out<<i<<' '<<col<<'\n';
+                free&=free-1;
+            }
+        }
+    }
     uint64_t count(bool snapshot=false) const {
         uint64_t result=0;
         vector<uint64_t> common(stride,~uint64_t(0));
@@ -214,15 +224,37 @@ struct Reader {
 int main(int argc,char **argv) try {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
-    check(argc==2 || argc==3,"usage: independent BANK [EXPECTED_PAIRS]");
+    for (int width:{63,64,65,129}) {
+        Grid example(5,width);
+        vector<int> cols(width);
+        iota(cols.begin(),cols.end(),0);
+        example.cover({0,2,4},cols);
+        example.cover({1},vector<int>(cols.begin(),cols.end()-1));
+        example.cover({3},vector<int>(cols.begin()+1,cols.end()));
+        ostringstream report;
+        example.gaps(report);
+        check(report.str()=="1 "+to_string(width-1)+"\n3 0\n","gap control failed");
+    }
+    if (argc==2 && string(argv[1])=="--controls") return 0;
+    bool gaps=argc==4 && string(argv[3])=="--gaps";
+    check(argc==2 || argc==3 || gaps,"usage: independent BANK [EXPECTED_PAIRS [--gaps]]");
     auto upper=bank(argv[1],56);
     uint64_t expected=0;
-    if (argc==3) {
+    if (argc>=3) {
         istringstream in(argv[2]);
         check(bool(in>>expected) && in.eof() && expected,"bad expected count");
     }
-    Reader(upper).run(expected);
+    Reader reader(upper);
+    reader.run(expected);
     cerr<<(expected?"PASS independent product stream":"End of stream without an expected total")<<endl;
+    if (gaps) {
+        const auto& grid=reader.grid;
+        check(uint64_t(grid.rows)*grid.cols-expected<=500000,"too many gaps for a sparse report");
+        ostringstream out;
+        out<<"GAPS\n";
+        grid.gaps(out);
+        cerr<<out.str();
+    }
 } catch (const exception& e) {
     cerr<<"REJECT "<<e.what()<<'\n';
     return 1;

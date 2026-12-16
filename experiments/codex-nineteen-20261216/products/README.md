@@ -119,3 +119,12 @@ All labels are zero-based. The header is the ASCII text `N19v1` followed by a ne
 Each product has one or more `A` records, then one or more `B` records unless the tag was `H`, then a period. The stream ends with an exclamation mark and immediate end of file. No tree number is supplied to the reader.
 
 With the 250 destinations the driver requests `N19v2`, the same format with two extra separators `|` between products or before the final exclamation mark. These ask the second reader to count its own matrix after 278,269 and 515,165 seeds. No placements or counts are carried by the separators. The driver compares both prefix totals with fixed expectations and also compares the final numbers of full rows, full columns, covered pairs, products and injections from the two runs.
+
+
+## Comparing the remaining pairs
+
+For the 505-destination runs, add `--gaps` to check the identities of the unresolved pairs as well as the totals. The first program reads the missing bits in its current orientation. The independent verifier uses its own numbering throughout the proof, then reads the complement of its matrix. [The translator](ranks.cpp) constructs a bijection only after that work, using two labelings of every tree.
+
+The [driver](check.py) rejects wrong lengths, duplicate or out-of-range entries and any difference between the translated lists. It prints the SHA-256 digest of the common sorted list. Each line consists of the order-19 catalogue number, a space, the order-17 number and an LF, using zero-based decimal numbers in ASCII. The lists stay in memory. Their entries describe this particular computation, so even a matching gap can have a proof by other means.
+
+Run `python3 -IB test_reports.py` for [small controls](test_reports.py) covering both orientations, partial machine words and four deliberately incorrect reports.
