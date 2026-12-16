@@ -31,6 +31,12 @@ A different route begins with any packing on 18 points. Add the nineteenth as th
 * [Fishburn](https://doi.org/10.1002/jgt.3190070309) for the half-complete hosts and [Uyar](https://aliuyar.dev/math/gyarfas-lehel-tree-packing/) for a recent account of finite proofs and paired families.
 * [Problem 743](https://www.erdosproblems.com/743) for context. We make no claim of priority or a solution at general order.
 
+## After the two largest odd trees
+
+The [first 120 destinations](destinations/BANK.md) each accept every choice of trees on 15, 13, 11, 9, 7, 5 and 3 vertices. Each has 56 edges. Varying these graphs gives more ways to land after removing the two largest odd trees. The proof for the destinations is independent of how often we can reach them.
+
+The [larger-order branch argument](arms/growth.md) goes in another direction. Given a packing with a star two orders below the largest tree, how many branches can we grow on that star? Its starting-packing hypothesis is essential to the argument.
+
 ## A star, split in two
 
 Open [the offline page](double.html) locally to choose a second center and trade leaves. Every example checks all 171 edges, and the download includes the owner of each edge before and after the trades. The [counting proof](double.md) covers **all eight double stars at order 17** with every other order through 19 unrestricted. Four of these shapes lie outside the previous twelve, bringing the combined total to sixteen columns. The first pass below counts only the original twelve.

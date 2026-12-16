@@ -97,3 +97,7 @@ The [checker](check.py) enumerates 179 short lists and 2,082 possible arithmetic
 | One leaf in each of two donors | 1,838 |
 
 It rejects a wrong branch size, a missing edge, a repeated edge, a repeated endpoint and a wrong donor shape. The examples illustrate the exchanges. The counting proof covers all starting packings of the prescribed form.
+
+## Beyond nineteen
+
+[Growing more branches](growth.md) gives conditional results starting with a star in a packing at a larger order. It includes an example of three branches with 2, 2 and 22 leaves at order 69. The [checker](growth.py) exercises the subset sums, the two-branch switch and its iteration.
