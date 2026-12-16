@@ -40,7 +40,46 @@ def solve(rows):
     return answer
 
 
-def lift(m, k, positions, signs):
+def tree_solve(m, rows):
+    """Solve parity equations with at most two occurrences per variable."""
+    ground = len(rows)
+    neighbors = [[] for _ in range(ground+1)]
+    rhs = [bit for _, bit in rows] + [0]
+    first = [-1] * (m*m)
+    for i, (keys, _) in enumerate(rows):
+        for key in keys:
+            j = first[key]
+            if j == -1:
+                first[key] = i
+            else:
+                check(j >= 0 and i != j)
+                neighbors[i].append((j, key))
+                neighbors[j].append((i, key))
+                first[key] = -2
+    for key, i in enumerate(first):
+        if i >= 0:
+            neighbors[i].append((ground, key))
+            neighbors[ground].append((i, key))
+
+    seen = {ground}
+    order = [ground]
+    tree = []
+    for parent in order:
+        for i, key in neighbors[parent]:
+            if i not in seen:
+                seen.add(i)
+                order.append(i)
+                tree.append((i, parent, key))
+    # A missed component would give a dependence by summing its rows.
+    check(len(tree) == ground)
+    values = bytearray(m*m)
+    for i, parent, key in reversed(tree):
+        values[key] = rhs[i]
+        rhs[parent] ^= rhs[i]
+    return values
+
+
+def lift(m, k, positions, signs, *, gaussian=False):
     """Return cycles indexed by i=0,...,m-1 on labels 0,...,2m, infinity=2m.
 
     positions[i] gives two distinct cycle positions from 0,...,2m, position 0
@@ -74,21 +113,26 @@ def lift(m, k, positions, signs):
         paths.append((path, edges))
         if u and v:
             lo, hi = sorted(min(t, n - t) for t in (u, v))
-            mask = 0
+            keys = []
             bit = signs[i][0] ^ signs[i][1] ^ (u > m) ^ (v > m)
             for index, complement in edges[lo - 1:hi - 1]:
-                mask ^= 1 << index
+                keys.append(index)
                 bit ^= complement
-            equations.append((mask, bit))
+            equations.append((keys, bit))
     check(len(spoke) == len(target) == 1 and spoke[0] in next(iter(target)))
     check(len(multiplicity) == m * (m - 1) // 2 and all(v == 2 for v in multiplicity.values()))
 
-    values = solve(equations)
+    if gaussian:
+        number = solve((sum(1 << key for key in keys), bit)
+                       for keys, bit in equations)
+        values = [(number >> key) & 1 for key in range(m*m)]
+    else:
+        values = tree_solve(m, equations)
     cycles = []
     for i, (path, edges) in enumerate(paths):
         changes = [0]
         for index, complement in edges:
-            changes.append(changes[-1] ^ complement ^ ((values >> index) & 1))
+            changes.append(changes[-1] ^ complement ^ values[index])
         # Use the first requested finite position to choose the starting sign.
         which = 0 if positions[i][0] else 1
         t = positions[i][which]
@@ -177,6 +221,8 @@ def main():
                     positions.append(p)
                     signs.append(s)
                 cycles = lift(m, k, positions, signs)
+                # A different sign solution can produce different cycles.
+                lift(m, k, positions, signs, gaussian=True)
                 if trial == 0:
                     check(len({row[t] for row, pair in zip(cycles, positions)
                                for t in pair}) == 2 * m)

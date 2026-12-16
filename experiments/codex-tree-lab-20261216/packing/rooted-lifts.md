@@ -147,14 +147,35 @@ $u=1+D$ or $u=m-2k-D$ gives either $j+k+D$ or $j-k-1-D$
 modulo $m$. Both lie between $-1$ and $q-1$, as required.
 This proves the lifting theorem.
 
+## 4. A quadratic-time lift
+
+There are $m-1$ equations and each variable occurs at most twice.
+Make the equations vertices of a graph and add one extra vertex with
+no equation. A variable appearing twice is an edge joining its two
+equations. One appearing once joins its equation to the extra vertex.
+Ignore variables that never appear. Parallel edges are harmless.
+
+All vertices are reachable from the extra vertex. Otherwise summing
+the equations in an unreachable component cancels every variable,
+contradicting independence. Take a spanning tree rooted there and put
+all variables outside it equal to zero. Starting at the leaves, use
+the edge to the parent to satisfy each equation after its children's
+edges are known. At the root there is no condition left. Integrating
+the changes gives the signs.
+
+At most $m(m-1)$ edge occurrences need to be read or written at each
+stage of this construction. With direct indexing by class pairs the
+whole lift takes $O(m^2)$ operations on labels and bits.
+
 ## Replay
 
 `python3 -IB rooted_lifts.py` [checks the ranks and constructs the cycles](rooted_lifts.py).
 The function `lift(m,k,positions,signs)` accepts the two positions and
 their requested signs in each indexed cycle. The label at position 0
 is $\infty=2m$. A class $v$ with sign $s$ gets actual label $v+ms$.
-The script solves the sign equations by binary elimination, checks all
-positions and signs, and verifies the entire edge partition directly.
+The default lift uses the spanning tree. The tests repeat it with binary
+elimination and check the positions, signs and entire edge partition of
+both outputs independently.
 
 For the rank checks translate to put the omitted interval in cycle zero.
 This leaves $m!$ assignments of the remaining edges including the choice

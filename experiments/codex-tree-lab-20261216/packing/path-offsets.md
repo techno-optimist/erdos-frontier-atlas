@@ -227,7 +227,15 @@ of index $\gcd(r+1,2r)\le2$. The optional increment 1 at the special
 pair then suffices. In either case zero is attainable. This proves
 the theorem.
 
-## Reproduction
+## 7. Cost and checks
+
+The construction takes $O(m^2)$ operations on words of $O(\log(m+1))$
+bits. The [offset rules](rooted-offsets.md) find the positions in that
+bound, the displacement algorithm above assigns the cycles in quadratic
+time, and the [spanning tree method](rooted-lifts.md) chooses the signs
+in quadratic time. Finally cut the cycles in time proportional to the
+number of edges. Listing the cycles or paths in full already takes
+quadratic space and time.
 
 Run `python3 -IB path_offsets.py` here with Python 3.9 or newer. For your own packing, give one zero-based position for each path in increasing order. For instance, this specifies nine paths.
 
@@ -235,6 +243,29 @@ Run `python3 -IB path_offsets.py` here with Python 3.9 or newer. For your own pa
 python3 -IB path_offsets.py 0 1 0 1 2 3 2 6 3
 ~~~
 
-The [constructor](path_offsets.py) uses a small dynamic program to choose the offsets from the actual positions. It tracks the residue of the partial sum and whether a special pair has been used. It then constructs the permutation by insertion as in §2. Run `python3 -IB rooted_universal.py` for a [separate check of the arithmetic](rooted_universal.py) in §§4–6. The verifier in [walecki.py](walecki.py) checks actual path shapes, prescribed root locations and every edge of the complete graph.
+The [constructor](path_offsets.py) uses these rules and also has a
+separate search over the actual positions. The search tracks the
+residue of the partial sum and whether a special pair has been used.
+This slower cross-check need not produce the same schedule.
+The verifier in [walecki.py](walecki.py) checks path shapes, prescribed
+root locations and every edge of the complete graph.
 
-The default run covers all 89,439 profiles up to path reversal over odd orders through 11, plus 155 examples through 63. It also builds and checks cycles directly for all 33,098 distance multisets over odd orders through 19. Of these, 125 use a nonzero step sharing a factor with $m$. The proof at arbitrary order is the argument above together with the [lifting theorem](rooted-lifts.md).
+The default run covers all 89,439 profiles up to path reversal over
+odd orders through 11, plus 155 examples through 63. For both methods
+it also checks the cycles and marks for all 33,098 distance multisets
+over odd orders through 19. The rules use a nonzero step sharing a
+factor with $m$ in 4,565 cases and the search does so in 125. The
+Hall insertion test covers all 126,126 zero-sum lists through $m=7$.
+
+Two smaller checks isolate the [arithmetic](rooted_universal.py) in
+the last three cases and the [selection rules](rooted_offsets.py).
+The latter includes a family where a scan of all high offsets with
+a single adjustable minimum fails.
+
+~~~sh
+python3 -IB rooted_universal.py
+python3 -IB rooted_offsets.py
+~~~
+
+The proof at arbitrary order is the argument above together with the
+[lifting theorem](rooted-lifts.md).

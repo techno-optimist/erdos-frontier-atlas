@@ -10,6 +10,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 LIFTS = runpy.run_path(str(HERE / "rooted_lifts.py"))
+RULES = runpy.run_path(str(HERE / "rooted_offsets.py"))
 PATHS = runpy.run_path(str(HERE / "walecki.py"))
 
 
@@ -38,7 +39,7 @@ def offsets(m, k):
     return regular, special
 
 
-def schedule(distances):
+def search(distances):
     """Find a zero sum using at most one special request, one if k>0."""
     m = len(distances)
     for k in range((m+1)//2):
@@ -96,7 +97,7 @@ def assign(deltas):
     return rows
 
 
-def cycles_for(distances):
+def cycles_for(distances, schedule=RULES["schedule"]):
     """Return (Hamilton cycle, first root position, second) for each pair."""
     m = len(distances)
     n = 2*m+1
@@ -161,28 +162,36 @@ def pack(positions):
 
 
 def test():
-    total, distances = 0, 0
+    total = 0
     for n in range(1, 12, 2):
         for roots in product(*(range((i+1)//2) for i in range(1, n+1))):
             pack([None, *roots])
             total += 1
     print("PASS", total, "root profiles up to reversal, odd orders through 11", flush=True)
-    steps = Counter()
-    for m in range(1, 10):
-        for ds in combinations_with_replacement(range(1, m+1), m):
-            n = 2*m+1
-            layouts = cycles_for(ds)
-            used, edges = set(), set()
-            for (cycle, i, j), d in zip(layouts, ds):
-                check(norm(n, j-i) == d and sorted(cycle) == list(range(n)))
-                used.update([cycle[i], cycle[j]])
-                for a, b in zip(cycle, cycle[1:]+cycle[:1]):
-                    edges.add((min(a, b), max(a, b)))
-            check(len(used) == 2*m and len(edges) == n*m)
-            k, _ = schedule(ds)
-            steps["vertical" if not k else "unit" if gcd(m, k) == 1 else "nonunit"] += 1
-            distances += 1
-    print("PASS", distances, "distance multisets through n=19", dict(steps), flush=True)
+    for name, schedule in (("rules", RULES["schedule"]), ("search", search)):
+        distances = 0
+        steps = Counter()
+        for m in range(1, 10):
+            for ds in combinations_with_replacement(range(1, m+1), m):
+                n = 2*m+1
+                layouts = cycles_for(ds, schedule)
+                used, edges = set(), set()
+                for (cycle, i, j), d in zip(layouts, ds):
+                    check(norm(n, j-i) == d and sorted(cycle) == list(range(n)))
+                    used.update([cycle[i], cycle[j]])
+                    for a, b in zip(cycle, cycle[1:]+cycle[:1]):
+                        edges.add((min(a, b), max(a, b)))
+                check(len(used) == 2*m and len(edges) == n*m)
+                k, _ = schedule(ds)
+                steps["vertical" if not k else "unit" if gcd(m, k) == 1 else "nonunit"] += 1
+                distances += 1
+        print("PASS", name, distances, "distance multisets through n=19", dict(steps), flush=True)
+    hall = 0
+    for m in range(1, 8):
+        for first in product(range(m), repeat=m-1):
+            assign((*first, (-sum(first)) % m))
+            hall += 1
+    print("PASS", hall, "zero-sum lists through m=7")
     rng = Random(743)
     for n in range(3, 64, 2):
         for _ in range(5):
