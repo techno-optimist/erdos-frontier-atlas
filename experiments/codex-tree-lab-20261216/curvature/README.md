@@ -1,5 +1,7 @@
 # Long runs of strict log-convexity in tree independence sequences
 
+A [complementary lower bound](../edge/martingale.md) puts the proposed endpoint of guaranteed strict log-concavity in $[0.8385,0.884]$. The [peak problem](../peak/README.md) uses a different statistic.
+
 Research draft, 16 December 2026 · [Erdős 993](https://www.erdosproblems.com/993) · `S:triage:993`
 
 For a graph with $N$ vertices write $i_k$ for the number of independent sets of size $k$, and $\alpha$ for the largest such size. Call $k$ a **break** if $i_{k-1}i_{k+1}>i_k^2$. This means that the ratio of successive counts increases. The counts themselves may be decreasing throughout.

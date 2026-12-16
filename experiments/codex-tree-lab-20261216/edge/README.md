@@ -1,0 +1,91 @@
+# One edge calculation bounds two forest endpoints
+
+See the [peak argument](../peak/README.md) and [examples of long runs of breaks](../curvature/README.md) for context. An [extension via martingales](martingale.md) uses a third activity to raise the proposed lower bound for $b_{\rm lc}$ to $0.8385$.
+
+Research draft · 16 December 2026 · [Erdős 993](https://www.erdosproblems.com/993) · S:triage:993
+
+Weight each independent set $I$ of a forest $F$ by $\lambda^{|I|}$ and let $\mu_\lambda$ be its mean size after normalization. Write $\alpha$ for the maximum size. We propose two uniform lower bounds, valid for **every finite forest**,
+
+$$
+ \mu_1\ge 0.4728\,\alpha,\qquad \mu_{12}\ge 0.824\,\alpha.
+$$
+
+All finite decimals here are rationals. These bounds have different consequences for the two endpoints asked about by [Fang, Lu, Nevo, Yao and Zheng, §9](https://arxiv.org/pdf/2609.20961#page=16).
+
+- At activity one, the mean controls the location of the peak by the uniform concentration argument in the peak note. This improves the lower bound on $a_p$ to $0.4728$. The upper construction there gives $a_p<0.473308$.
+- At activity twelve, the mean controls an interval of **strict log-concavity**. [Fang et al., Proposition 6.2](https://arxiv.org/pdf/2609.20961#page=11) proves this for every integer rank between $\mu_{1/4}$ and $\mu_{12}$ in every sufficiently large forest. Since $\mu_{1/4}\le |V(F)|/5$, the upper end in their Theorem 1.2 can be extended from $0.68\alpha$ to $0.824\alpha$. Together with their lower-end observation in §9 this gives $b_{\rm lc}\ge0.824$. The decorated ternary construction in the companion note gives $b_{\rm lc}<0.884$.
+
+Neither conclusion determines an exact endpoint. The proof below treats the two mean estimates independently of any asymptotic statements.
+
+## A sum that cancels on edges
+
+Fix $q=\lambda/(1+\lambda)$ and root each component. Let $t_v$ be the probability that $v$ is occupied in its descendant subtree and $x_v$ the probability in the entire tree. Put $X_v=x_{\mathrm{parent}(v)}$ at a nonroot and $X_v=0$ at a root. Conditioning on the parent gives
+
+$$
+ x_v=t_v(1-X_v),\qquad
+ \frac{t_v}{1-t_v}=\lambda\prod_{w\text{ child of }v}(1-t_w).
+$$
+
+In particular $0<t_v\le q$ and $0\le X_v\le q$. Define two nonnegative functions on $0<t\le q$ by
+
+$$
+ h(t)=-\log(1-t),\qquad H(t)=\log\frac{\lambda(1-t)}t .
+$$
+
+Then $H(t_v)=\sum_w h(t_w)$ where the sum is over the children.
+
+Let $b_v$ be the gain in the independence number of the descendant subtree from allowing $v$ instead of forcing it vacant. It is one precisely when every child has gain zero, and otherwise zero. Indeed the difference between requiring $v$ present and requiring it absent is $1-\sum_w b_w$. This also shows that $\alpha=\sum_v b_v$ by adding the gains to the independence numbers of the child subtrees at every step.
+
+For each activity use two functions $f_0,f_1$ on $[0,q]$ with $f_0\ge f_1$ and both values at zero nonnegative. Suppose for $b=0,1$ and all $0<t\le q$, $0\le X\le q$, we have
+
+$$
+ t(1-X)+H(t) f_{1-b}(t(1-X))-h(t) f_b(X)\ \ge\ b\,\gamma . \tag{1}
+$$
+
+We will check (1) with $\gamma=0.4728$ for $\lambda=1$ and $\gamma=0.824$ for $\lambda=12$.
+
+At $v$, the sum $\sum_w h(t_w) f_{b_w}(x_v)$ is at least $H(t_v) f_{1-b_v}(x_v)$. When $b_v=1$ all child gains are zero, giving equality. When $b_v=0$ every child contributes at least the value with $f_1$. Thus (1) implies
+
+$$
+ x_v+\sum_w h(t_w)f_{b_w}(x_v)-h(t_v)f_{b_v}(X_v)\ge b_v\gamma .
+$$
+
+Sum over all vertices. Each nonroot contributes the same term with opposite signs at itself and at its parent. The remaining subtractions at roots are nonnegative amounts, so $\mu_\lambda=\sum_v x_v\ge\gamma\sum_v b_v$. This is the full argument for any forest size and any degrees.
+
+## A certificate on two short lists
+
+The functions $f_0,f_1$ are the piecewise linear interpolants of the two rows for each activity in [edge.py](edge.py), divided by $10^7$. Each row has seventeen values at $X_i=iq/16$, $0\le i\le16$. The checker verifies concavity from the second differences, verifies the ordering of the rows and checks the signs at zero.
+
+For fixed $t$ and $b$ the left side of (1) is concave on every interval $[X_i,X_{i+1}]$. Indeed the first and third terms are affine there and the middle term is a nonnegative multiple of a concave function of an affine argument. Therefore we only need **seventeen values of $X$**. The remaining variable $t$ ranges continuously over $(0,q]$.
+
+For any closed test interval $[l,r]\subseteq[0,q]$ omitting $t=0$ if necessary, put $d=\min(f_{1-b}(l(1-X)), f_{1-b}(r(1-X)))$ and $e=f_b(X)$. By concavity, $d$ is a lower bound on the whole interval. The checker uses
+
+$$
+ l(1-X)+
+ d\begin{cases} H(r)&d\ge0\\ H(l)&d<0\end{cases}
+ -e\begin{cases} h(r)&e\ge0\\ h(l)&e<0\end{cases}
+$$
+
+as a lower bound in (1). This follows from the monotonicity of $H$ and $h$ and the nonnegativity of $H$. If $l=0$ and $d<0$, split the interval before trying the bound. Whenever the bound falls short, bisect and require both children to pass. A depth cap is a hard failure. This covers arbitrarily small positive $t$ because intervals starting at zero are accepted only with $d\ge0$.
+
+All log arguments are ratios at least one. Divide out a power of two to write the ratio as $2^s u/v$ with $1\le u/v\le2$. For $z=(u-v)/(u+v)\in[0,1/3]$, use
+
+$$
+ \log(u/v)=2\sum_{j=0}^{11}\frac{z^{2j+1}}{2j+1}+R,\qquad
+ 0\le R\le \frac{2\cdot 3^{-25}}{1-1/9}<10^{-11}.
+$$
+
+Round each of the twelve terms down to a multiple of $10^{-11}$ using integer division. The total error is below $13\cdot10^{-11}$, also for $\log 2$ itself. The code adds these errors with multiplicity before taking rational interval bounds. It uses no floating-point operations.
+
+## Replay
+
+Run from this directory with Python 3.9 or later.
+
+~~~
+python3 -IB edge.py
+python3 -IB slope.py
+~~~
+
+The first checker certifies 24,401 terminal intervals for $\lambda=1$ and 45,189 for $\lambda=12$. The second uses a different enclosure of the left side and a different logarithm expansion. See the [second check](slope.md) for its error estimates.
+
+The tables came from searching for concave interpolants with positive slack on a grid. Grid feasibility alone failed as a proof strategy. One early candidate passed the grid and failed when intervals were subdivided. The published constants stand or fall by the continuous inequalities checked here. The checks cover those inequalities only. The graph argument and the uses of the cited theorem require mathematical review. No priority or formal verification is claimed.
