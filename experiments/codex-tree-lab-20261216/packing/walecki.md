@@ -13,6 +13,10 @@ vertices on any or all of them. Consequently one can attach a new leaf
 at each prescribed position and pack the resulting trees into $K_{p+1}$
 with all those leaves at a single vertex.
 
+The [offset argument](path-offsets.md) also works at odd composite
+orders. A [finite replay](even.md) handles even orders through 20.
+Here the prime case adds freedom to prescribe how the paths share cycles.
+
 For odd $p=2m+1$ the proof permits any $m$ pairs of paths of positive
 **edge lengths** adding to $p$ within each pair, together with a
 singleton. Lengths may repeat. Even after fixing the step and orientation
@@ -192,10 +196,10 @@ $1,\ldots,32$ the fixed layout succeeds in 4,210 of 5,984 such tests.
 Each construction checks every path, edge and root directly.
 
 The second command accepts one zero-based position per path for any
-odd prime order. General instances use finite backtracking, which may
-be slow at large orders. The third accepts $n,k,r$, asking for root
+odd prime order or any even order. For even orders it searches the
+[row splits](even.md), proved sufficient through 20. General instances
+use finite backtracking, which may be slow at large orders. The third accepts $n,k,r$, asking for root
 position $r$ on $P_k$ with all others at position zero. At odd
 composite order it tries the fixed layout in both orientations of
-$P_k$ and reports if that method fails. For arbitrary roots at **every odd order**, including
-composite orders, use the [distance construction](path-offsets.md).
-That method is free to choose its decomposition.
+$P_k$ and reports if that method fails. Use the [odd-order
+construction](path-offsets.md) for the unrestricted odd case.

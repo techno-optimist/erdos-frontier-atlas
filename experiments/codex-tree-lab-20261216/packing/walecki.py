@@ -2,6 +2,7 @@
 
 from itertools import combinations, product
 from math import factorial, isqrt, prod
+from random import Random
 from sys import argv
 
 
@@ -150,6 +151,54 @@ def even(n, k, r):
     return finish(positions, paths)
 
 
+def even_roots(positions):
+    """Search Walecki row splits directly, with no table of precomputed results."""
+    n = len(positions) - 1
+    check(n >= 2 and n % 2 == 0)
+    m = n // 2
+    full = (1 << n) - 1
+    requests = []
+    for left in range(m):
+        right = n - 1 - left
+        a = positions[left + 1]
+        b = positions[right + 1]
+        check(0 <= a <= left and 0 <= b <= right)
+        moves = []
+        for i in range(n):
+            row = hamilton(n, i)
+            for u in sorted({a, left - a}):
+                for v in sorted({b, right - b}):
+                    x, y = row[u], row[n - 1 - v]
+                    if left and x == y:
+                        continue
+                    mask = (1 << y) | ((1 << x) if left else 0)
+                    moves.append((mask, i, u, v))
+        requests.append((left, moves))
+    requests.sort(key=lambda q: (q[0] == 0, len(q[1])))
+    paths = {}
+
+    def place(depth, rows, labels):
+        if depth == m:
+            return True
+        left, moves = requests[depth]
+        for mask, i, u, v in moves:
+            bit = 1 << (i % m)
+            if rows & bit and labels & mask == mask:
+                if place(depth + 1, rows ^ bit, labels ^ mask):
+                    row = hamilton(n, i)
+                    if left:
+                        first = row[:left + 1]
+                        paths[left + 1] = first if u == positions[left + 1] else first[::-1]
+                    last = row[left:][::-1]
+                    paths[n - left] = last if v == positions[n - left] else last[::-1]
+                    return True
+        return False
+
+    if place(0, (1 << m) - 1, full):
+        return finish(positions, paths)
+    return None
+
+
 def doubling(n, k, r):
     """Return None if both orientations fail in the fixed sum layout."""
     positions = [0] * (n + 1)
@@ -227,6 +276,18 @@ def test():
                     check(hit)
     print("single exceptions, even", count_even, "odd prime", count_prime)
     print("fixed layout", success, "of", tried)
+    complete = seeded = 0
+    for n in range(2, 9, 2):
+        for roots in product(*(range((j + 1) // 2) for j in range(1, n + 1))):
+            check(even_roots([None] + list(roots)) is not None)
+            complete += 1
+    rng = Random(20261216)
+    for n in range(10, 21, 2):
+        for _ in range(40):
+            check(even_roots([None] + [rng.randrange(j) for j in range(1, n + 1)])
+                  is not None)
+            seeded += 1
+    print("even lists, complete", complete, "seeded", seeded)
 
 
 def main():
@@ -235,7 +296,13 @@ def main():
         return
     if argv[1] == "roots":
         positions = [None] + [int(v) for v in argv[2:]]
-        paths = cyclic(positions)
+        if (len(positions) - 1) % 2:
+            paths = cyclic(positions)
+        else:
+            paths = even_roots(positions)
+            if paths is None:
+                print("No Walecki split. Other packings were not tested.")
+                return
     else:
         n, k, r = map(int, argv[1:])
         check(1 <= k <= n and 0 <= r < k)
