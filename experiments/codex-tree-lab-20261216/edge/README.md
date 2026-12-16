@@ -1,7 +1,5 @@
 # One edge calculation bounds two forest endpoints
 
-See the [peak argument](../peak/README.md) and [examples of long runs of breaks](../curvature/README.md) for context. An [extension via martingales](martingale.md) uses a third activity to raise the proposed lower bound for $b_{\rm lc}$ to $0.8385$.
-
 Research draft · 16 December 2026 · [Erdős 993](https://www.erdosproblems.com/993) · S:triage:993
 
 Weight each independent set $I$ of a forest $F$ by $\lambda^{|I|}$ and let $\mu_\lambda$ be its mean size after normalization. Write $\alpha$ for the maximum size. We propose two uniform lower bounds, valid for **every finite forest**,
@@ -12,10 +10,26 @@ $$
 
 All finite decimals here are rationals. These bounds have different consequences for the two endpoints asked about by [Fang, Lu, Nevo, Yao and Zheng, §9](https://arxiv.org/pdf/2609.20961#page=16).
 
-- At activity one, the mean controls the location of the peak by the uniform concentration argument in the peak note. This improves the lower bound on $a_p$ to $0.4728$. The upper construction there gives $a_p<0.473308$.
-- At activity twelve, the mean controls an interval of **strict log-concavity**. [Fang et al., Proposition 6.2](https://arxiv.org/pdf/2609.20961#page=11) proves this for every integer rank between $\mu_{1/4}$ and $\mu_{12}$ in every sufficiently large forest. Since $\mu_{1/4}\le |V(F)|/5$, the upper end in their Theorem 1.2 can be extended from $0.68\alpha$ to $0.824\alpha$. Together with their lower-end observation in §9 this gives $b_{\rm lc}\ge0.824$. The decorated ternary construction in the companion note gives $b_{\rm lc}<0.884$.
+- At activity one, the mean controls the location of the peak by the uniform concentration argument in the [peak note](../peak/README.md). This improves the lower bound on $a_p$ to $0.4728$. The upper construction there gives $a_p<0.473308$.
+- At activity twelve, the mean controls an interval of **strict log-concavity**. [Fang et al., Proposition 6.2](https://arxiv.org/pdf/2609.20961#page=11) proves this for every integer rank between $\mu_{1/4}$ and $\mu_{12}$ in every sufficiently large forest. Since $\mu_{1/4}\le |V(F)|/5$, the upper end in their Theorem 1.2 can be extended from $0.68\alpha$ to $0.824\alpha$. Together with their lower-end observation in §9 this gives $b_{\rm lc}\ge0.824$. The decorated ternary construction in the [companion note](../curvature/README.md) gives $b_{\rm lc}<0.884$.
 
-Neither conclusion determines an exact endpoint. The proof below treats the two mean estimates independently of any asymptotic statements.
+The follow-up notes go further. A [weighted martingale argument](martingale.md) and a third edge table extend the lower bound on $b_{\rm lc}$ to **0.8385**. Combined with the rank-one through $17\alpha/25$ result in [Levit’s barrier log-concavity preprint](https://arxiv.org/abs/2610.22098), the proposed extension gives strict log-concavity at **all ranks from one through $\lfloor0.8385\alpha\rfloor$** for sufficiently large forests.
+
+## A sharp normality threshold
+
+The argument also led to a separate proposed theorem. At a fixed activity $\lambda>0$, standardized independent-set sizes converge to a Gaussian in every sequence of growing forests exactly when
+$$
+       \lambda\le \lambda_5=\frac{1/\sqrt5}{(1-1/\sqrt5)^6}\approx15.67367648 .
+$$
+
+- [The martingale proof](martingale.md) first handles activities below $\Lambda\approx15.6642$ and supplies the basic notation and characteristic-function argument.
+- [Trees with tailored terminal paths](window.md) have a non-Gaussian limit at every fixed activity above $\lambda_5$.
+- [Two cubic inequalities](cutoff.md) use the integer number of children to extend the positive result up to $\lambda_5$ from below.
+- [The critical case](critical.md) includes equality by a separate variance-concentration argument.
+
+This threshold concerns convergence in distribution. It does not identify the optimal interval of coefficient log-concavity.
+
+The peak and log-concavity endpoints are still given by bounds. The proof below treats the two mean estimates independently of any asymptotic statements.
 
 ## A sum that cancels on edges
 
@@ -84,6 +98,10 @@ Run from this directory with Python 3.9 or later.
 ~~~
 python3 -IB edge.py
 python3 -IB slope.py
+python3 -IB threshold.py
+python3 -IB window.py
+python3 -IB cubic.py
+python3 -IB mesh.py
 ~~~
 
 The first checker certifies 24,401 terminal intervals for $\lambda=1$ and 45,189 for $\lambda=12$. The second uses a different enclosure of the left side and a different logarithm expansion. See the [second check](slope.md) for its error estimates.

@@ -7,6 +7,12 @@ A tree has one fewer edge than it has vertices. That small fact leads in two dir
 * **Put the edges back together.** Choose one tree on each of 1 through 15 vertices. There are exactly 105 edges to draw between 15 points. Can we arrange the labels so that each pair of points gets one edge? Try the [seven-vertex obstruction](packing/obstruction.md) to see why the order of the choices matters.
 * **Keep vertices apart.** Choose some vertices of a tree so that no two are neighbors. Count those choices separately for each size. Even if the counts rise to one peak and fall away, the rate of decline can still speed up and slow down. How long can a run of the wrong curvature last?
 
+## Try your own packing
+
+[Every edge once](packing/fifteen.html) runs offline. Download the HTML file and open it in a browser. Choose any of the 7,741 trees of order fifteen, then change any of the smaller trees. Switch to the edge map to inspect a pair of labels. You can save the 105 edges as CSV or the diagram as SVG.
+
+The page embeds the checked order-15 host list. It numbers the shapes starting at 1, in the order obtained by adding one leaf and keeping the first occurrence of each isomorphism class. The research programs count from 0. [The page test](packing/fifteen_check.js) runs under Node without packages and checks 7,744 sequences, including each individual shape. The full coverage argument is separate.
+
 ## All choices through order 15
 
 The [parity certificate](../../certificates/erdos-743-parity/README.md) covers **all 186,926,208,111,617,864,072,040 choices** of tree shapes at order 15. It checks each half of the complete graph separately. Run `python3 -IB certificates/erdos-743-parity/verify.py` from the repository root.
@@ -15,11 +21,13 @@ Our [direct two-tree experiment](packing/pair.md) covered 99.22% of the pairs at
 
 ## Read the arguments
 
-- [Eleven tests suffice and ten cannot](packing/probes/ELEVEN.md) for recognizing universal hosts on eleven vertices. The [smaller census](packing/probes/README.md) explains a forced order of star deletions.
+- [Eleven tests suffice and ten cannot](packing/probes/ELEVEN.md) for recognizing universal hosts on eleven vertices. There are exactly 162 minimum suites. The [smaller census](packing/probes/README.md) explains a forced order of star deletions.
 - [Removing a complete star from two trees](packing/merge.md) gives a test that works at arbitrary order.
 - [Which trees leave a smaller half-complete graph?](packing/chain.md) A weighted core and a two-ended rule recognize the trees that can be peeled off in one step. The [counting argument](packing/chain_count.md) uses integer partitions to estimate how rapidly that class grows.
+- [A single degree-three tree](witness/README.md) has 17,568 consecutive breaks in log-concavity. The two neighboring ranks go the other way.
 - [Consecutive failures of log-concavity](curvature/README.md) gives a construction of degree-three trees and a proposed local limit argument. Two integer computations test the key curvature inequality.
 - [Where can the first peak occur?](peak/README.md) relates a limiting question to the mean of a finite tree. An [edge inequality](edge/README.md) places the proposed endpoint between 0.4728 and 0.473308.
+- [When is the size of a random independent set asymptotically normal?](edge/README.md#a-sharp-normality-threshold) The proposed universal cutoff for forests is about 15.674 in the activity parameter, with equality included.
 - [Strict log-concavity in forests](edge/martingale.md) gives a proposed lower bound of 0.8385 for the right endpoint. The examples above put it below 0.884.
 
 ## Where the old map needs a date

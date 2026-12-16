@@ -1,6 +1,6 @@
 # Long runs of strict log-convexity in tree independence sequences
 
-A [complementary lower bound](../edge/martingale.md) puts the proposed endpoint of guaranteed strict log-concavity in $[0.8385,0.884]$. The [peak problem](../peak/README.md) uses a different statistic.
+For a concrete [17,568-rank run](../witness/README.md), no asymptotic theorem is needed. A [complementary lower bound](../edge/martingale.md) puts the proposed endpoint of guaranteed strict log-concavity in $[0.8385,0.884]$. The [peak problem](../peak/README.md) uses a different statistic.
 
 Research draft, 16 December 2026 · [Erdős 993](https://www.erdosproblems.com/993) · `S:triage:993`
 

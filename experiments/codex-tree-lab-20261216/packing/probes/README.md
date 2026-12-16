@@ -1,6 +1,6 @@
 # Which smaller graphs can finish a tree packing?
 
-The [eleven-test theorem](ELEVEN.md) gives an exact recognition result on eleven vertices. Six individual graphs in the lower bound each fail on just one of the 364,485 families.
+The [eleven-test theorem](ELEVEN.md) gives an exact recognition result on eleven vertices. Seven individual graphs in the lower bound each fail on just one of the 364,485 families.
 
 These are computational research notes on the odd orders in [Erdős problem 743](https://www.erdosproblems.com/743). They study a particular way of dividing the edges. A failure here says nothing against the conjecture on the complete graph.
 

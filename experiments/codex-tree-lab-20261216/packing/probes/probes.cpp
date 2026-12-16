@@ -7,6 +7,7 @@ namespace odd {
 using Suite = array<Family,11>;
 using Quad = array<int,4>;
 using Words = array<string,4>;
+using Choices = array<std::set<Quad>,11>;
 
 // Entries are parent words in descending orders 11, 9, 7, 5.
 // Every family also has the unique three-vertex path.
@@ -39,6 +40,55 @@ Suite make_tests(const Catalogue& trees) {
     }
     need(std::set<Family>(result.begin(),result.end()).size() == 11,"duplicate tests");
     return result;
+}
+
+// Replace each edge of a tree by a two-edge path.
+int subdivide(const Tree& t, const Catalogue& trees) {
+    Graph g;
+    int k = 2*t.k-1;
+    for (int i = 1; i < t.k; ++i) {
+        int x = t.k+i-1;
+        g.add(i,x);
+        g.add(t.parent[i],x);
+    }
+    auto target = tree_key(g,k);
+    for (int j = 0; j < int(trees[k].size()); ++j) {
+        Graph h;
+        for (int i = 1; i < k; ++i) h.add(i,trees[k][j].parent[i]);
+        if (tree_key(h,k) == target) return j;
+    }
+    throw std::runtime_error("missing subdivision");
+}
+
+Choices predicted(const Suite& sample, const Catalogue& trees) {
+    Choices choices;
+    auto insert = [&](int group, const Family& f) {
+        choices[group-1].insert({f[11],f[9],f[7],f[5]});
+    };
+    for (int i : {1,3,4,5,6,7,8}) insert(i,sample[i-1]);
+    for (int i = 0; i < 3; ++i) {
+        Family test = sample[1];
+        test[5] = i;
+        insert(2,test);
+    }
+    for (int k : {11,9}) {
+        for (const Tree& t : trees[(k+1)/2]) {
+            Family test = sample[2];
+            test[k] = subdivide(t,trees);
+            insert(9,test);
+        }
+    }
+    for (int k : {11,9,7}) {
+        Family test = sample[0];
+        test[k] = sample[1][k];
+        test[5] = sample[9][5];
+        insert(10,test);
+    }
+    insert(11,sample[10]);
+    Family alternate = sample[10];
+    alternate[9] = sample[7][9];
+    insert(11,alternate);
+    return choices;
 }
 
 // List all ways to pass test 1. Number the first four centers in order.
@@ -143,14 +193,23 @@ struct Audit {
     }
 };
 
-void sufficient(Audit& audit, const Suite& tests, bool print) {
+void sufficient(Audit& audit, const Choices& choices, bool print) {
     auto candidates = star_layouts();
     std::set<string> accepted;
     for (const auto& e : candidates) {
         const Graph& g = e.second;
         bool good = true;
-        for (const auto& test : tests)
-            if (!pack(g,11,test,audit.trees)) { good = false; break; }
+        // Some candidate suite accepts exactly when the host passes at
+        // least one test from every group. Try singleton groups first.
+        for (int i : {0,2,3,4,5,6,7,10,9,8,1}) {
+            bool group = false;
+            for (const Quad& q : choices[i]) {
+                Family test{};
+                for (int j = 0; j < 4; ++j) test[11-2*j] = q[j];
+                if (pack(g,11,test,audit.trees)) { group = true; break; }
+            }
+            if (!group) { good = false; break; }
+        }
         if (!good) continue;
         need(audit.rejected(g).empty(),"false positive in the test suite");
         string id = key(g,11);
@@ -162,7 +221,10 @@ void sufficient(Audit& audit, const Suite& tests, bool print) {
               << families << '\n';
 }
 
-void necessary(Audit& audit, const Suite& tests, const string& path) {
+Choices necessary(Audit& audit, const Suite& tests, const string& path) {
+    Choices choices;
+    auto expected = predicted(tests,audit.trees);
+    int count = 1;
     std::ifstream in(path);
     need(in.good(),"cannot read witnesses");
     std::set<Quad> used;
@@ -174,7 +236,10 @@ void necessary(Audit& audit, const Suite& tests, const string& path) {
         need(!g.nb[11] && !g.nb[12],"more than eleven vertices");
         for (int j = 0; j < 11; ++j)
             need(pack(g,11,tests[j],audit.trees) == (j!=r),"wrong witness/test incidence");
-        auto bad = audit.rejected(g);
+        choices[r] = audit.rejected(g);
+        const auto& bad = choices[r];
+        need(bad == expected[r],"unexpected failure set");
+        count *= int(bad.size());
         const auto& f = tests[r];
         need(bad.count({f[11],f[9],f[7],f[5]}),"missing assigned failure");
         for (const auto& t : bad)
@@ -182,7 +247,17 @@ void necessary(Audit& audit, const Suite& tests, const string& path) {
         std::cerr << ' ' << bad.size();
     }
     need(!std::getline(in,line) && in.eof(),"bad end of witness file");
-    std::cerr << "\nDisjoint failure sets verified\n";
+    need(count == 162,"unexpected number of suites");
+    std::cerr << "\nDisjoint failure sets verified, " << count << " candidate suites\n";
+    for (int i = 0; i < 11; ++i) {
+        for (const auto& q : choices[i]) {
+            std::cerr << "Group " << i+1;
+            for (int j = 0; j < 4; ++j)
+                std::cerr << ' ' << audit.trees[11-2*j][q[j]].name();
+            std::cerr << '\n';
+        }
+    }
+    return choices;
 }
 } // namespace odd
 
@@ -193,9 +268,9 @@ int main(int argc, char** argv) try {
     auto trees = catalogue();
     auto tests = make_tests(trees);
     Audit audit(trees);
-    necessary(audit,tests,argc >= 2 ? argv[1] : "witnesses.txt");
-    sufficient(audit,tests,argc == 3);
-    std::cerr << "Minimum number of fixed probes is 11\n";
+    auto choices = necessary(audit,tests,argc >= 2 ? argv[1] : "witnesses.txt");
+    sufficient(audit,choices,argc == 3);
+    std::cerr << "Minimum number of fixed probes is 11, attained by 162 suites\n";
     return 0;
 } catch (const std::exception& e) {
     std::cerr << "Error: " << e.what() << '\n';

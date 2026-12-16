@@ -41,6 +41,25 @@ When $m=n-1$, a pair of degrees summing to $n-1$ suffices. In particular, if $T_
 
 Among the $7{,}741\cdot3{,}159=24{,}453{,}819$ pairs of unlabelled trees at orders 15 and 14, exactly 338,234 admit this degree match. This count concerns the specified reduction only. It neither counts all packable pairs nor supplies a lower-order theorem.
 
+## The same reduction in a half-complete graph
+
+Use the [half-complete convention](chain.md) where $H_n$ joins distinct labels with sum below $n$. Consider the trees of orders $n,n-2,n-4,\ldots$ alone. When $m$ is one of the smaller orders, the same criterion reduces the problem in $H_n$ to the one in $H_{n-2}$ with the replacement tree $S_m$.
+
+Indeed there is now at least one reserved singleton since $m\le n-2$. Put the center at label 0 and a reserved singleton at label $n-1$. The center is universal, and the singleton has no other incident edge in $H_n$. The remaining labels induce $H_{n-2}$ after subtracting one. In particular, when $m=n-2$ the criterion requires a pair of degrees summing to $n-1$ with a leaf neighbor on the larger side.
+
+### A complete description when the next tree is a star
+
+Here is a second way to use a star $T_{n-2}$. Assume $n\ge6$. A parity packing in $H_n$ exists if and only if at least one of the following smaller packings exists in $H_{n-2}$, with all orders below $n-2$ unchanged.
+
+- Delete a leaf and its degree-two neighbor from $T_n$ and use the resulting tree at order $n-2$.
+- Delete two distinct leaves from $T_n$ and use the resulting tree at order $n-2$. Require the former neighbor of one of the deleted leaves to occupy the universal label 0.
+
+For the first option place the deleted neighbor at 0 of $H_n$ and its leaf at $n-1$. Of the other edges at 0, exactly one restores the link to the shortened tree. The rest give the required star. This is the preceding reduction.
+
+For the second option note that deleting labels 1 and $n-1$ from $H_n$ also gives $H_{n-2}$, preserving 0 and subtracting one from labels $2,\ldots,n-2$. Restore the leaf with prescribed neighbor at $n-1$ and the other at 1. The unused edges at 1 form the required star.
+
+Conversely the star center has degree $n-3$ in its tree and must also support an edge of $T_n$. Only labels 0 and 1 in $H_n$ have degree at least $n-2$. Label $n-1$ is a leaf of $T_n$ forced to attach to 0. If the center is 0 then exactly two incident edges must go to $T_n$, since one is the forced leaf edge and the rest of $T_n$ must connect to that edge. This gives the first option. If the center is 1 then exactly one incident edge goes to $T_n$, giving the second option. In both cases the two restored labels are exhausted by these top trees and hence absent from the smaller edge sets.
+
 ## Replay
 
 Run `python3 -IB merge.py --count`. The script groups the order-15 and order-14 trees by their sets of degrees. It also compares the constructive criterion with literal injections for all 202 pairs of shapes with $2\le m<n\le7$, checking every choice of $x,y$ and every positive edge partition. The implementation uses [chain.py](chain.py) and [chain_check.py](chain_check.py) for tree validation and catalogue generation.

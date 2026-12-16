@@ -86,7 +86,7 @@ $$
 
 An unbounded-degree vertex can have a large $D_v$. We only need to bound the largest normalized $U_v$ where $H_v$ stays bounded.
 
-For fixed $B>0$ define $m_B$ as the upper limit, as $n\to\infty$, of the supremum of $|U_v|/\sqrt n$ over the forests, activities and vertices with $H_v\le B$. Set $m=\sup_B m_B<\infty$. For $H_v\le B$, split its row of $A$ at a second threshold $K$.
+For fixed $B>0$ define $m_B$ as the upper limit, as $n\to\infty$, of the supremum of $|U_v|/\sqrt n$ over the forests with every choice of roots, activities and vertices with $H_v\le B$. Set $m=\sup_B m_B<\infty$. For $H_v\le B$, split its row of $A$ at a second threshold $K$.
 
 - The children with $H_w\le K$ have $h_w$ bounded below by a positive constant depending on $K$ and the activity interval. Their number is bounded since $\sum h_w\le B$. For these children, the upper limit of the Euclidean norm of their vector of $U_w/\sqrt n$ is **at most $m_K$**. This last bound needs a size argument. The quantities for a child are computed in its own subtree, so for every $\delta>0$ each sufficiently large such subtree of order $n_w$ satisfies $|U_w|\le(m_K+\delta)\sqrt{n_w}$. The boundedly many smaller subtrees contribute $o(1)$ after normalization. Now $\sum_w n_w\le n$ because the subtrees are disjoint. Send $\delta$ to zero. The resulting dot product with the row is bounded in upper limit by $r m_K$.
 - On the remaining children the squared row norm is at most $\sup_{H_w>K} t_w^2 L_w/h_w\le\sup_{H_w>K}t_w L_w$, which tends to zero as $K\to\infty$. The total norm of $U/\sqrt n$ is bounded.
@@ -112,7 +112,7 @@ $$
 
 Also $\sum_v E Z_v^4\le\sum_v t_vD_v^4=o(n^2)$, because a centered Bernoulli variable has fourth moment at most its variance.
 
-For clarity, write the normalized increments in reveal order as $Y_j=Z_{v_j}/\sigma$ and their conditional variances as $v_j$. Then $\sum v_j=V/\sigma^2$ is uniformly bounded and tends to one in $L^2$, and $\sum E Y_j^4=o(1)$. Fix real $s$. Taylor expansion conditioned on the past gives
+For clarity, write the normalized increments in reveal order as $Y_j=Z_{u_j}/\sigma$ for the ordered vertices $u_j$, with conditional variances $v_j$. Then $\sum v_j=V/\sigma^2$ is uniformly bounded and tends to one in $L^2$, and $\sum E Y_j^4=o(1)$. Fix real $s$. Taylor expansion conditioned on the past gives
 
 $$
  E\left[\exp(isY_j+s^2v_j/2)\mid\text{past}\right]
