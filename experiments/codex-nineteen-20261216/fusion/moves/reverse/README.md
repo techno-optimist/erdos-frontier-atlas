@@ -104,3 +104,12 @@ To specialize to [no direct leaves](../../../radial/README.md) in $R$, take $r-1
 ## Replay
 
 Run `python3 -IB check.py` here. The [checker](check.py) tests every parameter and partition in the claim for spanning orders 7 through 21, enumerating the additional loads up to ordering. It checks the two literal lower-host placements and the exchanged partition of the complete edge set, the two tree shapes and the counting formula. It prints the no-direct-leaf cases at 19 and 20 using hexadecimal load digits. The checks at 21 verify only the reduction to lower hosts. Internal packings at that step still require the lower hypothesis.
+
+## Moving several branches
+
+A [cycle and its repair](several.md) move several groups of leaves at once. For **all 367 spanning trees of diameter four** at order 19, there are two ways to use this idea.
+
+* [Restrict only the upper even orders](diameter.md). Every smaller odd tree is arbitrary. There is also a version for spanning order 20.
+* [Restrict only the upper odd orders](opposite.md). Every even tree is arbitrary. In 131 of the 178 non-strict cases there is a condition on the 17-tree alone, giving 1,341 pairs with all remaining orders free.
+
+These are conditions on the trees that donate leaves. They do not require the donors to have diameter four. For a different choice of hypotheses see the [pair map](../../../radial/diameter/README.md).

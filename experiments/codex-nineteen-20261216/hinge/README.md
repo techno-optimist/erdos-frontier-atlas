@@ -68,3 +68,11 @@ A [second package](SEVEN.md) covers seven further pairs with missing edges betwe
 More generally, remove the edge from centre $p$ to centre $q$, where $0 \le p < q \le 6$, and connect $p$ to an independent vertex to which it was not adjacent or to a fresh leaf. For a given pair of centres there are $p+1$ choices. Summing over all such pairs gives 56 candidates. This is a small family of search targets. The universality proof above is specific to the displayed graph.
 
 A capped upper search tested those 56 candidates on 262 selected pairs. The displayed graph could be reached in four cases. All 56 together gave placements for 55 cases before imposing universality of the destination. On a separate sample of 36 pairs we found no such placements within the search limits. These are exploratory counts on selected cases, with some searches stopped at 15,000 nodes. The remaining 55 individual graphs have no universal claim here.
+
+## Beyond the first degree test
+
+Take the [505 original destinations](../destinations/BANK.md). The independent side of each contributes at least eleven points to the [degree test](../fusion/cut/README.md). Two more universal graphs score [ten](TEN.md) and [nine](NINE.md). For these 507 graphs a [second degree inequality](SPREAD.md) still rules out the same eight pairs highlighted by the first inequality.
+
+Then a [508th graph](COLLISION.md) has the very degree profile that one of the eight pairs needs. It even passes the counts for the clique degrees. A leaf with nowhere to attach explains why that pair still cannot reach this graph. The [adaptive argument](../adaptive/README.md) allows the smaller trees to influence the placements.
+
+All three additional graphs have a seven-clique. The graph at the start of this note has a missing clique edge and is counted separately. A [sample of 378 pairs](SAMPLE.md) shows how to use the four new destinations. These pairs can overlap earlier counts.

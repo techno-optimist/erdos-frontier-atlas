@@ -1,0 +1,105 @@
+Order 5, 1 of 1 with at least two hubs, 1 checks
+Order 6, 1 of 1 with at least two hubs, 1 checks
+Order 7, 3 of 3 with at least two hubs, 4 checks
+Order 8, 3 of 3 with at least two hubs, 4 checks
+Order 9, 6 of 6 with at least two hubs, 11 checks
+Order 10, 7 of 7 with at least two hubs, 13 checks
+Order 11, 11 of 11 with at least two hubs, 31 checks
+Order 12, 13 of 13 with at least two hubs, 38 checks
+Order 13, 20 of 20 with at least two hubs, 81 checks
+Order 14, 23 of 23 with at least two hubs, 108 checks
+Order 15, 33 of 33 with at least two hubs, 207 checks
+Order 16, 40 of 40 with at least two hubs, 295 checks
+Order 17, 54 of 54 with at least two hubs, 522 checks
+Order 18, 65 of 65 with at least two hubs, 741 checks
+Order 19, 87 of 87 with at least two hubs, 1278 checks
+88 22 = 22
+97 15 = 15
+A6 11 = 11
+B5 7 = 7
+C4 5 = 5
+D3 3 = 3
+E2 2 = 2
+F1 1 = 1
+555 14 5 = 70
+654 19 3 = 57
+663 19 2 = 38
+744 21 3 = 63
+753 21 2 = 42
+762 21 1 = 21
+771 21 = 21
+843 14 2 = 28
+852 14 1 = 14
+861 14 = 14
+933 10 2 = 20
+942 10 1 = 10
+951 10 = 10
+A32 6 1 = 6
+A41 6 = 6
+B22 4 1 = 4
+B31 4 = 4
+C21 2 = 2
+D11 1 = 1
+4433 7 6 2 = 84
+4442 7 6 1 = 42
+5333 17 6 2 = 204
+5432 17 4 1 = 68
+5441 17 4 = 68
+5522 17 2 1 = 34
+5531 17 2 = 34
+6332 20 4 1 = 80
+6422 20 2 1 = 40
+6431 20 2 = 40
+6521 20 1 = 20
+6611 20 = 20
+7322 14 2 1 = 28
+7331 14 2 = 28
+7421 14 1 = 14
+7511 14 = 14
+8222 9 2 1 = 18
+8321 9 1 = 9
+8411 9 = 9
+9221 6 1 = 6
+9311 6 = 6
+A211 3 = 3
+B111 2 = 2
+33322 3 9 2 1 = 54
+33331 3 9 2 = 54
+43222 19 6 2 1 = 228
+43321 19 6 1 = 114
+44221 19 3 1 = 57
+44311 19 3 = 57
+52222 21 6 2 1 = 252
+53221 21 3 1 = 63
+53311 21 3 = 63
+54211 21 2 = 42
+55111 21 = 21
+62221 14 3 1 = 42
+63211 14 2 = 28
+64111 14 = 14
+72211 9 2 = 18
+73111 9 = 9
+82111 6 = 6
+91111 4 = 4
+222222 1 14 6 2 1 = 168
+322221 3 9 3 1 = 81
+332211 19 6 2 = 228
+333111 19 6 = 114
+422211 19 6 2 = 228
+432111 19 4 = 76
+441111 19 = 19
+522111 14 4 = 56
+531111 14 = 14
+621111 9 = 9
+711111 6 = 6
+2222111 1 9 4 = 36
+3221111 21 6 = 126
+3311111 21 = 21
+4211111 14 = 14
+5111111 10 = 10
+22111111 20 = 20
+31111111 14 = 14
+111111111 21 = 21
+Order 20, 104 of 104 with at least two hubs, 1819 checks
+Further parameter checks 1588
+Checked 51 equal-load examples
