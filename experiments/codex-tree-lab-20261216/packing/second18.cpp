@@ -104,11 +104,15 @@ Graph subtract(const Host& h,const Host& child) {
 // Use the high degrees as vertex names. Each remaining vertex is
 // uniquely specified up to twins by the list of those names it meets.
 vector<int> fingerprint(const Graph& g) {
+    // The degree-seven clique vertex may have a true twin. The two
+    // choices for this name are then interchangeable.
     int high=0;
+    bool seven=false;
     array<int,18> degree{};
     for (int i=0;i<18;++i) {
         degree[i]=__builtin_popcount(unsigned(g[i]));
-        if (degree[i]>=7) high|=1<<i;
+        if (degree[i]>7 || (degree[i]==7 && !seven)) high|=1<<i;
+        if (degree[i]==7) seven=true;
     }
     check(__builtin_popcount(unsigned(high))==7,"not seven high vertices");
     int names=0;

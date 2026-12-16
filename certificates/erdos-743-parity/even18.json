@@ -1,0 +1,35 @@
+{
+  "order": 18,
+  "pairs": 2393110440,
+  "tree_counts": [
+    1,
+    1,
+    2,
+    3,
+    6,
+    11,
+    23,
+    47,
+    106,
+    235,
+    551,
+    1301,
+    3159,
+    7741,
+    19320,
+    48629,
+    123867
+  ],
+  "even_sequences": 121864977735764477760,
+  "shape_sequences": 21753456639622238472421409729590190400,
+  "inputs": {
+    "leaves18.txt": "4537eabc2efd4e9cc28691ebb74c03596a11e9b28c6f46723d603bdda22771c7",
+    "destinations.txt": "c76c3a4c83ebe4d50fa8316203ae805156113965b6ef562f9006dfa053db6566",
+    "crossing.txt": "bd295709a9af0a5ca0aed494382c16bb69d045591b2481a02b719c05c590054c",
+    "continued.txt": "585143596d524224d3b73227c7e96af7623454addf82d87fb93ab21dc28aa761",
+    "deeper.txt": "cba36445d246213560195c52aadea9313fb4e825b563e3daf363e9dddeb323e6",
+    "harder.txt": "193b7b58cb24405aa5dbc849053767bd7f61f477a10dfe360a7b7525b3b30986",
+    "islands.txt": "adc6f198a8ec0c16c10880c225c3477c82c6f08a398f11e2dbeadd22a3120948"
+  },
+  "verified": true
+}

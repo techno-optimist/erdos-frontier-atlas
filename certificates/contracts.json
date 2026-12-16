@@ -5210,7 +5210,7 @@
    "artifacts": [
     {
      "path": "certificates/erdos-743-parity/verify.py",
-     "sha256": "9cad3b0415972c5b3c8fbba9d98010718fdd18f581c305465ce04439bec63354"
+     "sha256": "09124c086bee496cbf3cb9ef099b31b391bf3d0d5db1be49be12edd4cbcadcda"
     },
     {
      "path": "certificates/erdos-743-parity/replay.cpp",

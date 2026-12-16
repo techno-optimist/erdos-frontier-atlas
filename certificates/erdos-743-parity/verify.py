@@ -47,7 +47,8 @@ def replay(order):
 
 
 if __name__ == "__main__":
-    require(sys.argv[1:] in ([], ["--through-17"]), "usage: verify.py [--through-17]")
+    require(sys.argv[1:] in ([], ["--through-17"], ["--through-18"]),
+            "usage: verify.py [--through-17 | --through-18]")
     evidence = replay(ORDER)
     expected = json.loads((HERE / "receipt.json").read_text())
     require(evidence == expected, f"receipt mismatch: {evidence!r}")
@@ -64,3 +65,27 @@ if __name__ == "__main__":
                 "parity product mismatch")
         print(json.dumps(dict(order=17, shape_sequences=prod(counts), verified=True),
                          sort_keys=True, separators=(",", ":")))
+        if sys.argv[1] == "--through-18":
+            # H_18 supplies the even trees. The complement after reversing
+            # H_17 has already been checked on every odd sequence.
+            folder = HERE.parents[1] / "experiments" / "codex-tree-lab-20261216" / "packing"
+            names = ("leaves18.txt", "destinations.txt", "crossing.txt", "continued.txt",
+                     "deeper.txt", "harder.txt", "islands.txt")
+            inputs = {f: sha256((folder / f).read_bytes()).hexdigest() for f in names}
+            result = sp.run([sys.executable, "-IB", str(folder / "finale.py")],
+                            stdout=sp.PIPE, text=True, check=True)
+            print(result.stdout, end="")
+            n = 123867
+            pairs = counts[-2] * n
+            require(result.stdout.splitlines()[-1] ==
+                    f"PASS {pairs:,} of {pairs:,} pairs, 0 still open",
+                    "missing H18 coverage verdict")
+            counts = counts + [n]
+            even = prod(counts[::2])
+            require(even * odd["odd_sequences"] == prod(counts), "parity product mismatch")
+            final = dict(order=18, pairs=pairs, tree_counts=counts, even_sequences=even,
+                         shape_sequences=prod(counts), inputs=inputs, verified=True)
+            require(final == json.loads((HERE / "even18.json").read_text()),
+                    f"receipt mismatch: {final!r}")
+            print(json.dumps(final, sort_keys=True, separators=(",", ":")))
+            print("receipt-checked: even18.json")
