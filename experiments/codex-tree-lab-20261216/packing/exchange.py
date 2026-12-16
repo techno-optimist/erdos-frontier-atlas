@@ -80,6 +80,69 @@ def capacity():
     print("Distinct full subdivisions", len(subdivisions))
 
 
+def profile(n, edges):
+    """Count edges meeting every subset, grouped by set size."""
+    masks = [(1 << i) | (1 << j) for i,j in edges]
+    best = [0]*(n+1)
+    for subset in range(1 << n):
+        size = bin(subset).count("1")
+        count = sum(bool(subset & mask) for mask in masks)
+        best[size] = max(best[size], count)
+    return best
+
+
+def perfect(n, edges):
+    def rec(left):
+        if not left:
+            return True
+        v = min(left)
+        for i,j in edges:
+            if v in (i,j) and {i,j} <= left and rec(left-{i,j}):
+                return True
+        return False
+    return rec(set(range(n)))
+
+
+def classes(n,k):
+    subdivided = set()
+    if k % 2:
+        t = (k+1)//2
+        for little in catalogue(t):
+            edges = [(v, t+i) for i,e in enumerate(little) for v in e]
+            subdivided.add(key(k, edges))
+    result = []
+    for tree in catalogue(k):
+        if k % 2:
+            special = key(k, tree) in subdivided
+        elif k == n:
+            special = max(Counter(v for e in tree for v in e).values()) <= 2
+        else:
+            special = perfect(k, tree)
+        result.append((profile(n, tree), special))
+    return result
+
+
+def table():
+    """Check both parity cases with all possible top pairs and path suffix."""
+    for n in range(7,11):
+        base = half(n)
+        left, right = classes(n,n), classes(n,n-1)
+        suffix = [sum(min(2*s,j-1) for j in range(n-4,1,-2))
+                  for s in range(n+1)]
+        checked = failures = 0
+        for edge in set(combinations(range(n),2)) - base:
+            host = profile(n, base | {edge})
+            demand = [a-b for a,b in zip(host, suffix)]
+            for first, a in left:
+                for second, b in right:
+                    failed = any(x+y < z for x,y,z in zip(first, second, demand))
+                    predicted = min(edge) < (n-3)//2 and a and b
+                    require(failed == predicted, "wrong exceptional shapes")
+                    failures += failed
+                    checked += 1
+        print("Order", n, "pairs with transfer", checked, "failures", failures)
+
+
 def count():
     parents = Counter()
     largest = Counter()
@@ -91,6 +154,8 @@ def count():
             largest[target] = max(largest[target], number)
 
     require(len(small) == 19320 and len(parents) == 48629, "wrong census size")
+    unique = Counter(largest[t] for t in parents if parents[t] == 1)
+    require(unique == Counter({1: 15, 2: 1}), "one-shortening cases")
     print("Distinct shortened shapes per 17-tree")
     print(sorted(Counter(parents.values()).items()))
     print("Maximum number of attachment vertices in a single shortening")
@@ -101,4 +166,5 @@ def count():
 if __name__ == "__main__":
     hosts()
     capacity()
+    table()
     count()

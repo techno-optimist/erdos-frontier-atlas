@@ -25,6 +25,17 @@ In each of the 36 calculations the minimizer is unique inside each phase. Precis
 * **An intervening path.** At $N=10$ the nine-vertex path wins between two subdivided stars. From $N=11$ onward the last change always adds one more arm to a subdivided star. The [first and last switch argument](ends.md) proves the unrestricted assertion for all such $N$ and identifies many preceding switches. The last threshold grows like $2^r/r$ when $N=2r+1$ or $2r+2$.
 * **Scope.** For the infimum over unrestricted finite trees, [the large-order argument](../edge/defect.md) gives a positive finite-size gap at every fixed activity. These champions minimize under a size limit. At $\lambda=1$ see the [peak problem](../peak/README.md) for why the unrestricted infimum matters.
 
+## What happens beyond the table?
+
+These arguments are proposed for mathematical review. Only their finite examples and explicit checks have been replayed.
+
+1. With maximum degree two the only competitors are paths. The [path argument](path_mean.md) identifies every switch. Each winning path has odd order.
+2. As the activity becomes large, the leading correction to the normalized mean depends on the ratio of counts one step below the maximum and at the maximum. The [matching argument](slots.md) proposes an exact extremum for every order and degree cap. [Reflecting branches](polarize.md) gives a coefficient comparison for subdivisions, including counts of several disjoint subtrees.
+3. The [degree-dependent switches](last_mean.md) generalize the last part of the star calculation. For large size limits and degree caps of at least three, the proposed final winner is the full subdivision of a breadth-first tree with degrees filled greedily. For a fixed degree bound, the location of the last switch grows exponentially with the size limit.
+4. With no size limit, a [hub joining stars](hub.md) sharpens the second term of the unrestricted large-activity estimate. For the leading term with a degree cap, compare the [entropy argument](../edge/entropy.md). Its constant $h_{\Delta-1}$ equals $\log\gamma_\Delta$ in the switch calculation.
+
+Run `python3 -IB slots.py` and `python3 -IB polarize.py` for the auxiliary checks on small forests, exact coefficient comparisons, path recurrences and switch brackets.
+
 ## A tree in two roles
 
 Take a center, attach four neighbors, then give each neighbor three leaves. Its independence polynomial is

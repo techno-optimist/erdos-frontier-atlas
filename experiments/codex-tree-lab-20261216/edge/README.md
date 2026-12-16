@@ -52,6 +52,8 @@ Three follow-up arguments link the limit law to the size and location of a block
 
 The [mean gap estimate](defect.md) sharpens the last result to $(n/\log n)^\beta$ up to constant factors. A useful separate prediction holds for every compact interval of positive activities. No finite tree attains the infimum mean ratio there. Restricting to trees of at most $m$ vertices costs order $1/m$. A [bounded-degree construction](bounded.md) and [reconnection argument](glue.md) also give sharp run lengths with any fixed maximum degree bound at least seven, with the corresponding variational exponent.
 
+The [guide to run lengths](orders.md) distinguishes the rank restrictions. See the [wider fractions](wide.md) for degree caps of four or more and the [binary construction](binary.md) for degree three. The [twelve-moment test](high.md) extends the subcubic prediction to **every fixed fraction from 0.911942 up to, but excluding, one**. The [central-window result](near.md) asks how early a break can occur within one standard deviation of the mean. For large activities an [entropy calculation](entropy.md) links the mean to counting subtrees. Its constant $h_{\Delta-1}$ is the logarithm of the growth rate $\gamma_\Delta$ in the independent [high-activity switch calculation](../mean/last_mean.md).
+
 These are proposed mathematical arguments. The replays check the indicated finite claims and numerical inequalities.
 
 ## A sum that cancels on edges
@@ -136,9 +138,16 @@ python3 -IB profiles.py
 python3 -IB powers.py
 python3 -IB fraction.py
 python3 -IB arc.py
+python3 -IB wide.py
+python3 -IB binary.py
+python3 -IB structure.py
+python3 -IB high.py
+python3 -IB entropy.py
 python3 -IB ../curvature/shift.py
 python3 -IB ../curvature/cross.py
 ~~~
+
+The [binary replay](binary.md#replay) also uses a short C++17 program. Run the Python checks with assertions enabled.
 
 The first checker certifies 24,401 terminal intervals for $\lambda=1$ and 45,189 for $\lambda=12$. The second uses a different enclosure of the left side and a different logarithm expansion. See the [second check](slope.md) for its error estimates.
 

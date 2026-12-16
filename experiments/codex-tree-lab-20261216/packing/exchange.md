@@ -10,6 +10,23 @@ There is an exact obstruction to getting additional coverage this way. Suppose e
 
 More generally let $\mathcal P(T)$ consist of the free tree shapes obtained by deleting a leaf. The $C$ route works precisely when some $F\in\mathcal P(T)$ admits an $H_{18}$ packing with $A$ and those smaller even trees, with a vertex of $F$ that can recover $T$ by leaf attachment placed at 1. A search that only reuses existing $H_{18}$ witnesses can therefore skip a request when the list contains no witness for any such $F$. A missing entry in a list of examples does not prove impossibility.
 
+### Exactly sixteen shapes have only one shortening
+
+The [Harary–Palmer theorem, quoted by Asciak et al. as Theorem 2.1(i)](https://ajc.maths.uq.edu.au/pdf/60/ajc_v60_p169.pdf#page=4), says that if deleting either of two leaves gives isomorphic trees, some automorphism carries one leaf to the other. Thus having only one shortened shape is the same as having one orbit of leaves.
+
+At order 17 the tree then has a single center. Indeed if the center were an edge, transitivity between leaves on opposite sides would force equal halves, contradicting odd order. Root at the center. The branches must be identical as rooted trees, and within each branch all its descendant leaves must be equivalent under automorphisms fixing its root.
+
+Let $u_s$ count rooted trees of order $s$ whose childless vertices form one orbit. We have $u_1=1$ and
+$$
+                      u_s=\sum_{d\mid s-1}u_{(s-1)/d}
+                      \qquad (s>1)
+$$
+by choosing the number $d$ of identical branches. At the center require at least two branches. Conversely any such choice works, since the equal branch heights make the chosen vertex the unique center. At order 17 there are therefore
+$$
+                      u_8+u_4+u_2+u_1=11+3+1+1=16
+$$
+shapes, including the four-branch example above.
+
 ## Moving the extra edge
 
 Instead give the join a new leaf at label 1. For each $v\in\{2,\ldots,17\}$ consider the complementary pair
@@ -29,6 +46,8 @@ $$
 $$
 
 **At least $r(T)$ different labels work on the odd side.** Indeed take a maximizing $F$, place it with all the smaller odd requests in $J$, and try each of the $r(T)$ distinct images as $v$. Thus if fewer than $r(T)$ labels fail on the even side, that sequence packs. For example, to go beyond the original split, any $r(T)\ge3$ guarantees at least one successful choice outside 16 and 17.
+
+Of the sixteen shapes with a single shortening, the path has $r(T)=2$ and every other one has $r(T)=1$. Indeed, in a nonpath at least two central branches still attain the original maximum depth after one leaf is removed. This is automatic with at least three branches. With two branches each contains multiple leaves at that depth. The shortened tree therefore retains the unique center and the original radius. Any successful reattachment must retain this center too, since adding a vertex cannot decrease the eccentricity of an old vertex. At the level just above the original leaves exactly one vertex now has one fewer child than the common original number, determining the only possible attachment.
 
 There is another shortcut if the order-15 request is a star and $T$ is not. Delete two leaves of $T$ with distinct parents. This is possible because a nonstar tree has diameter at least three. Pack the shortened tree and all smaller odd requests through order 13 in the copy of $H_{15}$ on labels 2 through 16 in $J$. Restore one leaf at 17 and the other at 1. We can choose which leaf goes to 1, so its parent can avoid 16, giving some $v\in\{2,\ldots,15\}$. The remaining fourteen edges at 17 form the order-15 star. If $T$ itself is a star, the [complete star reduction](merge.md) already applies in $K_{18}$.
 

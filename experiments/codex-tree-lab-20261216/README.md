@@ -35,6 +35,8 @@ The [editor replay](packing/probes/leaf_check.js) checks all 177,321 tip choices
 
 [The switching tree](mean/switches.html) lets you change the weight of larger independent sets, draw a random set and watch the champion change. Try **A tiny window**. The winner lasts for less than 0.00008 in the weight. The [exact comparison](mean/README.md) finds 51 phases among 1,346,024 trees through 20 vertices, and 26 under a degree-three limit. At every size limit from 11 onward, the [last unrestricted switch](mean/ends.md) simply adds one more arm to a subdivided star.
 
+The [degree-two calculation](mean/path_mean.md) describes every switch on paths. With a higher degree bound and sufficiently large weight, [subdivisions of breadth-first trees](mean/last_mean.md) become optimal under a size limit. Removing that limit brings in [a different family of hubs](mean/hub.md).
+
 ## How long can a run last?
 
 [The longest run of breaks](curvature/runs.md) is proposed to have order **$n/\log\log n$** in forests on $n$ vertices. The [upper argument](curvature/runs-upper.md) works for all forests, including ties in the inequality. For the [lower argument](curvature/runs-lower.md), trees of maximum degree three suffice at every sufficiently large order. [Three improvements](curvature/constant.md) bring the proposed lower constant above 0.01357, with an upper constant below 0.11553. These proofs are research drafts. The exact checks cover their finite calculations.
@@ -42,6 +44,8 @@ The [editor replay](packing/probes/leaf_check.js) checks all 177,321 tip choices
 Fix a cutoff much earlier in the sequence, at 88.275% of the largest possible independent-set size. Now the [proposed growth exponent](edge/fraction.md) drops to **between 0.63368 and 0.63549**. The [proposed sharp order](edge/defect.md) is $(n/\log n)^\beta$ with this exponent $\beta$. A [bounded-degree version](edge/glue.md) distinguishes the thresholds for connected trees and forests. A [second numerical check](curvature/cross.md) shows why it helps to look off center. At the center of each of the two calibrated distributions the curvature has the wrong sign. A small displacement reverses it.
 
 [Compare the growth rates](edge/orders.md) as you move the cutoff. The [wider calculation](edge/wide.md) covers fractions from 88.2748% through 88.92% for arbitrary forests and gives intervals for every degree cap from four up. For [degree three](edge/binary.md) the interval is 91.1942% to 91.25%. Another way to choose a rank is to weight each set of size $j$ by $\lambda^j$ and look within one standard deviation of the mean. The [central-window argument](edge/near.md) proposes a sharp order for how far the first such break has to lie above the minimum normalized mean.
+
+For degree at most three a [test using twelve moments](edge/high.md) gives the proposed sharp order for every fixed fraction from 91.1942% up to, but excluding, 100%. The [entropy bound](edge/entropy.md) predicts how quickly the exponent approaches one.
 
 ## All choices through order 17
 
@@ -60,6 +64,10 @@ In [Let the third tree decide](packing/deeper.md), 72 pairs get their own choice
 [920 possible destinations](packing/destinations.md) each handle every sequence of even orders from fourteen down. Removing the largest two even trees and leaving any one of these graphs is sufficient for that half. A [second split](packing/joint.md) gives the order-sixteen tree to a different host together with all odd orders through fifteen. It handles all 149,556,120 pairs of the two largest shapes on that side.
 
 A [counting obstruction](packing/incidence.md) explains why a tempting switch fails. If the two largest orders stay together and the third goes to the other side, no single host on 18 vertices can handle all requests assigned to the first side under that split. One can still [choose a different split](packing/exchange.md) for different requests.
+
+### Two prescribed roots
+
+In the even half, subdivide every edge of a tree and attach an extra leaf at a vertex of your choice. The [root-changing construction](packing/subdivision.md) handles two such exceptions to the usual star families when all requests after the second are ordinary stars. In the odd half, every first placement of a full subdivision works with the continuation rule. The finite checks include all 55,440 marked placements in the order-14 test.
 
 ## Read the arguments
 

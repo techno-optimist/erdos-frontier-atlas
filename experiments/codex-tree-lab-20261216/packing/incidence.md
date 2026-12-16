@@ -61,7 +61,7 @@ Outside the table at least one strict margin pays for the extra edge at every $s
 
 For $n=18$ and $e=\{1,17\}$ these numbers are 77 and 78. The 47 free trees of order nine give 47 distinct full subdivisions, since the smaller color class identifies precisely the vertices to suppress.
 
-Run `python3 -IB exchange.py` here. The [check](exchange.py) counts the subdivisions and tests admissible transfers at order 18 by counting covered edges on all subsets.
+Run `python3 -IB exchange.py` here. The [check](exchange.py) counts the subdivisions and tests admissible transfers at order 18 by counting covered edges on all subsets. At orders 7 through 10 it compares the table against every transferred edge and every pair of largest trees, taking paths at the smaller orders.
 
 ## Why the star moves are forced in every universal parity host
 
