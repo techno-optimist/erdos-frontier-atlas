@@ -1,4 +1,4 @@
-"""Verify a complete family of pairs with at most four leaves per tree."""
+"""Verify a complete family of pairs with at most four or five leaves per tree."""
 from collections import Counter
 from math import comb
 from pathlib import Path
@@ -130,11 +130,13 @@ if __name__ == "__main__":
     parser.add_argument("--threads", type=int, default=2, choices=range(1, 65), metavar="N")
     parser.add_argument("--products-only", action="store_true",
                         help="assume the lower proofs including all 505 destinations")
+    parser.add_argument("--five", action="store_true", help="allow five leaves per tree")
     args = parser.parse_args()
     bank = base.DESTINATIONS / "bank505.txt"
     base.confirm_bank(bank)
     if not args.products_only:
         base.verify_lower(bank)
     with tempfile.TemporaryDirectory() as path:
-        run(Path(path), bank, 4, HERE / "four.txt", args.threads)
+        bound, seeds = (5, "five.txt") if args.five else (4, "four.txt")
+        run(Path(path), bank, bound, HERE / seeds, args.threads)
     base.confirm_bank(bank)

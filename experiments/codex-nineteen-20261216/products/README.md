@@ -16,7 +16,7 @@ Both readers counted **40,768 complete rows**, **178 complete columns** and **70
 
 ## A smaller rectangle with no gaps
 
-The [two trees with few leaves](limited/README.md) have a shorter replay of their own. With at most four leaves each, the orders 19 and 17 give 461 rows and 286 columns. The 1,259 instructions cover all their combinations. This check accepts no columns in advance.
+The [two trees with few leaves](limited/README.md) have a shorter replay of their own. With at most five leaves each, the orders 19 and 17 give 3,712 rows and 1,782 columns. Only 10,299 instructions suffice for all 6,614,784 pairs. The version with at most four leaves on each side needs 1,259. These checks accept no columns in advance.
 
 ## A second search with 250 destinations
 

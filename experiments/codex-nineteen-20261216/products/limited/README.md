@@ -1,12 +1,13 @@
 # Two trees with few leaves
 
-**Every pair of trees of orders 19 and 17 with at most four leaves each packs into $K_{19}$ with every choice of the remaining trees.** This is a finite computational result for review. Counts are of unlabelled shapes.
+**Every pair of trees of orders 19 and 17 with at most five leaves each packs into $K_{19}$ with every choice of the remaining trees.** This is a finite computational result for review. Counts are of unlabelled shapes.
 
 | Leaves allowed on each tree | Trees on 19 | Trees on 17 | Pairs | Product instructions |
 |---|---:|---:|---:|---:|
 | At most four | 461 | 286 | 131,846 | [1,259](four.txt) |
+| At most five | 3,712 | 1,782 | 6,614,784 | [10,299](five.txt) |
 
-At four leaves a tree either has one vertex of degree four or two of degree three, with all other nonleaves of degree two. There is no restriction on the lengths of the paths between these vertices and the leaves. The result also includes paths and all three-leaf trees. For comparison, [Uyar's order-15 result](https://aliuyar.dev/math/gyarfas-lehel-tree-packing/) includes the case of at most three leaves each on the 15- and 13-trees. The calculations here use the [Atlas parity certificate](../../../../certificates/erdos-743-parity/README.md) as a prerequisite.
+In a tree with $L$ leaves, the sum of $d(v)-2$ over vertices of degree at least three is $L-2$. At five leaves, the branching degrees can be 5, or 4 and 3, or three 3s. At four leaves a tree either has one vertex of degree four or two of degree three, with all other nonleaves of degree two. There is no restriction on the lengths of the paths between these vertices and the leaves. The result also includes paths and all three-leaf trees. For comparison, [Uyar's order-15 result](https://aliuyar.dev/math/gyarfas-lehel-tree-packing/) includes the case of at most three leaves each on the 15- and 13-trees. The calculations here use the [Atlas parity certificate](../../../../certificates/erdos-743-parity/README.md) as a prerequisite.
 
 ## Why the list is short
 
@@ -15,6 +16,8 @@ An instruction places just one tree. Its unused edges form a middle graph. Any e
 We restrict both axes before taking the union. The even trees still have the other half of the complete graph. No high-degree columns are assumed and no claim about the other rows is needed.
 
 For four leaves we tried the first 1,000 instructions of the large search. Of these, 218 contributed. They left 23,384 missing pairs. We then sampled a missing partner per active row, alternating which order came first. We tried to place the two trees jointly, increasing the search budget as progress slowed. For each success both candidate middle graphs went back into the product test. The final file needs 4,384 outer and 31,317 inner injections. The two readers agree on every total.
+
+The five-leaf calculation starts with all 1,259 instructions from the four-leaf file, then repeats the sampling procedure in the larger rectangle. The first 1,000 instructions alone leave 327,128 pairs to cover. The first two rounds of joint search, at 3,400 nodes per trial, bring the gap count down to 49,577. At 10,000 retained instructions there are still 407 gaps. The last two are filled in separate rounds allowing up to 1,800,000 nodes. Both readers check **82,927 outer and 653,841 inner injections** and agree on all 6,614,784 pairs. The longer file includes its shorter prefix, so run it on its own.
 
 ## A separate check on the size of the rectangle
 
@@ -35,7 +38,8 @@ To see the correction, the directed-edge-rooted trees correspond to ordered pair
 Use Python 3.9 or later, LZMA and a C++17 compiler. Run here.
 
 ~~~sh
+python3 -IB check.py --threads 2 --five
 python3 -IB check.py --threads 2
 ~~~
 
-The command verifies the destination list and its lower proof. If those have already been checked, use `--products-only`. The earlier parity result remains an input. The driver checks that a damaged seed, a repeated image, truncation, trailing data and an incomplete product list all fail. The two reader processes exchange placements through a pipe. No binary proof file is needed.
+Each command verifies the destination list and its lower proof. If those have already been checked, use `--products-only`. The earlier parity result remains an input. The driver checks that a damaged seed, a repeated image, truncation, trailing data and an incomplete product list all fail. The two reader processes exchange placements through a pipe. No binary proof file is needed.
