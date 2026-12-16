@@ -18,6 +18,21 @@ A different route begins with any packing on 18 points. Add the nineteenth as th
 * [Fishburn](https://doi.org/10.1002/jgt.3190070309) for the half-complete hosts and [Uyar](https://aliuyar.dev/math/gyarfas-lehel-tree-packing/) for a recent account of finite proofs and paired families.
 * [Problem 743](https://www.erdosproblems.com/743) for context. We make no claim of priority or a solution at general order.
 
+## A star, split in two
+
+Open [the offline page](double.html) locally to choose a second center and trade leaves. Every example checks all 171 edges, and the download includes the owner of each edge before and after the trades. The [counting proof](double.md) covers **all eight double stars at order 17** with every other order through 19 unrestricted. Four of these shapes lie outside the previous twelve, bringing the combined total to sixteen columns. The first pass below counts only the original twelve.
+
+The examples illustrate the argument. To test them, run these commands here.
+
+~~~sh
+node double_check.js
+python3 -B double_browser.py
+~~~
+
+The [first check](double_check.js) needs only Node. It verifies that the three input lists match [Borrow a leaf](../codex-tree-lab-20261216/packing/swap.html). Across 102 starts and 919 choices of partner it tests all 16 splits and each individual group, giving 23,689 checks. It reconstructs the partitions by union-find, compares the permutations of the donors edge by edge and validates the exported lists. It rejects an invalid start, a repeated selection and a repeated edge.
+
+The optional [browser check](double_browser.py) needs Python, Playwright and Chromium. Set `CHROMIUM_PATH` for a custom executable. The page runs offline at widths 320, 390, 768, 820 and 1280. The test exercises the controls, checks for overlapping circles and verifies that the downloaded file lists every edge.
+
 ## First pass · change one edge
 
 The [first replay](first.cpp) covers **5,440,888,458** pairs, with every choice of smaller trees allowed. The count includes the twelve previously settled columns. There are **38,329** complete rows. The remaining 10,020,945,237 cells measure what these particular moves miss. They give no obstruction to packing.

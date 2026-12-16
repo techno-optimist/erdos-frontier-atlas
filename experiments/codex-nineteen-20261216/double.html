@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>A star, split in two · Erdős Frontier Atlas</title>
+<style>
+:root{
+ --paper:#f8f6ed;--ink:#192f2b;--muted:#50645e;--line:#bac9be;--hint:#edf0e7;--shell:#fffef8;
+ --sea:#006356;--active:#d4eee1;--spruce:#103c36;--soft:#a6e8d1;--gold:#ffd184;
+ --serif:Georgia,'Times New Roman',serif;--mono:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace
+}
+@media(prefers-color-scheme:dark){
+ :root{--paper:#0d211e;--ink:#f9f5e9;--muted:#becec6;--line:#44665b;--hint:#1c362e;--shell:#122a25;--sea:#9be0c8;--active:#205b4d;--spruce:#09332d}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}
+header,main,footer{width:min(1180px,93%);margin:auto}
+header,footer,.intro,.key,.bar,.settings,.result,.top,.choices,.chips,.control{display:flex;align-items:center;justify-content:space-between;gap:12px}
+a{color:var(--sea);text-underline-offset:4px}
+header{padding:19px 0 14px;border-bottom:1px solid}
+header a{font:21px var(--serif);letter-spacing:-.45px;color:var(--ink);text-decoration:none}
+header a:hover{text-decoration:underline}
+.tag,h3,.badge{font:600 12px/1.4 var(--mono);letter-spacing:1px;text-transform:uppercase}
+.tag{color:var(--sea)}
+.intro{margin:32px 0 25px;align-items:end}
+h1,h2,p,h3{margin:0}
+h1{font:normal clamp(44px,5.6vw,80px)/1.07 var(--serif);letter-spacing:-.055em}
+h1 em{font-weight:normal;color:var(--sea)}
+.intro p{font-size:17px;max-width:41ch;margin:0 0 5px}
+.lab{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(316px,1fr);gap:26px}
+figure{margin:0;background:var(--spruce);color:#fffbee;border-radius:10px;overflow:hidden}
+.key{padding:17px 23px 0;font-size:15px}
+#tree{display:block;width:100%;height:auto;aspect-ratio:724/336}
+#tree text{font:600 21px var(--mono);text-anchor:middle;fill:#10342e}
+#tree .center text{font-size:25px}
+#tree .focus circle{stroke:#fff;stroke-width:4px}
+#tree .focus line{stroke-width:4px}
+.x{color:var(--gold)}.v{color:var(--soft)}
+figcaption{padding:0 23px 21px}
+.bar{gap:20px}
+.readout{font:32px/1 var(--serif);white-space:nowrap;min-width:3.3em}
+input{width:100%;accent-color:var(--soft);height:28px;cursor:pointer;margin:0}
+button,select{font:inherit;color:inherit;cursor:pointer;background:var(--shell);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ec8549;outline-offset:3px}
+button:hover,select:hover{border-color:var(--sea)}
+.choices{margin-top:14px;gap:8px;justify-content:start}
+.choices button{font-size:14px;padding:6px 13px;background:transparent;color:#fffbee;border-color:#73988b}
+.choices button:hover{background:#24554b;border-color:white}
+.control{margin:16px 0 0;align-items:end}
+.settings{flex-wrap:wrap;justify-content:start;gap:12px}
+.settings label{color:var(--muted);font-size:13px;flex:1}
+select{display:block;margin-top:3px;color:var(--ink);width:100%;min-width:64px;font-size:16px}
+select#source{min-width:110px}
+#save{background:var(--ink);border-color:var(--ink);color:var(--paper);white-space:nowrap;font-weight:500}
+#save:hover{background:var(--sea);border-color:var(--sea)}
+aside{display:flex;flex-direction:column}
+h2{font:normal 32px/1.12 var(--serif);letter-spacing:-.04em}
+aside p,.small{font-size:14px;color:var(--muted);margin:8px 0 12px}
+.badge{font-size:11px;letter-spacing:.2px;color:var(--sea);white-space:nowrap}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.chip{display:grid;grid-template-columns:30px auto;align-items:center;text-align:left;padding:6px;gap:7px;min-height:47px}
+.chip[aria-pressed=true]{border-color:var(--sea);background:var(--active)}
+.weight{display:grid;place-items:center;border-radius:50%;width:30px;height:30px;background:var(--hint);font:18px var(--serif);border:1px solid var(--line)}
+[aria-pressed=true] .weight{color:var(--shell);background:var(--sea);border-color:transparent}
+.chip b,.chip small{display:block;font:600 13px/1.25 var(--mono)}
+.chip small{font:12px/1.25 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--muted)}
+#detail{margin:12px 0;padding:12px 0;border-top:1px solid var(--line);min-height:5em}
+.result{margin-top:auto;padding:11px 14px;background:var(--hint);border-radius:6px;flex-wrap:wrap;font-size:14px;gap:6px;color:var(--sea)}
+.result strong{font:24px var(--serif);letter-spacing:-.5px}
+article{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;border-top:1px solid;margin:32px 0;padding-top:22px}
+article p{margin-top:8px}
+footer{color:var(--muted);font-size:14px;padding:20px 0 34px;border-top:1px solid var(--line);flex-wrap:wrap}
+@media(max-width:960px){
+ .lab{gap:18px;grid-template-columns:minmax(0,1.8fr) minmax(302px,1fr)}
+ .intro{align-items:start;flex-direction:column;gap:8px;margin:22px 0}
+ .intro p{max-width:68ch}
+ .control{flex-wrap:wrap}
+ .settings{width:100%;gap:8px}
+}
+@media(max-width:800px){
+ .lab,article{grid-template-columns:1fr}
+ .lab,article{gap:24px}
+ .chips{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+ article{margin:25px 0}
+ #detail{min-height:0}
+ .settings{width:auto;flex:auto}
+}
+@media(max-width:565px){
+ header{padding-top:14px}
+ header a{font-size:17px}
+ .tag{font-size:10px;letter-spacing:.4px}
+ .intro p{font-size:15px}
+ .key,figcaption{padding-left:12px;padding-right:12px}
+ .key{font-size:13px;padding-top:12px}
+ figcaption{padding-bottom:12px}
+ .readout{font-size:25px}
+ .choices button{font-size:13px;flex:auto;padding:8px 5px}
+ #save{width:100%}
+ .settings label{flex:auto}
+ .settings{width:100%}
+ .settings select{min-width:0;padding:8px 4px}
+ .settings select#source{min-width:78px}
+ .bar{gap:10px}
+ .chips{grid-template-columns:1fr 1fr}
+ .chip{gap:4px}
+ .chip b{font-size:12px}
+ h2{font-size:28px}
+}
+</style>
+</head>
+<body>
+<header><a href="../codex-tree-lab-20261216/packing/swap.html">Erdős Frontier Atlas</a><span class="tag">743 / Order 19</span></header>
+<main>
+<div class="intro">
+<h1>A star, <em>split in two</em></h1>
+<p>Move fifteen leaves between two centers. Can every other tree keep its shape while all 171 edges stay covered exactly once?</p>
+</div>
+<div class="lab">
+<section aria-label="Double star laboratory">
+<figure>
+<div class="key"><span class="x" id="left"></span><span class="v" id="right"></span></div>
+<svg id="tree" role="img" viewBox="0 0 724 336" aria-labelledby="diagram" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption>
+<div class="bar">
+<label for="split" class="readout" id="total"></label>
+<input type="range" min="0" max="15" step="1" value="7" id="split" aria-label="Leaves at the right center">
+</div>
+<div class="choices">
+<button id="star">Start as a star</button>
+<button id="even">Split 8 + 7</button>
+<button id="reverse">Reverse</button>
+</div>
+</figcaption>
+</figure>
+<div class="control">
+<div class="settings">
+<label>Example<select id="source"><option value="mixed">Mixed</option><option value="paths">Paths</option><option value="stars">Stars</option></select></label>
+<label>First center<select id="x"><option>0</option><option>1</option></select></label>
+<label>Outside w<select id="w"></select></label>
+<label>Partner<select id="v"></select></label>
+</div>
+<button id="save">Save edge list ↓</button>
+</div>
+</section>
+<aside aria-label="Donor groups">
+<div class="top"><h2>Trade in groups</h2><span class="badge" id="count"></span></div>
+<p>The number in each circle counts leaves. Toggle a group to swap the centers in every tree listed on it. Shaded groups have traded.</p>
+<div class="chips" id="groups"></div>
+<p id="detail"></p>
+<div class="result" role="status"><strong id="checked"></strong><span id="receipt"></span></div>
+</aside>
+</div>
+<article>
+<section>
+<h3>01 / Start with a star</h3>
+<p id="context"></p>
+</section>
+<section>
+<h3>02 / Protect the outsiders</h3>
+<p id="protect"></p>
+</section>
+<section>
+<h3>03 / Reach every split</h3>
+<p id="reach"></p>
+</section>
+</article>
+</main>
+<footer>
+<span>Examples illustrate the proof. The general conjecture remains open.</span>
+<a href="double.md">Read the argument ↗</a>
+<a href="../codex-tree-lab-20261216/packing/swap.html">Borrow a leaf →</a>
+</footer>
+<noscript>Enable JavaScript to rebuild the edge lists, or read the linked argument.</noscript>
+<script id="packing">
+'use strict';
+// The three 18-point decompositions are shared with Borrow a leaf.
+// double_check.js compares them directly with the original input.
+const STARTERS={"mixed":{"2":[[15,4]],"3":[[4,8],[4,13]],"4":[[16,13],[16,9],[13,14]],"5":[[11,5],[11,7],[11,1],[5,10]],"6":[[15,14],[15,11],[15,10],[14,16],[16,18]],"7":[[4,3],[4,10],[4,12],[3,7],[7,5],[7,1]],"8":[[15,12],[15,16],[15,13],[12,14],[16,11],[13,18],[14,7]],"9":[[4,5],[4,1],[4,11],[5,3],[5,12],[1,10],[10,7],[7,8]],"10":[[15,9],[13,9],[14,9],[9,18],[16,12],[13,7],[13,10],[15,8],[16,8]],"11":[[4,7],[5,8],[1,8],[8,10],[8,3],[1,12],[5,2],[7,2],[5,13],[4,14]],"12":[[13,12],[12,9],[14,18],[14,10],[12,10],[12,11],[15,7],[14,8],[15,6],[14,6],[16,6]],"13":[[3,1],[3,10],[3,9],[4,9],[5,9],[7,9],[8,9],[3,11],[3,12],[3,13],[3,14],[3,15]],"14":[[18,17],[17,15],[17,14],[17,12],[17,11],[17,10],[17,8],[17,7],[17,6],[17,5],[17,4],[17,3],[17,2]],"15":[[2,3],[2,4],[1,6],[5,6],[2,8],[2,9],[6,9],[2,10],[2,11],[2,12],[2,13],[2,14],[2,15],[2,16]],"16":[[17,13],[18,11],[17,9],[10,9],[13,8],[12,8],[11,8],[16,7],[12,7],[13,6],[18,5],[15,5],[14,5],[16,4],[16,3]],"17":[[1,2],[1,5],[2,6],[3,6],[4,6],[6,7],[6,8],[1,9],[6,10],[6,11],[6,12],[1,13],[1,14],[1,15],[1,16],[1,17]],"18":[[17,16],[18,15],[18,12],[14,11],[13,11],[18,10],[16,10],[11,10],[11,9],[18,8],[18,7],[18,6],[16,5],[18,4],[18,3],[18,2],[18,1]]},"stars":{"2":[[10,9]],"3":[[8,9],[8,10]],"4":[[11,10],[11,9],[11,8]],"5":[[7,8],[7,9],[7,10],[7,11]],"6":[[12,11],[12,10],[12,9],[12,8],[12,7]],"7":[[6,7],[6,8],[6,9],[6,10],[6,11],[6,12]],"8":[[13,12],[13,11],[13,10],[13,9],[13,8],[13,7],[13,6]],"9":[[5,6],[5,7],[5,8],[5,9],[5,10],[5,11],[5,12],[5,13]],"10":[[14,13],[14,12],[14,11],[14,10],[14,9],[14,8],[14,7],[14,6],[14,5]],"11":[[4,5],[4,6],[4,7],[4,8],[4,9],[4,10],[4,11],[4,12],[4,13],[4,14]],"12":[[15,14],[15,13],[15,12],[15,11],[15,10],[15,9],[15,8],[15,7],[15,6],[15,5],[15,4]],"13":[[3,4],[3,5],[3,6],[3,7],[3,8],[3,9],[3,10],[3,11],[3,12],[3,13],[3,14],[3,15]],"14":[[16,15],[16,14],[16,13],[16,12],[16,11],[16,10],[16,9],[16,8],[16,7],[16,6],[16,5],[16,4],[16,3]],"15":[[2,3],[2,4],[2,5],[2,6],[2,7],[2,8],[2,9],[2,10],[2,11],[2,12],[2,13],[2,14],[2,15],[2,16]],"16":[[17,16],[17,15],[17,14],[17,13],[17,12],[17,11],[17,10],[17,9],[17,8],[17,7],[17,6],[17,5],[17,4],[17,3],[17,2]],"17":[[1,2],[1,3],[1,4],[1,5],[1,6],[1,7],[1,8],[1,9],[1,10],[1,11],[1,12],[1,13],[1,14],[1,15],[1,16],[1,17]],"18":[[18,17],[18,16],[18,15],[18,14],[18,13],[18,12],[18,11],[18,10],[18,9],[18,8],[18,7],[18,6],[18,5],[18,4],[18,3],[18,2],[18,1]]},"paths":{"2":[[18,8]],"3":[[1,2],[1,12]],"4":[[18,17],[18,16],[17,15]],"5":[[3,1],[3,2],[1,4],[2,5]],"6":[[17,14],[17,16],[14,18],[16,15],[18,13]],"7":[[2,4],[2,6],[4,3],[6,1],[3,5],[1,7]],"8":[[18,15],[18,12],[15,13],[12,17],[13,16],[17,11],[16,14]],"9":[[5,1],[5,4],[1,8],[4,6],[8,2],[6,3],[2,9],[3,7]],"10":[[15,14],[14,13],[16,12],[15,12],[18,11],[16,11],[18,10],[17,10],[17,9]],"11":[[5,6],[4,7],[5,7],[3,8],[4,8],[1,9],[3,9],[1,10],[2,10],[2,11]],"12":[[17,13],[14,12],[13,12],[15,11],[14,11],[16,10],[15,10],[18,9],[16,9],[17,8],[18,7]],"13":[[2,7],[6,7],[5,8],[6,8],[4,9],[5,9],[3,10],[4,10],[1,11],[3,11],[2,12],[1,13]],"14":[[13,11],[12,11],[14,10],[13,10],[15,9],[14,9],[16,8],[15,8],[17,7],[16,7],[18,6],[17,6],[18,5]],"15":[[7,8],[6,9],[7,9],[5,10],[6,10],[4,11],[5,11],[3,12],[4,12],[2,13],[3,13],[1,14],[2,14],[1,15]],"16":[[12,10],[11,10],[13,9],[12,9],[14,8],[13,8],[15,7],[14,7],[16,6],[15,6],[17,5],[16,5],[18,4],[17,4],[18,3]],"17":[[8,9],[7,10],[8,10],[6,11],[7,11],[5,12],[6,12],[4,13],[5,13],[3,14],[4,14],[2,15],[3,15],[1,16],[2,16],[1,17]],"18":[[11,9],[10,9],[12,8],[11,8],[13,7],[12,7],[14,6],[13,6],[15,5],[14,5],[16,4],[15,4],[17,3],[16,3],[18,2],[17,2],[18,1]]}};
+const labels=Array.from({length:19},(_,i)=>i);
+const orders=labels.slice(2).concat(19);
+const donors=orders.filter(k=>k!==17);
+const tick=(a,b)=>19*Math.min(a,b)+Math.max(a,b);
+function ensure(value,why){if(!value)throw Error(why)}
+function census(trees){
+  const owner=new Uint8Array(361);
+  for(const k of orders){
+    const edges=trees[k];
+    ensure(edges.length===k-1,'Wrong edge count for tree '+k);
+    const g=labels.map(()=>[]);
+    for(const [a,b] of edges){
+      ensure(a!==b&&labels.includes(a)&&labels.includes(b),'Invalid pair');
+      const i=tick(a,b);
+      ensure(!owner[i],'Repeated edge');
+      owner[i]=k;
+      g[a].push(b);g[b].push(a);
+    }
+    const live=new Set([edges[0][0]]);
+    for(const v of live)for(const u of g[v])live.add(u);
+    ensure(live.size===k,'Disconnected tree '+k);
+  }
+  ensure(owner.filter(Boolean).length===171,'Incomplete partition');
+  return owner;
+}
+function start(name,x,w){
+  ensure(Object.hasOwn(STARTERS,name)&&[0,1].includes(x)&&labels.includes(w)&&x!==w&&w!==18,'Bad example');
+  const t=STARTERS[name], initial=[];
+  for(let k=2;k<=18;k++){
+    initial[k]=t[k].map(e=>e.map(v=>x===1&&k%2&&v===1?0:v));
+  }
+  const A=labels.filter(v=>v!==x&&v!==18&&v!==w);
+  initial[19]=initial[17].concat([[x,w],[0,18]]);
+  initial[17]=A.map(u=>[x,u]);
+  return {initial,A,x,w,owner:census(initial)};
+}
+function classes(data,v){
+  const {x,w,A,owner}=data;
+  ensure(A.includes(v),'Choose a leaf');
+  const part=Array.from({length:20},(_,i)=>i);
+  for(const z of [18,w]){
+    const p=part[owner[tick(x,z)]], q=part[owner[tick(v,z)]];
+    for(const k of donors)if(part[k]===q)part[k]=p;
+  }
+  const sets=new Map();
+  for(const k of donors){
+    const id=part[k];
+    if(!sets.has(id))sets.set(id,{trees:[],leaves:[]});
+    sets.get(id).trees.push(k);
+  }
+  for(const u of A)if(u!==v)sets.get(part[owner[tick(v,u)]]).leaves.push(u);
+  return [...sets.values()].filter(s=>s.leaves.length).sort((a,b)=>b.leaves.length-a.leaves.length||a.trees[0]-b.trees[0]);
+}
+function sums(groups){
+  const ways=Array(16).fill(null);
+  ways[0]=[];
+  for(const [i,s] of groups.entries()){
+    const d=s.leaves.length;
+    for(let a=15;a>=d;a--){
+      if(ways[a-d]!==null && (ways[a]===null||ways[a].length>ways[a-d].length+1))
+        ways[a]=ways[a-d].concat(i);
+    }
+  }
+  return ways;
+}
+function options(data){
+  const result=data.A.map(v=>({v,groups:classes(data,v)}))
+    .filter(q=>q.groups.length>=8);
+  ensure(result.length,'No center with eight groups');
+  return result;
+}
+function swap(data,v,chosen){
+  const {initial,A,x}=data;
+  const groups=classes(data,v);
+  ensure(new Set(chosen).size===chosen.length&&chosen.every(i=>groups[i]),'Invalid group');
+  const parts=chosen.map(i=>groups[i]), leaves=parts.flatMap(s=>s.leaves);
+  const changed=new Set(parts.flatMap(s=>s.trees));
+  const after=[];
+  for(const k of donors)after[k]=initial[k].map(e=>e.map(u=>!changed.has(k)?u:u===x?v:u===v?x:u));
+  after[17]=[[x,v],...A.filter(u=>u!==v).map(u=>[leaves.includes(u)?v:x,u])];
+  const owner=census(after);
+  return {v,groups,chosen,leaves,changed,after,owner};
+}
+function csv(data,result){
+  let rows=['u,v,tree_before,tree_after'];
+  for(const i of labels)for(const j of labels)if(i<j)rows.push([i,j,data.owner[tick(i,j)],result.owner[tick(i,j)]].join(','));
+  return rows.join('\n')+'\n';
+}
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let data,plans,plan,ways,result;
+function fill(id,values,preferred){
+  const el=$(id);
+  el.replaceChildren(...values.map(t=>new Option(t,t)));
+  if(values.includes(preferred))el.value=preferred;
+}
+function diagram(){
+  const {x,A}=data, {v,leaves}=result;
+  const rest=A.filter(a=>a!==v&&!leaves.includes(a));
+  const title='Double star on 17 points. Center '+x+' has leaves '+(rest.join(', ')||'none')+'. Center '+v+' has leaves '+(leaves.join(', ')||'none')+'.';
+  let art='<title id="diagram">'+title+'</title><line x1="186" x2="538" y1="168" y2="168" stroke="#fffbee" stroke-width="3"/>';
+  function node(a,cx,cy,r,fill){
+    return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+fill+'"/><text x="'+cx+'" y="'+cy+'" dy=".34em">'+a+'</text>';
+  }
+  function half(side,c,list,fill){
+    const cx=362+side*176;
+    list.forEach((a,i)=>{
+      const t=(list.length<=1?0:i/(list.length-1)-.5)*Math.min(5.35,.69*(list.length-1));
+      const X=Math.round(cx+side*134*Math.cos(t)), Y=Math.round(168+134*Math.sin(t));
+      art+='<g data-leaf="'+a+'"><line x1="'+cx+'" y1="168" x2="'+X+'" y2="'+Y+'" stroke="'+fill+'" stroke-width="2"/>'+node(a,X,Y,19,fill)+'</g>';
+    });
+    art+='<g class="center">'+node(c,cx,168,27,fill)+'</g>';
+  }
+  half(-1,x,rest,'#ffd184');half(1,v,leaves,'#a6e8d1');
+  $('tree').innerHTML=art;
+  $('left').textContent='Center '+x+' · degree '+(rest.length+1);
+  $('right').textContent='Center '+v+' · degree '+(leaves.length+1);
+  $('total').textContent=rest.length+' + '+leaves.length;
+  $('split').value=leaves.length;
+  $('split').setAttribute('aria-valuetext',leaves.length+' leaves at center '+v);
+}
+function inspect(i){
+  const group=plan.groups[i];
+  for(const el of $('tree').querySelectorAll('[data-leaf]'))
+    el.classList.toggle('focus',!!group&&group.leaves.includes(+el.dataset.leaf));
+  $('detail').textContent=group ?
+    'Tree '+group.trees.join(' and tree ')+' '+(result.chosen.includes(i)?'moved':'can move')+' '+(group.leaves.length===1?'leaf ':'leaves ')+group.leaves.join(', ')+'.'
+    :result.changed.size+' of 17 other trees trade labels. The tree on 17 points has '+result.leaves.length+' extra leaves at center '+plan.v+'.';
+}
+function paint(chosen){
+  result=swap(data,plan.v,chosen);
+  diagram();
+  [...$('groups').children].forEach((el,i)=>el.setAttribute('aria-pressed',chosen.includes(i)));
+  $('checked').textContent=result.owner.filter(Boolean).length+' / 171';
+  $('receipt').textContent='unique edges · 18 trees';
+  inspect(-1);
+}
+function selectSplit(a){paint(ways[a])}
+function choose(){
+  plan=plans.find(p=>p.v===+$('v').value);
+  const {v,groups}=plan,{x,w}=data;
+  ways=sums(groups);
+  ensure(ways.every(Boolean),'Missing split');
+  $('count').textContent=groups.length+' groups';
+  $('groups').replaceChildren(...groups.map(({trees,leaves},i)=>{
+    const button=document.createElement('button');
+    button.className='chip';
+    button.innerHTML='<span class="weight">'+leaves.length+'</span><span><b>T'+trees.join(' + T')+'</b><small>'+(leaves.length===1?'Leaf ':'Leaves ')+leaves.join(', ')+'</small></span>';
+    button.onclick=()=>{
+      const s=new Set(result.chosen);
+      if(s.has(i))s.delete(i);else s.add(i);
+      paint([...s]);inspect(i);
+    };
+    button.onfocus=button.onpointerenter=()=>inspect(i);
+    button.onblur=button.onpointerleave=()=>inspect(-1);
+    return button;
+  }));
+  $('context').textContent='Each example starts with a different list of smaller trees. The original star on 17 points joins '+x+' to all points except itself, '+w+' and 18. Its edge to '+v+' stays in place.';
+  const owner=z=>[x,v].map(i=>'T'+data.owner[tick(i,z)]).join(' and ');
+  $('protect').textContent='At point '+w+', the edges to the two centers belong to '+owner(w)+'. At point 18, they belong to '+owner(18)+'. Join each pair of owners so they always act together.';
+  $('reach').textContent='The '+groups.length+' group sizes add to 15. At least eight positive integers with this total give every subset sum from zero to fifteen. The slider finds one set for each sum.';
+  selectSplit(+$('split').value);
+}
+function prepare(){
+  data=start($('source').value,+$('x').value,+$('w').value);
+  plans=options(data);
+  fill('v',plans.map(p=>p.v),$('v').value===''?-1:+$('v').value);
+  choose();
+}
+function center(){
+  fill('w',labels.filter(i=>i!==+$('x').value&&i!==18),$('w').value===''?7:+$('w').value);
+  prepare();
+}
+$('source').onchange=$('w').onchange=prepare;
+$('x').onchange=center;
+$('v').onchange=choose;
+$('split').oninput=e=>selectSplit(+e.target.value);
+$('star').onclick=()=>selectSplit(0);
+$('even').onclick=()=>selectSplit(7);
+$('reverse').onclick=()=>paint(plan.groups.map((_,i)=>i).filter(i=>!result.chosen.includes(i)));
+$('save').onclick=()=>{
+  const url=URL.createObjectURL(new Blob([csv(data,result)],{type:'text/csv'}));
+  const a=document.createElement('a');
+  a.href=url;a.download='edges-'+$('source').value+'-'+data.x+'-'+data.w+'-'+plan.v+'-'+result.leaves.length+'.csv';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),3000);
+};
+center();
+</script>
+</body>
+</html>
