@@ -49,6 +49,10 @@ Fix a cutoff much earlier in the sequence, at 88.275% of the largest possible in
 
 For degree at most three a [test using twelve moments](edge/high.md) gives the proposed sharp order for every fixed fraction from 91.1942% up to, but excluding, 100%. The [entropy bound](edge/entropy.md) predicts how quickly the exponent approaches one.
 
+### Make your own distribution
+
+[The forbidden turn](edge/shape.html) calculates all eight sign probabilities on a 3,954-vertex tree. Compare **No links** with **Forward**. Two edges take the chance of a minus followed by a plus from about 50% to below 0.49%. Scroll down, draw a density and see how unequal component widths let evenly weighted messages follow your curve. Both experiments have CSV downloads. A [replay](edge/shape_check.py) checks 96 forests, 192 exact center sums and 1,900 quantile choices.
+
 ## Can two peaks be far apart?
 
 Pick independent sets with probability proportional to $\lambda^j$ for size $j$. Consider the shortfall from the maximum size, in units of $n/\log\log n$. The [transition argument](edge/phase.md) predicts a change as $\lambda$ passes through $(\log n)^3$. For a fixed positive power of $\log n$ below three, every limiting distribution is concentrated at one point. At the transition, the [largest possible separation](edge/diameter.md) between two peaks depends on the multiplier in front of $(\log n)^3$.

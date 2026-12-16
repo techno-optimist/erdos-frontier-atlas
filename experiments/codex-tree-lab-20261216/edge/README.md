@@ -58,6 +58,8 @@ These are proposed mathematical arguments. The replays check the indicated finit
 
 The [ordered construction](ordered.md) proposes the sharp leading constant $h_{\Delta-1}/6$ for runs anywhere, for each fixed cap $\Delta\ge3$ and with no cap. Its key step is to control the distribution of the shortfall $\alpha-X$. Connecting two trees by a single edge can almost forbid just one of four pairs of root states. A chain of such edges lets a designer specify a limiting distribution.
 
+Play with [The forbidden turn](shape.html) to see the exact finite weights of the eight sign patterns, then draw your own limiting distribution. The [page check](shape_check.py) compares all eight weights against the Python implementation for both directions and twelve terminal depths.
+
 ## When the activity is fixed in advance
 
 Suppose $\lambda_n$ is of order $(\log n)^3$. Can the scaled shortfall have two separated peaks, and how far apart can they be? The [transition](phase.md) and [diameter bound](diameter.md) give matching estimates. A [further restriction](skew.md) pins down where a widest interval has to sit.
@@ -159,9 +161,13 @@ python3 -IB pattern.py
 python3 -IB ratios.py
 python3 -IB separation.py
 python3 -IB finite.py
+python3 -IB asymmetric.py
+python3 -IB shifted.py
 python3 -IB ../curvature/shift.py
 python3 -IB ../curvature/cross.py
 ~~~
+
+For the offline demonstration run `python3 -IB shape_check.py` with Node 18 or newer installed.
 
 The [binary replay](binary.md#replay) also uses a short C++17 program. Run the Python checks with assertions enabled.
 

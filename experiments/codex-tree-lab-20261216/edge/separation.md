@@ -75,6 +75,8 @@ $$
 $$
 A maximizing endpoint pair for degree four therefore violates a necessary inequality for degree three. Since its functional is positive, the endpoints differ. Equal masses there give the promised example.
 
+The gap in (1) does not persist at all cost ratios. For a ratio of 32 or more the [large-ratio argument](asymmetric.md) gives equal costs. This leads to a [single threshold](common.md) for agreement of the largest possible ratio of the two endpoints.
+
 ## Replay and search notes
 
 Run `python3 -IB separation.py` here. The [checker](separation.py) uses integers and rational numbers, including a lower partial sum for $\log 2$ and a Taylor expansion of the positive exponential with every term rounded down. It checks 1,202 weights and 541,802 ordered grid triples, the two tails, and both numerical comparisons in (1). The general rounding and limit arguments are mathematical steps.

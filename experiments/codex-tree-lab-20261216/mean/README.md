@@ -34,8 +34,9 @@ These arguments are proposed for mathematical review. Only their finite examples
 3. The [degree-dependent switches](last_mean.md) generalize the last part of the star calculation. For large size limits and degree caps of at least three, the proposed final winner is the full subdivision of a breadth-first tree with degrees filled greedily. For a fixed degree bound, the location of the last switch grows exponentially with the size limit.
 4. With no size limit, a [hub joining stars](hub.md) sharpens the second term of the unrestricted large-activity estimate. For the leading term with a degree cap, compare the [entropy argument](../edge/entropy.md). Its constant $h_{\Delta-1}$ equals $\log\gamma_\Delta$ in the switch calculation.
 5. For every fixed finite cap of at least three, a [two-state bound](field.md) and a [balanced construction](stack.md) give a formula for the largest normalized deficit $1-\mu/\alpha$ at large activity. The error decays as a power of the activity.
+6. A [moving degree cap](rotate.md) interpolates between the two regimes. With unrestricted degree a [periodic term](third.md) survives in the next correction. It comes from choosing an integer number of arms on a star.
 
-Run `python3 -IB slots.py` and `python3 -IB polarize.py` for the auxiliary checks on small forests, exact coefficient comparisons, path recurrences and switch brackets.
+See the [reading order](mean_overview.md) for the dependencies. Run `python3 -IB slots.py`, `python3 -IB polarize.py` and `python3 -IB highmean.py` for the auxiliary checks on small forests, exact coefficient comparisons, path recurrences and switch brackets.
 
 ## A tree in two roles
 

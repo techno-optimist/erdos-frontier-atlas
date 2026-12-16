@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>The forbidden turn · Erdős Frontier Atlas</title>
+<style>
+*{box-sizing:border-box}
+:root{
+ --paper:#f6f5ee;--ink:#142e30;--muted:#526668;--line:#c1ccc3;--quiet:#e7ebe3;
+ --rust:#a1361d;--blush:#ffe1cf;--mint:#cdece1;--bg:#fffef8;--teal:#00665a;
+ --edge:#6d8b82;--serif:Georgia,"Times New Roman",serif;
+ --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+@media(prefers-color-scheme:dark){
+ :root{
+ --paper:#102328;--ink:#f4f5ec;--muted:#b5c8c8;--line:#4c6264;--quiet:#1e353b;
+ --rust:#ffac8c;--blush:#522d24;--mint:#203f39;--bg:#091a1f;--teal:#78dfc7;--edge:#90afa4}
+}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1260px;margin:auto;padding:26px clamp(16px,4.8vw,70px) 60px}
+header,section,footer{border-top:1px solid var(--ink)}
+header{border-top:0}
+.rule{border-bottom:1px solid var(--line);padding-bottom:12px}
+.flex,.head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.head{justify-content:space-between}
+.tag,.seq{font:600 12px/1.45 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.seq{color:var(--rust)}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3,.number{font-family:var(--serif);font-weight:normal}
+h1{font-size:clamp(3rem,7vw,6.5rem);line-height:1.05;letter-spacing:-.052em;margin:26px 0 12px}
+h2{font-size:clamp(2rem,4vw,3.65rem);letter-spacing:-.037em;line-height:1.06;margin:16px 0 10px}
+h3{font-size:1.6rem;letter-spacing:-.024em;line-height:1.12}
+a{color:var(--teal);text-underline-offset:.2em}
+.intro{max-width:760px;font-size:clamp(1.02rem,1.5vw,1.22rem);line-height:1.48;color:var(--muted);margin-bottom:22px}
+.small,figcaption,footer{font-size:.89rem;color:var(--muted);line-height:1.5}
+section{padding-top:22px;margin-top:44px}
+section.first{padding:0;border:0;margin:26px 0 0}
+button,input{font:inherit}
+button,summary{cursor:pointer}
+button{background:var(--bg);border:1px solid var(--line);color:var(--ink);font-weight:580;font-size:.91rem;line-height:1.25;padding:9px 14px;border-radius:6px}
+button:hover{background:var(--quiet);border-color:var(--ink)}
+button[aria-pressed=true]{background:var(--teal);color:var(--bg);border-color:var(--teal)}
+button:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+button:disabled{opacity:.5;cursor:default}
+input[type=range]{accent-color:var(--teal);cursor:pointer;margin:0;height:28px;width:100%;min-width:0}
+.rack{gap:6px}
+.align{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+#live,#design{background:var(--bg);border:1px solid var(--line);border-top:2px solid var(--ink);display:grid;margin:17px 0 14px}
+#live{grid-template-columns:minmax(0,1.88fr) minmax(297px,1fr)}
+#design{grid-template-columns:minmax(0,2.5fr) minmax(275px,1fr)}
+#live>*,#design>*{min-width:0;padding:clamp(15px,2vw,28px)}
+#live>aside,#design>aside{border-left:1px solid var(--line)}
+#live figure,#design figure{display:flex;flex-direction:column;justify-content:space-between}
+.number{font-size:clamp(2.7rem,4.4vw,4.1rem);line-height:1;letter-spacing:-.05em;color:var(--rust);display:block;margin:8px 0}
+.topline{display:flex;align-items:flex-end;gap:14px;justify-content:space-between;flex-wrap:wrap}
+#graphSize{font:13px/1.5 var(--mono);text-align:right;color:var(--muted);padding-bottom:6px}
+#forest,#target{display:block;width:100%;overflow:visible}
+#forest{margin:7px 0 0}
+#linkpanel{justify-content:center;margin:0 0 16px}
+#linkpanel button{font-weight:500;border:1px dashed var(--edge);background:transparent;color:var(--teal);font-size:.83rem;padding:6px 11px}
+#linkpanel button:hover{border-style:solid;background:var(--mint)}
+#states{display:grid;gap:2px;margin:13px 0}
+button.state{display:grid;grid-template-columns:68px minmax(0,1fr) 69px;align-items:center;gap:8px;width:100%;border:1px solid transparent;background:transparent;padding:6px 5px;color:var(--ink)}
+button.state[aria-pressed=true]{border-color:var(--ink);background:var(--paper)}
+button.state:hover{background:var(--quiet)}
+.word{font:700 19px/1.1 var(--mono);letter-spacing:4px;white-space:nowrap}
+.state em{display:block;background:var(--quiet);height:11px}
+.state em i{display:block;background:var(--teal);height:100%;min-width:2px}
+.turn em i{background:var(--rust)}
+.state.turn .word,.turn .pct{color:var(--rust)}
+.pct{font:500 13px/1.05 var(--mono);text-align:right}
+#current{min-height:3.1em}
+#pin{color:var(--rust)}
+.meter{min-width:210px;display:flex;gap:8px;align-items:center;flex:0 1 310px}
+.meter span{white-space:nowrap;font-size:.94rem}
+output{font-family:var(--mono);font-size:.98rem;color:var(--teal);font-weight:600}
+.details{max-width:900px;margin-top:17px;color:var(--muted)}
+summary{color:var(--teal);font-weight:600}
+.details p{margin:9px 0}
+#target{touch-action:none;cursor:crosshair}
+#target.steps{cursor:default;touch-action:auto}
+#design figcaption{margin-top:10px}
+#tabs{margin-bottom:8px}
+#tabs button{padding:5px 10px;font-size:.85rem}
+#splitWord{font:600 19px/1.1 var(--mono);color:var(--teal);letter-spacing:.12em;margin:12px 0;word-break:break-all}
+#readout{margin:22px 0 7px;color:var(--teal)}
+#scrub{margin:15px 0 8px;display:grid;gap:8px;grid-template-columns:auto minmax(0,1fr) auto;align-items:center}
+#scrub button{padding:6px 10px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 0}
+.split b{font-size:1rem;color:var(--ink);display:block;font-family:var(--mono)}
+#paintbars{display:grid;grid-template-columns:repeat(auto-fit,minmax(114px,1fr));gap:6px 20px;margin:16px 0}
+#paintbars span{display:block;font:13px var(--mono)}
+#rail{display:flex;gap:0;height:30px;background:var(--quiet);margin:16px 0 5px;position:relative}
+#rail span{height:100%;background:var(--mint);box-shadow:inset 1px 0 var(--bg)}
+#rail span.on{background:var(--teal)}
+#rail b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--rust);left:0}
+#rail b:before{content:"";position:absolute;border:5px solid transparent;border-top-color:var(--rust);top:-4px;left:-4px}
+footer{margin-top:44px;padding:20px 0}
+footer .head{gap:17px}
+footer p{max-width:790px}
+.nowrap{white-space:nowrap}
+@media(max-width:880px){
+ #live,#design{grid-template-columns:1fr}
+ #live>aside,#design>aside{border:0;border-top:1px solid var(--line)}
+ #states{grid-template-columns:repeat(2,minmax(0,1fr));gap:1px 15px}
+ #current{min-height:0}
+ .meter{flex:1 1 300px;max-width:380px}
+}
+@media(max-width:635px){
+ .head,.flex,.align{gap:8px}
+ .tag,.seq{font-size:11px}
+ .rack{gap:5px}
+ #states{grid-template-columns:1fr}
+ #graphSize{font-size:.76rem;text-align:left}
+ .topline{gap:4px}
+ button{font-size:.86rem;padding:9px 11px}
+ main{padding-top:15px}
+ h1{font-size:clamp(2.5rem,11.2vw,4rem);margin-top:21px}
+ section{margin-top:32px}
+ #linkpanel{gap:5px}
+ #linkpanel button{font-size:.78rem;padding:7px 9px}
+ .meter{max-width:none}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="head rule"><span class="tag">Erdős Frontier Atlas &nbsp;/&nbsp; Tree lab</span><a class="small" href="#draw">Design a distribution ↓</a></div>
+ <h1>The forbidden turn</h1>
+ <p class="intro">Three trees each send a plus or minus sign. Join two pairs of vertices and almost all the weight falls on just four of the eight possible messages.</p>
+</header>
+<section class="first" aria-label="Finite three-component experiment">
+ <div class="align">
+  <div id="connections" class="flex rack" role="group" aria-label="Choose the links">
+   <button id="none">No links</button><button id="forward" aria-pressed="true">Forward</button><button id="reverse">Reverse</button>
+  </div>
+  <label class="meter"><span>Terminal depth <output id="depthVal">8</output></span><input type="range" id="depth" min="1" max="12" value="8"></label>
+ </div>
+ <div id="live">
+  <figure>
+   <div class="topline">
+    <div><span class="tag" id="criterion">Probability of a −+ turn</span><strong class="number" id="odds" aria-live="polite"></strong></div>
+    <div id="graphSize"></div>
+   </div>
+   <svg id="forest" role="img" viewBox="0 0 690 248" aria-label="Three linked trees"></svg>
+   <div class="flex" id="linkpanel"><button id="leftLink"></button><button id="rightLink"></button></div>
+   <figcaption>Each crown represents one tree. The two marked vertices tell us about opposite signs. A link rules out selecting both of its endpoints, making the corresponding turn rare.</figcaption>
+  </figure>
+  <aside>
+   <div class="head"><h3>Eight messages</h3><span class="seq">Exact weights</span></div>
+   <div id="states" role="group" aria-label="Highlight a message"></div>
+   <p id="current" class="small"></p>
+  </aside>
+ </div>
+ <div class="align">
+  <p class="small" id="legend">Select any message. Rust marks a turn. The bars share a scale.</p>
+  <div class="flex"><button id="reset">Reset</button><button id="edges">Save graph CSV ↓</button></div>
+ </div>
+ <details class="details">
+  <summary>What is being counted?</summary>
+  <p>Pick a set of vertices with no adjacent pair. Each size-<i>j</i> set has weight λ<sup><i>j</i></sup>. A sign is read from the center of a tree. An occupied center means plus in the middle tree, and minus in the outer two. The marked vertices farther out can sometimes disagree with the center. That is why the chance of a turn stays above zero.</p>
+  <p>For each of the eight messages, the page fixes the centers and calculates the sum of the weights using exact integers. At each vertex, the sum for a vacant vertex multiplies the total sums at its children. The sum for an occupied vertex multiplies only their vacant sums, then multiplies by λ. Only the displayed percentages are rounded.</p>
+  <p>The diagram omits a fourth component and its two-vertex joining path. Both are included in the counts and CSV. Removing a link gives a forest. Terminal depth <i>k</i> sets <i>m</i> = 3 × 2<sup><i>k</i></sup> − 2 and λ = <i>m</i>(1 + <i>m</i>)². The <a href="ordered.py">finite check</a> uses depth 8. The limiting construction tunes the weights more precisely.</p>
+ </details>
+</section>
+<section id="draw">
+ <span class="seq">The limiting model</span>
+ <h2>Write a distribution</h2>
+ <p class="intro">Imagine perfect signs and forward links. The plus signs must come first. Every possible number of plus signs is equally likely. Can those equally likely outcomes trace a curve of your choosing?</p>
+ <div class="align">
+  <div id="presets" class="flex rack" role="group" aria-label="Target density">
+   <button data-mode="valley" aria-pressed="true">Valley</button><button data-mode="double">Two peaks</button><button data-mode="right">Off center</button><button data-mode="flat">Flat</button>
+  </div>
+  <label class="meter"><span>Signs <output id="countVal">12</output></span><input type="range" id="count" min="2" max="96" value="12"></label>
+ </div>
+ <div id="design">
+  <figure>
+   <div class="head" id="tabs"><div class="flex rack" role="group" aria-label="Plot type"><button id="density" aria-pressed="true">Density</button><button id="cumulative">Cumulative</button></div><span class="tag" id="targetName"></span></div>
+   <svg id="target" viewBox="0 0 640 300" role="img" aria-label="Target density, quantile marks and selected outcome"></svg>
+   <div id="rail" aria-hidden="true"></div>
+   <figcaption id="railNote"></figcaption>
+  </figure>
+  <aside>
+   <h3>Move the boundary</h3>
+   <p id="splitWord"></p>
+   <label class="small" for="prefix" id="cutLabel"></label>
+   <div id="scrub">
+    <button id="prev" aria-label="One fewer plus sign">−</button><input type="range" id="prefix" min="0" max="12" value="7">
+    <button id="next" aria-label="One more plus sign">+</button>
+   </div>
+   <strong id="readout" class="number"></strong>
+   <p class="small">Position on the interval</p>
+   <div class="split small"><div>Point mass<b id="mass"></b></div><div>Max CDF error<b id="dist"></b></div></div>
+  </aside>
+ </div>
+ <div class="align"><p class="small">Draw directly on the density plot or adjust the points below.</p><button id="points">Save quantiles CSV ↓</button></div>
+ <details class="details" id="keyboard">
+  <summary>Adjust the 17 heights with sliders</summary>
+  <div id="paintbars"></div>
+ </details>
+ <details class="details">
+  <summary>Why this works</summary>
+  <p>The horizontal axis runs from zero to the largest possible shortfall in the limiting model, rescaled to one. The shortfall is the maximum size of an independent set minus the size of the sampled set.</p>
+  <p>With <i>M</i> signs, put a mark at every quantile <i>i</i>/<i>M</i> of the target, including the endpoints. Give component <i>i</i> a width equal to the gap between two consecutive marks. The first <i>j</i> widths add up to mark <i>j</i>, precisely where the boundary after <i>j</i> plus signs should land. Narrower gaps put more marks under a peak.</p>
+  <p>The cumulative distribution function (CDF) tells us how much probability lies at or to the left of a position. The staircase of equal masses differs from the target CDF by at most 1/(<i>M</i> + 1). At the first mark it differs by exactly that much. Increasing the sign count shrinks this error.</p>
+  <p>This is the ideal ordered-sign calculation. The <a href="ordered.md">proof draft</a> also rounds component sizes, allows imperfect signals and adds smoothing trees. Its claim about consecutive failures of log-concavity requires those extra steps.</p>
+ </details>
+</section>
+<footer>
+ <div class="head"><p>Independent sets on trees · Research for review · 16 December 2026</p><a href="../README.md">Tree lab notes ↗</a></div>
+</footer>
+</main>
+<script id="math">
+// Tree and independent-set calculations for the finite example in ordered.py.
+const Bend = (() => {
+  const signs = Array.from({length:8}, (_,i) =>
+    [4,2,1].map(bit => i & bit ? -1 : 1));
+  function tree(k, links, reversed) {
+    if (!Number.isInteger(k) || k < 1 || k > 12) throw Error("Terminal range");
+    const g = [], edges = [];
+    function connect(a,b) {
+      g[a].push(b); g[b].push(a); edges.push([a,b]);
+    }
+    function add(parent) {
+      const i = g.push([])-1;
+      if (parent !== undefined) connect(parent,i);
+      return i;
+    }
+    function terminal(parent,j) {
+      const root = add(parent), b = add(root);
+      let tail;
+      if (j) {
+        tail = terminal(b,j-1).tail;
+        add(add(b));
+      } else {
+        const c = add(b); add(c);
+        tail = add(add(c)); add(tail);
+      }
+      return {root,tail};
+    }
+    function grow(v,d) {
+      if (!d) return [v];
+      const a = add(v), b = add(v);
+      return grow(a,d-1).concat(grow(b,d-1));
+    }
+    function component(height,wide,signalled) {
+      const center = add(), parents = [];
+      for (let z=0; z<3; z++) {
+        const pair = grow(add(center),1);
+        for (let i=0;i<4;i++) {
+          const d = height-2+(i<wide?2:0), x = pair[i>>1];
+          if (!d) parents.push(x);
+          else for (const t of grow(add(x),d-1)) parents.push(t,t);
+        }
+      }
+      let minus;
+      if (signalled) {
+        const extra = add(parents.pop());
+        minus = terminal(extra,k).root;
+        terminal(extra,k);
+      }
+      const plus = terminal(parents.pop(),k);
+      for (const x of parents) terminal(x,k);
+      return {center,height,minus,plus:plus.root,tail:plus.tail};
+    }
+    const parts = [component(2,0,true),component(3,1,true),component(2,2,true)];
+    links.forEach((on,i) => {
+      if (on) connect(parts[i][reversed?'plus':'minus'],parts[i+1][reversed?'minus':'plus']);
+    });
+    const smoothing = component(2,0,false), stem = add(), tip = add(stem);
+    connect(stem,parts[0].tail); connect(tip,smoothing.tail);
+
+    const parent = g.map(()=>-2), roots = [], order = [];
+    for (let v=0;v<g.length;v++) if (parent[v]===-2) {
+      roots.push(v); parent[v]=-1;
+      let j = order.length; order.push(v);
+      while (j<order.length) {
+        const x=order[j++];
+        for (const y of g[x]) if (y!==parent[x]) {
+          if (parent[y]!==-2) throw Error('Cycle');
+          parent[y]=x; order.push(y);
+        }
+      }
+    }
+    if (g.some(adj=>adj.length>3) || edges.length!==g.length-roots.length) throw Error('Graph check');
+    // Every descendant sum is an integer. Only the display rounds to decimals.
+    const m=3*2**k-2, activity=m*(m+1)**2;
+    function partition(forced) {
+      const table=[];
+      let answer=1n;
+      for (let j=order.length-1;j>=0;j--) {
+        const v=order[j];
+        let empty=forced[v]===1?0n:1n, full=forced[v]===0?0n:BigInt(activity);
+        for (const y of g[v]) if (parent[y]===v) {
+          const [e,f]=table[y]; empty*=e+f; full*=e; table[y]=null;
+        }
+        table[v]=[empty,full];
+        if (parent[v]<0) answer*=empty+full;
+      }
+      return answer;
+    }
+    const masses=signs.map(seq=>{
+      const pins={};
+      parts.forEach(({center,height},i) => pins[center]=(1-seq[i]*(-1)**height)/2);
+      return partition(pins);
+    });
+    const total=masses.reduce((x,y)=>x+y);
+    if (total!==partition({})) throw Error("Mass check");
+    const bad=signs.map(seq => seq.slice(1).some((s,i) => reversed?s<seq[i]:s>seq[i]));
+    const turns=masses.reduce((x,y,i)=>bad[i]?x+y:x,0n);
+    const fraction = n => Number(n*100000000000000n/total)/1e14;
+    return {activity,edges,parts,n:g.length,components:roots.length,
+            masses,total,bad,turns,prob:masses.map(fraction),chance:fraction(turns)};
+  }
+
+  // Positive piecewise linear density on [0,1]. Quantiles at i/M,
+  // endpoints included, give M positive component widths of sum one.
+  function law(h,M) {
+    if (!h.every(x=>Number.isFinite(x)&&x>0) || h.length<2 || !Number.isInteger(M)||M<1)
+      throw Error("Invalid density or count");
+    const n=h.length-1, sums=[0];
+    for(let i=0;i<n;i++) sums.push(sums[i]+(h[i]+h[i+1])/(2*n));
+    const mass=sums[n];
+    function cdf(x) {
+      if (x<=0) return 0;
+      if (x>=1) return 1;
+      const j=Math.floor(n*x), z=n*x-j;
+      return (sums[j]+z*(h[j]+0.5*z*(h[j+1]-h[j]))/n)/mass;
+    }
+    function quantile(q) {
+      if (q===0||q===1) return q;
+      let a=0,b=1;
+      for (let j=0;j<55;j++) {
+        const c=(a+b)/2;
+        if(cdf(c)<q) a=c; else b=c;
+      }
+      return (a+b)/2;
+    }
+    const points=Array.from({length:M+1},(_,i)=>quantile(i/M));
+    const widths=points.slice(1).map((x,i)=>x-points[i]);
+    return {points,widths,cdf,mass};
+  }
+  return {tree,law,signs};
+})();
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('en-US');
+const word=v=>v.map(x=>x===1?'+':'−').join('');
+const press=(el,yes)=>el.setAttribute('aria-pressed',String(yes));
+function csv(filename,rows){
+  const blob=new Blob([rows.map(row=>row.join(',')).join('\r\n')+'\r\n'],{type:'text/csv'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url; a.download=filename; a.click(); setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+const ink='var(--ink)',teal='var(--teal)',rust='var(--rust)',paper='var(--bg)';
+const seg=(x,y,X,Y,color=ink,w=1,dash='none')=>'<path d="M'+x+' '+y+'L'+X+' '+Y+'" stroke="'+color+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'" stroke-linecap="round"/>';
+const dot=(x,y,r,fill,stroke=paper,lw=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+lw+'"/>';
+function text(x,y,v,c,size,anchor='middle'){
+  return '<text x="'+x+'" y="'+y+'" font-family="var(--mono)" text-anchor="'+anchor+'" font-size="'+size+'" font-weight="600" fill="'+c+'">'+v+'</text>';
+}
+let links=[true,true],reverse=false,chosen=2,result;
+function crown(n,s){
+  const cx=115+n*230,cy=126, shade=s>0?teal:rust,soft=s>0?'var(--mint)':'var(--blush)';
+  let lines='',nodes='';
+  function arm(x,y,lo,hi,depth) {
+    const mid=(lo+hi)/2, scale=[88,72,50,25][depth];
+    const u=cx+Math.cos(mid)*scale,v=cy+Math.sin(mid)*scale;
+    lines+=seg(x,y,u,v,shade,depth*.45+1.3);
+    nodes+=dot(u,v,depth+2.9,depth===0?paper:shade,shade,1.35);
+    if(depth){arm(u,v,lo,mid,depth-1);arm(u,v,mid,hi,depth-1);}
+  }
+  const a=-Math.PI-0.30,b=0.30;
+  for(let j=0;j<3;j++)arm(cx,cy,a+(b-a)*j/3,a+(b-a)*(j+1)/3,3);
+  for(let dir of [-1,1]){
+    const x=cx+dir*76,y=cy+50,z=reverse?dir:-dir;
+    const phi=b-(b-a)/48;
+    lines+=seg(cx+dir*88*Math.cos(phi),cy+88*Math.sin(phi),x,y,shade,2);
+    nodes+=dot(x,y,14,s===z?shade:paper,shade,2);
+    nodes+=text(x,y+7,z>0?'+':'−',s===z?paper:shade,23);
+  }
+  return dot(cx,cy-13,102,soft,soft,0)+lines+nodes+
+    dot(cx,cy,24,shade,paper,4)+text(cx,cy+12,s>0?'+':'−',paper,40)+
+    text(cx,235,['I','II','III'][n],'var(--muted)',19);
+}
+function illustrate(){
+  const v=Bend.signs[chosen];
+  let svg=v.map((x,i)=>crown(i,x)).join('');
+  let conflicts=0;
+  for(let i=0;i<2;i++){
+    const x=191+230*i,y=176;
+    const clash=links[i] && (reverse?v[i]>v[i+1]:v[i]<v[i+1]);
+    if(clash)conflicts++;
+    svg+=seg(x+15,y,x+63,y,clash?rust:links[i]?ink:'var(--line)',links[i]?4:2.5,links[i]?'none':'4 6');
+    if(clash)svg+=dot(x+39,y,12,rust,paper,2)+text(x+39,y+7,'×',paper,21);
+  }
+  $('forest').innerHTML=svg;
+  $('forest').setAttribute('aria-label','Message '+word(v)+' with '+conflicts+' conflicting links if both marks match their centers.');
+  [...$('states').children].forEach((el,j)=>press(el,j===chosen));
+  $('current').textContent=conflicts?
+    'Both ends of this link would be occupied if the marks matched their centers. A mismatch lets this message through.':
+    result.bad[chosen]?'This turn crosses a missing link. A matching pair of marks can still be selected.':
+    'This message has no '+(reverse?'+−':'−+')+' turn. The marks can match their centers without a collision.';
+}
+function render(){
+  result=Bend.tree(+$('depth').value,links,reverse);
+  $('depthVal').textContent=$('depth').value;
+  $('criterion').textContent='Probability of a '+(reverse?'+−':'−+')+' turn';
+  $('odds').textContent=(100*result.chance).toFixed(4)+'%';
+  $('graphSize').innerHTML=fmt(result.n)+' vertices · '+(result.components===1?'one tree':result.components+' trees')+'<br>λ = '+fmt(result.activity);
+  press($('none'),!links[0]&&!links[1]);
+  press($('forward'),links.every(Boolean)&&!reverse);
+  press($('reverse'),links.every(Boolean)&&reverse);
+  ['leftLink','rightLink'].forEach((id,i)=>$(id).textContent=(links[i]?'Cut ':'Restore ')+(i?'II–III':'I–II'));
+  const peak=Math.max(...result.prob);
+  result.prob.forEach((p,i)=>{
+    const el=$('states').children[i],percent=(100*p).toFixed(3)+'%';
+    el.classList.toggle('turn',result.bad[i]);
+    el.querySelector('i').style.width=(100*p/peak)+'%';
+    el.querySelector('.pct').textContent=percent;
+    el.setAttribute('aria-label',Bend.signs[i].map(x=>x>0?'plus':'minus').join(' ')+', '+percent+(result.bad[i]?', has a turn':''));
+  });
+  illustrate();
+}
+Bend.signs.forEach((v,i)=>{
+  const b=document.createElement('button');b.className='state';
+  b.innerHTML='<span class="word">'+word(v)+'</span><em><i></i></em><span class="pct"></span>';
+  b.onclick=()=>{chosen=i;illustrate();};
+  $('states').append(b);
+});
+function connect(dir){
+  links=[!!dir,!!dir]; reverse=dir<0; render();
+}
+$('none').onclick=()=>connect(0);
+$('forward').onclick=()=>connect(1);
+$('reverse').onclick=()=>connect(-1);
+$('depth').oninput=render;
+$('reset').onclick=()=>{$('depth').value=8;chosen=2;connect(1);};
+['leftLink','rightLink'].forEach((id,i)=>$(id).onclick=()=>{links[i]=!links[i];render();});
+$('edges').onclick=()=>csv('sign-tree-k'+$('depth').value+'.csv',[['u','v'],...result.edges]);
+render();
+
+// An ideal prefix law with optional hand-drawn density.
+let M=12,j=7,mode='valley',h=[],curve,cumulative=false;
+const W=580,L=37,Y=255,T=17;
+const at=x=>L+W*x;
+const names={valley:'Valley',double:'Two peaks',right:'Off center',flat:'Uniform',hand:'Your curve'};
+function preset(key){
+  mode=key;
+  h=Array.from({length:17},(_,i)=>{
+    const x=i/16;
+    if(key==='valley')return 10+86*(2*x-1)**2;
+    if(key==='double')return 6+90*Math.exp(-100*(x-.25)**2)+65*Math.exp(-68*(x-.75)**2);
+    if(key==='right')return 5+94*x**4;
+    return 55;
+  });
+  cumulative=false;
+  refresh();
+}
+function step(){
+  const x=curve.points[j];
+  $('cutLabel').textContent=j+' of '+M+' signs are plus';
+  $('prefix').value=j;
+  $('prev').disabled=j<=0; $('next').disabled=j>=M;
+  $('splitWord').textContent='+'.repeat(j)+'−'.repeat(M-j);
+  $('readout').textContent=x.toFixed(4);
+  $('mass').textContent='1/'+(M+1);
+  $('dist').textContent=(100/(M+1)).toFixed(2)+'%';
+  $('rail').innerHTML=curve.widths.map((w,i)=>'<span style="width:'+100*w+'%"'+(i<j?' class="on"':'')+'></span>').join('')+'<b style="left:'+100*x+'%"></b>';
+  $('railNote').textContent=(cumulative?'The steps show all equally likely outcomes. The line shows the target CDF.':'Each dot on the axis is one equally likely outcome.')+' The strip shows the '+M+' component widths. The first '+j+' add to '+x.toFixed(4)+'.';
+  plot();
+}
+function plot(){
+  let s='';
+  const base=Y-T, size=innerWidth<=635?23:16, x=at(curve.points[j]);
+  for(let i=0;i<=4;i++){
+    const px=at(i/4);
+    s+=seg(px,T,px,Y,'var(--line)',1,'3 6')+text(px,Y+36,['0','¼','½','¾','1'][i],'var(--muted)',size);
+    if(cumulative)s+=seg(L,T+i*base/4,L+W,T+i*base/4,'var(--line)',1,'3 6');
+  }
+  const v=y=>Y-base*y;
+  const shape=cumulative?Array.from({length:241},(_,i)=>[at(i/240),v(curve.cdf(i/240))]):h.map((w,i)=>[at(i/16),v(w/100)]);
+  const d='M'+shape.map(pt=>pt.join(',')).join('L');
+  s+='<path d="'+d+'L'+(L+W)+','+Y+'L'+L+','+Y+'Z" fill="var(--mint)" opacity=".83"/>'+
+    '<path d="'+d+'" fill="none" stroke="'+teal+'" stroke-width="3.5" stroke-linejoin="round"/>';
+  if(!cumulative){
+    shape.forEach(([a,b])=>s+=dot(a,b,innerWidth<=635?6:4.8,paper,teal,2));
+  }else{
+    let path='M'+L+' '+Y;
+    curve.points.forEach((a,i)=>path+='H'+at(a)+'V'+v((i+1)/(M+1)));
+    s+='<path d="'+path+'" fill="none" stroke="'+ink+'" stroke-width="2.5"/>';
+  }
+  s+=seg(L,Y,L+W,Y,ink,1.4);
+  curve.points.forEach(a=>s+=dot(at(a),Y,Math.max(2,Math.min(5,110/M)),ink,paper,.9));
+  s+=seg(x,T,x,Y,rust,2.5,'5 5')+dot(x,Y,8.3,rust,paper,2.5);
+  if(cumulative)s+=dot(x,v((j+1)/(M+1)),6,rust,paper,1.8);
+  $('target').innerHTML=s;
+  $('target').classList.toggle('steps',cumulative);
+  $('target').setAttribute('aria-label',names[mode]+(cumulative?' cumulative probability':' target density')+', '+(M+1)+' outcomes. Selected outcome '+curve.points[j].toFixed(4));
+}
+function refresh(){
+  M=+$('count').value;
+  curve=Bend.law(h,M);
+  $('countVal').textContent=M; $('prefix').max=M;
+  $('targetName').textContent=names[mode];
+  document.querySelectorAll('[data-mode]').forEach(b=>press(b,b.dataset.mode===mode));
+  press($('density'),!cumulative);press($('cumulative'),cumulative);
+  [...$('paintbars').querySelectorAll('input')].forEach((el,i)=>el.value=h[i]);
+  step();
+}
+for(let i=0;i<=16;i++){
+  const label=document.createElement('label');
+  label.innerHTML='<span>At '+(i/16).toFixed(4)+'</span><input type="range" min="1" max="100" step=".01" value="50">';
+  const control=label.querySelector('input');
+  control.oninput=()=>{h[i]=+control.value;mode='hand';cumulative=false;refresh();};
+  $('paintbars').append(label);
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>preset(b.dataset.mode));
+$('density').onclick=()=>{cumulative=false;refresh();};
+$('cumulative').onclick=()=>{cumulative=true;refresh();};
+$('count').oninput=()=>{j=Math.round(j/M*(+$('count').value));refresh();};
+$('prefix').oninput=()=>{j=+$('prefix').value;step();};
+$('prev').onclick=()=>{j=Math.max(0,j-1);step();};
+$('next').onclick=()=>{j=Math.min(M,j+1);step();};
+$('points').onclick=()=>csv('quantiles-'+M+'.csv',[['plus_signs','position','previous_gap','probability','target_cdf'],...curve.points.map((x,i)=>[i,x,i?curve.widths[i-1]:0,1/(M+1),curve.cdf(x)])]);
+let pen=null;
+function paint(ev){
+  const svg=$('target');
+  const p=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(svg.getScreenCTM().inverse());
+  const i=Math.max(0,Math.min(16,Math.round((p.x-L)/W*16)));
+  const value=Math.max(1,Math.min(100,100*(Y-p.y)/(Y-T)));
+  if(pen&&i!==pen.i)for(let a=Math.min(i,pen.i);a<=Math.max(i,pen.i);a++)
+    h[a]=pen.value+(value-pen.value)*(a-pen.i)/(i-pen.i);
+  h[i]=value;mode='hand';pen={i,value,id:ev.pointerId};
+  refresh();
+}
+$('target').onpointerdown=ev=>{
+  if(cumulative||pen||ev.button!==0)return;
+  $('target').setPointerCapture(ev.pointerId);paint(ev);
+};
+$('target').onpointermove=ev=>{if(pen&&ev.pointerId===pen.id)paint(ev);};
+$('target').onlostpointercapture=()=>pen=null;
+addEventListener('resize',plot);
+preset('valley');
+</script>
+</body>
+</html>

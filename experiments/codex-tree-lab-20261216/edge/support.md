@@ -53,6 +53,10 @@ There are no limits with unbounded support. Trees of the stated degree suffice f
 
 The necessity proof is below. Attainability uses [the construction with finite patterns](pattern.md). Equation (1) is independent of the order and activity. The change in its feasible set at degree four is due to the possibility of one extra child at a binary vertex. For $\theta=0$ we will get $X_0(C)=\rho$, giving [the diameter bound](diameter.md). The [strict location estimate](skew.md) corresponds to the first short interval of positive $\theta$.
 
+### Consequences and checks
+
+The [shape of the feasible region](geometry.md) has an explicit description in terms of the scalar integral. The [ratio of endpoints](ratios.md) has a finite supremum at each fixed multiplier. The [two degree regimes](separation.md) give different sets of laws for every multiplier despite a [range of equal costs](asymmetric.md) and a [common endpoint ratio](common.md) above a threshold. A [shifted split](shifted.md) gives the next term in the large-ratio expansion. The [finite recursion](finite.md) approximates the variational cost with a relative error bound.
+
 ## 2. Entropy turns the optimization into a path inequality
 
 For any real path costs $D_i$ and any $F>0$ one has

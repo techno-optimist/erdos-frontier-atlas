@@ -31,10 +31,10 @@ $$
                  \beta=\log_d(dp),\qquad 0<p<1 .
 $$
 For fixed fractions the ternary power is between $0.63368$ and $0.6662$. The binary power is between $0.641$ and $0.704$ through $c=0.9125$, then approaches one as $c$ approaches one. The [high-activity estimate](entropy.md) gives a more precise rate in the subcubic case,
-$
+$$
      \lim_{c\uparrow1}(1-c)\log\frac1{1-\beta(c)}=\frac{h_2}{3},
      \qquad h_2=0.407354522739\ldots.
-$
+$$
 Evaluating the exact powers requires the inverse mean functions. The estimates for fixed $c$ do not assert uniformity as $c$ tends to one with $n$.
 
 The extra logarithm at a fixed fraction comes from a tradeoff. Putting the middle of a run at the mean requires fluctuations comparable to the length of the run. Near $L$, staying below $c\alpha$ forces the mean close to its minimum. The [variance bound using that difference](defect.md) then constrains how much of the tree can produce large fluctuations. Moving further below $L$ lowers the available exponent. The matching lower constructions use activity $L\exp(-1/\log n)$ and put about $n/\log n$ vertices in the branching part of the tree.
@@ -47,7 +47,7 @@ The extra logarithm at a fixed fraction comes from a tradeoff. Putting the middl
 4. The [wider ternary interval](wide.md) reuses these arguments with new tables and extends the degree coverage to four, five and six. The [subcubic case](binary.md) uses a different branching law and its own numerical comparisons. A [twelve-moment test and a new transfer inequality](high.md) extend the subcubic result to every fixed fraction from $0.911942$ up to one, excluding one itself.
 5. At a fixed activity, [the central window](near.md) has a sharp transition in relative rank. Within one standard deviation of the mean, the earliest break lies at $A(\lambda)+\Theta(n^{1/(2\beta)-1})$ in the calibrated intervals. Near-minimizers have a Gaussian limit if the difference between their mean and $A(\lambda)\alpha$ is sufficiently small.
 6. When [the activity is prescribed](phase.md) as $\lambda_n=(\log n)^{u+o(1)}$, the scaled shortfall $(\alpha-X)\log\log n/n$ has only constant limits for $u<3$. For $u>3$ any probability law supported on $[0,h_{\Delta-1}/(2u)]$ is possible. At $\lambda_n\sim c(\log n)^3$ the [largest possible support diameter](diameter.md) is exactly $h_{\Delta-1}\exp(-1/(c^{1/3}\log2))/6$ for $c>0$.
-7. At that critical scale the [location estimate](skew.md) singles out the unique widest interval. The [alternating construction](control.md) and its extension to [finite patterns](pattern.md) give a larger collection of shorter intervals. A [variational description](support.md) proposes the exact feasible set. It implies [limits on endpoint ratios](ratios.md), a [strict change at degree four](separation.md) even after scaling, and a [finite approximation](finite.md) for the optimization.
+7. At that critical scale the [location estimate](skew.md) singles out the unique widest interval. The [alternating construction](control.md) and its extension to [finite patterns](pattern.md) give a larger collection of shorter intervals. A [variational description](support.md) proposes the exact feasible set. It implies [limits on endpoint ratios](ratios.md), a [strict change at degree four](separation.md) even after scaling, and a [finite approximation](finite.md) for the optimization. The [midpoint formula](geometry.md) gives the width at each location and a common rescaled profile for all sufficiently small $c$. The [large cost comparison](asymmetric.md) gives a [single threshold for endpoint ratios](common.md).
 8. For **where the first break can occur**, see the [endpoint bounds](README.md). In particular the [Gaussian threshold](critical.md) and the [endpoint for guaranteed log-concavity](beyond.md) are distinct. The fixed-fraction results cover specific intervals and leave the exact first-break threshold open.
 
 The linked checkers verify finite inequalities and examples. The limiting arguments require mathematical review. For an explicit large tree with a certified run, the [finite witness](../witness/README.md) is independent of all the limits above.
