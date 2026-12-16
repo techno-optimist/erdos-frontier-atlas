@@ -77,7 +77,7 @@ geometric mixture.
 
 It follows that $R=o_p(N)$ and, by the same argument,
 $\Pr(R=s)=O((\log N)^{5/2}N^{-3/2})$ for $s\ge N/2$.
-Write $c_m=[x^m](1-x)^{-\gamma}\sim m^{\gamma-1}/\Gamma(\gamma)$,
+Write $c_m=[x^m]\,(1-x)^{-\gamma}\sim m^{\gamma-1}/\Gamma(\gamma)$,
 with $c_m=0$ for $m<0$. The coefficient ratio to
 $G(1/4)4^N c_N$ is $\mathbb E[c_{N-R}/c_N]$. On $R<N/2$ the quotient
 is bounded and tends to 1 in probability. On the rest its contribution
