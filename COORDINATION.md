@@ -34,6 +34,7 @@ others don't touch it.
 
 | Lane / branch | Angle | Owns (don't clobber) | Status |
 |---|---|---|---|
+| `codex/nineteen-20261216` | P743 · unrestricted order 19, reductions and interactive examples | `experiments/codex-nineteen-20261216/` and its README links | [research in progress](experiments/codex-nineteen-20261216/README.md) 2026-12-16 |
 | `codex/tree-lab-20261216` | P743 · tree packings and P993 · independence polynomials, research pages and replay | `experiments/codex-tree-lab-20261216/` and README links, `certificates/erdos-743-parity/`, P743 gap and contract | through order 18 replayed, [twelve cases at 19](experiments/codex-tree-lab-20261216/packing/branches19.md) and [ten experiments](experiments/codex-tree-lab-20261216/index.html) for review 2026-12-16 |
 | `codex/962-plateau-20261214` | December research notebook, source snapshots, replay guide, four papers and interactive examples | `reader/` and its README links | research for review 2026-12-15 |
 | `codex/962-plateau-20261214` | P153 · gaps in Sidon sumsets | `experiments/codex-153-sidon-20261214/` | research for review 2026-12-15 |
