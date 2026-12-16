@@ -4,14 +4,18 @@
 
 A tree has one fewer edge than it has vertices. That small fact leads in two directions.
 
-* **Put the edges back together.** Choose one tree on each of 1 through 15 vertices. There are exactly 105 edges to draw between 15 points. Can we arrange the labels so that each pair of points gets one edge? Try the [seven-vertex obstruction](packing/obstruction.md) to see why the order of the choices matters.
+* **Put the edges back together.** Choose one tree on each of 1 through 17 vertices. There are exactly 136 edges to draw between 17 points. Can we arrange the labels so that each pair of points gets one edge? Try the [seven-vertex obstruction](packing/obstruction.md) to see why the order of the choices matters.
 * **Keep vertices apart.** Choose some vertices of a tree so that no two are neighbors. Count those choices separately for each size. Even if the counts rise to one peak and fall away, the rate of decline can still speed up and slow down. How long can a run of the wrong curvature last?
 
 ## Try your own packing
 
-[Every edge once](packing/fifteen.html) runs offline. Download the HTML file and open it in a browser. Choose any of the 7,741 trees of order fifteen, then change any of the smaller trees. Switch to the edge map to inspect a pair of labels. You can save the 105 edges as CSV or the diagram as SVG.
+[Every edge once](packing/seventeen.html) runs offline. Download the HTML file and open it in a recent browser. Choose any of the 48,629 trees on seventeen vertices, then change any smaller tree. The diagram and the edge map show which tree uses each pair. Save all 136 edges as CSV or the picture as SVG.
 
-The page embeds the checked order-15 host list. It numbers the shapes starting at 1, in the order obtained by adding one leaf and keeping the first occurrence of each isomorphism class. The research programs count from 0. [The page test](packing/fifteen_check.js) runs under Node without packages and checks 7,744 sequences, including each individual shape. The full coverage argument is separate.
+Try **Hard case**, select the thirteen-vertex tree and switch from shape 13 to shape 156. The two largest odd shapes stay the same. For shape 13 the search needs the fifth stored placement of that pair. For shape 156 the first one works. The page shows which route through the proof found your packing.
+
+The [page check](packing/seventeen_check.js) compares all five embedded data files byte for byte against the certificate, exercises each route and checks the shapes independently. Run `node packing/seventeen_check.js` from this directory with Node 18 or later. Add `--every` for a longer test covering every shape at each size at least once. This tests individual packings. The certificate below establishes simultaneous coverage of all choices. The page stores the five text files in order, separated by zero bytes, compressed with gzip and encoded in base64. [A small helper](packing/page_data.py) checks those files and can refresh the data block with `--write`.
+
+The [smaller order-15 edition](packing/fifteen.html) needs only the original host list. Both pages number the shapes starting at 1, in the order obtained by adding one leaf and keeping the first occurrence of each isomorphism class. The research programs count from 0. [The order-15 test](packing/fifteen_check.js) runs under Node without packages and checks 7,744 sequences, including each individual shape. The full coverage argument is separate.
 
 ## Follow the falling counts
 
