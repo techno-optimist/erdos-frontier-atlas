@@ -6,7 +6,7 @@ The [census up to thirteen active vertices](WIDE.md) finds 15,817 universal grap
 
 Two all-order results also apply to the even half. [Trading edges across rounds](EXCHANGE.md) lets an online player accept stars and certain spiders with branches of length four. [The common-leaf test](middle.md) characterizes exactly which largest trees permit this induction when all smaller requests are stars. The ordinary packing works for all such requests.
 
-The [forest ordering lemma](HOLES.md) permits two arbitrary once-subdivided trees among ordinary and subdivided stars on the odd side. For a different strategy the [fixed-table construction](fan.md) reaches a sharp asymptotic density for two levels of branching. The [fixed forward rows](gold.md) give a different sharp tradeoff when ordinary stars are absent.
+The [forest ordering lemma](HOLES.md) permits two arbitrary once-subdivided trees among ordinary and subdivided stars on the odd side. The [prescribed-root test](CENTROID.md) gives a sufficient condition for a second exception on the even side through order 32. For a different strategy the [fixed-table construction](fan.md) reaches a sharp asymptotic density for two levels of branching. The [fixed forward rows](gold.md) give a different sharp tradeoff when ordinary stars are absent.
 
 These are computational research notes on the odd orders in [Erdős problem 743](https://www.erdosproblems.com/743). They study a particular way of dividing the edges. A failure here says nothing against the conjecture on the complete graph.
 

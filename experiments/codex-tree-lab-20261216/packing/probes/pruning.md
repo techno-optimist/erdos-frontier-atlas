@@ -88,3 +88,38 @@ Every block with $q\ge2$ has $q=2$ here, since all branch vertices have degree t
 Both length-three arms at $c_2$ have to disappear before that final step. Each such arm needs at least one preliminary leaf deletion, because all other deletions on the arm remove pairs, and its endpoint $c_2$ must survive. If $d$ ends a block with $q=1$, only $c_3$ can supply a preliminary deletion. If $d$ ends a block with $q=2$, both $c_2,c_3$ are low and only $d$ can supply one. Either way there are fewer than the two deletions required.
 
 The same counting argument works for any six odd arm lengths at least three.
+
+## A triangle inequality for the arm counts
+
+In fact this family has an exact boundary. Join a central vertex $d$ directly to $k\ge3$ vertices $c_1,\ldots,c_k$. At $c_i$ attach $a_i\ge2$ disjoint terminal paths, each of odd length at least three. Assume the tree has even order. Set
+$$
+ b_i=a_i-1,\qquad S=\sum_i b_i .
+$$
+Then $S$ is odd, since the order has parity $1+k+\sum_i a_i$.
+
+**Proposition.** For a specified common leaf $z$ on an arm at $c_j$, a packing exists exactly when there is some $r\ne j$ with
+$$
+ 2(b_j+b_r)+1\le S. \tag{3}
+$$
+With a free choice of common leaf, failure occurs exactly when $k=3$ and the three arm counts satisfy the strict triangle inequalities.
+
+Root at $z$. As above, $c_j$ is low and $d$ is in the clique. The vertex $d$ must end a block, since no other potential center of a block of size at least four survives once it is deleted. Write $R$ for the nonempty set of indices of its low children in that block, and $q=|R|$. The only possible sources of preliminary deletions are this block, with $q-1$ such deletions, and blocks centered at the other $c_i$ with $i\notin R\cup\{j\}$, each offering at most $a_i-1$.
+
+Each arm at a low $c_i$ except the arm containing $z$ requires a preliminary deletion, by the same parity argument as in the example. Thus
+$$
+ a_j-1+\sum_{i\in R}a_i
+ \ \le\ q-1+\sum_{i\notin R\cup\{j\}} (a_i-1).
+$$
+Equivalently $2(b_j+\sum_{i\in R}b_i)+1\le S$, which implies (3) for any $r\in R$.
+
+Conversely, assume (3). Reduce each arm other than the arm containing $z$ to a single leaf by removing pairs from its tip. Keep $c_r$ for a final pair with $d$. We need to remove $p=a_j-1+a_r$ leaves at $c_j,c_r$ while clearing all the other groups, each consisting of $c_i$ and its $a_i$ leaves, $i\notin\{j,r\}$. Condition (3) gives
+$$
+ p\le \sum_{i\notin\{j,r\}}(a_i-1).
+$$
+The two sides have the same parity because $S$ is odd.
+
+A group with $h$ leaves can be cleared along with any $s$ outside leaves if $0\le s\le h-1$ and $s\equiv h-1\pmod 2$. Use $q=(h+s+1)/2$, with $h-q$ of its own leaves and the $s$ outside leaves deleted first. While $p\ge h-1$, clear a group using $h-1$ of the required leaves and decrease $p$ accordingly. This preserves the inequality and parity for the groups left.
+
+If $0<p<h-1$, use all $p$ required leaves with this group if the parity fits. Otherwise use those $p$ and one leaf from another group. Such a group must exist by the parity condition, and it has at least two leaves before this step. Now $p=0$. The remaining groups have even total order, so those with even numbers of leaves occur in pairs. Remove groups with odd numbers of leaves separately. For each pair, remove one group with one leaf from the other, then remove the other group. This clears all required leaves and groups. Finish with the pair $d,c_r$ and the even path from $c_j$ to $z$.
+
+For the final assertion take the two smallest $b_i$. If $k\ge4$, their sum is at most $S/2$, and the oddness of $S$ gives (3). If $k=3$ and $a_1\le a_2\le a_3$, condition (3) for the two smallest counts is $a_1+a_2\le a_3$. This proves the boundary.

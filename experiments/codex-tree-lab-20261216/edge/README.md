@@ -34,7 +34,11 @@ $$
 - [The critical case](critical.md) includes equality by a separate variance-concentration argument.
 - [A local limit](local.md) controls every fixed lattice difference through the critical activity. At equality the variance can have [order $n\log n$](sharp.md), even with maximum degree six.
 
-This threshold concerns convergence in distribution. It does not identify the optimal interval of coefficient log-concavity.
+The [two-sided limit argument](beyond.md) goes further. For any activities approaching $\lambda_5$ from above or below, the local Gaussian approximation still holds. This gives a proposed strict separation
+$$
+ b_{\rm lc} > A(\lambda_5) = \inf_{F\ne\varnothing}\mu_{\lambda_5}(F)/\alpha(F).
+$$
+The [critical mean example](mean_cap.md) and the lower estimate give $0.8410141\le A(\lambda_5)<0.8410946280$. The argument supplies no numerical size for the strict gap.
 
 The peak and log-concavity endpoints are still given by bounds. The proof below treats the two mean estimates independently of any asymptotic statements.
 
@@ -113,6 +117,8 @@ python3 -IB period.py
 python3 -IB period_alt.py
 python3 -IB annuli.py
 python3 -IB local_check.py
+python3 -IB beyond.py
+python3 -IB mean_cap.py
 ~~~
 
 The first checker certifies 24,401 terminal intervals for $\lambda=1$ and 45,189 for $\lambda=12$. The second uses a different enclosure of the left side and a different logarithm expansion. See the [second check](slope.md) for its error estimates.

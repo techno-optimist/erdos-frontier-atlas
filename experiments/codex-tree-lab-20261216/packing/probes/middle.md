@@ -57,3 +57,23 @@ If some leaf meets a branch vertex, apply the proposition. Otherwise choose a le
 | 18 | 123,867 | 6 |
 
 Through order 18, the failures are precisely the trees satisfying the bipartition obstruction in [the proof](pruning.md). At order 22 that obstruction no longer accounts for every failure. Run `python3 -IB census.py` for the table and the example on 22 vertices. The [separate spider checker](middle.py) uses direct clique orderings and allocations of edges between star centers.
+
+### A smaller search through order 32
+
+The positive proposition shows that any failure must have a branch vertex and every terminal path must have odd length at least three. Here a terminal path runs from a leaf to its nearest branch vertex. This reduces the search considerably. The degree sum gives at least $b+2$ leaves for $b$ branch vertices, so the order is at least $b+3(b+2)=4b+6$.
+
+Suppress all degree-two vertices and remove the leaves. What remains is a tree on the $b$ branch vertices. Thus even at order 32 it suffices to take cores with at most six vertices. Give each edge a positive integer length and attach multisets of terminal paths of odd lengths at least three, keeping every core degree at least three after those attachments. This generates every candidate. A rooted encoding records the terminal multiset and the sorted pairs consisting of a child-edge length and the child's encoding. Taking the minimum over core roots identifies precisely the isomorphic copies, since each encoding reconstructs the tree.
+
+Run `python3 -IB twig.py` for this [compressed search](twig.py), which also checks the overlapping orders from 10 through 18. Each candidate is tested by the block rule. The two last columns count failures of disjoint kinds.
+
+| Order | Candidates | Bipartition obstruction | Strict triangle inequalities |
+|---:|---:|---:|---:|
+| 20 | 25 | 11 | 0 |
+| 22 | 59 | 22 | 1 |
+| 24 | 135 | 43 | 1 |
+| 26 | 332 | 86 | 3 |
+| 28 | 834 | 175 | 6 |
+| 30 | 2,144 | 356 | 12 |
+| 32 | 5,611 | 738 | 21 |
+
+Thus 22 is the first even order requiring the second obstruction. The [two families](pruning.md) explain every failure through order 32. Completeness beyond this range is open here.

@@ -27,19 +27,24 @@ The [parity certificate](../../certificates/erdos-743-parity/README.md) covers *
 
 Our [direct two-tree experiment](packing/pair.md) covered 99.22% of the pairs at orders 15 and 14. It kept both smaller half-complete graphs rigid. Allowing a collection of possible residual graphs made the difference. Some placements depend on requests farther down the sequence. The [order-17 search](packing/discovery.md) also changes which tree to place first. The [grouped proof](../../certificates/erdos-743-parity/PAIRS.md) checks every one of the 376,437,089 pairs at orders 17 and 15. [Three diagnostic checks](packing/catalogue.md) compare the tree counts, continuation test and direct placements with separate calculations.
 
+## A full column at order 18
+
+[Two leaves suffice](packing/leaves18.md) if the sixteen-vertex request is a star. The eighteen-vertex tree can have any of the 123,867 shapes. All other orders are arbitrary as well. An [additional replay](packing/leaves18.py) checks every continuation.
+
 ## Read the arguments
 
 - [Eleven tests suffice and ten cannot](packing/probes/ELEVEN.md) for recognizing universal hosts on eleven vertices. There are exactly 162 minimum suites. The [smaller census](packing/probes/README.md) explains a forced order of star deletions.
 - [15,817 ways to host the five odd trees](packing/probes/WIDE.md) describes the census up to thirteen vertices. A [specific graph](packing/probes/THIRTEEN.md) defeats a tempting recursive test. The [triangular array](packing/probes/HUBS.md) explains what that test can guarantee.
 - [When can tree placements commute?](packing/probes/COMMUTE.md) A strategy for stars, subdivided stars and one path works at every odd order. Two paths and two subdivided stars force dependence on the order of play from thirteen vertices on, even though all six orders can be played online.
 - [Exchanging edges between rounds](packing/probes/EXCHANGE.md) gives online packings at every order for stars mixed with certain spiders and more general branches. [An exact pruning test](packing/probes/middle.md) shows when the even trees can share a single leaf if every smaller request is a star. A packing without that restriction always exists.
-- [Two arbitrary subdivisions](packing/probes/HOLES.md) can occur anywhere among ordinary and subdivided stars on the odd side. For short branches, [fixed schedules](packing/probes/fan.md) reach a sharp density under the stated rules. [Without star deletions](packing/probes/gold.md), a matching argument gives the exact tradeoff across different types of branches.
+- [Two arbitrary subdivisions](packing/probes/HOLES.md) can occur anywhere among ordinary and subdivided stars on the odd side. A [centroid test](packing/probes/CENTROID.md) handles a prescribed root through order 32. For short branches, [fixed schedules](packing/probes/fan.md) reach a sharp density under the stated rules. [Without star deletions](packing/probes/gold.md), a matching argument gives the exact tradeoff across different types of branches.
 - [Removing a complete star from two trees](packing/merge.md) gives a test that works at arbitrary order.
 - [Which trees leave a smaller half-complete graph?](packing/chain.md) A weighted core and a two-ended rule recognize the trees that can be peeled off in one step. The [counting argument](packing/chain_count.md) uses integer partitions to estimate how rapidly that class grows.
 - [A single degree-three tree](witness/README.md) has 17,568 consecutive breaks in log-concavity. The two neighboring ranks go the other way.
 - [Consecutive failures of log-concavity](curvature/README.md) gives a construction of degree-three trees and a proposed local limit argument. Two integer computations test the key curvature inequality.
 - [Where can the first peak occur?](peak/README.md) relates a limiting question to the mean of a finite tree. An [edge inequality](edge/README.md) places the proposed endpoint between 0.4728 and 0.473308.
 - [When is the size of a random independent set asymptotically normal?](edge/README.md#a-sharp-normality-threshold) The proposed universal cutoff for forests is about 15.674 in the activity parameter, with equality included.
+- [Where normality and log-concavity part ways](edge/beyond.md) proposes a strict separation between the log-concavity endpoint and the worst mean at the critical activity. [A radial construction](edge/mean_cap.md) and the lower estimate pin that mean ratio down to within 0.000081.
 - [Strict log-concavity in forests](edge/annuli.md) gives a proposed lower bound of **0.8410141** for the right endpoint. The [small-activity argument](edge/small.md) starts at rank one. The [local normal limit](edge/local.md) includes the critical activity, where variance can be [of order $n\log n$](edge/sharp.md). The examples above put the endpoint below 0.884.
 
 ## Where the old map needs a date

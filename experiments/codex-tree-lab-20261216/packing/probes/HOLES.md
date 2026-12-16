@@ -14,7 +14,7 @@ Split $K_n$ into its two half-complete graphs as in [Fishburn](https://doi.org/1
 
 At order $N=2t+1+\delta$, where $\delta=0$ for odd orders and $1$ for even orders, the usual choices are an ordinary star or $D_t$ with $\delta$ direct leaves added at its hub. An **exception** starts with a rooted tree $F$ with $t$ edges. Take $S(F)$ and add $\delta$ direct leaves at the root. Count earlier exceptions in the same parity by $d$.
 
-The first exception can be arbitrary in either half. The second can be arbitrary in the odd half. The extra direct leaf generally prescribes the root on the even side. For the second even exception we give a sufficient condition depending on the current state.
+The first exception can be arbitrary in either half. The second can be arbitrary in the odd half. The extra direct leaf generally prescribes the root on the even side. For the second even exception we give a sufficient condition depending on the current state. A [separate finite argument](CENTROID.md) also covers every prescribed root that is a centroid adjacent to a leaf of $F$ through $t=15$.
 
 For any $d$, each of the following conditions suffices for a further exception, including at even orders. All refer to $F$ **before subdivision**. At odd orders the root can be chosen freely.
 

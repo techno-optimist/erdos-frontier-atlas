@@ -201,6 +201,35 @@ def order_colors(parent, forbidden, d):
     return assign(parts, groups, 0, graph)
 
 
+def small_fixed_root(parent, forbidden):
+    """Finite fallback in CENTROID.md. Preserve the supplied root."""
+    t = len(parent)-1
+    sizes = [len(part) for part in branches(parent, 0)]
+    if t > 15 or 1 not in sizes or 2*max(sizes) > t+1:
+        return None
+    children = [[] for _ in parent]
+    for v in range(t, 0, -1):
+        children[parent[v]].append(tuple(sorted(children[v])))
+    answer = [None]*t
+
+    def visit(i, fringe):
+        if i < 0:
+            return True
+        for p, shape in sorted(set(fringe)):
+            if p in forbidden[i]:
+                continue
+            rest = fringe.copy()
+            rest.remove((p, shape))
+            rest.extend((i, child) for child in shape)
+            answer[i] = p
+            if visit(i-1, rest):
+                return True
+        return False
+
+    require(visit(t-1, [(t, x) for x in children[0]]), 'fixed-root search')
+    return answer
+
+
 def shape(parent):
     """Canonical unrooted shape, independent of the chosen role of the hub."""
     n = len(parent)
@@ -276,6 +305,8 @@ class Half:
                 p = rank_tree(request, self.d, forbidden)
             else:
                 p = order_colors(request, forbidden, self.d)
+                if p is None and self.d == 1:
+                    p = small_fixed_root(request, forbidden)
                 require(p is not None, 'outside the supported cases')
         check_rank(request, p, forbidden)
         edges = []
@@ -386,6 +417,11 @@ def main():
         pass
     else:
         raise ArithmeticError('slack control missed')
+    # The two equal branches can require an internal forbidden pair
+    # to be avoided rather than an independent color class.
+    f = [{9+i//3} for i in range(9)]+[{12} for _ in range(3)]+[set()]
+    sample = [-1, 0, 0, 2, 3, 4, 5, 6, 0, 8, 9, 10, 11, 12]
+    check_rank(sample, small_fixed_root(sample, f), f)
     print('exception counts', counts, 'path checks', paths, 'long checks', longs)
 
 
