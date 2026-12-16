@@ -1,0 +1,16 @@
+# Trees, twice
+
+16 December 2026 · AI-assisted research notebook for independent review
+
+A tree has one fewer edge than it has vertices. That small fact leads in two directions.
+
+* **Put the edges back together.** Choose one tree on each of 1 through 15 vertices. There are exactly 105 edges to draw between 15 points. Can we arrange the labels so that each pair of points gets one edge? Try the [seven-vertex obstruction](packing/obstruction.md) to see why the order of the choices matters.
+* **Keep vertices apart.** Choose some vertices of a tree so that no two are neighbors. Count those choices separately for each size. Even if the counts rise to one peak and fall away, the rate of decline can still speed up and slow down. How long can a run of the wrong curvature last?
+
+## Where the old map needs a date
+
+**[P743](../../views/graph/P743.md) · S:gap:743:207194b8.** The [local order-ten certificate](../../certificates/erdos-743/README.md) is a replication. Its historical priority line is incorrect. [Guichard and Massman](https://combinatorialpress.com/jcmcc-articles/volume-008/a-note-on-packing-complete-graphs-with-trees/) reported verification through 11 in 1990. [Kwaczyński](https://github.com/pawelkwaczynski/erdos743) published a computation through 12. [Uyar](https://aliuyar.dev/math/gyarfas-lehel-tree-packing/) reports Lean proofs through 14 and partial coverage at 15. His [paper, `4](https://aliuyar.dev/papers/math/gyarfas-lehel-tree-packing.pdf) uses the shapes at 15 and 13 to cover 6,379,260 of their 10,071,041 pairs with the intervening tree arbitrary. Our experiment also tries placing the two *consecutive* largest trees together. Counts for those two choices of coordinates have different denominators.
+
+**[P993](../../views/graph/P993.md) · S:triage:993.** The [finite tree check](../../certificates/erdos-993/README.md) predates the general unimodality proofs. See [Li, Vallier and Zhang](https://arxiv.org/abs/2610.07943) for the forest theorem and attribution to Zhang and Li. The stronger property tested here is log-concavity. It can fail even on trees.
+
+We checked these references on 16 December. We have not replayed the external formalizations. Historical certificates remain frozen. These notes do not change the upstream problem index.
