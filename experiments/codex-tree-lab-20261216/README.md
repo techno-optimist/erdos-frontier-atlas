@@ -117,6 +117,10 @@ A [counting obstruction](packing/incidence.md) explains why a tempting switch fa
 
 In the even half, subdivide every edge of a tree and attach an extra leaf at a vertex of your choice. The [root-changing construction](packing/subdivision.md) handles two such exceptions to the usual star families when all requests after the second are ordinary stars. In the odd half, every first placement of a full subdivision works with the continuation rule. The finite checks include all 55,440 marked placements in the order-14 test.
 
+## A first case at order 19
+
+[Seven holdouts at order 19](packing/leaves19.md) covers **all** choices through 19 when the tree on 17 vertices is a star. The last seven pairs of large trees needed a change in strategy. We let the 13-vertex tree choose how to place the earlier trees. The [extra replay](packing/leaves19.py) checks the extension after the order-18 proof.
+
 ## Read the arguments
 
 - [Eleven tests suffice and ten cannot](packing/probes/ELEVEN.md) for recognizing universal hosts on eleven vertices. There are exactly 162 minimum suites. The [smaller census](packing/probes/README.md) explains a forced order of star deletions.
