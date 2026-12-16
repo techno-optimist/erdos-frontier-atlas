@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trees, twice · The Erdős Frontier Atlas</title>
+<meta name="description" content="Try a tree packing, pick an independent set, then explore nine offline experiments in graph theory.">
+<style>
+:root{--paper:#f8f6ee;--ink:#153d37;--quiet:#4d635c;--rust:#ae371a;--line:#b9c3b5;--faint:#e9ebdf;--hot:#ca441f;--ghost:#7b998b;--serif:Georgia,'Times New Roman',serif;--mono:'SFMono-Regular',Consolas,monospace}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;margin:0}
+main,header,footer{max-width:1220px;width:90%;margin:auto}
+a{color:inherit;text-underline-offset:.24em;text-decoration-thickness:1px}
+a:hover{color:var(--rust)}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+button:focus-visible,a:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
+header,footer,nav,.brand,.controls,.group,.detail{display:flex;align-items:center}
+header,footer{justify-content:space-between;border-bottom:1px solid var(--ink);padding:19px 0}
+.brand{gap:10px;font:21px var(--serif);letter-spacing:-.04em;text-decoration:none}
+.brand svg{width:32px;stroke:currentColor;fill:var(--paper);stroke-width:2}
+nav{gap:26px;font-size:14px}nav a{text-decoration:none;border-bottom:1px solid var(--line)}
+h1,h2,h3,p,figure{margin:0}
+.brow,.serial,.kicker,footer{font:12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.085em}
+.brow,.serial{color:var(--rust)}
+#intro{display:grid;grid-template-columns: .94fr 1.06fr;align-items:center;gap:3%;padding:40px 0 42px}
+.lead{padding-left:5%}
+h1{margin:26px 0 32px;font:normal clamp(106px,11.7vw,165px)/.81 var(--serif);letter-spacing:-.078em}
+h1 em{color:var(--rust);padding-left:.13em}
+.lead p{font:normal clamp(22px,2vw,30px)/1.3 var(--serif);letter-spacing:-.025em;max-width:17em}
+.go{display:inline-flex;align-items:center;justify-content:space-between;gap:38px;background:var(--ink);color:var(--paper);padding:14px 21px;margin-top:30px;font-weight:550;font-size:15px;text-decoration:none;border-radius:2px}
+.go:hover{color:var(--paper);background:var(--rust)}.go span{font-size:21px;line-height:1}
+figure{min-width:0;text-align:center}
+.controls{justify-content:center;gap:4px}
+.controls button{border-bottom:2px solid var(--line);color:var(--quiet);padding:10px 17px;font-size:15px}
+.controls button[aria-pressed=true]{border-color:var(--rust);font-weight:650;color:var(--rust)}
+.controls button:hover,.step:hover,.small:hover{background:var(--faint)}
+#plate{position:relative;margin:auto;width:min(100%,457px);aspect-ratio:1;isolation:isolate}
+#plate svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#plate button{position:absolute;transform:translate(-50%,-50%);border-radius:50%;width:11%;aspect-ratio:1;display:grid;place-items:center}
+#plate button:disabled{cursor:default}
+#plate button span{width:67%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;font:600 14px var(--mono);color:var(--quiet);background:var(--paper);box-shadow:0 0 0 1.5px var(--ghost)}
+#plate button.active span{color:var(--paper);background:var(--ink);box-shadow:0 0 0 2px var(--paper)}
+#plate button.choice span{background:var(--hot);color:var(--paper);box-shadow:0 0 0 2px var(--paper)}
+#plate button.blocked span{text-decoration:line-through;opacity:.75}
+#plate button:not(:disabled):hover span{box-shadow:0 0 0 3px var(--hot)}
+.detail{justify-content:center;gap:10px;min-height:44px}
+.detail strong{min-width:175px;font:24px var(--serif);letter-spacing:-.03em;font-variant-numeric:lining-nums tabular-nums}
+.step,.small{display:grid;place-items:center;height:40px;border:1px solid var(--line)}
+.step{width:40px;border-radius:50%;font-size:22px}.small{padding:0 12px;border-radius:2px;font-size:14px}
+#hint{font-size:14px;color:var(--quiet);margin:5px auto 0;max-width:34em}
+[hidden]{display:none!important}
+#experiments{border-top:1px solid var(--ink);padding:23px 0 48px}
+#experiments>.kicker{display:flex;gap:22px;flex-wrap:wrap;color:var(--quiet)}
+.kicker a:first-child{margin-left:auto}
+.group{align-items:flex-start;gap:5%;padding-top:58px}
+aside{flex:0 0 31%;padding-right:2%}
+h2{font:clamp(36px,4.2vw,64px)/1 var(--serif);letter-spacing:-.055em;margin:15px 0 18px}
+aside p,.notes p{color:var(--quiet);max-width:34em}
+aside a{display:inline-block;margin-top:19px;font-size:14px}
+.list{flex:auto}
+article{border-top:1px solid var(--line);display:grid;grid-template-columns:90px 1fr;gap:18px;padding:24px 0 26px}
+article:first-child{border-color:var(--ink)}
+.mini{width:86px;color:var(--rust)}
+h3{font:normal clamp(24px,2.3vw,34px)/1.14 var(--serif);letter-spacing:-.03em}
+h3 a{text-decoration:none;display:flex;gap:10px;justify-content:space-between}
+h3 a:after{content:'↗';color:var(--rust);font:22px sans-serif}
+article p{max-width:38em;margin:.5em 1em 0 0;color:var(--quiet)}
+article .links{display:flex;flex-wrap:wrap;gap:5px 18px;font-size:14px;margin-top:10px}
+.notes{display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--faint);padding:26px 3%;margin-bottom:38px}
+.notes a{white-space:nowrap}.notes strong{font:26px var(--serif);letter-spacing:-.025em}
+footer{gap:15px;flex-wrap:wrap;border-top:1px solid var(--ink);border-bottom:0;padding-bottom:35px;font-size:11px}
+@media(max-width:850px){
+#intro{grid-template-columns:.85fr 1.15fr;gap:10px}.lead{padding:0}h1{font-size:12.5vw}
+#plate button span{font-size:12px}.group{gap:3%}article{grid-template-columns:66px 1fr;gap:12px}.mini{width:62px}
+.controls button{padding-inline:10px}.notes{flex-wrap:wrap}
+}
+@media(max-width:680px){
+header{padding:14px 0}.brand{font-size:18px;gap:7px}.brand svg{width:24px}nav{gap:15px;font-size:13px}nav a:last-child{display:none}
+#intro{display:block;padding:28px 0}.lead{padding:0}.brow{font-size:11px}
+h1{font-size:17.2vw;margin:17px 0 22px;white-space:nowrap}h1 br{display:none}h1 em{padding-left:0}
+.lead p{max-width:25em;font-size:21px}.go{font-size:14px;gap:16px;padding:0;background:none;color:var(--rust);margin:14px 0 23px;border-bottom:1px solid}
+.go:hover{background:none;color:var(--ink)}
+#plate{max-width:394px}#plate button span{font-size:clamp(10px,3vw,13px)}
+.controls button{font-size:14px}#hint{min-height:3em;font-size:13px}.detail strong{font-size:21px;min-width:150px}
+.group{display:block;padding-top:36px}aside{padding-bottom:25px}aside a{margin-top:10px}h2{font-size:43px;margin:8px 0 14px}
+article{padding:22px 0;grid-template-columns:48px 1fr;gap:12px}.mini{width:48px}
+article p{font-size:15px;margin-right:0}.notes{padding:20px;gap:14px}
+#experiments>.kicker{gap:10px 15px;font-size:11px}.kicker a:first-child{margin:0}
+}
+@media(prefers-color-scheme:dark){
+:root{--paper:#112623;--ink:#e2ecd8;--rust:#ff9a77;--hot:#ffa083;--quiet:#b6c5bc;--ghost:#86aca3;--line:#526863;--faint:#213b37}}
+</style>
+</head>
+<body id="start">
+<header>
+<a class="brand" href="../../README.md"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 24 13 13 26 19M13 13 10 4M4 24 26 19 27 6" fill="none"/><circle cx="4" cy="24" r="3"/><circle cx="13" cy="13" r="4"/><circle cx="26" cy="19" r="3"/><circle cx="10" cy="4" r="2"/><circle cx="27" cy="6" r="2"/></svg>Erdős Frontier Atlas</a>
+<nav aria-label="Research"><a href="README.md">Field notes</a><a href="CHECKS.md">Replay guide</a></nav>
+</header>
+<main>
+<section id="intro" aria-labelledby="title">
+<div class="lead">
+<div class="brow">Graph theory &nbsp; / &nbsp; 16 Dec 2026</div>
+<h1 id="title">Trees, <br><em>twice.</em></h1>
+<p>Can trees fill every edge of a graph? Turn the question around. How many vertices can you pick without two of them touching?</p>
+<a class="go" href="#experiments">Explore the experiments <span aria-hidden="true">↓</span></a>
+</div>
+<figure>
+<div class="controls" role="group" aria-label="Two ways to see a tree">
+<button id="pack" aria-pressed="true">Pack edges</button><button id="pick" aria-pressed="false">Pick vertices</button></div>
+<div id="plate" role="group" aria-label="Fifteen labeled points"></div>
+<figcaption>
+<div class="detail" id="turn"><button class="step" id="prev" aria-label="Previous tree">←</button><strong id="order" aria-live="polite"></strong><button class="step" id="next" aria-label="Next tree">→</button></div>
+<div class="detail" id="count" hidden><strong id="score" aria-live="polite"></strong><button class="small" id="clear">Clear</button><button class="small" id="solve">Show best</button></div>
+<p id="hint" role="status">Step through the trees that partition all 105 edges.</p>
+</figcaption>
+<noscript>Enable JavaScript to try the diagram. All the research links below work without it.</noscript>
+</figure>
+</section>
+<section id="experiments" aria-label="Experiments">
+<div class="kicker">Experiments <a href="#packing">01 &nbsp; Packing</a><a href="#counting">02 &nbsp; Counting</a></div>
+<div class="group" id="packing">
+<aside><div class="brow">01 &nbsp; / &nbsp; Problem 743</div><h2>Fill every<br>edge.</h2>
+<p>Choose a tree at each size. Together, they have exactly enough edges to join every pair of points once. Finding a place for each tree is the hard part.</p>
+<a href="../../certificates/erdos-743-parity/README.md">Read the finite proof through 18 ↗</a></aside>
+<div class="list">
+<article>
+<svg class="mini" viewBox="0 0 90 90" aria-hidden="true" data-art="0"></svg>
+<div><h3><a href="packing/eighteen.html">Every edge once</a></h3>
+<p>Build a packing on 18 points. Switch the 14-point tree to shape 2 and see how the largest tree moves. Export all 153 edges.</p>
+<div class="links"><a href="packing/seventeen.html">17 points</a><a href="packing/fifteen.html">15 points</a><a href="packing/complete.md">How the last pairs fell</a></div></div>
+</article>
+<article>
+<svg class="mini" viewBox="0 0 90 90" aria-hidden="true" data-art="1"></svg>
+<div><h3><a href="packing/paths.html">A place for every mark</a></h3>
+<p>Put a mark anywhere on each path. Watch the marks land on different points. Switch to cycles to set the distances between marks.</p>
+<div class="links"><a href="packing/path-offsets.md">The odd-order construction</a><a href="packing/even.md">Even orders through 20</a></div></div>
+</article>
+<article>
+<svg class="mini" viewBox="0 0 90 90" aria-hidden="true" data-art="2"></svg>
+<div><h3><a href="packing/probes/leaf.html">One shared leaf</a></h3>
+<p>Can one point be a leaf in every tree? Move a single tip to change the answer, or enter a tree of your own.</p>
+<div class="links"><a href="packing/probes/marks.md">The marking test</a></div></div>
+</article>
+<article>
+<svg class="mini" viewBox="0 0 90 90" aria-hidden="true" data-art="3"></svg>
+<div><h3><a href="packing/probes/pivot.html">The missing count</a></h3>
+<p>Cut the tree once. Flip the colors on either side. Find out why the number of blue vertices jumps straight from five to seven.</p>
+<div class="links"><a href="packing/probes/paritygap.md">Where the gaps begin</a></div></div>
+</article>
+</div></div>
+<div class="group" id="counting">
+<aside><div class="brow">02 &nbsp; / &nbsp; Beyond problem 993</div><h2>Keep your<br>distance.</h2>
+<p>Pick vertices that share no edge. Count the ways to pick each size. The counts can level off, but once they start to fall they never rise again. What shapes can its falling side take?</p>
+<a href="curvature/README.md">Read the curvature notes ↗</a></aside>
+<div class="list">
+<article>
+<svg class="mini" viewBox="0 0 90 90" aria-hidden="true" data-art="4"></svg>
+<div><h3><a href="witness/fall.html">A slower fall</a></h3>
+<p>The counts drop by a factor of about 79 at each step. Zoom in on a run of 17,568 steps where the decline keeps slowing.</p>
+<div class="links"><a href="witness/stride.md">A second integer calculation</a></div></div>
+</article>
+<article>
+<svg class="mini" viewBox="0 0 90 90" aria-hidden="true" data-art="5"></svg>
+<div><h3><a href="mean/switches.html">The switching tree</a></h3>
+<p>Give larger sets a little more weight. Which tree has the smallest average fraction of occupied vertices? Catch a winner that lasts less than 0.00008.</p>
+<div class="links"><a href="mean/README.md">Find all 51 phases</a></div></div>
+</article>
+<article>
+<svg class="mini" viewBox="0 0 90 90" aria-hidden="true" data-art="6"></svg>
+<div><h3><a href="edge/shape.html">The forbidden turn</a></h3>
+<p>Connect three trees with just two edges. Watch one pattern almost disappear. Then draw a distribution for a forest to follow.</p>
+<div class="links"><a href="edge/ordered.md">Order the signs</a><a href="edge/phase.md">The transition</a></div></div>
+</article>
+</div></div>
+</section>
+<div class="notes"><strong>Check the work.</strong><p>These are AI-assisted research drafts. A diagram checks one example. The replays spell out what holds for all choices and what remains open.</p><a href="CHECKS.md">Replay guide ↗</a></div>
+</main>
+<footer><span>Erdős Frontier Atlas &nbsp; / &nbsp; Trees, twice</span><a href="#start">Back to top ↑</a></footer>
+<script id="trees" type="application/json">[[[10,0]],[[5,0],[5,6]],[[7,8],[7,6],[8,2]],[[11,9],[11,3],[11,10],[9,5]],[[10,9],[10,2],[10,12],[9,8],[2,7]],[[4,11],[4,5],[4,13],[11,6],[5,3],[13,0]],[[10,7],[10,8],[10,1],[7,9],[7,13],[8,12],[9,2]],[[11,13],[11,0],[11,14],[13,3],[13,9],[0,4],[0,6],[14,5]],[[7,12],[12,9],[12,2],[8,1],[7,1],[12,0],[8,13],[8,4],[8,5]],[[5,13],[3,0],[3,4],[13,14],[3,14],[11,2],[3,2],[5,10],[13,1],[11,12]],[[12,1],[9,1],[2,1],[8,14],[7,14],[10,14],[12,14],[9,0],[10,13],[8,6],[7,4]],[[3,6],[4,6],[4,14],[11,1],[5,1],[6,1],[13,2],[4,2],[3,9],[3,10],[3,12],[11,7]],[[9,14],[14,2],[14,1],[8,0],[7,0],[14,0],[12,6],[10,6],[9,6],[12,13],[12,4],[7,5],[8,11]],[[11,5],[13,6],[3,1],[4,1],[0,1],[5,2],[6,2],[0,2],[6,14],[4,9],[4,10],[5,12],[3,7],[3,8]]]</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const trees=JSON.parse($('trees').textContent);
+const order=[0,7,3,8,1,9,4,10,11,5,12,2,13,6,14];
+const ring=(i,n,r,c)=>[c+r*Math.sin(2*Math.PI*i/n),c-r*Math.cos(2*Math.PI*i/n)];
+const xy=order.map((_,i)=>ring(order.indexOf(i),15,187,228));
+const buttons=xy.map(([x,y],i)=>{
+  const b=document.createElement('button');
+  b.innerHTML='<span>'+(i+1)+'</span>';
+  b.style.left=x/4.56+'%'; b.style.top=y/4.56+'%';
+  b.addEventListener('click',()=>toggle(i));
+  return b;
+});
+const plate=document.createElementNS('http://www.w3.org/2000/svg','svg');
+plate.setAttribute('viewBox','0 0 456 456');
+plate.setAttribute('aria-hidden','true');
+$('plate').append(plate,...buttons);
+function line(a,b,color,width,opacity=1){
+  return '<path d="M'+a.join(' ')+'L'+b.join(' ')+'" stroke="'+color+'" stroke-width="'+width+'" opacity="'+opacity+'"/>';
+}
+// Bow short chords away from the point between their endpoints.
+function chord(i,j,color,width,opacity=1){
+  const a=xy[i], b=xy[j], d=Math.abs(order.indexOf(i)-order.indexOf(j));
+  if(Math.min(d,15-d)!==2)return line(a,b,color,width,opacity);
+  const mid=a.map((v,k)=>228+0.43*(v+b[k]-456));
+  return '<path d="M'+a.join(' ')+'Q'+mid.join(' ')+' '+b.join(' ')+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" opacity="'+opacity+'"/>';
+}
+const ticks=Array.from({length:120},(_,i)=>line(ring(i,120,213,228),ring(i,120,i%8?216:222,228),'var(--ghost)',1,.7)).join('');
+const plain=trees.map(edges=>edges.map(([i,j])=>chord(i,j,'var(--ghost)',1,.33)).join(''));
+let k=15, choosing=false, chosen=new Set();
+function peer(i){
+  for(const [u,v] of trees[k-2]){
+    if(u===i&&chosen.has(v))return v;
+    if(v===i&&chosen.has(u))return u;
+  }
+}
+function toggle(i){
+  if(chosen.has(i))chosen.delete(i);
+  else if(peer(i)!==undefined){
+    $('hint').textContent='Point '+(i+1)+' touches your point '+(peer(i)+1)+'. Remove that one first.';
+    return;
+  }else chosen.add(i);
+  paint();
+}
+// Independent set on the highlighted tree. Compare taking the current
+// vertex (each child has to stay out) with leaving the children free.
+function optimum(u,prev){
+  const children=links(u).filter(x=>x!==prev).map(x=>optimum(x,u));
+  const withRoot=[u,...children.flatMap(x=>x.without)];
+  const without=children.flatMap(x=>x.best);
+  return {without,best:withRoot.length>without.length?withRoot:without};
+}
+function links(i){
+  return trees[k-2].flatMap(([u,v])=>u===i?[v]:v===i?[u]:[]);
+}
+function best(){return optimum(trees[k-2][0][0],-1).best}
+function paint(){
+  $('pack').setAttribute('aria-pressed',String(!choosing));
+  $('pick').setAttribute('aria-pressed',String(choosing));
+  $('turn').hidden=choosing;
+  $('count').hidden=!choosing;
+  const focus=trees[k-2],active=new Set(focus.flat());
+  const ink=focus.map(([u,v])=>chord(u,v,choosing?'var(--ink)':'var(--hot)',3.2)).join('');
+  plate.innerHTML=ticks+(choosing?'':plain.filter((_,i)=>i!==k-2).join(''))+ink;
+  buttons.forEach((b,i)=>{
+    b.hidden=choosing&&!active.has(i);
+    b.disabled=!choosing;
+    b.className=!active.has(i)?'':chosen.has(i)?'choice':peer(i)!==undefined?'blocked':'active';
+    b.setAttribute('aria-label','Point '+(i+1)+(active.has(i)?', adjacent to '+links(i).map(x=>x+1).join(', '):', outside this tree'));
+    if(choosing)b.setAttribute('aria-pressed',String(chosen.has(i)));
+    else b.removeAttribute('aria-pressed');
+  });
+  $('order').textContent=k+' points · '+(k-1)+(k===2?' edge':' edges');
+  const target=best().length;
+  $('score').textContent=chosen.size+' of '+target+' picked';
+  $('hint').textContent=!choosing?'Step through the trees that partition all 105 edges.':
+    chosen.size===target?'Maximum reached. Try a different tree in Pack edges.':'Pick points on this tree. Each pick blocks its neighbors.';
+}
+function step(delta){k=(k-2+14+delta)%14+2;chosen.clear();paint()}
+$('prev').onclick=()=>step(-1);
+$('next').onclick=()=>step(1);
+$('pack').onclick=()=>{choosing=false;chosen.clear();paint()};
+$('pick').onclick=()=>{choosing=true;paint()};
+$('clear').onclick=()=>{chosen.clear();paint()};
+$('solve').onclick=()=>{chosen=new Set(best());paint()};
+paint();
+function etching(i){
+  const c=j=>ring(j,11,38,45);
+  function graph(pts,edges,hot){
+    return edges.map(([a,b])=>line(pts[a],pts[b],'var(--ink)',1.6)).join('')+
+      pts.map(([x,y],j)=>'<circle cx="'+x+'" cy="'+y+'" r="3.4" stroke="currentColor" stroke-width="1.6" fill="'+(hot(j)?'currentColor':'var(--paper)')+'"/>').join('');
+  }
+  const seq=n=>Array.from({length:n},(_,j)=>j);
+  if(i<2)return graph(seq(11).map(c),seq(i?10:11).map(j=>[(j*(i?3:1))%11,((j+1)*(i?3:1)+(i?0:3))%11]),j=>i?j===4:true);
+  const pts=[[45,45],[25,45],[65,45],[17,24],[17,66],[73,24],[73,66],[32,9],[32,81],[58,9],[58,81]];
+  const branches=[[0,1],[0,2],[1,3],[1,4],[2,5],[2,6],[3,7],[4,8],[5,9],[6,10]];
+  if(i===2||i===3)return graph(pts,branches,j=>i===2?j===7:j===0||(j>2&&j<7));
+  if(i===4)return seq(13).map(j=>line([9+6*j,79],[9+6*j,78-69*Math.exp(-j/4)],j===0?'var(--ink)':'currentColor',3)).join('');
+  if(i===5)return graph([[45,45],...seq(6).map(j=>ring(j,6,20,45)),...seq(6).map(j=>ring(j,6,40,45))],seq(6).flatMap(j=>[[0,j+1],[j+1,j+7]]),j=>j>6);
+  return seq(16).map(j=>line([7+5*j,79],[7+5*j,78-65*Math.sin(.09+j*.201)**2],j<5?'var(--ink)':'currentColor',2.7)).join('');
+}
+for(const el of document.querySelectorAll('.mini'))el.innerHTML=etching(Number(el.dataset.art));
+</script>
+</body>
+</html>

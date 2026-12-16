@@ -2,6 +2,10 @@
 
 16 December 2026 · AI-assisted research notebook for independent review
 
+[Open the interactive index](index.html) · [Run the checks](CHECKS.md)
+
+Open `index.html` in a local checkout, or download an individual experiment and open the HTML file offline. The index starts with one 15-point example. Switch from **Pack edges** to **Pick vertices** to try both questions on the same tree.
+
 A tree has one fewer edge than it has vertices. That small fact leads in two directions.
 
 * **Put the edges back together.** Choose one tree on each of 1 through 18 vertices. There are exactly 153 edges to draw between 18 points. Can we arrange the labels so that each pair of points gets one edge? Try the [seven-vertex obstruction](packing/obstruction.md) to see why the order of the choices matters.
