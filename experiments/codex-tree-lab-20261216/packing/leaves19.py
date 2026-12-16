@@ -1,6 +1,7 @@
 """Verify the odd half at 19 with a star at 17, given the H_17 theorem."""
 from argparse import ArgumentParser
 from functools import lru_cache
+from hashlib import sha256
 from math import prod
 from pathlib import Path
 import subprocess
@@ -27,10 +28,20 @@ ROOT = Host(17, [str(x) for x in stream.half(17)], 72)
 SMALL = Host(15, [str(x) for x in stream.half(15)], 56)
 
 
-def prefix(source):
+def prefix(source, parents=None, digest=None):
+    at = -1
     for line in source:
         if line == b"LEAVES19\n":
             return
+        if digest is not None:
+            digest.update(line)
+        if parents is not None:
+            # Keep every use of the one partial block needed by branches19.
+            fields = line.split()
+            if fields[0] == b"G":
+                at += 1
+            elif stream.number(fields[0]) == 20198:
+                parents.append((at, fields[1]))
         yield line
     raise ValueError("missing boundary")
 
@@ -101,7 +112,11 @@ def verify(source):
     rooted, shapes = stream.catalogue(19)
     counts = [len(s) for s in shapes]
     require(counts[13:20:2] == [1301, 7741, 48629, 317955], "catalogue mismatch")
-    blocks, arcs, language = stream.parse(prefix(source), 15, rooted, shapes)
+    parents = []
+    digest = sha256()
+    blocks, arcs, language = stream.parse(prefix(source, parents, digest), 15, rooted, shapes)
+    blocks[0].digest = digest.digest()
+    blocks[20198].parents = parents
     full = language.all[15]
     done = initial(rooted, shapes, full)
     easy = done.count(full)
@@ -205,6 +220,7 @@ def verify(source):
     print("Products", products, "A", left, "B", right, "D", splits, "L", lower)
     print("PASS", counts[19]*counts[15], "pairs at orders 19 and 15")
     print(prod(counts[2:17])*counts[18]*counts[19], "sequences with the order-17 star")
+    return blocks
 
 
 def run():
@@ -215,10 +231,11 @@ def run():
         with subprocess.Popen([binary, str(HERE / "leaves19.txt")], cwd=CERT,
                               stdout=subprocess.PIPE) as proc:
             try:
-                verify(proc.stdout)
+                blocks = verify(proc.stdout)
             finally:
                 proc.stdout.close()
             require(proc.wait() == 0, "generator failed")
+    return blocks
 
 
 def controls():

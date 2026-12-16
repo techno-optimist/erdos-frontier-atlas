@@ -137,11 +137,15 @@ A [counting obstruction](packing/incidence.md) explains why a tempting switch fa
 
 In the even half, subdivide every edge of a tree and attach an extra leaf at a vertex of your choice. The [root-changing construction](packing/subdivision.md) handles two such exceptions to the usual star families when all requests after the second are ordinary stars. In the odd half, every first placement of a full subdivision works with the continuation rule. The finite checks include all 55,440 marked placements in the order-14 test.
 
-## Two cases at order 19
+## Twelve cases at order 19
+
+[Borrow a leaf](packing/swap.html) starts with an actual packing and a star. Choose another center, trade edges with smaller trees and follow the donor after the move. Every step checks the 171 edges. The [switching rule](packing/rooted-donors.md) explains which double stars one such trade can and cannot make.
 
 [Seven holdouts at order 19](packing/leaves19.md) covers **all** choices through 19 when the tree on 17 vertices is a star. The last seven pairs of large trees needed a change in strategy. We let the 13-vertex tree choose how to place the earlier trees. The [extra replay](packing/leaves19.py) checks the extension after the order-18 proof.
 
 [Move one leaf off the star](packing/shift19.md) proves the same conclusion when the 17-vertex tree has fifteen edges at one center and a single extra edge. A short proof borrows one leaf from a smaller odd tree. To keep all the old odd placements fixed we can instead change how the even trees fit. The [near-star replay](packing/shift19.py) checks this second argument, including 482,975 explicit pairs.
+
+[Two edges beyond a star](packing/arms.md) covers all five shapes with a vertex of degree at least 14 by local moves. [Three edges](packing/branches19.md) gets all seven additional shapes of maximum degree 13. This gives **all choices whenever the 17-tree has a vertex of degree at least 13**. Reaching the last case required changing the thirteen-tree too. The general question at order 19 remains open.
 
 ## Read the arguments
 

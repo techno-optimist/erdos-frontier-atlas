@@ -17,7 +17,8 @@ Add `--list` to print individual commands, which run in this directory. The [run
 |---|---|---|
 | Unrooted trees through 18 | **All** choices of one tree at each size. The finite proof uses the two halves of the complete graph. | [Main certificate](../../certificates/erdos-743-parity/README.md) and [proof format](../../certificates/erdos-743-parity/FORMAT.md). The proof suite runs all three stages. |
 | Unrooted trees at 19 | All choices with a **star at 17**. This research extension uses the main certificate. | [Extra replay](packing/leaves19.md). Omit the direct records to see the seven gaps. |
-| Move one leaf at order 17 | All choices through 19 with a **near-star at 17**. | [Short proof](packing/shift19.md) by a leaf swap. The third command in the proof suite verifies a second construction keeping the smaller odd trees fixed. |
+| Move one leaf at order 17 | All choices through 19 with a **near-star at 17**. | [Short proof](packing/shift19.md) by a leaf swap. The last command in the proof suite verifies a second construction keeping the smaller odd trees fixed. |
+| Twelve cases at order 19 | Every choice when the seventeen-tree has maximum degree at least **13**. | [Five local cases](packing/arms.md) and [seven more by computation](packing/branches19.md). The second command includes the star replay. It checks that both constructions use the same lower proof. |
 | Rooted trees through 10 | All prescribed root orbits. No requirement to use a fixed split. | [C++ replay and example](packing/rooted_ten.md#replay-or-build-one-packing). |
 | Rooted paths | A construction at every odd order and computation at even orders through 20. The [large even orders](packing/tails.md) have a separate proof draft with no explicit threshold. | [Odd construction and independent search](packing/path-offsets.md) and [even replay](packing/even.md). |
 | Revealing stars one by one | Sharp lookahead when only the spanning tree can be a nonstar. | [Adversarial game](packing/anticipation.md#replay) through 9 alongside the general argument. |
@@ -33,11 +34,14 @@ For a quick test without compiling, run `python3 -IB packing/h18_audit.py` for t
 | [17 points](packing/seventeen.html) | [seventeen_check.js](packing/seventeen_check.js) | All four search routes and the embedded data. |
 | [15 points](packing/fifteen.html) | [fifteen_check.js](packing/fifteen_check.js) | 7,744 sequences including every individual shape. |
 | [A place for every mark](packing/paths.html) | [paths_check.js](packing/paths_check.js) | Every root profile up to reversal at odd orders 3 through 11, distance multisets through 21 and seeded placements through 41. |
+| [Borrow a leaf](packing/swap.html) | [swap_check.js](packing/swap_check.js) | All donor selections on three examples at order 19, the arm trades, the 171 edges and the exported assignments. |
 | [One shared leaf](packing/probes/leaf.html) | [leaf_check.js](packing/probes/leaf_check.js) | 177,321 choices of tip through order 16 and the examples in the editor. |
 | [The missing count](packing/probes/pivot.html) | [pivot_check.js](packing/probes/pivot_check.js) | Comparison with exhaustive cuts and colorings, including invalid answers. |
 | [A slower fall](witness/fall.html) | [stride.py](witness/stride.py) `--check-page` | All fourteen sets of samples and every rank in the claimed runs, with the two neighboring signs. |
 | [The switching tree](mean/switches.html) | [switches_check.js](mean/switches_check.js) | Stored phases, switches and sampling. The [separate exact replay](mean/README.md) recomputes which trees win. |
 | [The forbidden turn](edge/shape.html) | [shape_check.py](edge/shape_check.py) | 96 forests, 192 exact center sums and 1,900 quantile choices. |
+
+For [Borrow a leaf](packing/swap.html), add `--source` to the Node command to regenerate all three starting examples from the order-18 solver. The [optional browser test](packing/swap_browser.py) needs Python Playwright and its Chromium browser. It exercises controls and the CSV export offline at four widths. Run it with Python assertions enabled.
 
 For extended browser-code runs use `node packing/seventeen_check.js --every` and `node packing/eighteen_check.js --joint --every --no-hints`. Budget hours. Each individual shape occurs at least once. The number of simultaneous choices is much larger. Coverage of those choices comes from the **proof** suite.
 

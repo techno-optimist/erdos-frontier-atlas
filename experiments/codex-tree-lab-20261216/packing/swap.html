@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Borrow a leaf · Erdős Frontier Atlas</title>
+<style>
+*{box-sizing:border-box}
+:root{
+ --paper:#f7f6ee;--ink:#182f32;--muted:#4c6565;--line:#c4cec7;--quiet:#e6ebe4;--face:#fffef9;
+ --a:#b23d20;--b:#026d67;--sea:#deede6;--peach:#f9e2d2;--dust:#91a6a2;
+ --serif:Georgia,'Times New Roman',serif;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace
+}
+@media(prefers-color-scheme:dark){
+ :root{
+  --paper:#112327;--ink:#f6f5e7;--muted:#bcccca;--line:#425e61;--quiet:#213639;--face:#0c1d21;
+  --a:#ffab89;--b:#79e2ce;--sea:#184338;--peach:#452d26;--dust:#688884}
+}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1160px,93%);margin:auto}
+a{color:var(--b);text-underline-offset:4px}
+header,footer,.lead,.bar,.row,.start,.tabs,.receipt,.donor-head,.key{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:18px 0 13px;border-bottom:1px solid var(--ink)}
+header a{color:var(--ink);font:20px var(--serif);letter-spacing:-.5px;text-decoration:none}
+header a:hover{text-decoration:underline}
+.tag,.caps{font:600 11.5px/1.45 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.tag,.hot{color:var(--a)}
+.cool{color:var(--b)}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3,summary{font:normal 30px/1.13 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(48px,5.7vw,75px);letter-spacing:-.055em}
+.lead{padding:22px 0 24px}
+.lead p{max-width:480px;font:19px/1.42 var(--serif);text-wrap:pretty}
+button,select{font:inherit;cursor:pointer;color:inherit;background:var(--face);border:1px solid var(--line);padding:8px 13px;border-radius:5px;font-size:14px;line-height:1.35;min-height:39px}
+button:hover:not(:disabled),select:hover{border-color:var(--ink)}
+button[aria-pressed=true],.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.primary:hover:not(:disabled){background:var(--b);border-color:var(--b);color:var(--face)}
+button:disabled{cursor:default;opacity:.52}
+:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+[hidden]{display:none!important}
+.bar{padding:13px 0;border-block:1px solid var(--line);flex-wrap:wrap}
+.start,.tabs{justify-content:flex-start;flex-wrap:wrap;gap:6px}
+.start button{display:inline-flex;align-items:center;gap:7px;padding:6px 11px}
+.start svg{width:29px;height:22px}
+.sample{display:flex;align-items:center;gap:10px}
+.board{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(334px,1fr);gap:clamp(22px,4vw,58px);padding:23px 0}
+figure{min-width:0}
+.switch{display:flex;gap:0}
+.switch button:first-child{border-radius:5px 0 0 5px}
+.switch button:last-child{border-radius:0 5px 5px 0;margin-left:-1px}
+#tree{display:block;width:100%;margin:2px auto 0;max-width:660px}
+svg text{font-family:var(--mono);text-anchor:middle;dominant-baseline:central}
+figcaption,.small,footer,.fine{font-size:14px;color:var(--muted)}
+figcaption{text-align:center;text-wrap:pretty}
+.key{justify-content:center;gap:22px;margin:3px auto 7px}
+.key span{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600}
+.key i{width:22px;border-top:3px solid currentColor}
+.key .old i{border-top-style:dashed}
+#controls{min-width:0}
+#controls h2{border-bottom:1px solid var(--ink);padding:4px 0 13px}
+#knobs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 10px}
+#knobs label{font-size:14px;font-weight:600;display:grid;align-items:center;gap:6px;grid-template-columns:auto minmax(57px,1fr)}
+#knobs select{padding-inline:7px;font:16px var(--mono);width:100%}
+#knobs em{font:italic 18px var(--serif)}
+.group{padding:17px 0;border-block:1px solid var(--line);margin-top:15px}
+#choices{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:10px 0}
+#choices button{padding:6px 0;display:grid;justify-items:center;gap:4px;font:600 16px var(--mono);border-radius:4px}
+#choices span{font:12px var(--mono);color:var(--muted)}
+#choices button[aria-pressed=true]{background:var(--peach);color:var(--a);border-color:var(--a)}
+#choices button[aria-pressed=true] span{color:var(--a)}
+#choices button:disabled{background:transparent;border-color:var(--dust);opacity:.62}
+.link{border:0;text-decoration:underline;text-underline-offset:3px;padding:0 3px;background:none;color:var(--b);min-height:25px}
+#summary{font:19px/1.44 var(--serif);margin:16px 0 0;text-wrap:pretty}
+#summary b{font-weight:normal;color:var(--a)}
+#rule{font-size:14px;padding-top:8px}
+.receipt{border-block:1px solid var(--ink);padding:13px 0;flex-wrap:wrap}
+.receipt .row{justify-content:flex-start;gap:18px;flex-wrap:wrap;font-size:14px}
+#status{font-size:16px;color:var(--b)}
+#error{background:var(--peach);color:var(--a);padding:12px 18px}
+.donor-head{padding:24px 0 10px;flex-wrap:wrap}
+.donor-head h2{font-size:28px}
+.trade{display:grid;grid-template-columns:1fr 1fr minmax(232px,.78fr);gap:24px;align-items:center}
+.trade figure{border:1px solid var(--line);border-radius:5px;background:var(--face);padding:12px}
+.trade svg{display:block;width:100%;height:160px}
+.trade figcaption{font-family:var(--mono);font-size:13px}
+#mapping{font-size:15px;line-height:1.6}
+#mapping p+p{margin-top:10px}
+details{margin:24px 0 20px;padding-block:15px;border-block:1px solid var(--line)}
+summary{cursor:pointer;font-size:24px}
+.table{font-size:14px;border-collapse:collapse;table-layout:fixed;width:100%;margin-top:15px}
+th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line);vertical-align:top}
+.table tr:last-child td{border-bottom:0}
+th:first-child{width:69px}
+td{font:13px/1.72 var(--mono)}
+td b{font-weight:600;color:var(--a);background:var(--peach)}
+td span{display:inline-block;white-space:nowrap}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.notes h3{font-size:23px;margin-bottom:9px}
+.notes p{font-size:15px;text-wrap:pretty}
+footer{margin:30px auto 24px;border-top:1px solid var(--ink);padding-top:13px;flex-wrap:wrap}
+@media(max-width:1000px){
+ .lead p{max-width:410px;font-size:17px}
+ .start svg{display:none}.board{grid-template-columns:minmax(0,1.45fr) minmax(315px,1fr)}
+ .start button{padding:7px 10px}.board h2{font-size:26px}
+ .trade{grid-template-columns:1fr 1fr;gap:12px}
+ #mapping{grid-column:1/-1}
+ .trade svg{height:140px}
+}
+@media(max-width:790px){
+ .lead{display:block;padding:16px 0}.lead p{margin-top:8px;max-width:none}
+ .board{grid-template-columns:1fr;padding:15px 0;gap:16px}
+ #tree{max-width:515px}
+ .bar{gap:10px;padding:10px 0}
+ .receipt .row{gap:5px 15px}
+ .sample{width:100%;justify-content:space-between}
+ #controls h2{padding:0 0 10px}
+ #knobs{margin:10px 0}.group{padding:10px 0;margin-top:10px}
+ .notes{grid-template-columns:1fr;gap:19px}
+ #summary{margin:12px 0 0}
+}
+@media(max-width:560px){
+ main,header,footer{width:91%}
+ header{padding:14px 0 11px}.tag{font-size:10px;letter-spacing:.045em;text-align:right}
+ header a{font-size:18px}
+ h1{font-size:clamp(37px,10.7vw,51px)}
+ .lead p{font-size:16px;line-height:1.37}
+ .start{width:100%;display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+ .start button{grid-column:span 2;padding:6px 3px;font-size:13px;justify-content:center;gap:4px}
+ .start button:nth-child(n+4){grid-column:span 3}
+ .start button:nth-child(n+4) svg{display:block;width:25px}
+ .board h2{font-size:24px}
+ button,select{font-size:13px;padding:7px 10px;min-height:38px}
+ #tree{margin:3px auto 0;width:calc(100% + 14px);transform:translateX(-7px)}
+ .key{gap:15px}.key span{font-size:12px}
+ figcaption,.small{font-size:13px}
+ .receipt .row{font-size:13px}.primary{width:100%}
+ #knobs{gap:7px}#knobs label{font-size:13px;gap:3px}
+ .trade{gap:8px}.trade figure{padding:7px 4px}.trade.wide figure{grid-column:1/-1}.trade.wide svg{height:152px}.trade figcaption{font-size:11px}
+ .trade svg{height:105px}
+ #mapping{font-size:14px;margin-top:5px}
+ .donor-head{gap:9px;padding-top:18px}
+ .donor-head h2{font-size:24px}
+ .table{font-size:13px}td{font-size:12px}th,td{padding:6px 2px}th:first-child{width:44px}
+ .notes p{font-size:14px}footer{font-size:13px}
+}
+@media(max-width:365px){
+ #knobs label{display:block}#knobs select{margin-top:5px}
+ header{gap:4px}.tag{max-width:90px}
+ .board h2{font-size:21px}.switch button{padding-inline:8px}
+ .key{gap:9px}.key span{font-size:11px}
+}
+.trade.radial svg{height:209px}
+@media(max-width:560px){.trade.radial:not(.wide) svg{height:123px}.trade.radial.wide svg{height:188px}}
+</style>
+</head>
+<body>
+<header><a href="../index.html">Erdős Frontier Atlas</a><span class="tag">743 &nbsp; / &nbsp; Tree packing</span></header>
+<main>
+<section class="lead">
+<h1>Borrow a leaf</h1>
+<p>Trade edges between a 17-point star and smaller trees. Can you change the star’s shape while keeping every other shape intact and using all 171 edges exactly once?</p>
+</section>
+<section class="bar" aria-label="Examples">
+ <div class="start" id="presets">
+  <button data-preset="1">One leaf</button><button data-preset="2">Two leaves</button><button data-preset="7">7 + 8 split</button>
+  <button data-preset="long">Long arm</button><button data-preset="twin">Two arms</button>
+ </div>
+ <label class="sample"><span class="caps">Starting trees</span>
+  <select id="sample"><option value="mixed">Mixed trees</option><option value="stars">All stars</option><option value="paths">All paths</option></select>
+ </label>
+</section>
+<p id="error" role="alert" hidden></p>
+<noscript><p>This explorer needs JavaScript to draw and check the trees. It runs entirely on this device.</p></noscript>
+<section class="board" aria-label="Explore tree 17">
+ <figure>
+  <div class="row">
+   <h2 id="headline">Tree 17</h2>
+   <div class="switch" role="group" aria-label="Compare tree 17">
+    <button id="before" aria-pressed="false">Before</button><button id="after" aria-pressed="true">After</button>
+   </div>
+  </div>
+  <svg id="tree" viewBox="0 0 640 360" role="img" aria-label="Tree 17"></svg>
+  <div class="key"><span class="cool"><i></i>Kept edge</span><span class="hot" id="tradeKey"><i></i><span id="transfer"></span></span></div>
+  <figcaption id="caption"></figcaption>
+ </figure>
+ <section id="controls">
+  <h2>Make the trade</h2>
+  <div id="knobs">
+   <label><span>Attach at <em>w</em></span><select id="w" aria-label="Attachment w for tree 19"></select></label>
+   <label><span>New hub <em>u</em></span><select id="u" aria-label="Second hub u for tree 17"></select></label>
+  </div>
+  <p class="small" id="kept"></p>
+  <div class="group">
+   <div class="row"><strong>Donor trees</strong><button class="link" id="clear">Clear</button></div>
+   <div id="choices" role="group" aria-label="Choose the donor trees"></div>
+   <p class="small" id="help"></p>
+  </div>
+  <p id="summary" aria-live="polite" aria-atomic="true"></p>
+  <p class="fine" id="rule"></p>
+ </section>
+</section>
+<div class="receipt">
+ <div class="row"><strong id="status" role="status">Checking edges…</strong><span>19 trees</span><span id="preserved">18 shapes preserved</span></div>
+ <button id="save" class="primary" disabled>Download edges · CSV ↓</button>
+</div>
+<section id="detail">
+ <div class="donor-head"><h2 id="donorTitle">Follow one donor</h2><div class="tabs" id="tabs" role="group" aria-label="Inspect one selected donor"></div></div>
+ <div class="trade">
+  <figure><svg id="left" role="img"></svg><figcaption id="out"></figcaption></figure>
+  <figure><svg id="right" role="img"></svg><figcaption id="in"></figcaption></figure>
+  <div id="mapping"></div>
+ </div>
+</section>
+<details>
+ <summary>Compare all 19 trees</summary>
+ <p class="fine">The number of each tree is its vertex count. Each pair of labels is one edge. The CSV lists the tree that owns each edge before and after the trade. Highlighted edges change hands.</p>
+ <table class="table"><thead><tr><th>Tree</th><th>Before</th><th>After</th></tr></thead><tbody id="ledger"></tbody></table>
+</details>
+<section class="notes">
+ <div><h3>Where the star comes from</h3>
+ <p>Start with <a href="eighteen.html">18 packed trees</a> on labels 1 to 18. Add point 0. Extend the old tree of size 17 with the two edges 0–<i>w</i> and 0–18 to make tree 19. The 16 unused spokes at 0 form the new tree 17.</p></div>
+ <div><h3>What the examples show</h3>
+ <p>These three starting packs let you check each trade directly. The <a href="shift19.md">one-leaf proof</a> and the <a href="arms.md">two-edge argument</a> allow arbitrary choices of all the other trees at order 19. Larger splits here illustrate what works in the displayed packing.</p></div>
+</section>
+</main>
+<footer><a href="../index.html">← Tree lab</a><a href="swap_check.js">Independent checker</a><span>Works offline · No uploads</span></footer>
+<script id="engine">
+// The 18-point starters have the same labels as eighteen.html after i -> 18-i.
+// See swap_check.js for source shapes, reconstruction and independent checks.
+const STARTERS={"mixed":{"2":[[15,4]],"3":[[4,8],[4,13]],"4":[[16,13],[16,9],[13,14]],"5":[[11,5],[11,7],[11,1],[5,10]],"6":[[15,14],[15,11],[15,10],[14,16],[16,18]],"7":[[4,3],[4,10],[4,12],[3,7],[7,5],[7,1]],"8":[[15,12],[15,16],[15,13],[12,14],[16,11],[13,18],[14,7]],"9":[[4,5],[4,1],[4,11],[5,3],[5,12],[1,10],[10,7],[7,8]],"10":[[15,9],[13,9],[14,9],[9,18],[16,12],[13,7],[13,10],[15,8],[16,8]],"11":[[4,7],[5,8],[1,8],[8,10],[8,3],[1,12],[5,2],[7,2],[5,13],[4,14]],"12":[[13,12],[12,9],[14,18],[14,10],[12,10],[12,11],[15,7],[14,8],[15,6],[14,6],[16,6]],"13":[[3,1],[3,10],[3,9],[4,9],[5,9],[7,9],[8,9],[3,11],[3,12],[3,13],[3,14],[3,15]],"14":[[18,17],[17,15],[17,14],[17,12],[17,11],[17,10],[17,8],[17,7],[17,6],[17,5],[17,4],[17,3],[17,2]],"15":[[2,3],[2,4],[1,6],[5,6],[2,8],[2,9],[6,9],[2,10],[2,11],[2,12],[2,13],[2,14],[2,15],[2,16]],"16":[[17,13],[18,11],[17,9],[10,9],[13,8],[12,8],[11,8],[16,7],[12,7],[13,6],[18,5],[15,5],[14,5],[16,4],[16,3]],"17":[[1,2],[1,5],[2,6],[3,6],[4,6],[6,7],[6,8],[1,9],[6,10],[6,11],[6,12],[1,13],[1,14],[1,15],[1,16],[1,17]],"18":[[17,16],[18,15],[18,12],[14,11],[13,11],[18,10],[16,10],[11,10],[11,9],[18,8],[18,7],[18,6],[16,5],[18,4],[18,3],[18,2],[18,1]]},"stars":{"2":[[10,9]],"3":[[8,9],[8,10]],"4":[[11,10],[11,9],[11,8]],"5":[[7,8],[7,9],[7,10],[7,11]],"6":[[12,11],[12,10],[12,9],[12,8],[12,7]],"7":[[6,7],[6,8],[6,9],[6,10],[6,11],[6,12]],"8":[[13,12],[13,11],[13,10],[13,9],[13,8],[13,7],[13,6]],"9":[[5,6],[5,7],[5,8],[5,9],[5,10],[5,11],[5,12],[5,13]],"10":[[14,13],[14,12],[14,11],[14,10],[14,9],[14,8],[14,7],[14,6],[14,5]],"11":[[4,5],[4,6],[4,7],[4,8],[4,9],[4,10],[4,11],[4,12],[4,13],[4,14]],"12":[[15,14],[15,13],[15,12],[15,11],[15,10],[15,9],[15,8],[15,7],[15,6],[15,5],[15,4]],"13":[[3,4],[3,5],[3,6],[3,7],[3,8],[3,9],[3,10],[3,11],[3,12],[3,13],[3,14],[3,15]],"14":[[16,15],[16,14],[16,13],[16,12],[16,11],[16,10],[16,9],[16,8],[16,7],[16,6],[16,5],[16,4],[16,3]],"15":[[2,3],[2,4],[2,5],[2,6],[2,7],[2,8],[2,9],[2,10],[2,11],[2,12],[2,13],[2,14],[2,15],[2,16]],"16":[[17,16],[17,15],[17,14],[17,13],[17,12],[17,11],[17,10],[17,9],[17,8],[17,7],[17,6],[17,5],[17,4],[17,3],[17,2]],"17":[[1,2],[1,3],[1,4],[1,5],[1,6],[1,7],[1,8],[1,9],[1,10],[1,11],[1,12],[1,13],[1,14],[1,15],[1,16],[1,17]],"18":[[18,17],[18,16],[18,15],[18,14],[18,13],[18,12],[18,11],[18,10],[18,9],[18,8],[18,7],[18,6],[18,5],[18,4],[18,3],[18,2],[18,1]]},"paths":{"2":[[18,8]],"3":[[1,2],[1,12]],"4":[[18,17],[18,16],[17,15]],"5":[[3,1],[3,2],[1,4],[2,5]],"6":[[17,14],[17,16],[14,18],[16,15],[18,13]],"7":[[2,4],[2,6],[4,3],[6,1],[3,5],[1,7]],"8":[[18,15],[18,12],[15,13],[12,17],[13,16],[17,11],[16,14]],"9":[[5,1],[5,4],[1,8],[4,6],[8,2],[6,3],[2,9],[3,7]],"10":[[15,14],[14,13],[16,12],[15,12],[18,11],[16,11],[18,10],[17,10],[17,9]],"11":[[5,6],[4,7],[5,7],[3,8],[4,8],[1,9],[3,9],[1,10],[2,10],[2,11]],"12":[[17,13],[14,12],[13,12],[15,11],[14,11],[16,10],[15,10],[18,9],[16,9],[17,8],[18,7]],"13":[[2,7],[6,7],[5,8],[6,8],[4,9],[5,9],[3,10],[4,10],[1,11],[3,11],[2,12],[1,13]],"14":[[13,11],[12,11],[14,10],[13,10],[15,9],[14,9],[16,8],[15,8],[17,7],[16,7],[18,6],[17,6],[18,5]],"15":[[7,8],[6,9],[7,9],[5,10],[6,10],[4,11],[5,11],[3,12],[4,12],[2,13],[3,13],[1,14],[2,14],[1,15]],"16":[[12,10],[11,10],[13,9],[12,9],[14,8],[13,8],[15,7],[14,7],[16,6],[15,6],[17,5],[16,5],[18,4],[17,4],[18,3]],"17":[[8,9],[7,10],[8,10],[6,11],[7,11],[5,12],[6,12],[4,13],[5,13],[3,14],[4,14],[2,15],[3,15],[1,16],[2,16],[1,17]],"18":[[11,9],[10,9],[12,8],[11,8],[13,7],[12,7],[14,6],[13,6],[15,5],[14,5],[16,4],[15,4],[17,3],[16,3],[18,2],[17,2],[18,1]]}};
+const DONORS=[3,5,7,9,11,13,15];
+const OLD=Array.from({length:17},(_,i)=>i+1);
+const edge=(a,b)=>a<b?[a,b]:[b,a];
+const key=([a,b])=>Math.min(a,b)*19+Math.max(a,b);
+const orderEdges=es=>es.map(e=>edge(...e)).sort((a,b)=>key(a)-key(b));
+const vertices=es=>[...new Set(es.flat())];
+function check(ok,msg){if(!ok)throw Error(msg)}
+function initial(sample,w){
+  check(Object.hasOwn(STARTERS,sample)&&OLD.includes(w),'Unknown packing or attachment');
+  const src=STARTERS[sample], before=[null,[]];
+  for(let k=2;k<=18;k++)before[k]=orderEdges(src[k]);
+  before[19]=orderEdges([...before[17],[0,w],[0,18]]);
+  before[17]=OLD.filter(x=>x!==w).map(x=>[0,x]);
+  return before;
+}
+function donors(before,w,u){
+  return DONORS.map(k=>{
+    const nbr=before[k].filter(e=>e.includes(u)).map(([a,b])=>a===u?b:a);
+    const reason=u===w?'Used by tree 19':!nbr.length?'Point '+u+' is absent':
+      nbr.includes(w)?'Edge '+u+'–'+w+' would need 0–'+w+' from tree 19':'';
+    return {k,nbr,reason};
+  });
+}
+// A choice of branches from the seven odd donors, keeping their order.
+function split(sample,w,target,preferred){
+  const before=initial(sample,w);
+  let best=null;
+  for(const u of OLD)if(u!==w){
+    const eligible=donors(before,w,u).filter(d=>!d.reason);
+    for(let mask=0;mask<2**eligible.length;mask++){
+      const chosen=eligible.filter((d,i)=>mask>>i&1);
+      if(chosen.reduce((sum,d)=>sum+d.nbr.length,0)!==target)continue;
+      const cost=(u===preferred?0:100)-Math.min(chosen.length,2)*10+chosen.length;
+      if(!best||cost<best.cost)best={u,orders:chosen.map(d=>d.k),cost};
+    }
+  }
+  return best&&{sample,w,u:best.u,kind:'split',orders:best.orders};
+}
+function pack({sample,w,u,kind,orders}){
+  const before=initial(sample,w), after=before.slice(), trade=[];
+  function transfer(k,take,give,map){
+    const sub=(es,remove)=>es.filter(e=>!remove.some(x=>key(e)===key(x)));
+    after[k]=orderEdges([...sub(after[k],take),...give]);
+    after[17]=orderEdges([...sub(after[17],give),...take]);
+    trade.push({k,take:orderEdges(take),give:orderEdges(give),map});
+  }
+  function move(k,v,nbr){
+    transfer(k,nbr.map(y=>edge(v,y)),nbr.map(y=>[0,y]),{[v]:0});
+  }
+  if(kind==='split'){
+    check(OLD.includes(u)&&w!==u,'Choose a second hub outside the attachment');
+    check(new Set(orders).size===orders.length,'Duplicate donor');
+    const list=donors(before,w,u);
+    for(const k of orders){
+      const d=list.find(q=>q.k===k);
+      check(d&&!d.reason,'Unavailable donor');
+      move(k,u,d.nbr);
+    }
+  }else if(kind==='long'){
+    const path=before[3], b=path[0].find(v=>path[1].includes(v));
+    const ends=vertices(path).filter(v=>v!==b);
+    if(ends[0]===w)ends.reverse();
+    const [a,c]=ends;
+    const keep=[b,c].filter(v=>v!==w);
+    if(keep.length===1)keep.push(OLD.find(v=>![a,b,c,w].includes(v)));
+    transfer(3,path,keep.map(y=>[0,y]),{[a]:keep[0],[b]:0,[c]:keep[1]});
+  }else if(kind==='twin'){
+    const leaves=[];
+    for(const k of DONORS){
+      const es=before[k];
+      for(const [a,b] of es)for(const [v,y] of [[a,b],[b,a]])
+        if(v!==w&&y!==w&&es.filter(e=>e.includes(v)).length===1)leaves.push({k,v,y});
+    }
+    const disjoint=(a,b)=>a.k!==b.k&&new Set([a.v,a.y,b.v,b.y]).size===4;
+    const a=leaves.find(a=>leaves.some(b=>disjoint(a,b)));
+    check(a,'No two disjoint donor leaves in this example');
+    const b=leaves.find(b=>disjoint(a,b));
+    for(const d of [a,b])move(d.k,d.v,[d.y]);
+  }else throw Error('Unknown operation');
+  const d=trade.reduce((n,t)=>n+t.take.length,0);
+  verify(before);verify(after);
+  const same=(a,b)=>a.length===b.length&&a.every((e,i)=>key(e)===key(b[i]));
+  for(let k=1;k<=19;k++)if(k!==17){
+    const map=trade.find(t=>t.k===k)?.map||{};
+    const old=vertices(before[k]);
+    const mapped=old.map(v=>map[v]??v);
+    check(new Set(mapped).size===old.length,'Label collision');
+    const target=orderEdges(before[k].map(e=>e.map(v=>map[v]??v)));
+    check(same(target,after[k]),'Tree '+k+' changed shape');
+  }
+  return {before,after,trade,d};
+}
+// Tree 1 is an isolated point at label 0 and contributes no edges.
+function verify(trees){
+  const used=new Set();
+  for(let k=2;k<=19;k++){
+    const adj=Array.from({length:19},()=>[]);
+    check(trees[k]?.length===k-1,'Incorrect number of edges');
+    for(const e of trees[k]){
+      check(e.length===2&&e.every(v=>Number.isInteger(v)&&v>=0&&v<19)&&e[0]!==e[1],'Bad label');
+      check(!used.has(key(e)),'An edge occurs twice');
+      used.add(key(e));
+      const [a,b]=e;
+      adj[a].push(b);adj[b].push(a);
+    }
+    const reached=new Set([trees[k][0][0]]);
+    for(const v of reached)for(const z of adj[v])reached.add(z);
+    check(reached.size===k,'Tree '+k+' is disconnected');
+  }
+  check(used.size===171,'Incomplete edge partition');
+}
+function csv(result){
+  const index=trees=>{
+    const owners=new Map();
+    for(let k=2;k<=19;k++)for(const e of trees[k])owners.set(key(e),k);
+    return owners;
+  };
+  const a=index(result.before),b=index(result.after);
+  const out=['vertex_a,vertex_b,tree_before,tree_after'];
+  for(let x=0;x<19;x++)for(let y=x+1;y<19;y++)out.push([x,y,a.get(19*x+y),b.get(19*x+y)].join(','));
+  return out.join('\n')+'\n';
+}
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const pair=e=>e.join('–');
+const showEdges=es=>es.map(pair).join(', ');
+const leaf=n=>n===1?'leaf':'leaves';
+let state=split('mixed',17,1,8),result,stage='after',focus=3;
+for(const id of ['w','u'])for(const n of OLD)$(id).add(new Option(String(n),String(n)));
+const presets=[...document.querySelectorAll('[data-preset]')];
+const icons=[
+ [[3,5,10,11],[3,18,10,11],[9,2,10,11],[10,11,19,11],[19,11,28,11]],
+ [[3,5,10,11],[3,18,10,11],[9,2,10,11],[10,11,20,11],[20,11,28,5],[20,11,28,18]],
+ [[2,4,8,11],[2,18,8,11],[8,2,8,11],[8,11,22,11],[22,11,28,4],[22,11,28,18],[22,11,22,2]],
+ [[2,4,7,11],[2,18,7,11],[7,11,14,11],[14,11,21,11],[21,11,28,11]],
+ [[2,5,9,11],[2,18,9,11],[9,11,18,5],[9,11,18,17],[18,5,28,5],[18,17,28,17]]
+];
+for(const [i,b] of presets.entries()){
+  const lines=icons[i],dots=new Set(lines.flatMap(([a,b,c,d])=>[a+' '+b,c+' '+d]));
+  b.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 30 22" aria-hidden="true">'+
+    lines.map(([a,b,c,d])=>`<path d="M${a} ${b}L${c} ${d}" stroke="currentColor" stroke-width="1.3"/>`).join('')+
+    [...dots].map(t=>`<circle cx="${t.split(' ')[0]}" cy="${t.split(' ')[1]}" r="1.85" fill="currentColor"/>`).join('')+'</svg>');
+}
+function node(v,[x,y],fill,stroke,r,fs,marked=false){
+  return `<g transform="translate(${x} ${y})"><circle r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${marked?3:2}"/><text fill="${marked?'var(--face)':'var(--ink)'}" font-size="${fs}" font-weight="${marked?700:500}">${v}</text></g>`;
+}
+function segment([a,b],[c,d],hot=false,dashed=false,scale=1){
+  return `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="var(--${hot?'a':'b'})" stroke-width="${(hot?4.8:2.45)*scale}" ${dashed?'stroke-dasharray="9 7"':''} stroke-linecap="round"/>`;
+}
+const near=(edges,v)=>edges.filter(e=>e.includes(v)).map(([a,b])=>a===v?b:a);
+const polar=([x,y],angle,r)=>[x+r*Math.cos(angle),y+r*Math.sin(angle)];
+function geometry(){
+  const after={},before={},graph=result.after[17];
+  const adj=v=>near(graph,v);
+  const hubs=adj(0).filter(v=>adj(v).length>1);
+  const radial=adj(0).filter(v=>!hubs.includes(v));
+  const p=Math.PI;
+  function fan(v,vs,direction,limit){
+    const width=Math.min(limit,Math.max(0,vs.length-1)*.88);
+    vs.forEach((y,i)=>after[y]=polar(after[v],direction-width/2+width*i/Math.max(1,vs.length-1),150));
+  }
+  after[0]=[185,180];
+  if(state.kind==='split'&&result.d){
+    fan(0,radial,p,4.89);
+    after[state.u]=[455,180];
+    fan(state.u,adj(state.u).filter(y=>y!==0),0,4.89);
+  }else if(state.kind==='twin'){
+    fan(0,radial,p,4.3);
+    hubs.forEach((v,i)=>{
+      const s=i?1:-1;
+      after[v]=[375,180+s*77];after[adj(v).find(y=>y!==0)]=[567,180+s*112];
+    });
+  }else if(state.kind==='long'){
+    fan(0,radial,p,4.89);
+    const a=hubs[0],b=adj(a).find(v=>v!==0),c=adj(b).find(v=>v!==a);
+    after[a]=[342,180];after[b]=[468,180];after[c]=[594,180];
+  }
+  before[0]=[320,180];
+  const old=near(result.before[17],0).sort((a,b)=>a-b);
+  // Keep the order of leaves around the disk when the view changes.
+  const other=old.find(v=>!after[v]);
+  const extra=vertices(graph).find(v=>v!==0&&!old.includes(v));
+  const point=v=>v===other?after[extra]:after[v];
+  if(result.d)old.sort((a,b)=>Math.atan2(point(a)[1]-180,point(a)[0]-320)-Math.atan2(point(b)[1]-180,point(b)[0]-320));
+  old.forEach((v,i)=>before[v]=polar(before[0],p+(i+.5)*p/8,149));
+  return {before,after:result.d?after:before,hubs,other,extra};
+}
+let moving=0;
+function draw(animate=false){
+  cancelAnimationFrame(moving);
+  const g=geometry(),isAfter=stage==='after',svg=$('tree');
+  const graph=result[stage][17],here=g[stage],prev=isAfter?g.before:g.after;
+  const changed=new Set(result.trade.flatMap(t=>(isAfter?t.take:t.give)).map(key));
+  const accent=new Set(graph.filter(e=>changed.has(key(e))).flat().filter(v=>v));
+  const first=v=>prev[v]||prev[isAfter?g.other:g.extra]||here[v];
+  svg.setAttribute('aria-label','Tree 17 '+stage+' the trade. Edges '+showEdges(graph)+'.');
+  function paint(t){
+    const loc=v=>here[v].map((u,i)=>first(v)[i]*(1-t)+u*t);
+    const lines=graph.map(e=>segment(loc(e[0]),loc(e[1]),changed.has(key(e)),!isAfter&&changed.has(key(e))));
+    const dots=vertices(graph).map(v=>{
+      const hub=isAfter&&g.hubs.includes(v);
+      const solid=hub||v===0,warm=hub||accent.has(v);
+      const stroke=warm?'var(--a)':'var(--b)';
+      return node(v,loc(v),solid?stroke:warm?'var(--peach)':'var(--face)',stroke,solid?23:17,solid?23:20,solid);
+    });
+    svg.innerHTML=lines.join('')+dots.join('');
+  }
+  if(animate&&result.d&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const t0=performance.now();
+    function next(now){
+      const t=Math.max(0,Math.min(1,(now-t0)/360));
+      paint(t*t*(3-2*t));
+      if(t<1)moving=requestAnimationFrame(next);
+    }
+    moving=requestAnimationFrame(next);
+  }else paint(1);
+  const {kind,w,u}=state,d=result.d;
+  $('before').setAttribute('aria-pressed',!isAfter);
+  $('after').setAttribute('aria-pressed',isAfter);
+  $('transfer').textContent=(isAfter?'Borrowed':'Returned')+' edge'+(d>1?'s':'');
+  $('tradeKey').hidden=!d;
+  $('tradeKey').classList.toggle('old',!isAfter);
+  let name='The star',desc='All 16 spokes meet at 0. Point '+w+' is absent.';
+  if(d&&isAfter){
+    if(kind==='split'){
+      name=d===1||d===14?'The near-star':'The double star';
+      desc=`The bridge 0–${u} joins the hubs. Point 0 has ${15-d} ${leaf(15-d)}, and ${u} has ${d}.`;
+    }else if(kind==='long'){
+      name='One long arm';
+      const a=g.hubs[0],y=near(graph,a).find(x=>x!==0),z=near(graph,y).find(x=>x!==a);
+      desc=`Follow 0–${a}–${y}–${z}. The other 13 arms stay one edge long.`;
+    }else{
+      name='Two short arms';
+      desc='Two spokes grow by one edge each. Follow '+g.hubs.map(v=>'0–'+v+'–'+near(graph,v).find(y=>y!==0)).join(' and ')+'.';
+    }
+  }
+  $('headline').textContent=name;
+  $('caption').textContent=desc;
+}
+// Shared coordinates show that only the labels change in a donor.
+function donorLayout(es){
+  const vs=vertices(es);
+  const star=vs.find(v=>near(es,v).length===vs.length-1);
+  if(star!==undefined&&vs.length>=6){
+    const xy={[star]:[115,115]};
+    near(es,star).forEach((v,i)=>xy[v]=polar(xy[star],-Math.PI/2+2*Math.PI*i/es.length,91));
+    return {xy,w:230,h:230,radial:true};
+  }
+  if(vs.length>6&&vs.every(v=>near(es,v).length<=2)){
+    const xy={};
+    let v=vs.find(v=>near(es,v).length===1),prev=null;
+    const cols=Math.ceil(vs.length/Math.ceil(vs.length/5));
+    for(let i=0;i<vs.length;i++){
+      const row=Math.floor(i/cols),col=i%cols;
+      xy[v]=[20+(row%2?cols-col-1:col)*48,20+row*48];
+      [prev,v]=[v,near(es,v).find(x=>x!==prev)];
+    }
+    return {xy,w:40+48*(cols-1),h:40+48*Math.floor((vs.length-1)/cols)};
+  }
+  const width=(v,previous)=>1+Math.max(0,...near(es,v).filter(x=>x!==previous).map(x=>width(x,v)));
+  const root=vs.slice().sort((a,b)=>width(a)-width(b)||near(es,b).length-near(es,a).length)[0];
+  const xy={};let leaves=0,max=0;
+  function visit(v,prev,h){
+    const kids=near(es,v).filter(x=>x!==prev).map(x=>visit(x,v,h+1));
+    const x=kids.length?(kids[0]+kids[kids.length-1])/2:leaves++;
+    xy[v]=[x,h];max=Math.max(max,h);
+    return x;
+  }
+  visit(root,-1,0);
+  const hor=leaves<=max,cols=hor?max:leaves-1,rows=hor?leaves-1:max;
+  const w=Math.max(230,cols*34+40),h=Math.max(125,rows*36+40);
+  for(const v of vs){
+    const [c,r]=hor?xy[v].slice().reverse():xy[v];
+    xy[v]=[20+(w-40)*c/Math.max(1,cols),20+(h-40)*r/Math.max(1,rows)];
+  }
+  return {xy,w,h};
+}
+function inspect(){
+  const {trade,before,after}=result;
+  $('detail').hidden=!trade.length;
+  if(!trade.length)return;
+  const t=trade.find(t=>t.k===focus)||trade[0];focus=t.k;
+  $('tabs').innerHTML=trade.length===1?'':trade.map(v=>`<button data-donor="${v.k}" aria-pressed="${t.k===v.k}">Tree ${v.k}</button>`).join('');
+  $('donorTitle').textContent='Follow tree '+t.k;
+  const es=before[t.k],{xy,w,h,radial}=donorLayout(es);
+  const box=$('left').closest('.trade');
+  box.classList.toggle('wide',t.k>=7);
+  box.classList.toggle('radial',!!radial);
+  for(const isAfter of [false,true]){
+    const chart=$(isAfter?'right':'left');
+    const change=new Set(t.take.map(key));
+    chart.setAttribute('viewBox',`0 0 ${w} ${h}`);
+    chart.setAttribute('aria-label',`Tree ${t.k} ${isAfter?'after':'before'}. Edges ${showEdges(isAfter?after[t.k]:es)}.`);
+    chart.innerHTML=es.map(e=>segment(...e.map(v=>xy[v]),change.has(key(e)),false,.78)).join('')+
+      vertices(es).map(v=>{
+        const id=isAfter?t.map[v]??v:v;
+        const highlight=Object.hasOwn(t.map,v)&&t.map[v]!==v;
+        const str=highlight?'var(--a)':'var(--b)';
+        return node(id,xy[v],highlight?str:'var(--face)',str,14,16,highlight);
+      }).join('');
+  }
+  $('out').textContent='Before · '+t.k+' points';
+  $('in').textContent='After · '+t.k+' points';
+  const diffs=Object.entries(t.map).filter(([a,b])=>+a!==b).map(([a,b])=>a+' → '+b);
+  $('mapping').innerHTML=`<p>Tree ${t.k} gives <strong class="hot">${showEdges(t.take)}</strong> to tree 17 and takes <strong class="hot">${showEdges(t.give)}</strong> in return.</p><p>Relabel ${diffs.join(', ')}. The drawing stays fixed because the donor keeps its shape.</p>`;
+}
+function ledger(){
+  const show=(es,other)=>es.map(e=>{
+    const t=pair(e);
+    return '<span>'+(other.some(a=>key(a)===key(e))?t:'<b>'+t+'</b>')+'</span>';
+  }).join(' ');
+  $('ledger').innerHTML=Array.from({length:19},(_,i)=>{
+    const a=result.before[i+1],b=result.after[i+1];
+    return `<tr><td>${i+1}</td><td>${i?show(a,b):'Point 0'}</td><td>${i?show(b,a):'Point 0'}</td></tr>`;
+  }).join('');
+}
+function render(){
+  $('error').hidden=true;$('save').disabled=true;
+  try{
+    result=pack(state);stage='after';
+    const {sample,w,u,kind}=state,{d,trade}=result;
+    const custom=kind==='split';
+    $('sample').value=sample;$('w').value=w;$('u').value=u;
+    $('u').disabled=!custom;
+    $('u').closest('label').hidden=!custom;
+    for(const option of $('u').options)option.disabled=+option.value===w;
+    for(const button of presets){
+      const type=button.dataset.preset;
+      const ok=type==='7'?split(sample,w,7,u)!==null:true;
+      button.disabled=!ok;
+      button.title=ok?'':'Try a different attachment to make this split';
+      button.setAttribute('aria-pressed',type===kind||(custom&&+type===d));
+    }
+    $('kept').textContent=`Tree 19 keeps 0–${w} and 0–18. `+(custom?`Tree 17 keeps 0–${u} as its bridge.`:'The example chooses the donors for you.');
+    const selected=trade.map(t=>t.k);
+    $('preserved').textContent=(d?18:19)+' shapes preserved';
+    $('choices').innerHTML=donors(result.before,w,u).map(({k,reason,nbr})=>{
+      const active=selected.includes(k);
+      const n=custom?nbr.length:trade.find(t=>t.k===k)?.take.length;
+      const title='Tree '+k+' · '+(custom&&reason?reason:n?n+' edge'+(n===1?'':'s'):'Unused');
+      const disabled=custom?!!reason:!active;
+      return `<button title="${title}" aria-label="${title}" data-k="${k}" aria-pressed="${active}" ${disabled?'disabled':''}>${k}<span>${disabled?'–':(active?'✓ ':'')+'+'+n}</span></button>`;
+    }).join('');
+    $('clear').textContent=custom?'Clear':'Choose a hub';
+    $('clear').disabled=custom&&!d;
+    const eligible=donors(result.before,w,u).filter(q=>!q.reason);
+    $('help').textContent=custom?(eligible.length?'Pick any combination. Each + shows how many edges that donor can give.':`No donor can move at ${u}. Choose another hub or a preset.`):'Switch to One leaf to choose your own donors.';
+    if(presets[2].disabled)$('help').textContent+=' To try a 7 + 8 split, change the attachment.';
+    let sentence,why;
+    if(kind==='long'){
+      const missing=OLD.find(v=>!vertices(result.after[17]).includes(v));
+      sentence='Trade two spokes for <b>the whole path</b> of tree 3.';
+      why=missing===w?'Two spokes still make a three-point path, now centered at 0.':`Tree 3 used ${w}. The long arm brings it back into tree 17, which now leaves out ${missing}.`;
+    }else if(kind==='twin'){
+      sentence='Borrow <b>two separate leaf edges</b> from trees '+selected.join(' and ')+'.';
+      why='The four endpoints are distinct. Each leaf moves to 0 in its own donor, so neither trade interrupts the other.';
+    }else{
+      sentence=!d?'The star is intact. Pick a donor to move its edges.':d===1?
+        `Tree ${selected[0]} lends <b>${showEdges(trade[0].take)}</b> to the star and takes <b>${showEdges(trade[0].give)}</b> in return.`:
+        `Point ${u} gains <b>${d} leaves</b>. Each selected tree gives all its edges at ${u} to tree 17.`;
+      why=`In a donor, replace ${u} with 0. A donor must contain ${u} and avoid edge ${pair(edge(u,w))}, since 0–${w} belongs to tree 19.`;
+    }
+    $('summary').innerHTML=sentence;$('rule').textContent=why;
+    draw();inspect();ledger();
+    $('status').textContent='✓ 171 / 171 edges verified';$('save').disabled=false;
+  }catch(e){
+    $('error').hidden=false;$('error').textContent='Verification stopped. '+e.message;
+    $('status').textContent='Check failed';throw e;
+  }
+}
+function example(id){
+  const {sample,w,u}=state;
+  state=id==='long'||id==='twin'?{sample,w,u,kind:id,orders:[]}:split(sample,w,+id,u);
+  render();
+}
+for(const b of presets)b.onclick=()=>example(b.dataset.preset);
+for(const id of ['before','after'])$(id).onclick=()=>{
+  if(stage!==id){stage=id;draw(true)}
+};
+$('choices').onclick=event=>{
+  const el=event.target.closest('button[data-k]');
+  if(!el||el.disabled)return;
+  const k=Number(el.dataset.k);
+  if(state.kind!=='split'){
+    focus=k;inspect();$('detail').scrollIntoView({block:'nearest'});return;
+  }
+  const set=new Set(state.orders);
+  if(set.has(k))set.delete(k);else{set.add(k);focus=k}
+  state.orders=[...set].sort((a,b)=>a-b);render();
+  $('choices').querySelector('[data-k="'+k+'"]').focus({preventScroll:true});
+};
+$('tabs').onclick=event=>{
+  const el=event.target.closest('[data-donor]');
+  if(el){focus=+el.dataset.donor;inspect();$('tabs').querySelector('[data-donor="'+focus+'"]').focus({preventScroll:true})}
+};
+$('clear').onclick=()=>{state.kind='split';state.orders=[];render()};
+$('sample').onchange=()=>{
+  const {w,u,kind}=state,sample=$('sample').value;
+  if(kind==='split')state=split(sample,w,result.d,u)||split(sample,w,1,u);
+  else state.sample=sample;
+  render();
+};
+for(const id of ['w','u'])$(id).onchange=()=>{
+  let w=+$('w').value,u=+$('u').value;
+  const {sample,kind}=state;
+  if(w===u)u=state.w;
+  if(kind==='split'){
+    const options=donors(initial(sample,w),w,u).filter(v=>!v.reason);
+    let orders=state.orders.filter(k=>options.some(d=>d.k===k));
+    if(!orders.length&&result.d&&options.length)orders=[options[0].k];
+    state={sample,w,u,kind,orders};
+  }else state={...state,w,u};
+  render();
+};
+$('save').onclick=()=>{
+  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([csv(result)],{type:'text/csv;charset=utf-8'}));
+  a.href=url;a.download='tree-17-'+state.sample+'-'+state.kind+'.csv';
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
+render();
+</script>
+</body>
+</html>

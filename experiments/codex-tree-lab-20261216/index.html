@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Trees, twice · The Erdős Frontier Atlas</title>
-<meta name="description" content="Try a tree packing, pick an independent set, then explore nine offline experiments in graph theory.">
+<meta name="description" content="Try a tree packing, pick an independent set, then explore ten offline experiments in graph theory.">
 <style>
 :root{--paper:#f8f6ee;--ink:#153d37;--quiet:#4d635c;--rust:#ae371a;--line:#b9c3b5;--faint:#e9ebdf;--hot:#ca441f;--ghost:#7b998b;--serif:Georgia,'Times New Roman',serif;--mono:'SFMono-Regular',Consolas,monospace}
 *{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;margin:0}
@@ -127,6 +127,12 @@ article p{font-size:15px;margin-right:0}.notes{padding:20px;gap:14px}
 <div><h3><a href="packing/eighteen.html">Every edge once</a></h3>
 <p>Build a packing on 18 points. Switch the 14-point tree to shape 2 and see how the largest tree moves. Export all 153 edges.</p>
 <div class="links"><a href="packing/seventeen.html">17 points</a><a href="packing/fifteen.html">15 points</a><a href="packing/complete.md">How the last pairs fell</a></div></div>
+</article>
+<article>
+<svg class="mini" viewBox="0 0 90 90" aria-hidden="true" data-art="7"></svg>
+<div><h3><a href="packing/swap.html">Borrow a leaf</a></h3>
+<p>Split a star into two centers. Move a branch between trees, then follow the 171 edges to see what changed.</p>
+<div class="links"><a href="packing/arms.md">Two edges by hand</a><a href="packing/branches19.md">Twelve cases at 19</a></div></div>
 </article>
 <article>
 <svg class="mini" viewBox="0 0 90 90" aria-hidden="true" data-art="1"></svg>
@@ -274,6 +280,7 @@ function etching(i){
   const pts=[[45,45],[25,45],[65,45],[17,24],[17,66],[73,24],[73,66],[32,9],[32,81],[58,9],[58,81]];
   const branches=[[0,1],[0,2],[1,3],[1,4],[2,5],[2,6],[3,7],[4,8],[5,9],[6,10]];
   if(i===2||i===3)return graph(pts,branches,j=>i===2?j===7:j===0||(j>2&&j<7));
+  if(i===7)return graph([[26,45],[64,45],[23,10],[5,25],[5,65],[23,80],[67,10],[85,25],[85,65],[67,80]],[[0,1],[0,2],[0,3],[0,4],[0,5],[1,6],[1,7],[1,8],[1,9]],j=>j!==0&&j<6);
   if(i===4)return seq(13).map(j=>line([9+6*j,79],[9+6*j,78-69*Math.exp(-j/4)],j===0?'var(--ink)':'currentColor',3)).join('');
   if(i===5)return graph([[45,45],...seq(6).map(j=>ring(j,6,20,45)),...seq(6).map(j=>ring(j,6,40,45))],seq(6).flatMap(j=>[[0,j+1],[j+1,j+7]]),j=>j>6);
   return seq(16).map(j=>line([7+5*j,79],[7+5*j,78-65*Math.sin(.09+j*.201)**2],j<5?'var(--ink)':'currentColor',2.7)).join('');

@@ -15,12 +15,14 @@ PAGES = (
     "packing/seventeen_check.js",
     "packing/eighteen_check.js --joint",
     "packing/paths_check.js",
+    "packing/swap_check.js",
     "packing/probes/leaf_check.js",
     "witness/stride.py --check-page",
 )
 PROOF = (
     "../../certificates/erdos-743-parity/verify.py --through-18",
-    "packing/leaves19.py",
+    "packing/branches19.py",
+    "packing/arms.py",
     "packing/shift19.py",
 )
 
