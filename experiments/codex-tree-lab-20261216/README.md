@@ -27,6 +27,10 @@ The [editor replay](packing/probes/leaf_check.js) checks all 177,321 tip choices
 
 [A slower fall](witness/fall.html) shows a tree whose count of independent sets drops by a factor of about 79 at each step. Explore the fourteen heights, compare the two states of the center, or download the samples. A [second integer calculation](witness/stride.md) verifies the page data and the drop factors.
 
+## How long can a run last?
+
+[The longest run of breaks](curvature/runs.md) is proposed to have order **$n/\log\log n$** in forests on $n$ vertices. The [upper argument](curvature/runs-upper.md) works for all forests, including ties in the inequality. For the [lower argument](curvature/runs-lower.md), trees of maximum degree three suffice at every sufficiently large order. [Three improvements](curvature/constant.md) bring the proposed lower constant above 0.01357, with an upper constant below 0.11553. These proofs are research drafts. The exact checks cover their finite calculations.
+
 ## All choices through order 17
 
 The [parity certificate](../../certificates/erdos-743-parity/README.md) covers **all 175,619,467,974,700,593,963,052,384,651,200 choices** of tree shapes at order 17. It checks each half of the complete graph separately. Run `python3 -IB certificates/erdos-743-parity/verify.py --through-17` from the repository root.

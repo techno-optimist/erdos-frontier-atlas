@@ -6,7 +6,11 @@ Research draft, 16 December 2026 · [Erdős 993](https://www.erdosproblems.com/9
 
 For a graph with $N$ vertices write $i_k$ for the number of independent sets of size $k$, and $\alpha$ for the largest such size. Call $k$ a **break** if $i_{k-1}i_{k+1}>i_k^2$. This means that the ratio of successive counts increases. The counts themselves may be decreasing throughout.
 
-## Proposed results
+## The longest possible run
+
+[How long can a tree independence sequence bend upwards?](runs.md) gives a proposed order of growth of **$n/\log\log n$** for the longest run of consecutive breaks in an $n$-vertex forest. A tree of maximum degree three suffices for the lower bound at every sufficiently large order. The two [upper](runs-upper.md) and [lower](runs-lower.md) arguments use different tools. [Three changes](constant.md) give an explicit lower constant above $0.01357$.
+
+## Proposed results at fixed activity
 
 1. There are trees of **maximum degree three** with $\Omega(N^{0.65})$ consecutive breaks, uniformly at ranks $(0.934555628\ldots+o(1))\alpha$. They consist of three binary trees joined to one vertex, with each terminal vertex stretched into a path of eight vertices.
 2. Trees of **maximum degree seven** can have $\Omega(N^{0.63})$ consecutive breaks below $0.884\alpha$. In particular the right endpoint $b_{\rm lc}$ from [Fang, Lu, Nevo, Yao and Zheng, §9](https://arxiv.org/pdf/2609.20961#page=17) is less than $0.884$, both for forests and for trees.
@@ -37,6 +41,9 @@ python3 -IB curvature.py
 python3 -IB moments.py
 python3 -IB controls.py
 python3 -IB shift.py
+python3 -IB runs-upper.py
+python3 -IB runs-lower.py
+python3 -IB constant.py
 ```
 
 The computation certifies finite inequalities. The passage to all sufficiently large heights is mathematical and needs independent review. These are AI-assisted proposals, with no priority or formal-verification claim.
