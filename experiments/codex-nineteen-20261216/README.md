@@ -39,6 +39,10 @@ There are $317{,}955$ largest trees and $48{,}629$ second trees. That gives **15
 
 A different route begins with any packing on 18 points. Add the nineteenth as the center of a star and trade incident edges with smaller trees. This approach can move edges between the two halves. The question is how much of the desired shape we can force while preserving the smaller trees.
 
+## When one smaller tree can help
+
+[One donor](fusion/README.md) gives an exact test for replacing a single smaller request and then using all the new spokes. Every spanning tree has a suitable partner at each of orders 17 and 18. Yet only [0.292212% of lists](fusion/census.md) meet this test at order 19. A [proposed asymptotic](fusion/asymptotic.md) explains the gap and predicts the typical order of a successful donor.
+
 ## Starting references
 
 * [Gyárfás and Lehel](https://users.renyi.hu/~gyarfas/Cikkek/10_GyarfasLehel_PackingTreesOfDifferentOrderIntoKn.pdf) for the original setting.

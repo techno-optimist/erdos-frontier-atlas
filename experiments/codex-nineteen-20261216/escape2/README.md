@@ -129,4 +129,4 @@ c++ -std=c++17 -O3 -I"$p" "$s/second.cpp" -o /tmp/changed_second
 /tmp/changed_even 1 "$p" 0 --stream | /tmp/changed_second "$p/destinations.txt" 155457
 ~~~
 
-Both readers verified the short run with 6,670 first and 7,352 second placements giving 9,447,996 pairs. The full run above is provided for independent checking. Its second-reader result is pending.
+Both readers verified the short run with 6,670 first and 7,352 second placements giving 9,447,996 pairs. On the full run both readers agreed on 155,457 rectangles, 89,758,860 first placements, 52,628,835 second placements and 2,392,116,772 covered pairs. Both counted 100,509 complete rows and 261 complete columns. The streamed run took about 27 minutes.
