@@ -20,7 +20,7 @@ The same order follows for unrestricted trees. The lower bound applies at every 
 | [Lower construction](runs-lower.md) and [sharper constant](constant.md) | $\liminf\ge(\log 26)/240$ | Subcubic trees |
 | [Upper estimate](runs-upper.md) | $\limsup\le(\log 2)/6$ | All forests, even for weak breaks |
 
-The optimal leading constant is unknown here. The argument supplies no effective first order for the construction.
+A later [entropy bound](../edge/entropy.md) and [ordered construction](../edge/ordered.md) propose matching leading constants for all fixed degree caps of at least three, including unrestricted degree. These arguments give no effective first order for the construction.
 
 ## Why two logarithms?
 

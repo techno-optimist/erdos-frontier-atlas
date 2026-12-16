@@ -8,7 +8,7 @@ For a graph with $N$ vertices write $i_k$ for the number of independent sets of 
 
 ## The longest possible run
 
-[How long can a tree independence sequence bend upwards?](runs.md) gives a proposed order of growth of **$n/\log\log n$** for the longest run of consecutive breaks in an $n$-vertex forest. A tree of maximum degree three suffices for the lower bound at every sufficiently large order. The two [upper](runs-upper.md) and [lower](runs-lower.md) arguments use different tools. [Three changes](constant.md) give an explicit lower constant above $0.01357$.
+[How long can a tree independence sequence bend upwards?](runs.md) gives a proposed order of growth of **$n/\log\log n$** for the longest run of consecutive breaks in an $n$-vertex forest. A tree of maximum degree three suffices for the lower bound at every sufficiently large order. The two [upper](runs-upper.md) and [lower](runs-lower.md) arguments use different tools. [Three changes](constant.md) give an explicit lower constant above $0.01357$. The [ordered construction](../edge/ordered.md) goes further and matches the [entropy bound](../edge/entropy.md), giving proposed sharp constants of about $0.0678924$ for degree three and $0.115525$ for unrestricted degree.
 
 ## Proposed results at fixed activity
 

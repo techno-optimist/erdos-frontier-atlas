@@ -56,6 +56,8 @@ The [guide to run lengths](orders.md) distinguishes the rank restrictions. See t
 
 These are proposed mathematical arguments. The replays check the indicated finite claims and numerical inequalities.
 
+The [ordered construction](ordered.md) proposes the sharp leading constant $h_{\Delta-1}/6$ for runs anywhere, for each fixed cap $\Delta\ge3$ and with no cap. Its key step is to control the distribution of the shortfall $\alpha-X$. Connecting two trees by a single edge can almost forbid just one of four pairs of root states. A chain of such edges lets a designer specify a limiting distribution.
+
 ## A sum that cancels on edges
 
 Fix $q=\lambda/(1+\lambda)$ and root each component. Let $t_v$ be the probability that $v$ is occupied in its descendant subtree and $x_v$ the probability in the entire tree. Put $X_v=x_{\mathrm{parent}(v)}$ at a nonroot and $X_v=0$ at a root. Conditioning on the parent gives
@@ -143,6 +145,7 @@ python3 -IB binary.py
 python3 -IB structure.py
 python3 -IB high.py
 python3 -IB entropy.py
+python3 -IB ordered.py
 python3 -IB ../curvature/shift.py
 python3 -IB ../curvature/cross.py
 ~~~

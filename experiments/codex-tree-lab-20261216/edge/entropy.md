@@ -40,7 +40,7 @@ $$
        \le\limsup_{n\to\infty}\frac{R_\Delta(n)\log\log n}{n}
        \le\frac{h_d}{6}.                                           \tag{4}
 $$
-The upper bound also permits weak inequalities. The construction here gives one fifth of the upper constant.
+The upper bound also permits weak inequalities. The construction here gives one fifth of the upper constant. A subsequent [construction with ordered signs](ordered.md) reaches the full constant, using the bound here for the converse.
 
 ## 1. A bound for root-containing subtrees
 
