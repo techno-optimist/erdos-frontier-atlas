@@ -48,7 +48,7 @@ The [checker](after18.hpp) completes each union before crediting it. It records 
 
 [Two further passes](harder.txt) add 1,734 rectangles, 8,799 direct splits and 1,424 conditional rows. The new conditional choices cover all 3,159 third trees for each of a further 142 pairs. The fourth search reduced the gaps to 981. The fifth, which includes the new conditional rows, left 110. The file merges identical conditional placements and lists their permitted children together. It also sorts the two batches of rectangles together, so the intermediate 981 is a search observation. The fifth-pass count follows directly from replaying the file.
 
-That leaves **2,393,110,330 covered pairs**. The 110 still missing at this checkpoint are targets for the next search. In particular a missing pair might be packable in many ways outside the selected routes.
+That leaves **2,393,110,330 covered pairs**. The [last search](complete.md) takes up the remaining 110. In particular a missing pair might be packable in many ways outside the selected routes.
 
 ## Replay
 

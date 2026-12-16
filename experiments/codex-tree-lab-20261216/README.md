@@ -55,11 +55,11 @@ The [parity certificate](../../certificates/erdos-743-parity/README.md) covers *
 
 Our [direct two-tree experiment](packing/pair.md) covered 99.22% of the pairs at orders 15 and 14. It kept both smaller half-complete graphs rigid. Allowing a collection of possible residual graphs made the difference. Some placements depend on requests farther down the sequence. The [order-17 search](packing/discovery.md) also changes which tree to place first. The [grouped proof](../../certificates/erdos-743-parity/PAIRS.md) checks every one of the 376,437,089 pairs at orders 17 and 15. [Three diagnostic checks](packing/catalogue.md) compare the tree counts, continuation test and direct placements with separate calculations.
 
-## Almost all pairs at order 18
+## The last pairs at order 18
 
 The [first 48,775 rectangles](packing/crossing.md) cover **2,392,631,118 of 2,393,110,440 pairs** of the largest even trees. At each covered pair every other order is free. A [targeted pass](packing/crossing.md#a-second-pass) reduces the remaining count from 479,322 to 198,852.
 
-In [Let the third tree decide](packing/deeper.md), 72 pairs get their own choices of placements depending on the fourteen-vertex tree. Together with more two-tree splits and the star proof, the third pass leaves 11,950 pairs. [Two further passes](packing/deeper.md#from-11950-gaps-to-110) reduce that number to **110 pairs**.
+In [Let the third tree decide](packing/deeper.md), 72 pairs get their own choices of placements depending on the fourteen-vertex tree. Together with more two-tree splits and the star proof, the third pass leaves 11,950 pairs. [Two further passes](packing/deeper.md#from-11950-gaps-to-110) reduce that number to **110 pairs**. The [final conditional unions](packing/complete.md) give witnesses for all 110. A separate diagnostic checks their 347,490 triple placements. The full two-reader replay is needed to verify the proposed order-18 certificate.
 
 [Two leaves suffice](packing/leaves18.md) if the sixteen-vertex request is a star. The eighteen-vertex tree can have any of the 123,867 shapes. All other orders are arbitrary as well. An [additional replay](packing/leaves18.py) checks every continuation.
 
