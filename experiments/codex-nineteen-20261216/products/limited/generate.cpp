@@ -19,13 +19,15 @@ struct Section {
     Section(const string& path,int bound,int threads):bank(path),workers(threads) {
         for (int k:{19,17}) {
             for (int i=0;i<int(db.tree[k].size());++i) {
-                int leaves=0,degree=0;
+                int leaves=0,degree=0,hubs=0;
                 for (int v=0;v<k;++v) {
                     int d=db.tree[k][i].degree(v);
                     degree=max(degree,d);
                     leaves+=d==1;
+                    hubs+=d>=3;
                 }
-                if (bound==0 ? degree<=3 : leaves<=bound) {
+                bool spider=hubs<=1 && (k==19 || degree<13);
+                if (bound<0 ? spider : bound==0 ? degree<=3 : leaves<=bound) {
                     rank[k].push_back(int(ids[k].size()));
                     ids[k].push_back(i);
                 } else rank[k].push_back(-1);
@@ -139,12 +141,13 @@ struct Section {
 
 int main(int argc,char** argv) try {
     ios::sync_with_stdio(false);
-    need(argc==4,"usage: generate BANK MAX_LEAVES_OR_subcubic THREADS < SEEDS");
+    need(argc==4,"usage: generate BANK FAMILY THREADS < SEEDS");
     bool cubic=string(argv[2])=="subcubic";
-    int bound=cubic?0:stoi(argv[2]),workers=stoi(argv[3]);
-    need((cubic || (2<=bound && bound<=6)) && 1<=workers && workers<=64,"invalid parameters");
+    bool spiders=string(argv[2])=="spiders";
+    int bound=spiders?-1:cubic?0:stoi(argv[2]),workers=stoi(argv[3]);
+    need((cubic || spiders || (2<=bound && bound<=6)) && 1<=workers && workers<=64,"invalid parameters");
     products::Section section(argv[1],bound,workers);
-    section.run(cin,cubic);
+    section.run(cin,cubic || spiders);
 } catch (const exception& e) {
     cerr<<"REJECT "<<e.what()<<'\n';
     return 1;

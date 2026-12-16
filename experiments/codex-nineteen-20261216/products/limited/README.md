@@ -11,6 +11,8 @@ In a tree with $L$ leaves, the sum of $d(v)-2$ over vertices of degree at least 
 
 For a different restriction, [maximum degree three](subcubic.md) allows many more leaves. It gives 121,566,908 pairs with all smaller requests arbitrary. The two families overlap.
 
+[Two spiders](spiders.md) allows a single branching vertex per tree and no limit on its degree. There are 83,848 pairs. The check uses 2,369 instructions plus individual and adaptive placements.
+
 ## Why the list is short
 
 An instruction places just one tree. Its unused edges form a middle graph. Any embedding of the middle graph back into the starting graph that leaves a valid tree is another possible first choice. Inside the middle graph we can also look for many possible second trees. A successful second removal leaves one of the [505 graphs](../../destinations/BANK.md) that accommodate all smaller odd trees. Every first choice works with **every** second choice for the same middle graph. The [product calculation](../README.md) describes the encoding. A copy of the order-17 half graph is a shortcut for every column.

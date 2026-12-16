@@ -16,9 +16,42 @@ struct LeafReader {
     LeafReader(int limit,const vector<Host>& bank,int rows,int columns):
         bound(limit),upper(bank),matrix(rows,columns) {
         for (int n:{17,19}) id[n].assign(trees.total(n),-1);
+        if (bound<0) for (int n:{17,19}) {
+            Graph g{};
+            spiders(g,n,1,1,0);
+            check(count[n]==(n==19?matrix.rows:matrix.cols),"spider dimensions");
+        }
+    }
+
+    // Independently generate positive partitions as paths from vertex zero.
+    // The path itself is represented by a single leg. Omit the seven
+    // high-degree columns, which have a separate order-19 proof.
+    void spiders(Graph g,int n,int used,int least,int legs) {
+        if (used==n) {
+            if (legs==2 || (n==17 && legs>=13)) return;
+            int& index=id[n].at(trees.identify(g,n));
+            check(index<0,"duplicate spider");
+            index=count[n]++;
+            return;
+        }
+        for (int size=least;size<=n-used;++size) {
+            Graph h=g;
+            int parent=0;
+            for (int v=used;v<used+size;++v) {
+                h[parent]|=1<<v;
+                h[v]|=1<<parent;
+                parent=v;
+            }
+            spiders(h,n,used+size,size,legs+1);
+        }
     }
 
     int identify(const Graph& g,int n) {
+        if (bound<0) {
+            int index=id[n].at(trees.identify(g,n));
+            check(index>=0,"outside the spider inventory");
+            return index;
+        }
         int leaves=0;
         for (int mask:g) leaves+=mask && !(mask & (mask-1));
         if (bound) check(leaves<=bound,"outside the leaf bound");
@@ -65,7 +98,7 @@ struct LeafReader {
         check(products && cin.get()==EOF && cin.eof() && !cin.bad(),"trailing data");
         cerr<<"verified products "<<products<<" outer "<<first<<" inner "<<second<<endl;
         auto size=uint64_t(matrix.rows)*matrix.cols,actual=matrix.count();
-        if (bound) {
+        if (bound>0) {
             check(actual==size,"incomplete family");
             return;
         }
@@ -92,11 +125,12 @@ struct LeafReader {
 int main(int argc,char** argv) try {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
-    check(argc==5,"usage: verify BANK MAX_LEAVES_OR_subcubic ROWS COLUMNS < STREAM");
+    check(argc==5,"usage: verify BANK FAMILY ROWS COLUMNS < STREAM");
     auto upper=bank(argv[1],56);
     bool cubic=string(argv[2])=="subcubic";
-    int limit=cubic?0:stoi(argv[2]),r=stoi(argv[3]),c=stoi(argv[4]);
-    check((cubic || (2<=limit && limit<=6)) && r>=1 && r<=25000 && c>=1 && c<=7000,"dimensions");
+    bool spiders=string(argv[2])=="spiders";
+    int limit=spiders?-1:cubic?0:stoi(argv[2]),r=stoi(argv[3]),c=stoi(argv[4]);
+    check((cubic || spiders || (2<=limit && limit<=6)) && r>=1 && r<=25000 && c>=1 && c<=7000,"dimensions");
     LeafReader(limit,upper,r,c).run();
 } catch (const exception& e) {
     cerr<<"REJECT "<<e.what()<<'\n';

@@ -14,6 +14,8 @@ The [few-leaf calculation](products/limited/README.md) covers **every pair with 
 
 [All **121,566,908 pairs with maximum degree at most three**](products/limited/subcubic.md) have their own replay. The product readers agree on 121,566,892 of them. One explicit placement and [fifteen adaptive proofs](hinge/SUBCUBIC.md) cover the rest.
 
+[Two spiders](products/limited/spiders.md) gives **all 83,848 pairs** where each tree has at most one branching vertex. The count coincides with that for [diameter at most four](radial/diameter/README.md). Six legs of length three and six hubs with two leaves each illustrate the difference. The [search with four fixed vertices](hinge/spider-search.md) complements the direct placements.
+
 ## What the new trades cover
 
 * **19 choices at order 17.** Start from the twelve high-degree cases. [Double stars](double.md) add four choices and [two branches on a star](arms/README.md) add three more. Each of these arguments lets the other trees vary freely. [Explore the double stars](double.html) offline.

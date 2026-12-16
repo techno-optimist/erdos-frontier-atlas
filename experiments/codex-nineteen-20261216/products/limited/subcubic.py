@@ -42,11 +42,11 @@ def subcubic(n):
     return rooted - (directed-symmetric)//2
 
 
-def reports(tmp, bank, seeds, workers):
-    rows, cols = subcubic(19), subcubic(17)
+def reports(tmp, bank, seeds, workers, family="subcubic", dimensions=None):
+    rows, cols = dimensions or (subcubic(19), subcubic(17))
     print("Count by multisets", rows, cols, rows*cols, flush=True)
-    make = [limited.compile_program(tmp, "generate"), bank, "subcubic", str(workers)]
-    read = [limited.compile_program(tmp, "verify"), bank, "subcubic", str(rows), str(cols)]
+    make = [limited.compile_program(tmp, "generate"), bank, family, str(workers)]
+    read = [limited.compile_program(tmp, "verify"), bank, family, str(rows), str(cols)]
     translator = base.compile_program(tmp, "ranks")
     # Product streams pass only through the pipe. Keep the short reports.
     paths = [tmp / "first.log", tmp / "second.log"]
@@ -65,7 +65,7 @@ def reports(tmp, bank, seeds, workers):
     texts = [head.decode("ascii") for head, _, _ in parts]
     print(*texts, end="")
     if codes != (0, 0) or not all(marker for _, marker, _ in parts):
-        raise RuntimeError("subcubic proof stream failed")
+        raise RuntimeError(f"{family} proof stream failed")
     if f"dimensions {rows} {cols}\n" not in texts[0]:
         raise ValueError("catalogue sizes disagree")
     counts = [re.findall(r"products (\d+) outer (\d+) inner (\d+)", s) for s in texts]
