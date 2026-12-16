@@ -16,7 +16,7 @@ Choose ordinary packings on the two sides. Let $A$ and $B$ be the sets of signat
 With $e$ denoting the signature of the changed even host, compute
 
 $$
-  \\bigcap_{A,B} \\; \\bigcup_{a\\in A\\cup\\{e\\},\\ b\\in B} F(a,b).
+  \bigcap_{A,B} \; \bigcup_{a\in A\cup\{e\},\ b\in B} F(a,b).
 $$
 
 If the successful choice uses $e$, we may discard the initial even packing and use the certified packing of the same requests in the changed graph. Otherwise use the indicated permutation of the original packing. This is why it is valid to adjoin $e$ to **every** set, including those whose permutations cannot produce it. Keeping just the minimal sets is still sufficient by monotonicity. The odd choice remains free in either case.

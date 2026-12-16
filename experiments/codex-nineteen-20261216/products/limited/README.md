@@ -9,6 +9,8 @@
 
 In a tree with $L$ leaves, the sum of $d(v)-2$ over vertices of degree at least three is $L-2$. At five leaves, the branching degrees can be 5, or 4 and 3, or three 3s. At four leaves a tree either has one vertex of degree four or two of degree three, with all other nonleaves of degree two. There is no restriction on the lengths of the paths between these vertices and the leaves. The result also includes paths and all three-leaf trees. For comparison, [Uyar's order-15 result](https://aliuyar.dev/math/gyarfas-lehel-tree-packing/) includes the case of at most three leaves each on the 15- and 13-trees. The calculations here use the [Atlas parity certificate](../../../../certificates/erdos-743-parity/README.md) as a prerequisite.
 
+For a different restriction, [maximum degree three](subcubic.md) allows many more leaves. It gives 121,566,908 pairs with all smaller requests arbitrary. The two families overlap.
+
 ## Why the list is short
 
 An instruction places just one tree. Its unused edges form a middle graph. Any embedding of the middle graph back into the starting graph that leaves a valid tree is another possible first choice. Inside the middle graph we can also look for many possible second trees. A successful second removal leaves one of the [505 graphs](../../destinations/BANK.md) that accommodate all smaller odd trees. Every first choice works with **every** second choice for the same middle graph. The [product calculation](../README.md) describes the encoding. A copy of the order-17 half graph is a shortcut for every column.

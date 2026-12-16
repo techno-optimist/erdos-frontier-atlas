@@ -12,6 +12,8 @@ Start with the [order-18 certificate](../../certificates/erdos-743-parity/README
 
 The [few-leaf calculation](products/limited/README.md) covers **every pair with at most five leaves on each tree**. All 6,614,784 pairs fit using 10,299 instructions. The shorter four-leaf version needs 1,259. The checker counts the eligible trees a second way using planted trees.
 
+[All **121,566,908 pairs with maximum degree at most three**](products/limited/subcubic.md) have their own replay. The product readers agree on 121,566,892 of them. One explicit placement and [fifteen adaptive proofs](hinge/SUBCUBIC.md) cover the rest.
+
 ## What the new trades cover
 
 * **19 choices at order 17.** Start from the twelve high-degree cases. [Double stars](double.md) add four choices and [two branches on a star](arms/README.md) add three more. Each of these arguments lets the other trees vary freely. [Explore the double stars](double.html) offline.
