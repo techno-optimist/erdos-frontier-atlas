@@ -1,5 +1,7 @@
 # Arbitrary roots on paths at every odd order
 
+[Move the marks](paths.html) · [Construct a packing](path_offsets.py) · [Check the browser version](paths_check.js)
+
 **Proposed theorem.** For odd $n$, give a path on each of $1,\ldots,n$ vertices an arbitrary root. There is an edge partition of $K_n$ into copies of the paths such that the $n$ root labels are distinct.
 
 **Stronger distance statement.** Write $n=2m+1\ge3$. Given any list of $m$ integers in $1,\ldots,m$, with repetitions allowed, decompose $K_n$ into $m$ Hamilton cycles and mark two vertices on each. The shorter arc lengths between marks must be the listed numbers, one per cycle. All $2m$ marked labels must be different. We show this is always possible. The construction chooses the decomposition as well as the marks.
@@ -269,3 +271,9 @@ python3 -IB rooted_offsets.py
 
 The proof at arbitrary order is the argument above together with the
 [lifting theorem](rooted-lifts.md).
+
+## Interactive version
+
+Download [A place for every mark](paths.html) and open it in a browser. Move either slider in Paths, or switch to Distances and choose a separation for each cycle. The Distances example has 37 labels and uses the difficult list in the [offset note](rooted-offsets.md). The page uses a separate dynamic program and either orientation of a path. The slider positions start at 1. Host labels start at 0. The Python constructor can return a different valid answer.
+
+Run `node paths_check.js` with Node 20 or newer to check the embedded constructor. It re-counts edges and marks on the 89,438 path profiles up to reversal at odd orders 3 through 11, on all 125,476 distance multisets through order 21, and on 2,000 additional placements through order 41.

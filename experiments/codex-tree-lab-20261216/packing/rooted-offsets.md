@@ -54,8 +54,8 @@ when a trial succeeds.
 Use the proof of the distance theorem with the following choices.
 
 * In §3 take the interval $[k,m-1]$ at a minimum $J_i=k<m/2$.
-  Take $x=k$ for other requests with that same index and high offsets
-  for the larger ones. The special request has both endpoint choices.
+  Take $x=k$ for other requests with that same index. For larger
+  indices either high or valid low offsets can be used. The special request has both endpoint choices.
 * In §5 for odd $m$ take $k=\max t_i$ and the interval $[0,k-1]$
   at a maximum. For another maximum keep low options 0 and 1 if $k>1$,
   or 0 and the high option if $k=1$. A smaller regular index $t_i$
