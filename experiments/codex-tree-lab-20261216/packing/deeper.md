@@ -44,14 +44,22 @@ List the edges $(i,j)$ of $H_{18}$ in increasing $i$, breaking ties by increasin
 
 The [checker](after18.hpp) completes each union before crediting it. It records 227,448 third-tree placements at this checkpoint. A separate [Python check](union_check.py) verifies the actual injections using a fresh shape inventory. It shares the C++ injection finder and assumes the verified bank. It does not verify the other kinds of rows.
 
+## From 11,950 gaps to 110
+
+[Two further passes](harder.txt) add 1,734 rectangles, 8,799 direct splits and 1,424 conditional rows. The new conditional choices cover all 3,159 third trees for each of a further 142 pairs. The fourth search reduced the gaps to 981. The fifth, which includes the new conditional rows, left 110. The file merges identical conditional placements and lists their permitted children together. It also sorts the two batches of rectangles together, so the intermediate 981 is a search observation. The fifth-pass count follows directly from replaying the file.
+
+That leaves **2,393,110,330 covered pairs**. The 110 still missing at this checkpoint are targets for the next search. In particular a missing pair might be packable in many ways outside the selected routes.
+
 ## Replay
 
 From this directory use Python 3.9+ and C++17 with GCC or Clang. The full replay takes tens of minutes and includes both previous passes, the smaller graphs, the star proof and the controls. To reproduce the coverage of the other half, see the [order-17 certificate](../../../certificates/erdos-743-parity/README.md).
 
 ~~~sh
 python3 -IB finale.py --controls-only
+python3 -IB finale.py --third
 python3 -IB finale.py
 python3 -IB union_check.py --cert ../../../certificates/erdos-743-parity --routes deeper.txt
+python3 -IB union_check.py --cert ../../../certificates/erdos-743-parity --routes harder.txt
 ~~~
 
 In particular the [negative tests](finale_controls.cpp) try an absent destination, a malformed color word, an unlisted child and a union covering only some of the required third trees. The checker uses the records directly. It does not need to reconstruct the discovery search.

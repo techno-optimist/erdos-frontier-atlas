@@ -1,4 +1,4 @@
-"""Check H18 through the third pass. Run the odd-side proof separately."""
+"""Check H18 through the fifth pass. Run the odd-side proof separately."""
 from argparse import ArgumentParser
 from pathlib import Path
 import runpy
@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 HERE = Path(__file__).resolve().parent
 CERT = HERE.parents[2] / "certificates" / "erdos-743-parity"
 PASS3 = ["crossing.txt", "continued.txt", "deeper.txt"]
+PASS5 = PASS3 + ["harder.txt"]
 PAIRS = 123867 * 19320
 
 
@@ -35,7 +36,7 @@ def replay(build, tmp, files):
     return missing
 
 
-def check(controls_only=False):
+def check(controls_only=False, third=False):
     build = runpy.run_path(str(HERE / "crossing.py"))["build"]
     with TemporaryDirectory() as name:
         tmp = Path(name)
@@ -43,14 +44,15 @@ def check(controls_only=False):
             subprocess.run([str(build(src, tmp, CERT))], check=True)
         if controls_only:
             return
-        missing = replay(build, tmp, PASS3)
-        if missing != 11950:
-            raise ValueError(f"incorrect third-pass count {missing}")
+        missing = replay(build, tmp, PASS3 if third else PASS5)
+        if missing != (11950 if third else 110):
+            raise ValueError(f"incorrect missing count {missing}")
         print(f"PASS {PAIRS-missing:,} of {PAIRS:,} pairs, {missing:,} still open")
 
 
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--controls-only", action="store_true")
+    parser.add_argument("--third", action="store_true", help="stop after the third pass")
     args = parser.parse_args()
-    check(args.controls_only)
+    check(args.controls_only, args.third)
