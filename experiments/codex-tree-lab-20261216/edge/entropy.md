@@ -48,7 +48,7 @@ Let $B$ have at most $d$ children per vertex and let $\tau(B)$ count the connect
 $$
     \log(1+\tau(B))\le h_d|B|+\frac{h_d}{d-1}.                     \tag{5}
 $$
-For background on maximizing subtree counts see [Kirk and Wang](https://doi.org/10.1137/070687736). The binary growth constant $\exp h_2$ occurs for example in [Székely and Wang, §5](https://people.math.sc.edu/laszlo/adv14.pdf#page=9). We give a direct proof with no extremal classification.
+For background on maximizing subtree counts see [Kirk and Wang](https://doi.org/10.1137/070687736). The binary growth constant $\exp h_2$ occurs for example in [Székely and Wang, §5](https://web.archive.org/web/20240423002924/https://people.math.sc.edu/laszlo/adv14.pdf#page=9). We give a direct proof with no extremal classification.
 
 Set $g(x)=\log(1+\exp(dx))$ on $x\ge0$ and
 $$

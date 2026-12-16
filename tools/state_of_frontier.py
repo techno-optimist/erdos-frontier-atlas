@@ -78,6 +78,14 @@ def data_high_watermark(entries):
     return max(dates)
 
 
+def _reanchor(cell):
+    """Rewrite repo-root-relative markdown links so they work from views/."""
+    for top in ("certificates/", "atlas/", "tools/", "views/", "observatory/",
+                "progress/", "tests/", "book/", "experiments/", "reader/", "scripts/"):
+        cell = cell.replace(f"]({top}", f"](../{top}")
+    return cell
+
+
 def parse_board_rows(readme_text):
     """Rows of the first markdown table under '## CHRONOS Frontier Board'."""
     lines = readme_text.splitlines()
@@ -99,7 +107,11 @@ def parse_board_rows(readme_text):
                 in_table = True
                 continue
             if len(cells) >= 5:
-                rows.append(cells[:5])
+                # The board lives in README.md at the repo ROOT, so its links are
+                # root-relative. This view sits one directory down, where the same
+                # text resolves to views/certificates/... and 404s for a reader on
+                # GitHub. Re-anchor on import (same rule as book/build_book.py).
+                rows.append([_reanchor(c) for c in cells[:5]])
         elif in_table:
             break                               # table ended
     if not rows:
@@ -211,8 +223,8 @@ def generate():
     for row in board_rows:
         w("| " + " | ".join(row) + " |")
     w("")
-    w("(Certificate links in this table are relative to the repository root, as in the")
-    w("README.)")
+    w("(Certificate links in this table are re-anchored to this directory, so they")
+    w("resolve on GitHub; the README board keeps them relative to the repository root.)")
     w("")
 
     w("## Movement changelog (DR1 baseline)")
