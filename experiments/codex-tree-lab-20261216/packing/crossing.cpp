@@ -237,6 +237,10 @@ int main(int argc, char** argv) try {
     const auto& grid=checker.result();
     paired::IDs rows(123867),cols(19320);
     grid.gaps([&](int i,int j) { ++rows[i]; ++cols[j]; });
+    // The single-leaf shortening of the four-branch tree in the mean lab.
+    cerr<<"Column 8961 has "<<cols.at(8961)<<" gaps, "
+        <<count_if(cols.begin(),cols.end(),[&](int n){return n>cols.at(8961);})
+        <<" columns have more\n";
     cout<<grid.missing()<<" "<<count(rows.begin(),rows.end(),0)<<" "
         <<count(cols.begin(),cols.end(),0)<<"\n";
     return 0;

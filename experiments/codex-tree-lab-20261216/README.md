@@ -31,6 +31,10 @@ The [editor replay](packing/probes/leaf_check.js) checks all 177,321 tip choices
 
 [A slower fall](witness/fall.html) shows a tree whose count of independent sets drops by a factor of about 79 at each step. Explore the fourteen heights, compare the two states of the center, or download the samples. A [second integer calculation](witness/stride.md) verifies the page data and the drop factors.
 
+## Which tree fills up least?
+
+[The switching tree](mean/switches.html) lets you change the weight of larger independent sets, draw a random set and watch the champion change. Try **A tiny window**. The winner lasts for less than 0.00008 in the weight. The [exact comparison](mean/README.md) finds 51 phases among 1,346,024 trees through 20 vertices, and 26 under a degree-three limit. At every size limit from 11 onward, the [last unrestricted switch](mean/ends.md) simply adds one more arm to a subdivided star.
+
 ## How long can a run last?
 
 [The longest run of breaks](curvature/runs.md) is proposed to have order **$n/\log\log n$** in forests on $n$ vertices. The [upper argument](curvature/runs-upper.md) works for all forests, including ties in the inequality. For the [lower argument](curvature/runs-lower.md), trees of maximum degree three suffice at every sufficiently large order. [Three improvements](curvature/constant.md) bring the proposed lower constant above 0.01357, with an upper constant below 0.11553. These proofs are research drafts. The exact checks cover their finite calculations.
