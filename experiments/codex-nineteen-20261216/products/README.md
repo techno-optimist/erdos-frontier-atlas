@@ -2,6 +2,22 @@
 
 **Research in progress.** The [short test](small.txt) has four seeds in the two removal orders. It covers **2,458,109,929** pairs including the twelve high-degree columns. The [long run](middle.txt) contains 278,269 seeds. Its independent count is in progress. Neither the number of seeds nor a search log establishes a coverage total.
 
+## Pick two trees
+
+Open [the offline page](pairs.html) locally. The last three seeds in the short test each offer eight outside and eight inside choices. The triangle has a square for every edge. Move around with the arrow keys or point to an edge to see which tree uses it. Download the edge list for any of the 192 combinations. Smaller trees are stars in the drawings. The lower certificates establish the broader choice of arbitrary smaller trees.
+
+[The example generator](examples.cpp) selects actual images, favoring trees with different diameters and degree patterns. To compare its output with the embedded data and run the [independence test](pairs_check.js), use these commands in this folder.
+
+~~~sh
+c++ -std=c++17 -O3 examples.cpp -o /tmp/atlas-examples19
+/tmp/atlas-examples19 small.txt ../destinations/bank120.txt | cmp - <(grep '^const EXAMPLES=' pairs.html)
+node pairs_check.js
+~~~
+
+The comparison uses process substitution in Bash or Zsh. The JavaScript test checks every exported edge list. It verifies tree shapes by minimizing rooted words over all possible roots. Changing one selector must preserve the other shape. It also checks vertex spacing and rejects a wrong edge owner and damaged images on both sides.
+
+Optionally run `python3 -IB pairs_browser.py` with Playwright and Chromium installed. The [browser test](pairs_browser.py) exercises downloads, selection and keyboard navigation at five widths offline. Use `CHROMIUM_PATH` to point it to an existing browser.
+
 ## What one seed means
 
 Start with $H_{19}$ on the labels 0 through 18, where distinct labels are adjacent exactly when their sum is below 19. A nineteen-character word is a compressed way of naming a middle graph $G$. Its characters give parents in the alphabet `0123456789ABCDEFGHI`. A root points to itself. A dash means the vertex is absent from this tree. Delete the tree edges and discard isolated vertices. The result is $G$.
