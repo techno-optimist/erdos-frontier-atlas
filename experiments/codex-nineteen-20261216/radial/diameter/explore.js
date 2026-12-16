@@ -96,6 +96,8 @@ function show(x, y) {
   $('heading').textContent = title;
   $('pair').textContent = pair.join(' × ');
   $('reason').textContent = explain(...pair);
+  $('edges').hidden = code !== 6;
+  if (code === 6) $('edges').href = 'edges.html#'+pair.join('/');
   $('more').href = url;
   $('more').textContent = code === 7 ? 'Read the search limits' : 'Read the argument';
   for (const button of $('key').children)

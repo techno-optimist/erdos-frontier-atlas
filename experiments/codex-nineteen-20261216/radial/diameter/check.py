@@ -85,6 +85,15 @@ def account(narrow):
     return result
 
 
+BATCHES = {'extra': (179, 4061,
+             '08a00569385a17b5b793908fe56f04f2438af8e12368579c1d66b032d0550b22')}
+
+
+def adaptive():
+    [(_, pairs)] = height.batches('extra', HERE, BATCHES, RED, BLUE, False)
+    return pairs
+
+
 def full():
     narrow = height.account()
     for name, pairs in height.batches(None):
@@ -93,14 +102,23 @@ def full():
                 narrow[pair] = name
     require('open' not in narrow.values(), 'height-two gap')
     result = account(narrow)
-    require(Counter(result.values())['open'] == 179, 'full count')
+    require(Counter(result.values())['open'] == 179, 'remaining count')
+    for pair in adaptive():
+        require(result[pair] == 'open', 'unexpected adaptive pair')
+        result[pair] = 'adaptive'
+    require('open' not in result.values(), 'diameter-four gap')
     return result
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--quick', action='store_true', help='skip adaptive batches')
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument('--extra', action='store_true', help='only the final 179 pairs')
+    group.add_argument('--quick', action='store_true', help='skip adaptive batches')
     args = parser.parse_args()
+    if args.extra:
+        print('Verified final adaptive pairs', len(adaptive()))
+        raise SystemExit
     result = account(height.account()) if args.quick else full()
     if args.quick:
         require(Counter(result.values())['open'] == 437, 'quick count')

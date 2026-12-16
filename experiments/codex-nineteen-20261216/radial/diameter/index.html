@@ -56,7 +56,8 @@ select{font-size:13px;height:36px;padding:2px 4px;max-width:170px}
 #proof{min-height:159px}
 #proof h2{margin:4px 0 7px}
 #proof p{font-size:15px;line-height:1.37;margin-bottom:8px}
-#proof a{font:600 16px var(--serif)}
+#proof a[hidden]{display:none}
+#proof a{display:inline-block;margin-right:12px;font:600 16px var(--serif)}
 .blurb{display:grid;grid-template-columns:1fr 1fr;gap:7%;padding:24px 0 0}
 .blurb p{margin-top:6px;font-size:15px;max-width:63ch}
 @media(max-width:940px){.intro{grid-template-columns:1fr;gap:10px}.board{grid-template-columns:1fr}aside{border-left:none;border-top:1px solid var(--ink);display:grid;grid-template-columns:1fr 1fr}aside figure+figure{padding:0;border:0}#proof{grid-column:1/-1;min-height:134px}.tree{height:106px}}
@@ -69,7 +70,7 @@ select{font-size:13px;height:36px;padding:2px 4px;max-width:170px}
 <main>
 <div class="intro">
 <h1>Four edges across</h1>
-<p>Choose two trees of diameter four. Pick a square to see whether this calculation covers that pair with <em>any</em> trees of the other 17 orders.</p>
+<p>Choose two trees of diameter four. Pick a square to see its proposed packing. The final 179 adaptive cases are awaiting replay.</p>
 </div>
 <noscript>This offline map uses JavaScript. <a href="README.md">Read the proof table.</a></noscript>
 <section class="board" aria-label="Browse pairs of trees">
@@ -93,12 +94,13 @@ select{font-size:13px;height:36px;padding:2px 4px;max-width:170px}
 <div id="proof" aria-live="polite" aria-atomic="true">
 <span class="tag"><i class="dot"></i> <span id="pair"></span></span>
 <h2 id="heading"></h2><p id="reason"></p><a id="more" href="README.md">Read the argument</a>
+<a id="edges" href="edges.html" hidden>Follow one edge ↗</a>
 </div>
 </aside>
 </section>
 <div class="blurb">
 <section><h2>Read the branches</h2><p>The top point is the center. Each digit counts leaves on one branch. A zero marks a leaf at the center itself. A through F mean 10 through 15. Both axes start with no zeros, then add center leaves.</p></section>
-<section><h2>Read the colors</h2><p>A vertical stripe can mean one 19-tree works with every 17-tree. Some pairs have several proofs. We count them in <a href="README.md">table order</a>, which gives each square just one color. This map covers the diameter-four family.</p></section>
+<section><h2>Read the colors</h2><p>A vertical stripe can mean one 19-tree works with every 17-tree. Some pairs have several proofs. We count them in <a href="README.md">table order</a>, which gives each square just one color. For the 179 adaptive pairs you can <a href="edges.html">follow one edge</a> through the proof records.</p></section>
 </div>
 </main>
 <footer><a href="check.py">Proof checker</a><a href="table.py">Map generator</a><a href="../../adaptive/index.html">Seven ways through ↗</a></footer>

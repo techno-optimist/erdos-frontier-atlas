@@ -40,6 +40,11 @@ def test(browser, width, theme):
     for button in page.locator('#key button').all():
         button.click()
         assert button.get_attribute('aria-current') == 'true'
+        adaptive = button.get_attribute('data-code') == '6'
+        assert page.is_visible('#edges') == adaptive
+        if adaptive:
+            pair = page.inner_text('#pair').replace(' × ', '/')
+            assert page.get_attribute('#edges', 'href') == 'edges.html#'+pair
         path = page.get_attribute('#more', 'href').split('#')[0]
         assert (Path(__file__).resolve().parent / path).is_file()
         first = page.inner_text('#pair')
@@ -67,6 +72,52 @@ def test(browser, width, theme):
           }
           return seen.every((n, i) => n === atlas.counts[i]);
         }""")
+    page.locator('#key button[data-code="6"]').click()
+    pair = page.inner_text('#pair').replace(' × ', '/')
+    page.click('#edges')
+    assert page.input_value('#pair') == pair
+    assert page.locator('#chart button').count() == 90
+    assert page.locator('#chart .red').count() == 18
+    assert page.locator('#chart .blue').count() == 16
+    assert page.locator('#chart .rest').count() == 56
+    page.select_option('#pair', '33331/2221110')
+    assert page.inner_text('#counter') == 'Placement 1 of 34'
+    page.click('#prev')
+    assert page.inner_text('#counter') == 'Placement 34 of 34'
+    page.click('#next')
+    page.locator('#chart button').first.click()
+    page.keyboard.press('ArrowRight')
+    assert page.inner_text('#selected') == 'Edge 0–2'
+    page.keyboard.press('ArrowDown')
+    assert page.inner_text('#selected') == 'Edge 1–2'
+    page.locator('#ribbon button').nth(2).click()
+    page.keyboard.press('ArrowLeft')
+    assert page.inner_text('#counter') == 'Placement 2 of 34'
+    for _ in range(7):
+        page.click('#repeat')
+        assert 'Two records' in page.inner_text('#repeatnote')
+        assert page.evaluate("document.documentElement.scrollWidth") <= width
+        for name, order in [('red', 19), ('blue', 17)]:
+            assert page.locator(f'#{name} circle').count() == order
+            assert page.locator(f'#{name} line').count() == order-1
+    if width == 1280:
+        assert page.evaluate("""() => {
+          let total = 0;
+          const lines = new Set();
+          for (const [pair,records] of Object.entries(layouts)) {
+            for (const record of records) {
+              const item = decode(pair, record);
+              const count = [0,0,0];
+              item.owner.forEach(k => count[k]++);
+              if (count.join('/') !== '18/16/56') return false;
+              for (const n of item.lines) lines.add(n);
+              total++;
+            }
+          }
+          return total === 4054 && lines.size === 4061 &&
+            Math.min(...lines) === 1 && Math.max(...lines) === 4061;
+        }""")
+    assert not errors, errors
     page.close()
     print(width, theme, "PASS")
 
