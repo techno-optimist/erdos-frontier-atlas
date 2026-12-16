@@ -25,6 +25,16 @@ The [page check](packing/seventeen_check.js) compares all five embedded data fil
 
 The [smaller order-15 edition](packing/fifteen.html) needs only the original host list. All three pages number the shapes starting at 1, in the order obtained by adding one leaf and keeping the first occurrence of each isomorphism class. The research programs count from 0. [The order-15 test](packing/fifteen_check.js) runs under Node without packages and checks 7,744 sequences, including each individual shape. The full coverage argument is separate.
 
+## What if every tree has a root?
+
+Mark a vertex of each tree. Can we pack them so those marks all land on **different** points? The [rooted question](packing/rooted.md) is equivalent to specifying one leaf in each tree of the next larger problem and putting all those leaves on a **single** point.
+
+The ordinary odd/even split fails on five points. In fact [every fixed split](packing/rooted-fixed.md) that gives both parts substantial work must fail. A [centered path](packing/rooted-distance.md) forces exactly $q-1$ exchanges between the halves on $2q+1$ or $2q+2$ points. A [small menu of splits](packing/rooted_menu.md) meets this worst-case bound for **all** rooted requests through order nine, including all 2,273,356,800 choices at nine. It also builds individual examples.
+
+If only the largest tree can be a nonstar, how much must the player see before committing to the next placement? The [lookahead argument](packing/anticipation.md) gives the exact answer $\lfloor(n-3)/2\rfloor$ future requests. The [alternative construction](packing/rooted.md) starts from a connected order of the largest tree.
+
+Three more proposed constructions give distinct roots for entire families. [Arbitrarily rooted double stars](packing/rooted-double.md) allow two simultaneous sets of marks. [A triangular assignment](packing/rooted-blocks.md) gives any number of sets for a family of diameter-four trees. [Reordering the batches](packing/rooted-batches.md) gives unequal arm sizes and a recognition algorithm.
+
 ## Move a single tip
 
 [One shared leaf](packing/probes/leaf.html) tests a stronger condition. Pack the tree on screen and a star of each smaller even size into the half-complete graph. Can the same point be a leaf in every tree? Try moving tip 4 to vertex 1, or see why all ten tips of the 36-vertex example are blocked. Enter your own tree, trace a marking and download the verified edge partition.
