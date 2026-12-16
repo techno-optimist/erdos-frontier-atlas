@@ -1,6 +1,6 @@
 # Trees of height two without leaves at the center
 
-**4,532 of 4,698 pairs verified, with 166 undecided in this calculation.**
+**All 4,698 pairs work, with no conditions on the other trees.** [Allowing leaves at the center](diameter/README.md) gives a larger test.
 
 Fix two trees, one on 19 vertices and one on 17. In each tree put a center next to at least two hubs. Give every hub at least one leaf of its own. No leaf is attached directly to the center. Can we pack these two trees together with **every** choice of all the other orders?
 
@@ -19,6 +19,10 @@ Take the union in the order below. Each row counts only the pairs it adds. These
 | [Twelve families](../adaptive/README.md) excluded by the 505-graph test | 12 |
 | [Two rows](#two-rows) | 3 |
 | [First adaptive batch](first.txt) | 92 |
+| [Second adaptive batch](second.txt) | 144 |
+| [Seven deep searches](last.txt) | 7 |
+| [A missing edge between centers](../hinge/README.md) | 15 |
+| **Total** | **4,698** |
 
 The [three-hub argument](../fusion/grow/nineteen.md) also applies to `A32`. Its row is already covered here.
 
@@ -54,9 +58,19 @@ Here a candidate need only work for **some** of the smaller trees. For each pair
 
 [The upper words](first.txt) are in the same format as the direct list. Each remainder is matched in order to an order-15 block in the [lower instructions](first.xz.txt). The 824 placements group into 93 pairs, one also covered by the two-row argument. The replay checks every placement, then checks the full language of smaller choices separately for each pair. It checked 36,009 blocks and 9,233,784 injections.
 
+## Beyond nine choices
+
+We tried up to 28 candidates per pair on 169 pairs. Of these, 132 passed. Fifteen others each had only one to three missing 15-trees. For each gap we tried up to 135 more upper placements, testing the order-13 requests under each missing 15-tree. This closed all fifteen. The [upper words](second.txt) and [lower instructions](second.xz.txt) give 3,499 placements for 147 pairs. Three pairs already had proofs by the earlier arguments. This replay checked 43,782 blocks and 13,717,844 injections.
+
+Of the remaining 22 pairs, the [missing-edge construction](../hinge/README.md) handles fifteen with 683 upper placements. To combine the counts, the checker extracts the accepted tree IDs, generates their adjacency lists and recovers the actual branch counts. The numbering used by a search need not be trusted.
+
+For the last seven we increased the shortlist to 235. Consider `33322` against `33221` (catalogue IDs 76895 and 10525). The earlier list of 28 left 871 uncovered 15-trees. The longer list left **one** after the first pass. Allowing the 13-tree to affect the placement of that last 15-tree finished the pair. The [seven lists](last.txt) retain 280 upper placements in all. Their [lower instructions](last.xz.txt) check in 25,556 blocks and 3,299,802 injections.
+
+All seven have [another proof using a missing center edge](../hinge/SEVEN.md). That proof is optional and contributes zero to the total above.
+
 ## Replay
 
-Use Python 3.9 or later with LZMA and a C++17 compiler. The [checker](check.py) derives both catalogues from integer partitions. It uses the [independent parity reader](../../../certificates/erdos-743-parity/stream.py) for the adaptive batch. The [controls](controls.py) exercise nine rejection cases. The short command checks the first six arguments here, taking the linked lower and earlier results as inputs. The full command also regenerates and checks the adaptive injections.
+Use Python 3.9 or later with LZMA and a C++17 compiler. The [checker](check.py) derives both catalogues from integer partitions. It uses the [independent parity reader](../../../certificates/erdos-743-parity/stream.py) for the adaptive batches. The [controls](controls.py) exercise nine rejection cases. The short command checks the first six arguments here, taking the linked lower and earlier results as inputs. The full command also regenerates and checks the adaptive injections and requires the union to cover the rectangle. For a separate check, use `--batch` with `first`, `second`, `last` or `hinge`. Each such check adds just that batch to the short command.
 
 ~~~sh
 python3 -B controls.py

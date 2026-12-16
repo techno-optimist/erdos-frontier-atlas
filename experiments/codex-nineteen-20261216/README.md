@@ -6,6 +6,8 @@ Start with the [order-18 certificate](../../certificates/erdos-743-parity/README
 
 **The [two-reader replay](products/README.md) with 250 destinations covers 15,459,522,293 of 15,461,833,695 pairs of trees at orders 19 and 17 (99.985%).** The smaller trees are arbitrary. Both readers found 203,978 complete rows at order 19 and 20,555 complete columns at order 17. That leaves 2,311,402 pairs without a proof from this run. The following arguments explore some of the same territory, so the counts cannot simply be added.
 
+[What if two of the seven centers are not adjacent?](hinge/README.md) One edge of the usual 15-vertex half graph can be moved to a fresh leaf. The changed graph still accepts every odd request from 15 down to 3. Related partial remainders give 15 more cases in the height-two study.
+
 [Why parity keeps coming back](split/README.md) asks what happens if we assign different orders to independent groups of edges. If the two largest orders are separated, two particular lists of trees force both the grouping and the hosts, at every order.
 
 ## What the new trades cover
@@ -15,6 +17,7 @@ Start with the [order-18 certificate](../../certificates/erdos-743-parity/README
 * **At most three nonleaves in the spanning tree.** [Grow a second group of leaves](three/README.md) covers all 73 shapes of this type, including the 19 that cannot be removed strictly. The smaller requests are arbitrary. The proof combines trades, incidence counting and short integer-partition tables.
 * **All seven positive splits on a three-edge path.** Hang 15 leaves from its two ends, with at least one leaf at each end. The [distance-three argument](four/README.md) and its two continuations now handle every such spanning tree. Six of the seven fall outside strict removal.
 * **A center with three branches carrying 10, 3 and 2 leaves.** [Growing branches](fusion/grow/nineteen.md) starts with any decomposition at order 18 and preserves every old shape. A [uniform version](fusion/grow/README.md) lets the number of branches grow with the order. It assumes the smaller packing is given.
+* **One spare vertex can take edges from two rows.** [Changing two rows](fusion/moves/README.md) gives 129 possible outcomes. Every initial packing permits at least one of them, and none is isomorphic to a one-row change. A separate test needs only two possible changes for 8,024 shapes at order 18.
 * **Choose the even packing.** Using [one changed edge](escape2/README.md) makes 6,149 extra spanning shapes available for at least [2,393,102,959 of 2,393,110,440 pairs](escape3/README.md) of even trees at orders 18 and 16. A further 7,481 pairs remain undecided in this calculation. This is a different pair count. [A broom argument](escape3/star.md) and fourteen direct placements finish all remaining cases of that split with a star at order 16. [Merging a star in this changed half](escape3/join.md) gives a reduction for arbitrary orders and covers 2,868,236 pairs at orders 18 and 16. If instead the even packing is given, [four alternatives are optimal](escape2/row_limit.md) under the specified permutations.
 
 These lists overlap. None of the conditions is necessary for a packing. The counts describe particular constructions. For the new checks run the following from this folder, in addition to the lower replays linked in the notes.
@@ -65,7 +68,7 @@ The [larger-order branch argument](arms/growth.md) goes in another direction. Gi
 
 A [degree obstruction](fusion/cut/README.md) excludes every one of the 505 destinations for 26 pairs of trees with branches of length two. The most symmetric example has [a hand proof](fusion/cut/symmetric.md). Fourteen pairs are covered by earlier arguments. For the other twelve, [let the fourth tree influence the first two](adaptive/README.md). The independent replay checked 593 upper placement records and 4,791,399 lower injections. Every smaller tree is arbitrary. Try [Seven ways through](adaptive/index.html) to see how one of the smaller trees can force a choice of labels on the two largest.
 
-For the entire [height-two family without center leaves](radial/README.md), 4,532 of 4,698 pairs now have proofs with every other tree arbitrary. This includes 48 explicit changes to the division of the edges for [three pairs](radial/README.md#two-rows).
+All **4,698 pairs** in the [height-two family without center leaves](radial/README.md) now have proofs with every other tree arbitrary. This includes 48 explicit changes to the division of the edges for [three pairs](radial/README.md#two-rows). The [extension to diameter four](radial/diameter/README.md) allows center leaves on either side. It covers 78,726 of the 78,905 pairs so far. [Four edges across](radial/diameter/index.html) lets you pick any pair on the map and inspect both trees.
 
 The [broom obstruction](escape3/brooms.md) shows why even a large choice of destinations can miss a family of pairs in the changed even graph. It applies regardless of the degrees in the remaining clique.
 

@@ -1,0 +1,51 @@
+# Two trees of diameter four
+
+**78,726 of the 78,905 pairs have proofs, leaving 179 here.** Take one tree on each of 1 through 19 vertices. Impose conditions only on the trees of orders 19 and 17. The goal here is to pack them in the complete graph on 19 vertices whenever both of those trees have diameter exactly four.
+
+[Open the offline pair map](index.html) to choose two shapes, inspect the branches and jump to the argument for that pair. Keep [map.js](map.js) and [explore.js](explore.js) beside the page.
+
+## Where the zeros matter
+
+The center of a tree of diameter four is unique. Delete it. The remaining components are stars rooted at neighbors of the center, including isolated vertices. At least two of the stars have an edge. Conversely any such collection gives exactly one shape. Thus the partitions of $n-1$ with at least two parts greater than one count this family. They give 367 shapes for $n=19$ and 215 for $n=17$.
+
+Write each part minus one in hexadecimal, in decreasing order. The positive digits are the numbers of leaves on the branches. **Each zero is a leaf directly at the center.** The first [4,698-pair calculation](../README.md) treated the case with no zeros on either side.
+
+The counts below are disjoint. For each pair credit the first applicable line.
+
+| Reason | Pairs added |
+|---|---:|
+| [Strict removal](#checking-the-chain) of the spanning tree | 40,635 |
+| [At most three nonleaves](../../three/README.md) in the spanning tree | 4,085 |
+| [Maximum degree at least 13](../../../codex-tree-lab-20261216/packing/branches19.md) in the 17-tree | 954 |
+| [Two branches](../../arms/README.md) with loads $(2,2),(4,1),(4,2)$ in the 17-tree | 477 |
+| [Neither tree has leaves at the center](../README.md) | 3,744 |
+| [Direct placements](direct.xz.txt) in the usual odd half | 28,831 |
+
+For **diameter at most four** include one star and eight double stars at order 19, one star and seven double stars at order 17. The extra pairs follow from the argument for at most three nonleaves, the high-degree result and the [double-star proof](../../double.md). This gives a rectangle of $376\cdot223=83,848$ pairs, with the same 179 gaps. These counts can overlap the [product calculation](../../products/README.md).
+
+## Checking the chain
+
+Let $d$ be the number of digits including zeros. Sum **all but the largest** digit. The [chain test](../../../codex-tree-lab-20261216/packing/chain.md) predicts strict removal precisely when that sum is at most $d-1$. This gives 189 rows, which explains the first line of the table.
+
+The [189 masks](chains.txt) also give explicit witnesses. Bit $i-1$ selects partial sum $i$ for $1\le i\le16$. Start a chain at 0, append each selected $i$ in order, adding one to the label if $i>8$, and finish at 18. Send each label in the chain to its successor, fixing all others including 18. The values 1 through 17 now occur once apiece. Keep edges of the odd half whose endpoint images add to less than 19. These are exactly a copy of $H_{17}$, by shifting the image labels down by one. The checker verifies containment and the entire removed tree, including its shape. The [parity result](../../../../certificates/erdos-743-parity/README.md) applies to the remaining orders.
+
+## Searching the remaining pairs
+
+Of 29,010 new cases, the [joint search](../../products/direct.cpp) found 27,797 placements with a budget of 21,000 nodes per pair and 1,034 more with 600,000. The archive is Base64 of XZ. Its decoded text uses the same [two parent words](../README.md#direct-removal) per pair. The checker reconstructs the two trees on shared labels and identifies the remainder among the [505 verified destinations](../../destinations/BANK.md). A search budget never certifies a negative answer.
+
+## Replay
+
+Run the [checker](check.py) here with Python 3.9 or later, LZMA and a C++17 compiler. The quick command skips the adaptive cases in the smaller study, so it counts 78,468 pairs. The full command includes those cases. The linked lower and earlier proofs are inputs to these counts.
+
+~~~sh
+python3 -IB check.py --quick
+python3 -IB check.py
+~~~
+
+[The generator](table.py) repeats the full replay before writing the map data. The [offline browser test](test_browser.py) needs Playwright with Chromium. Set `CHROMIUM_PATH` if using a separate Chromium executable.
+
+~~~sh
+python3 -IB table.py replay.js
+cmp replay.js map.js
+python3 -B test_browser.py
+~~~

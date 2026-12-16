@@ -50,14 +50,14 @@ def destinations():
     return keys
 
 
-def direct(lines, keys):
+def direct(lines, keys, red=RED, blue=BLUE):
     seen = set()
     for line in lines:
         r, b, first, second = line.split()
         require((r, b) not in seen, 'duplicate pair')
         g = half()
-        upper.remove(g, first, 19, RED[r])
-        upper.remove(g, second, 17, BLUE[b])
+        upper.remove(g, first, 19, red[r])
+        upper.remove(g, second, 17, blue[b])
         require(upper.key(g) in keys, 'wrong remainder')
         seen.add((r, b))
     return seen
@@ -68,8 +68,8 @@ CHAINS = {'111111111': 511, '31111111': 639, '5111111': 1087, '711111': 2079,
           '91111': 4111, 'B111': 8199, 'D11': 16387, 'F1': 32769}
 
 
-def strict():
-    for shape, bits in CHAINS.items():
+def strict(chains=CHAINS, red=RED):
+    for shape, bits in chains.items():
         f = list(range(19))
         x = 0
         for i in range(1, 18):
@@ -90,7 +90,7 @@ def strict():
                     parent[j] = i
                     queue.append(j)
         word = ''.join(upper.ALPHABET[parent[i]] for i in range(19))
-        upper.remove(g, word, 19, RED[shape])
+        upper.remove(g, word, 19, red[shape])
         require(g == residual, 'wrong strict remainder')
         yield shape
 
@@ -133,24 +133,26 @@ def switches(lines, keys):
 
 
 BATCHES = {
+    'last': (7, 280, '2346d006109015e96b6ec6701f7c10ca0dde5066f19903ee85cb839700b03751'),
+    'second': (147, 3499, '0729ac98d2909851f35344e6ac6e6ab49cc0b037b8bd35e857d55e9c97810401'),
     'first': (93, 824, '492a952e470f18bdb3511cfb9d1364a1c3126ca46a0aea85f12848037fb1a630'),
 }
 
 
-def read_batch(name, reader, exe):
-    count, size, digest = BATCHES[name]
+def read_batch(name, reader, exe, directory=HERE, inventory=BATCHES, red=RED, blue=BLUE):
+    count, size, digest = inventory[name]
     targets = []
-    for line in (HERE / (name + '.txt')).read_text().splitlines():
+    for line in (directory / (name + '.txt')).read_text().splitlines():
         r, b, first, second = line.split()
         g = half()
-        upper.remove(g, first, 19, RED[r])
-        upper.remove(g, second, 17, BLUE[b])
+        upper.remove(g, first, 19, red[r])
+        upper.remove(g, second, 17, blue[b])
         targets.append(((r, b), upper.key(g)))
     required = {p for p, _ in targets}
     require(len(required) == count and len(targets) == size, 'batch dimensions')
     parity = upper.PARITY
     unpack = [sys.executable, '-IB', BANK.parent / 'archive.py',
-              'unpack', HERE / (name + '.xz.txt')]
+              'unpack', directory / (name + '.xz.txt')]
     producer = [exe, parity / 'hosts15.txt', parity / 'extra17.txt', '-']
     with subprocess.Popen(unpack, stdout=subprocess.PIPE, stderr=subprocess.PIPE) as src:
         with subprocess.Popen(producer, stdin=src.stdout, stdout=subprocess.PIPE) as proc:
@@ -166,17 +168,58 @@ def read_batch(name, reader, exe):
     return required
 
 
-def batches():
-    spec = importlib.util.spec_from_file_location('odd', upper.PARITY / 'stream.py')
-    reader = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(reader)
+def radial_code(graph, n):
+    """Read the leaf counts from the actual catalogue entry."""
+    require(len(graph) == 19 and not any(graph[n:]), 'catalogue padding')
+    deg = [bin(x).count('1') for x in graph[:n]]
+    internal = {v for v, d in enumerate(deg) if d >= 2}
+    centers = [v for v in internal if graph[v] == sum(1 << j for j in internal-{v})]
+    require(len(centers) == 1, 'wrong internal tree')
+    shape = sorted((deg[v]-1 for v in internal-{centers[0]}), reverse=True)
+    require(len(shape) >= 2 and sum(shape)+len(shape)+1 == n, 'wrong branches')
+    return ''.join(format(v, 'X') for v in shape)
+
+
+def hinge_batch(tmp, compiler):
+    """Replay the supplement and translate exactly the accepted pairs."""
+    folder = HERE.parent / 'hinge'
+    exe = tmp / 'weave'
+    subprocess.run([*compiler, '-std=c++17', '-O3', '-I', upper.PARITY,
+                    folder / 'weave_stream.cpp', '-o', exe], check=True)
+    result = subprocess.check_output([sys.executable, '-IB', folder / 'check_bundle.py',
+                                      exe, upper.PARITY, BANK.parent, folder / 'hinge.xz.txt'])
+    lines = [row for row in result.splitlines() if row and row[0:1].isdigit()]
+    require(len(lines) == 15, 'wrong hinge count')
+    path = tmp / 'accepted'
+    path.write_bytes(b'\n'.join(lines)+b'\n')
+    refs = subprocess.check_output([exe, '--trees', path]).splitlines()
+    pairs = set()
+    for row in refs:
+        masks = list(map(int, row.split()))
+        pair = radial_code(masks[:19], 19), radial_code(masks[19:], 17)
+        require(pair[0] in RED and pair[1] in BLUE, 'wrong pair')
+        pairs.add(pair)
+    require(len(pairs) == len(lines) == len(refs), 'lost a pair')
+    return pairs
+
+
+def batches(only, directory=HERE, inventory=BATCHES, red=RED, blue=BLUE, hinge=True):
+    # Reuse the unmodified parity checks with compact storage of closed blocks.
+    spec = importlib.util.spec_from_file_location('compact', HERE.parent / 'hinge' / 'verify_weave.py')
+    compact = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(compact)
+    reader = compact.load_module(upper.PARITY)
     with tempfile.TemporaryDirectory() as tmp:
         exe = Path(tmp) / 'radial'
         compiler = shlex.split(os.environ.get('CXX', 'c++'))
         subprocess.run([*compiler, '-std=c++17', '-O3', '-I', upper.PARITY, upper.PRODUCER,
                         '-o', exe], check=True)
-        for name in BATCHES:
-            yield name, read_batch(name, reader, exe)
+        for name in inventory:
+            if only is None or name == only:
+                yield name, read_batch(name, reader, exe, directory, inventory, red, blue)
+                reader.Language.union.cache_clear()
+        if hinge and (only is None or only == 'hinge'):
+            yield 'hinge', hinge_batch(Path(tmp), compiler)
 
 
 def account():
@@ -211,14 +254,19 @@ def account():
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--quick", action="store_true", help="skip the adaptive batches here")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--batch", choices=[*BATCHES, 'hinge'], help="only this batch beyond the quick checks")
+    mode.add_argument("--quick", action="store_true", help="skip the adaptive batches here")
     args = parser.parse_args()
     result = account()
     if not args.quick:
-        for name, pairs in batches():
+        for name, pairs in batches(args.batch):
             for pair in pairs:
                 if result[pair] == "open":
                     result[pair] = name
+    expected = {None: 0, 'first': 166, 'second': 114, 'last': 251, 'hinge': 243}
+    require(Counter(result.values())['open'] == (258 if args.quick else expected[args.batch]),
+            'unexpected coverage')
     for name, count in Counter(result.values()).most_common():
         print(name, count)
     gaps = {pair for pair in result if result[pair] == 'open'}

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four edges across · Erdős Frontier Atlas</title>
+<style>
+:root{--paper:#f6f4eb;--ink:#142f32;--muted:#435e5b;--rule:#bcc7bc;--red:#a03d21;--teal:#075d56;--serif:Georgia,'Times New Roman',serif;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace}
+*{box-sizing:border-box}
+body{font:16px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink);background:var(--paper);margin:0;font-variant-numeric:tabular-nums}
+header,footer,main{width:min(1210px,92%);margin:auto}
+header,footer,.line,figcaption,nav,.buttons{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header,footer{padding:19px 0;flex-wrap:wrap;border-bottom:1px solid var(--rule)}
+a{color:var(--teal);text-underline-offset:4px}
+header a,footer a{font:600 16px var(--serif)}
+nav{flex-wrap:wrap}
+footer{margin:26px auto;border-top:1px solid var(--rule);border-bottom:0}
+main{padding-top:26px}
+h1,h2,h3,figure,p{margin:0}
+.intro{display:grid;grid-template-columns:1.2fr 1fr;gap:4%;align-items:end;margin-bottom:26px}
+h1{font:normal clamp(2.65rem,5.5vw,5.4rem)/1 var(--serif);letter-spacing:-.055em}
+h2,.intro p{font:normal clamp(1.11rem,1.6vw,1.34rem)/1.32 var(--serif)}
+h2{font-size:1.65rem;letter-spacing:-.022em}
+.small,.tag,output,code,select{font:12px/1.5 var(--mono);letter-spacing:.035em}
+.tag{text-transform:uppercase}
+.small{color:var(--muted);letter-spacing:0}
+button,select{color:inherit;background:transparent;border:1px solid var(--rule);border-radius:3px}
+button{font-size:15px;cursor:pointer;min-height:36px}
+button:hover,button:active,select:hover{background:#e8e8dc}
+a:focus-visible,button:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #cc752a;outline-offset:3px}
+.board{display:grid;grid-template-columns:1.67fr minmax(340px,1fr);align-items:stretch;background:#fffef8;border:1px solid var(--ink);border-radius:4px}
+.board>*{padding:clamp(15px,1.8vw,25px);min-width:0}
+#chart{position:relative;margin:12px 0 9px;isolation:isolate}
+#cells{display:block;width:100%;height:auto;cursor:crosshair;image-rendering:pixelated;background:#f2ead0;touch-action:manipulation}
+#hair{position:absolute;inset:0;overflow:hidden;pointer-events:none;--x:50%;--y:50%}
+#hair:before,#hair:after{content:"";position:absolute;box-shadow:0 0 0 1px #fff9;background:#102834}
+#hair:before{top:var(--y);height:1px;left:0;right:0}
+#hair:after{left:var(--x);width:1px;top:0;bottom:0}
+#hair i{position:absolute;top:var(--y);left:var(--x);width:13px;height:13px;transform:translate(-48%,-48%);border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #0a2a2b,0 0 0 1px #0a2a2b inset;z-index:2}
+#key{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;margin-top:13px}
+#key button{font-size:14px;text-align:left;display:flex;align-items:center;gap:8px;padding:6px;border:1px solid transparent}
+#key button[aria-current=true]{border-color:var(--ink)}
+#key b,.dot{display:inline-block;background:var(--mark);border-radius:2px;width:13px;height:13px;flex:0 0 auto;border:1px solid #142f3226}
+#key span{margin-left:auto;font:12px var(--mono)}
+aside{border-left:1px solid var(--ink);display:flex;flex-direction:column;justify-content:space-between;gap:15px}
+aside figure+figure,#proof{border-top:1px solid var(--rule);padding-top:15px}
+figcaption label{font:600 17px var(--serif)}
+.buttons{gap:5px}
+.buttons button{font-size:21px;width:35px}
+select{font-size:13px;height:36px;padding:2px 4px;max-width:170px}
+.tree{display:block;width:100%;height:clamp(95px,9.45vw,134px);margin:3px 0}
+.tree path{stroke:var(--ink);stroke-width:1.6;fill:none}
+.tree circle{fill:#fffef8;stroke:var(--tree);stroke-width:1.8}
+.tree circle.hub{fill:var(--tree)}
+.tree circle.center{fill:var(--tree);stroke:var(--tree)}
+#proof{min-height:159px}
+#proof h2{margin:4px 0 7px}
+#proof p{font-size:15px;line-height:1.37;margin-bottom:8px}
+#proof a{font:600 16px var(--serif)}
+.blurb{display:grid;grid-template-columns:1fr 1fr;gap:7%;padding:24px 0 0}
+.blurb p{margin-top:6px;font-size:15px;max-width:63ch}
+@media(max-width:940px){.intro{grid-template-columns:1fr;gap:10px}.board{grid-template-columns:1fr}aside{border-left:none;border-top:1px solid var(--ink);display:grid;grid-template-columns:1fr 1fr}aside figure+figure{padding:0;border:0}#proof{grid-column:1/-1;min-height:134px}.tree{height:106px}}
+@media(max-width:690px){main{padding-top:18px}header,footer{padding:14px 0}.intro{margin-bottom:17px}.blurb{grid-template-columns:1fr;gap:18px}aside{grid-template-columns:100%;gap:11px}aside figure+figure{padding-top:11px;border-top:1px solid var(--rule)}.tree{height:95px}#key{grid-template-columns:1fr;gap:0}#key button{min-height:32px;padding:4px}#proof{min-height:0}.line{flex-wrap:wrap;gap:5px}.buttons{gap:3px}figcaption{gap:6px;flex-wrap:wrap}.buttons button{width:32px}select{max-width:148px}.board>*{padding:12px}h1{font-size:clamp(2.28rem,9vw,3.8rem)}.tag{font-size:11px}}
+@media(max-width:370px){figcaption label{font-size:16px}.buttons{width:100%}select{max-width:none;min-width:0;flex:1}}
+</style>
+</head>
+<body>
+<header><a href="../../README.md">Erdős Frontier Atlas</a><nav><span class="tag">743 / Order 19</span><a href="README.md">Research note</a></nav></header>
+<main>
+<div class="intro">
+<h1>Four edges across</h1>
+<p>Choose two trees of diameter four. Pick a square to see whether this calculation covers that pair with <em>any</em> trees of the other 17 orders.</p>
+</div>
+<noscript>This offline map uses JavaScript. <a href="README.md">Read the proof table.</a></noscript>
+<section class="board" aria-label="Browse pairs of trees">
+<article>
+<div class="line"><span class="tag">367 across × 215 down</span><output id="total"></output></div>
+<div id="chart"><canvas id="cells" width="1468" height="860" tabindex="0" role="img" aria-describedby="instructions" aria-label="Pair map. Columns represent order 19, rows order 17."></canvas><div id="hair"><i></i></div></div>
+<p class="small" id="instructions">Pick a square or use the arrow keys. Choose a proof below to cycle through its pairs.</p>
+<div id="key" role="group" aria-label="Proofs and counts"></div>
+</article>
+<aside>
+<figure style="--tree:var(--red)">
+<figcaption><label for="code19">Order 19</label><div class="buttons"><button type="button" id="back19" aria-label="Previous tree of order 19">‹</button><select id="code19"></select><button type="button" id="next19" aria-label="Next tree of order 19">›</button></div></figcaption>
+<svg role="img" aria-label="Tree of order 19" id="tree19" class="tree" viewBox="0 0 410 129"></svg>
+<div class="line small"><span id="detail19"></span><span id="pos19"></span></div>
+</figure>
+<figure style="--tree:var(--teal)">
+<figcaption><label for="code17">Order 17</label><div class="buttons"><button type="button" id="back17" aria-label="Previous tree of order 17">‹</button><select id="code17"></select><button type="button" id="next17" aria-label="Next tree of order 17">›</button></div></figcaption>
+<svg role="img" aria-label="Tree of order 17" id="tree17" class="tree" viewBox="0 0 410 129"></svg>
+<div class="line small"><span id="detail17"></span><span id="pos17"></span></div>
+</figure>
+<div id="proof" aria-live="polite" aria-atomic="true">
+<span class="tag"><i class="dot"></i> <span id="pair"></span></span>
+<h2 id="heading"></h2><p id="reason"></p><a id="more" href="README.md">Read the argument</a>
+</div>
+</aside>
+</section>
+<div class="blurb">
+<section><h2>Read the branches</h2><p>The top point is the center. Each digit counts leaves on one branch. A zero marks a leaf at the center itself. A through F mean 10 through 15. Both axes start with no zeros, then add center leaves.</p></section>
+<section><h2>Read the colors</h2><p>A vertical stripe can mean one 19-tree works with every 17-tree. Some pairs have several proofs. We count them in <a href="README.md">table order</a>, which gives each square just one color. This map covers the diameter-four family.</p></section>
+</div>
+</main>
+<footer><a href="check.py">Proof checker</a><a href="table.py">Map generator</a><a href="../../adaptive/index.html">Seven ways through ↗</a></footer>
+<script src="map.js"></script>
+<script src="explore.js"></script>
+</body>
+</html>
