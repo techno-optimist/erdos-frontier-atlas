@@ -20,6 +20,8 @@ An [off-center test](shift.md) improves the degree-seven bound to $\Omega(N^{0.6
 
 Here $N$ runs through the orders of the constructed trees. There is no effective first height in these statements. All three conclusions concern log-concavity. None contradicts unimodality.
 
+A [second integration method](cross.md) checks why both displaced examples work. Moving the test to zero or reversing the displacement flips the sign in each case. For a cutoff at a [fixed fraction of the maximum rank](../edge/fraction.md) this leads to a proposed growth exponent, even when that fraction is fixed before choosing the tree.
+
 ## Why the size distribution matters
 
 Give a set of size $k$ weight $\lambda^k$. This rescales each side of the log-concavity inequality by the same factor. The right $\lambda$ makes a child of any vacant branching vertex occupied with one fixed probability $p$. A choice near the top then changes the expected count on the $h$th level by order $(dp)^h$, where $d$ is the branching number. That signal can exceed the square-root scale of the tree.

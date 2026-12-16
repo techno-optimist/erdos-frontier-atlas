@@ -64,11 +64,18 @@ def audit(p, rng=None):
                 raise ValueError("lost diagonal")
         for j, u in enumerate(chosen):
             incoming = sum(u not in rows[i] for i in range(j))
-            outgoing = sum(v not in rows[j] for v in chosen[j+1:])
+            target = [i for i in range(j+1, t) if chosen[i] not in rows[j]]
+            outgoing = len(target)
             if outgoing > 1 or (incoming >= 2 and degree[u] < 3):
                 raise ValueError("branch count")
             if incoming >= 2 and outgoing and desc[u] > r:
                 raise ValueError("descendant count")
+            if incoming >= 2 and outgoing and desc[u] == r:
+                nxt, = target
+                if any(v not in rows[nxt] for v in chosen[nxt+1:]):
+                    raise ValueError("branch does not point to sink")
+                if r <= 2 and incoming != 2:
+                    raise ValueError("branch degree above three")
 
         total = 1
         for step in ((0, 1) if rng is None else (rng.randrange(2),)):

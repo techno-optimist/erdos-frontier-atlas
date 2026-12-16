@@ -42,6 +42,16 @@ The [critical mean example](mean_cap.md) and the lower estimate give $0.8410141\
 
 The peak and log-concavity endpoints are still given by bounds. The proof below treats the two mean estimates independently of any asymptotic statements.
 
+## How much can the distribution change?
+
+Three follow-up arguments link the limit law to the size and location of a block of strict breaks.
+
+- Fixing the [maximum degree](degree.md) changes the proposed threshold. For degree three, for instance, the universal Gaussian regime extends to about 28.14214. The [variance calculation](powers.md) gives its growth on either side of each threshold.
+- Even above the threshold, the [profile argument](profiles.md) predicts that any limiting standardized size distribution has a strictly positive, smooth density. It controls successive differences of the actual probabilities. This is what lets a sign calculation for a density tell us about neighboring integer counts.
+- For [a fixed fraction of the maximum rank](fraction.md), the proposed exponent depends on the activity where the smallest normalized mean reaches that fraction. The example at 88.275% uses a [whole interval of positive curvature](arc.md) and a [separate check at three points](../curvature/cross.md).
+
+These are proposed mathematical arguments. The replays check the indicated finite claims and numerical inequalities.
+
 ## A sum that cancels on edges
 
 Fix $q=\lambda/(1+\lambda)$ and root each component. Let $t_v$ be the probability that $v$ is occupied in its descendant subtree and $x_v$ the probability in the entire tree. Put $X_v=x_{\mathrm{parent}(v)}$ at a nonroot and $X_v=0$ at a root. Conditioning on the parent gives
@@ -119,6 +129,13 @@ python3 -IB annuli.py
 python3 -IB local_check.py
 python3 -IB beyond.py
 python3 -IB mean_cap.py
+python3 -IB degree.py
+python3 -IB profiles.py
+python3 -IB powers.py
+python3 -IB fraction.py
+python3 -IB arc.py
+python3 -IB ../curvature/shift.py
+python3 -IB ../curvature/cross.py
 ~~~
 
 The first checker certifies 24,401 terminal intervals for $\lambda=1$ and 45,189 for $\lambda=12$. The second uses a different enclosure of the left side and a different logarithm expansion. See the [second check](slope.md) for its error estimates.

@@ -43,7 +43,8 @@ def terminal(d):
             hi=k
     lam = Ball(lo,1)
     require(sign(lo-1)>0>sign(lo+1), "root")
-    require(lam.within("72.93","72.95") if d==2 else lam.within("55.501","55.502"), "activity")
+    require(lam.within("72.9401052","72.9401053") if d==2 else
+            lam.within("55.5011823","55.5011824"), "activity")
     vals=[]
     for row in rows:
         z,w,power=Ball(0),Ball(0),ONE
@@ -55,7 +56,11 @@ def terminal(d):
     a=p.times(d)
     q=p*(ONE+p).inv()
     C=v-u-(ONE+a).inv()
-    require((C*C).bounds()[0]>F(1,100), "nonzero projection")
+    require(C.within("-.335","-.334") if d==2 else C.within("-.329","-.327"),
+            "negative projection")
+    require(a.within("1.5594254","1.5594255") if d==2 else a.within("2.0060779","2.0060780"),
+            "scale")
+    require(d==2 or p.within(".66869",".66870"), "ternary parameter")
     require(a.bounds()[0]**1000 > d**(640 if d==2 else 633), "length exponent")
     return lam,p,q,a,C
 
@@ -82,9 +87,10 @@ def decoration(lam,d):
         nodes.append((vac, mu+x, x, alpha+gain, gain, order))
     _,m,x,h,b,n=nodes[-1]
     require(h==(2827 if d==2 else 196153) and b==1, "decoration rank")
-    require(x.within(0,1), "bridge sign")
+    require(x.within(".329",".330") if d==2 else x.within(".026",".027"), "bridge sign")
+    require(n==(5405 if d==2 else 369581), "decoration order")
     ratio=(m+ONE-x).times(1,h)
-    require(ratio.within(".91190",".91195") if d==2 else ratio.within(".88274",".88275"), "rank")
+    require(ratio.within(".91194",".911942") if d==2 else ratio.within(".882747",".882748"), "rank")
     return n,m,x,ratio
 
 
@@ -120,8 +126,17 @@ def sign_test(d,p,q,a,shift):
             y+=V[k].times(sign*T**(j+1), k+j+1)
         vals.append(y+Ball(0,int(err*Z)+1))
     f,g,h=vals
-    require(f.within(".53",".62") and (f*h-g*g).bounds()[0]>F(1,20000), "positive curvature")
-    return vals+[f*h-g*g]
+    det=f*h-g*g
+    require(det.bounds()[0]>F(1,20000), "positive curvature")
+    if d==2:
+        require(f.within(".60928",".60929") and g.within(".00322",".00323")
+                and h.within(".000235",".000237") and det.within(".000132",".000135"),
+                "binary derivatives")
+    else:
+        require(f.within(".54106",".54107") and g.within(".01086",".01087")
+                and h.within(".000352",".000356") and det.within(".000072",".000075"),
+                "ternary derivatives")
+    return vals+[det]
 
 
 def report(d):

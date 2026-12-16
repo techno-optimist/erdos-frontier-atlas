@@ -13,7 +13,7 @@ $$
 $$
 where $K$ is the [size bound](ternary.md). These conditions are checked before subdivision and before the additional direct leaf at the prescribed root.
 
-In particular **one adjacent leaf suffices at every order** if $b\le3$ or $b_r\le2$. The latter includes any first tree with at most one intervening ordinary subdivided star, since no branch vertex can have fewer than two proper descendants. The numbering does not require knowing the second tree or the intervening requests.
+In particular **one adjacent leaf suffices at every order** if $b\le3$ or $b_r\le2$. A further argument below gives the same conclusion for $r\le2$ with no restriction on the first tree. The numbering does not require knowing the second tree or the intervening requests.
 
 ## A weighted path separator
 
@@ -54,6 +54,14 @@ $$
 has missing index at most $u-a-k$. For a star both endpoints and the missing indices shift down by one, discarding the first row. For a subdivision only the right endpoint moves down by one. If any row remains in the new interval, the old right endpoint was itself a row and was diagonal. Thus for any diagonal row in the new interval the successor used in the update was at most that old endpoint. This proves the invariant by induction.
 
 When $d>r$, the interval has positive length. If the original index still occurs, its current value $u-a-r$ is positive and is therefore diagonal. The original root always corresponds to the terminal index. Hence every vertex of degree at least three with an outgoing arc requires a distinct original branch vertex counted by $b_r$. Each component has just one sink, since it is a tree with outdegree at most one. This proves the bound $L(1+b_r)$ and completes the argument.
+
+## Up to two intervening subdivisions
+
+There is a little more information at equality $d=r$. Suppose a vertex of degree at least three in the forbidden forest has an outgoing arc, and its original branch vertex $v$ has exactly $r$ proper descendants. The forbidden vertex is off the diagonal, so its chosen index is its own row. That row is $v-1-a-r$, hence corresponds to original row $w=v-1-r$. It is positive since it has survived the ordinary stars.
+
+In the depth-first traversal $w$ is the first vertex visited after the entire subtree at $v$. Thus $p(w)$ is a strict ancestor of $v$ with more than $r$ proper descendants. Its index $p(w)-1$ at row $w$ starts more than $r$ above the row. It therefore stays strictly above the row throughout all $r$ subdivision updates. Each star shifts both down by one. At the second exception this missing index is diagonal or terminal by the preceding argument applied to $p(w)$. Consequently the outgoing arc goes directly to a sink.
+
+When $r\le2$, a nonroot branch vertex with at most $r$ proper descendants can only have exactly two children and no further descendants. It has original degree three. Thus every nonsink branch vertex in the forbidden forest has degree exactly three and is adjacent to the sink. Removing the sink of any component leaves paths. This permits interpolation with one set-aside vertex. In the one component where an intermediate count is needed, set aside its sink and switch the remaining paths one by one. Each switch changes the count by at most one, and removing the sink can shorten the original interval by at most one at either endpoint. The original endpoints are available without any deletion. This proves the one-leaf assertion.
 
 ## Replay
 

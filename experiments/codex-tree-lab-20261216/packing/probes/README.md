@@ -1,5 +1,7 @@
 # Which smaller graphs can finish a tree packing?
 
+For two exceptional requests among stars try the [whole-branch test](paritygap.md). It reduces one placement to the question of how many vertices of a forest can have the same color after a small number of deletions. The proposed sharp formula predicts an unexpected dip. With 13 or 15 vertices one deletion can leave a missing color count. With 14 vertices it always suffices. The [depth-first rule](descents.md) uses extra information about the earlier tree.
+
 The [eleven-test theorem](ELEVEN.md) gives an exact recognition result on eleven vertices. Seven individual graphs in the lower bound each fail on just one of the 364,485 families.
 
 The [census up to thirteen active vertices](WIDE.md) finds 15,817 universal graphs for the five odd orders through eleven. The [triangular array](HUBS.md) handles two families of shapes at all odd orders, and a [four-request obstruction](COMMUTE.md) limits how far the same concrete states can be reused. A [thirteen-vertex counterexample](THIRTEEN.md) separates the two-shape test from arbitrary requests.
