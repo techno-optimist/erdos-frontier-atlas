@@ -35,6 +35,16 @@ The first stock came from placing the 16-star on top of a possible last graph an
 
 Discovery recorded only rectangles which gained at least one cell. In a second pass, for each middle graph we retained a greedy list of children sufficient to recover that gain. Above 70 children we used the shorter all-children instruction. There are 16,277 such instructions. This process made no attempt to find a minimum cover.
 
+## A second pass
+
+The next search starts with **two specific trees at once**. For a still empty cell, try to color each of the 81 edges red, blue or reserved. The red and blue graphs must realize the two trees, and the reserved graph must be one of the 920 allowed destinations. This search reuses the [simultaneous placement idea](discovery.md).
+
+Each label of $H_{18}$ gets three roles, one per color. Their degrees must sum to the host degree, including two degree-zero roles for the order-16 tree. Pool the leaves in each tree. Require every edge between its named internal vertices, and leave the assignment of particular leaves to the end. The seven largest degrees in the reserved graph name a clique. For its other vertices record only which clique members they touch. Keep a bit for each possible destination and discard it as soon as some required neighborhood appears too often. At a complete assignment it remains to resolve any edge that could take either tree color. Try both choices subject to the remaining degrees.
+
+A single coloring gives two possible rectangles, by removing the red or the blue tree first. Keep whichever has the larger gain for this cell and use just this one destination in that rectangle. The final [70,900 instructions](continued.txt) are sorted by removal order to make verification cheaper.
+
+Together the two lists cover **2,392,911,588 pairs**, with 90,338 complete rows and 10,745 complete columns. Of the remaining 198,852 cells, 607 lie in the separately settled star column. The individual search was cut off after a small node budget. Neither the cutoff nor the solver is used to justify coverage.
+
 ## Replay
 
 From this directory run
@@ -42,9 +52,10 @@ From this directory run
 ~~~sh
 python3 -IB crossing.py --controls-only
 python3 -IB crossing.py
+python3 -IB crossing.py --second
 ~~~
 
-Use Python 3.9 or newer and a C++17 compiler supporting GCC or Clang bit operations. The second command includes the controls and the [independent Python check of all smaller destinations](destinations.py). Allow tens of minutes and about 1 GB of working memory. Intermediate placement streams stay in memory. To check the odd side run the [order-17 replay](../../../certificates/erdos-743-parity/README.md) separately.
+Use Python 3.9 or newer and a C++17 compiler supporting GCC or Clang bit operations. The last command checks both lists together. For the first list alone use the second command. Both include the controls and the [independent Python check of all smaller destinations](destinations.py). Allow tens of minutes and about 1 GB of working memory. Intermediate placement streams stay in memory. To check the odd side run the [order-17 replay](../../../certificates/erdos-743-parity/README.md) separately.
 
 In the full first pass the reviewer checked 40,806,051 first placements and 50,905,792 second placements. Repeated shapes across different rectangles count separately.
 

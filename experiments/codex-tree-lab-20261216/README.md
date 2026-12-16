@@ -45,7 +45,7 @@ Our [direct two-tree experiment](packing/pair.md) covered 99.22% of the pairs at
 
 ## Almost all pairs at order 18
 
-The [first 48,775 rectangles](packing/crossing.md) cover **2,392,631,118 of 2,393,110,440 pairs** of the largest even trees. At each covered pair every other order is free. Each of the 479,322 remaining pairs is a target for further search.
+The [first 48,775 rectangles](packing/crossing.md) cover **2,392,631,118 of 2,393,110,440 pairs** of the largest even trees. At each covered pair every other order is free. A [targeted pass](packing/crossing.md#a-second-pass) reduces the remaining count from 479,322 to 198,852.
 
 [Two leaves suffice](packing/leaves18.md) if the sixteen-vertex request is a star. The eighteen-vertex tree can have any of the 123,867 shapes. All other orders are arbitrary as well. An [additional replay](packing/leaves18.py) checks every continuation.
 
