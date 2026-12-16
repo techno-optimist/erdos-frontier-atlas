@@ -48,6 +48,10 @@ The [first 120 destinations](destinations/BANK.md) each accept every choice of t
 
 The [larger-order branch argument](arms/growth.md) goes in another direction. Given a packing with a star two orders below the largest tree, how many branches can we grow on that star? Its starting-packing hypothesis is essential to the argument.
 
+## When two paths compete
+
+[A small counterexample](paths/README.md) accepts each individual path test and fails when two paths are requested together. The obstruction leads to a counting test for the leftover graphs. A separate constructive check covers all 6,400 mixtures of smaller odd paths and stars for a selected ten-by-ten grid of the two largest odd trees. These examples make no assumption about the even trees.
+
 ## A star, split in two
 
 Open [the offline page](double.html) locally to choose a second center and trade leaves. Every example checks all 171 edges, and the download includes the owner of each edge before and after the trades. The [counting proof](double.md) covers **all eight double stars at order 17** with every other order through 19 unrestricted. Four of these shapes lie outside the previous twelve, bringing the combined total to sixteen columns. The first pass below counts only the original twelve.
