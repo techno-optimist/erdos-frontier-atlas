@@ -17,17 +17,17 @@ $$
         =\frac{u^2+x^2}{2(2u)^3},
         \qquad |x|\le u .
 $$
-This uses the same simplex calculation as `5 of the lower construction, now in three dimensions. Restoring $V$ averages this expression at $x-V$. For $|x|\le u-\delta$ we therefore have
+This uses the same simplex calculation as §5 of the lower construction, now in three dimensions. Restoring $V$ averages this expression at $x-V$. For $|x|\le u-\delta$ we therefore have
 $$
     f(x)=c\,(b+x^2),\qquad b=u^2+E V^2,\qquad c=1/[2(2u)^3].
 $$
 Consequently $ff''-(f')^2=2c^2(b-x^2)>0$ on this whole closed interval. The density has two continuous derivatives there, including at the ends, by the smoothing from the extra uniforms.
 
-The intermediate-frequency estimate of `6 holds for a family starting at any fixed index $r$. In choosing $\ell_0$ replace the lower limit five by $r$, and replace the lower bound on $T$ by $t_0^{1/5}/2^r$. All seventeen families still contribute decay of order $|t|^{-1/5}$ apiece. Keeping all seventeen is what permits us to reuse the weighted inversion estimates.
+The intermediate-frequency estimate of §6 holds for a family starting at any fixed index $r$. In choosing $\ell_0$ replace the lower limit five by $r$, and replace the lower bound on $T$ by $t_0^{1/5}/2^r$. All seventeen families still contribute decay of order $|t|^{-1/5}$ apiece. Keeping all seventeen is what permits us to reuse the weighted inversion estimates.
 
 ## 2. Use a more efficient terminal
 
-Let $R_0=P_2$ and $R_{i+1}=J(J(R_i,R_i))$ with disjoint copies. Each $R_i$ has equal maximum independent-set sizes in the two root states. This follows by the argument in `1 of the lower construction. Indeed, if the top root is occupied, its child is vacant and both copies are unrestricted. Otherwise taking the child gives the same size, since both copy roots may stay vacant at no cost.
+Let $R_0=P_2$ and $R_{i+1}=J(J(R_i,R_i))$ with disjoint copies. Each $R_i$ has equal maximum independent-set sizes in the two root states. This follows by the argument in §1 of the lower construction. Indeed, if the top root is occupied, its child is vacant and both copies are unrestricted. Otherwise taking the child gives the same size, since both copy roots may stay vacant at no cost.
 
 At large $\lambda$ the root odds converge to $\rho_i$, with
 $$
@@ -46,7 +46,7 @@ Choose $k=\lceil\log_{26}h\rceil+D$ with $D\ge0$ fixed. The activity bracket (3)
 $$
                 \liminf p^h\ge \exp(-26^{-D})
 $$
-because $m_k\ge26^D h$, $r=m_k+O(1/m_k)$, and $-\log p=\log(1+1/r)\le1/r$. In the last high-frequency estimate of `6 use one copy of $P_2$ at the bottom of the last $R_2$ inside each terminal. Conditioning on all vertices outside the selected paths gives exactly the two Bernoulli laws used there.
+because $m_k\ge26^D h$, $r=m_k+O(1/m_k)$, and $-\log p=\log(1+1/r)\le1/r$. In the last high-frequency estimate of §6 use one copy of $P_2$ at the bottom of the last $R_2$ inside each terminal. Conditioning on all vertices outside the selected paths gives exactly the two Bernoulli laws used there.
 
 ## 3. Fill the gaps between consecutive heights
 
@@ -86,7 +86,7 @@ The error is uniform over the finite grid of $F$. For a large prescribed $n$, ch
 $$
              n\le(48 A_K+o(1)) k (F+3/2^s)2^h.
 $$
-The path estimates of ``4 and 8 still apply. The rank shortfall of the components is $(A_K/2+o(1))F2^h$, since an extra two levels preserve the alternating gains below each cut and the upper $s$ levels add only a bounded error per branch. In particular the entire interval considered is at distance $\Theta(n/\log\log n)$ below the independence number.
+The path estimates of §§4 and 8 still apply. The rank shortfall of the components is $(A_K/2+o(1))F2^h$, since an extra two levels preserve the alternating gains below each cut and the upper $s$ levels add only a bounded error per branch. In particular the entire interval considered is at distance $\Theta(n/\log\log n)$ below the independence number.
 
 The interval supplies at least $2(u-\delta)F|L_h|-1$ consecutive strict breaks and $\log\log n\sim k\log26$. Hence
 $$
