@@ -1,7 +1,5 @@
 # What remains after removing the overlaps
 
-**Conditional count.** Both readers agree on the total after the 505-host calculation. The full check of the identities of its 190,615 gaps is still running. This table assumes the [listed digest](after.md#digests) for that starting set.
-
 **15,461,793,252 of 15,461,833,695 pairs** after combining the proofs. There are 302,785 complete rows and 43,018 complete columns. The remaining **40,443 pairs** have no witness in this count.
 
 The [map](frontier/index.html) groups the remaining pairs by maximum degree, leaf count or diameter. Every square with gaps shows an actual pair from the list. These are gaps in the proofs used here. They give no evidence of a counterexample.
@@ -54,7 +52,7 @@ For each line choose the two trees **independently** under its condition. For ex
 | Maximum degree at most three or at most five leaves | 24,880 | 5,658 | 140,771,040 |
 | At most five nonleaves | 2,257 | 1,290 | 2,911,530 |
 
-Together these three rows give **143,943,045 distinct pairs**. That number is a subset of the full coverage. The proof tests the complement for any remaining member of each class.
+The first line shares 12,276 pairs with the second and 50,325 with the third. The second and third share none. Together these three rows give **143,943,045 distinct pairs**. That number is a subset of the full coverage. The proof tests the complement for any remaining member of each class.
 
 For the first line the [bijection](../partitions/README.md) also describes the intersection. The other two lines have a [separate count](count_classes.py) without using the tree catalogue. At odd order $n$ the unique centroid is determined by the condition that each branch has at most $\lfloor n/2\rfloor$ vertices. Build an unordered multiset of rooted branches within this limit. A branch root already has a parent. With degree bound $D$ it takes at most $D-1$ children and contributes a leaf exactly when it takes none. The centroid can take $D$ children. It must have at least two, so its contribution to the leaf count is zero.
 

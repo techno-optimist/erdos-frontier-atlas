@@ -1,6 +1,6 @@
 # Three more searches on the remaining pairs
 
-**Conditional replay.** Both readers agree on the extension below when started from the same specified 190,615 pairs. A replay to identify each member of that starting set independently is in progress. Missing pairs are undecided. There is no negative answer here to the order-19 problem.
+**Replay result.** The full product check agreed on the identity of every one of the 190,615 starting pairs. Both readers also agree on the complement after each search below. See [the combined count](union.md) for what other arguments add. The remaining gaps are undecided.
 
 ## What changed
 

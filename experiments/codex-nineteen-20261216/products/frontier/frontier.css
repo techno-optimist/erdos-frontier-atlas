@@ -95,5 +95,3 @@ nav { gap:9px 24px; flex-wrap:wrap; margin-top:16px }
   #grid span { font-size:10px }
   .legend { font-size:11px; gap:4px }
 }
-
-.pending { color:var(--accent); padding:4px 0 10px; font-size:15px }

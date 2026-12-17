@@ -40,7 +40,9 @@ Take these low neighborhoods, with each letter denoting one vertex.
 | 5 | x w v i j k |
 | 6 | y w v l m n o |
 
-The only marks are at 1 and 2. The partition test passes, as checked in [colors.py](colors.py). But only $w$ can carry a link from the block $\{3,4\}$ to its complement. Since both endpoints of the center path are outside this block, at least two such links would be required. There is no 13-vertex path. This suggests a further test for larger hosts. Every proper nonempty block with only one crossing low vertex must contain an endpoint.
+The only marks are at 1 and 2. The partition test passes. But only $w$ can carry a link from the block $\{3,4\}$ to its complement. Since both endpoints of the center path are outside this block, at least two such links would be required. There is no 13-vertex path. This suggests a further test for larger hosts. Every proper nonempty block with only one crossing low vertex must contain an endpoint.
+
+Here is a hand check of all partitions. The links $15,56,62,63,34$ using $x,v,y,w,z$ respectively form a spanning tree. This proves the test without deletions and after deleting any one center except 6, since deleting a vertex of degree at most two leaves at most two components. After deleting 6, use $15,53,34$ via $x,w,z$, with 2 isolated. For two deletions only four singleton groups give a positive demand. Two of $3,4,5,6$ survive, so $w$ suffices. For three or more deletions the demand is never positive.
 
 ## Four centers and two successive paths
 

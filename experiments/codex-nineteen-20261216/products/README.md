@@ -51,7 +51,7 @@ The [wider seed file](joint505.xz.txt) adds 53,130 placements. There are now 755
 
 The [second search](second505.xz.txt) adds another 61,054 placements, bringing the total to 816,526 words. Of these, 491,855 remove the 19-tree first and 324,671 remove the 17-tree first. The new file expands to 1,221,080 bytes with SHA-256 `158f5de3ba35b107b54f6130011534b60531e3b4bbeafac2e146381a06fa3a60`.
 
-Both readers found 714,518 gaps after the original 702,342 seeds, 365,215 at 755,472 and 190,615 at 816,526. There were 245,692 complete rows and 27,959 complete columns at the first checkpoint, 276,593 and 32,411 at the second. The first comparison streamed the two batches consecutively, comparing the final count in the driver. The published driver also passes that expected count to the independent program. The [further extensions](after.md) require a comparison of every missing pair, a stronger check than these counts.
+Both readers found 714,518 gaps after the original 702,342 seeds, 365,215 at 755,472 and 190,615 at 816,526. There were 245,692 complete rows and 27,959 complete columns at the first checkpoint, 276,593 and 32,411 at the second. The first comparison streamed the two batches consecutively, comparing the final count in the driver. The published driver also passes that expected count to the independent program. In the full replay with `--extended --gaps` both readers also agreed on **each of the 190,615 pairs** after translating between the catalogues. The [digest of that list](after.md#digests) is the starting point of the [further searches](after.md). See [the combined count](union.md) for their overlap with other proofs.
 
 ~~~sh
 python3 -IB check.py --wide --words

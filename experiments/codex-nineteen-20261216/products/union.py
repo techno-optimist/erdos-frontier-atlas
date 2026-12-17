@@ -145,16 +145,22 @@ def inventory():
         tables.append(flags)
     names = ("mixed", "low", "small")
     totals = Counter()
+    overlap = Counter()
     for a, nr in tables[0].items():
         for b, nb in tables[1].items():
             hit = [k for k in names if matches(k, a, b)]
             if hit:
                 totals["union"] += nr*nb
-                for name in hit:
+                for i, name in enumerate(hit):
                     totals[name] += nr*nb
+                    for other in hit[i+1:]:
+                        overlap[(name, other)] += nr*nb
     require(totals == {"mixed": 323076, "low": 140771040, "small": 2911530, "union": 143943045},
             "wrong family sizes")
+    require(overlap == {("mixed", "low"): 12276, ("mixed", "small"): 50325},
+            "wrong family overlaps")
     print(totals)
+    print("Pairwise intersections", dict(overlap), "and no others")
     return totals
 
 
