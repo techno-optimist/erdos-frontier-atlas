@@ -31,6 +31,8 @@ for different known lists, and leaves the offline packing problem open.
 
 [Try all six placements](three/index.html) in the offline explorer. A [second enumeration](AUDIT.md) checks the input tables.
 
+[Pairing the star with any other tree](PAIRS15.md) shows the three choices are the minimum for a defeating menu containing the star. A [separate construction](DOUBLE15.md) pairs D with any tree of maximum degree at most three. [Requiring the star and all 23 subdivided openings](SUBDIVIDED15.md) gives a census of 34 possible hosts.
+
 ## The input from order 13
 
 We use the [order-13 classification](TAIL13.md). Each winning

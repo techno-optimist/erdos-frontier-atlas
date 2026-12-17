@@ -6,7 +6,12 @@
 
 static int arm_count(int k){
     Mask t[13]={0};
-    for(int i=1;i<=12-k;i++){
+    if(k==-1){
+        for(int i=1;i<=12;i++){
+            t[i]|=BIT(i-1);
+            t[i-1]|=BIT(i);
+        }
+    } else for(int i=1;i<=12-k;i++){
         t[0]|=BIT(i);
         t[i]|=BIT(0);
         if(i<=k){
@@ -24,6 +29,7 @@ static int arm_count(int k){
     need(!memcmp(g,original,n*sizeof(Mask)), "replay");
     return ok;
 }
+#ifndef ARMS_LIBRARY
 int main(int argc,char **argv){
     need(argc==2,"usage: give path to keys11.txt");
     FILE *keyfile=fopen(argv[1],"r");
@@ -52,3 +58,4 @@ int main(int argc,char **argv){
     need(feof(stdin) && turn>0,"input");
     return 0;
 }
+#endif

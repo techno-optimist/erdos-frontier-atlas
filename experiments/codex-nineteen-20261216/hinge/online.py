@@ -28,16 +28,18 @@ def encode(maps):
     return b"".join(f"{i} {j} ".encode() + maps[i, j] + b"\n" for i, j in sorted(maps))
 
 
-def recover(word, trees):
+def recover(word, trees, move=0):
     """Recover all edges left by the two upper maps, in the proposed center order."""
     need(len(trees) == 38, "wrong catalogue entry")
     dest, red, blue = [tuple(ch-65 for ch in word[i:i+19]) for i in (0, 19, 38)]
+    need(move in (0, 2, 3), "unknown complementary host")
     remaining = [0]*19
     for x in range(19):
         for y in range(x):
             used = ((trees[red[x]] >> red[y]) & 1) + ((trees[19+blue[x]] >> blue[y]) & 1)
-            need(used <= int(x+y < 19), "invalid upper assignment")
-            if x+y < 19 and not used:
+            available = (y in (1, move)) if x == 17 else x+y < 19
+            need(used <= int(available), "invalid upper assignment")
+            if available and not used:
                 remaining[dest[x]] |= 1 << dest[y]
                 remaining[dest[y]] |= 1 << dest[x]
     need(all(v < 128 for v in remaining[7:]), "wrong cover")

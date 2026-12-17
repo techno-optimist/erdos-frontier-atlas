@@ -8,6 +8,8 @@ Give one tree of each order 1 through 19. The following is a finite, computer-as
 
 Then the trees pack edge-disjointly in $K_{19}$. In particular the trees on 19, 18, 17 and 16 vertices can all be chosen freely. The ten combinations here are a different slice of the question from the classical all-paths-and-stars theorem of [Gyárfás and Lehel, Theorem 2](https://www.renyi.hu/~gyarfas/Cikkek/10_GyarfasLehel_PackingTreesOfDifferentOrderIntoKn.pdf).
 
+**Extension.** [Five additional double stars at 15](SPOKES.md) give 35 combinations in total. The proof on this page supplies the path and star, and the additional proof can change the placements when a double star is requested.
+
 ## Why these cases suffice
 
 Take the [combined packing results](../products/union.md) for the two largest odd trees. They permit every other tree. This leaves a set of 18,599 pairs to check. On these pairs only, pack the two trees into the 90 edges $ij$ with $0\le i<j\le18$ and $i+j<19$. The remaining 81 edges of the complete graph already admit every even list by [the order-18 proof](../../../certificates/erdos-743-parity/README.md). The order-one tree needs just a vertex.
