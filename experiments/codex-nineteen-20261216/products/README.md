@@ -132,6 +132,10 @@ The [driver](check.py) rejects wrong lengths, duplicate or out-of-range entries 
 
 Run `python3 -IB test_reports.py` for [small controls](test_reports.py) covering both orientations, partial machine words and four deliberately incorrect reports.
 
+## Combining proofs
+
+[Where the proof stops](frontier/index.html) shows a pair from each unresolved group. The [counting note](union.md) describes the exact input and how to remove overlap with the other proofs.
+
 ## Individual placements
 
 [One list](singles.txt) supplies 452 pairs by catalogue number, with both trees explicitly placed. Run `python3 -IB singles.py` here to recover the trees independently of the parent words, compare shapes, subtract both edge sets and check the remainder in the verified destination list. Add `--subcubic` to replay [15 further pairs](../hinge/SUBCUBIC.md) by adaptive placements. The combined run checks 467 distinct pairs. These may overlap the product counts. The [restricted readers](limited/README.md) also accept a degree-three filter (`subcubic`) and can report uncovered pairs in the original two numberings.

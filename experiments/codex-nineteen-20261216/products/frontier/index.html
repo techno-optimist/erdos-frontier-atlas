@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Where the proof stops · Erdős Frontier Atlas</title>
+<link rel="stylesheet" href="frontier.css">
+<script src="data.js" defer></script>
+<script src="view.js" defer></script>
+</head>
+<body>
+<main>
+<header><a href="../../README.md">← Order 19</a><span>Erdős Frontier Atlas</span><span>№ 743</span></header>
+<div class="lead">
+  <div><h1>Where the proof stops</h1>
+  <p>Choose a tree on 19 vertices and another on 17. Can they share a complete graph on 19 vertices with every choice of the other trees?</p></div>
+  <div class="stat"><strong id="remaining"></strong><span>pairs left to check</span></div>
+</div>
+<p class="pending">This provisional map assumes the incoming 190,615 pairs match the <a href="../after.md#digests">listed digest</a>. Both counts agree. The comparison of individual pairs is still running.</p>
+<p id="summary"></p>
+<noscript>This offline explorer needs JavaScript. Read the <a href="../union.md">counting note</a> for the results.</noscript>
+<div class="board">
+  <section>
+    <div class="controls">
+      <label>Group by
+      <select id="attr">
+        <option value="0">Maximum degree</option><option value="1">Leaves</option><option value="2">Diameter</option>
+      </select></label>
+      <div id="scale" role="group" aria-label="Color by">
+        <button id="count" aria-pressed="true">Count</button><button id="rate" aria-pressed="false">Share</button>
+      </div>
+    </div>
+    <p id="definition"></p>
+    <div class="matrix">
+      <span class="vertical">19 vertices</span><span class="horizontal">17 vertices</span>
+      <div id="grid" role="group" aria-label="Unresolved pairs. Use the arrow keys to move."></div>
+    </div>
+    <div class="legend"><span>Fewer</span><div id="ramp" aria-hidden="true"></div><span>More</span><span id="max"></span></div>
+    <p id="tip">Choose a colored square or use the arrow keys. Empty rows and columns are hidden. A blank square has no unresolved pairs.</p>
+  </section>
+  <section class="reads">
+    <div class="readout" aria-live="polite">
+      <h2 id="bin"></h2><p id="explain"></p>
+    </div>
+    <h3>One unresolved pair</h3>
+    <div class="trees">
+      <figure>
+        <figcaption id="caption19"></figcaption>
+        <svg id="tree19" viewBox="0 0 360 152" role="img" aria-labelledby="caption19"></svg>
+      </figure>
+      <figure>
+        <figcaption id="caption17"></figcaption>
+        <svg id="tree17" viewBox="0 0 360 152" role="img" aria-labelledby="caption17"></svg>
+      </figure>
+    </div>
+    <p id="repeat"></p>
+  </section>
+</div>
+<footer>
+  <p>These are gaps in a finite calculation. Finding a placement settles a pair. A failed search leaves the question open.</p>
+  <p id="method"></p>
+  <nav><a href="../union.md">Proof and overlap</a><a href="README.md">How to read the map</a><a href="../../partitions/index.html">Paired families</a><a href="../../radial/diameter/edges.html">Explore a solved pair ↗</a></nav>
+</footer>
+</main>
+</body>
+</html>
