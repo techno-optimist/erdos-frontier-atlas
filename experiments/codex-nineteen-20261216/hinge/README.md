@@ -1,5 +1,7 @@
 # Move one end of one edge
 
+[Two restrictions at order 19](ONLINE.md) combines explicit upper placements with exact results for a descending game. [Play a strategy](play/index.html) or [change the opening pair](three/index.html). The winning hosts are classified at [7](TAIL7.md), [9](TAIL9.md), [11](TAIL11.md) and [13](TAIL13.md), with [a separate enumeration](AUDIT.md). [The game ends at 15](TAIL15.md).
+
 [A spider and a shallow tree](MIXED.md) covers 634 pairs at orders 19 and 17 with every smaller tree free. [Another 55 pairs](MIXED55.md) cover cases with few leaves, low degree or few nonleaves. [What remains after paths](PREFIX.md) finds a smaller graph where the next centers cannot form a clique.
 
 Let $H_{15}$ have vertices 0 through 14, with an edge between distinct labels whenever their sum is less than 15. **Keep vertex 4, detach its edge to vertex 6, and attach that end to a new leaf.** This keeps the edge count at 56. Interchanging the labels of the new leaf and vertex 14 gives the following adjacency masks.

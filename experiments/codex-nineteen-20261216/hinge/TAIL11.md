@@ -16,8 +16,8 @@ does not reject offline packings of specified lists.
 
 ## A one-edge repair
 
-On vertices 0 through 10 let \(H_{11}\) have the edges \(ij\) with
-\(i<j\) and \(i+j\le10\). There are 235 choices of the first tree.
+On vertices 0 through 10 let $H_{11}$ have the edges $ij$ with
+$i<j$ and $i+j\le10$. There are 235 choices of the first tree.
 For **234** of them one can play so that every subsequent request can
 be met online. Here is the only exception, given by its edges.
 
@@ -25,10 +25,10 @@ be met online. Here is the only exception, given by its edges.
 0-1  1-2  2-3  3-4  3-5  3-6  1-7  0-8  8-9  9-10
 ```
 
-Add a new vertex 11 and move one edge \(ij\) to \(i,11\), where
-\(0\le i\le4\) and \(5\le j\le10-i\). Exactly twelve such labeled
-changes fix the problem. Take any of the five choices of \(i\) with
-\(j=5,6\), or take \(i=0,1\) with \(j=7\). Since 5 and 6 were twins,
+Add a new vertex 11 and move one edge $ij$ to $i,11$, where
+$0\le i\le4$ and $5\le j\le10-i$. Exactly twelve such labeled
+changes fix the problem. Take any of the five choices of $i$ with
+$j=5,6$, or take $i=0,1$ with $j=7$. Since 5 and 6 were twins,
 these give seven distinct winning types. [tail11.js](tail11.js)
 checks both the exception and all of these edge changes.
 
@@ -42,23 +42,23 @@ centers B,C,D,E, choose a number from each class of low vertices
 with identical neighborhoods, and give A enough new private leaves
 to reach degree 10. Discard choices exceeding 10. These alternatives
 are inequivalent because the centers are fixed by peeling, and twins
-can be permuted freely. This gives 100,452 hosts.
+can be permuted freely. This gives 100,452 peeling hosts that can answer the star.
 
-**Use six forced placements as filters.** For any tree \(T\) on six
+**Use six forced placements as filters.** For any tree $T$ on six
 vertices subdivide all five edges once. In the resulting 11-tree
 there is a unique vertex cover of size at most five, namely the five
-subdivision vertices. Indeed if a cover omits \(s>0\) of these
+subdivision vertices. Indeed if a cover omits $s>0$ of these
 vertices, it must contain both ends of each corresponding edge of
-\(T\). Those edges form a forest on at least \(s+1\) vertices, so
-the cover has size at least \((5-s)+(s+1)=6\).
+$T$. Those edges form a forest on at least $s+1$ vertices, so
+the cover has size at least $(5-s)+(s+1)=6$.
 
 The five host centers cover all edges. Hence every copy of the
 subdivision uses all five centers as its subdivision vertices and
-six low vertices as the vertices of \(T\). The copy removes exactly
+six low vertices as the vertices of $T$. The copy removes exactly
 two low edges at each center and no center edge. Its complement
 therefore peels with margins 8,6,4,2 at A,B,C,D, with E now a low.
 [The classifier](tail11.js) tries every assignment of a low to the
-root of \(T\). For each new child, choose an unused center adjacent
+root of $T$. For each new child, choose an unused center adjacent
 to its parent image, then an unused low adjacent to that center.
 Among equal low masks, only the first unused twin need be tried.
 Check the complement against the 78 keys.
@@ -110,5 +110,5 @@ centers first, then lows in increasing mask order. The checker
 verifies containment of all twenty edges and compares the residual
 trees to the complete catalogue using all-root canonical words.
 The positive replay depends on the nine-host table. Completeness of
-the classification and the missing tree of \(H_{11}\) depend on
+the classification and the missing tree of $H_{11}$ depend on
 the exhaustive JavaScript search.

@@ -62,7 +62,7 @@ def encode_type(rows, inner):
     return result
 
 
-def replay(maps, runner, size=4):
+def replay(maps, runner, size=4, observe=None):
     need(maps, "no placements")
     request = b"".join(f"{i} {j}\n".encode() for i, j in maps)
     response = subprocess.check_output([runner, "--trees", "/dev/stdin"], input=request)
@@ -89,6 +89,8 @@ def replay(maps, runner, size=4):
                    for word in keys.decode("ascii").split()}
         need(len(allowed) == 488, "wrong eleven-host count")
     tail = dict(key=encode_type, ONLINE=allowed, size=size, lexical=True)
+    if observe is not None:
+        tail["observe"] = observe
     helpers["play"](placements, runner, HERE.parent / "paths", tail)
 
 

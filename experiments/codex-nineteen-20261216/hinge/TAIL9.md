@@ -20,8 +20,8 @@ A first request for the 9-star therefore uses every edge at a vertex
 of degree 8. No second vertex can have degree 8, since after this move
 it would have degree at least 7 and the remaining three paths could
 use at most 6. Continue with orders 7,5,3. The successive star centers
-are called A,B,C,D. At each remaining step with a star of size \(2r\)
-edges, the same bound reads \(2r-1>2(r-1)\).
+are called A,B,C,D. At each remaining step with a star of size $2r$
+edges, the same bound reads $2r-1>2(r-1)$.
 
 Every edge has at least one end in the four centers. For a fixed subset
 of the six center pairs, assign each center edge to its earlier endpoint.
@@ -36,8 +36,8 @@ low has degree at most the number of centers remaining. Thus the six
 flags and the mask multiplicities are complete isomorphism invariants.
 
 In [keys.txt](keys.txt), the integer has bits 0 through 5 for
-AB, AC, AD, BC, BD, CD respectively. The multiplicity of mask \(m\)
-starts at bit \(6+4(m-1)\). Each multiplicity fits in four bits and the
+AB, AC, AD, BC, BD, CD respectively. The multiplicity of mask $m$
+starts at bit $6+4(m-1)$. Each multiplicity fits in four bits and the
 last is at most two, so an unsigned 64-bit integer suffices. Read it
 exactly, for example as a JavaScript `BigInt`.
 

@@ -137,6 +137,8 @@ def play(placements, runner, source, tail=None, trace=None):
         return None
 
     def verify(remaining, centres, low, tree):
+        if tail and len(centres) == 6 and "observe" in tail:
+            tail["observe"](remaining, centres[::-1], low)
         if tail and len(centres) == bottom:
             # Reconstruct the type directly from the actual edges. In
             # descending star order, a vertex with its own later neighbors

@@ -141,7 +141,10 @@ struct Choice{int cost; long long serial;Arr hm,rm,bm;Graph g;};
 struct Search{
     const Tables&R,&B;const Graph&r,&b;
     const Rec*u,*v;
-    int mmax=2,wanted,top,seed;
+    int mmax=2,wanted,top,seed,liveLimit=10;
+    bool prune=false,protectTriples=false;
+    int clique=0;
+    Bits permit[9][19]{};
     long long cap,steps=0,total=0,matches=0,seen=0;
     long long pairLimit=0,pairStart=0;
     bool end=false;
@@ -178,7 +181,7 @@ struct Search{
         }
         for(Bits f=D;f;){int x=take(f);key[n++]=low[x];}
         sort(key.begin()+7,key.end(),[](int x,int y){return pop(x)==pop(y)?x>y:pop(x)>pop(y);});
-        if(!key[14]||key[17]||!unique.insert(key).second)return;
+        if(!key[14]||(liveLimit<12&&key[7+liveLimit])||!unique.insert(key).second)return;
         ++seen;
         // Reward concentrated degrees and penalize holes among the early
         // centres. This heuristic orders candidates and has no proof role.
@@ -223,7 +226,7 @@ struct Search{
                 int j=take(ba);
                 if((v->ban[j]&bs)||v->ax[j]!=(mask^u->ax[i])||(cb[j]&~available)||(cb[j]&cr[i]))continue;
                 Bits left=available^cr[i]^cb[j];
-                if(live+int(bool(left))>10)continue;
+                if(live+int(bool(left))>liveLimit)continue;
                 rm[label]=i;bm[label]=j;low[label]=left;
                 fillLow(k+1,rs^bit(i),bs^bit(j),live+bool(left));
                 if(finished())return;
@@ -260,12 +263,27 @@ struct Search{
             for(Bits ba=bs;ba;){
                 int j=take(ba);
                 if(v->ban[j]&bs||u->ax[i]&v->ax[j]||b.a[j]&conflicts)continue;
+                // When all remaining requests from order nine down are
+                // arbitrary, each of the four surviving center intervals
+                // must start with a triangle in our online strategy.
+                if(protectTriples||clique){
+                    bool covered=true;
+                    for(int h=0;h<depth;h++){
+                        int prev=reverse?6-h:h;
+                        if(((protectTriples && max(prev,k)<6 && abs(prev-k)<=2) || abs(prev-k)<clique) &&
+                           ((r.a[i]&bit(rc[prev]))||(b.a[j]&bit(bc[prev])))){
+                            covered=false;
+                            break;
+                        }
+                    }
+                    if(!covered)continue;
+                }
                 // Omit edges to earlier centres when computing each degree.
                 int where=4+k-rd-b.degree(j)+pop(b.a[j]&(reverse?bs:v->C&~bs));
                 if(where<0||where>9)continue;
                 if(where==9&&!(unused&bit(9)))where=10;
                 if(!(unused&bit(where)))continue;
-                if(reverse && pop(r.a[i]&u->L)+pop(b.a[j]&v->L)>max(0,8-where))continue;
+                if((reverse||prune) && pop(r.a[i]&u->L)+pop(b.a[j]&v->L)>max(0,8-where))continue;
                 int allowed=0;
                 for(int a=0;a<4;a++)if(X[a]+where<19)allowed|=bit(a);
                 if((u->ax[i]|v->ax[j])&~allowed)continue;
@@ -273,6 +291,23 @@ struct Search{
                 for(int a=0;a<4;a++){
                     freeX[a]&=~bit(k);
                     if(z&bit(a))freeX[a]|=bit(k);
+                }
+                if(prune){
+                    // Each low slot must retain a possible pair of occupants
+                    // after this center is placed. Check edges to this center.
+                    bool ok=true;
+                    for(int s=1;s<=8&&ok;s++){
+                        Bits ns=where<s ? ~Bits(0) : 0;
+                        ok=false;
+                        for(Bits rr=u->L;rr;){
+                            int h=take(rr);
+                            Bits blue=permit[s][h];
+                            if(r.a[i]&bit(h))blue=ns & blue & ~b.a[j];
+                            else blue&=ns|~b.a[j];
+                            if(blue){ok=true;break;}
+                        }
+                    }
+                    if(!ok)continue;
                 }
                 slots[k]=where;rc[k]=i;bc[k]=j;
                 rm[where]=i;bm[where]=j;
@@ -292,6 +327,27 @@ struct Search{
             if(left<0||left>7||(shape==63&&z==3&&left==7))return;
             centres^=bit(x);
             rm[x]=a.x[z];bm[x]=d.x[z];freeX[z]=0;
+        }
+        if(prune){
+            // Every low slot needs two vertices with disjoint anchor masks
+            // and a combined degree at most the number of its neighbors.
+            Bits redAll=0,blueAll=0;
+            for(int k=1;k<=8;k++){
+                int mask=(k>i)+2*(k>j);
+                Bits any=0;
+                for(Bits ra=a.L;ra;){
+                    int x=take(ra);
+                    Bits possible=0;
+                    for(Bits ba=d.L;ba;){
+                        int y=take(ba);
+                        if((a.ax[x]^d.ax[y])!=mask||(a.ax[x]&d.ax[y])||r.degree(x)+b.degree(y)>k)continue;
+                        possible|=bit(y);
+                    }
+                    permit[k][x]=possible;
+                    if(possible){redAll|=bit(x);blueAll|=possible;any|=possible;}
+                }
+                if(!any||pop(redAll)<k||pop(blueAll)<k)return;
+            }
         }
         ++matches;
         pairLimit=seen;pairStart=steps;u=&a;v=&d;
@@ -330,6 +386,7 @@ struct Search{
     }
 };
 }
+#ifndef ANCHOR_LIBRARY
 int main(int argc,char**argv)try{
     using namespace anchor;
     need(argc==7,"usage: tree_anchor NODECAP TARGET TOP MAXGAPS SEED DUTY");
@@ -359,3 +416,4 @@ int main(int argc,char**argv)try{
         cerr<<i<<" "<<j<<" records "<<red->count<<" "<<blue->count<<" matched "<<p.matches<<" steps "<<p.steps<<" all "<<p.total<<" distinct "<<p.seen<<" kept "<<p.best.size()<<" cpu "<<double(clock())/CLOCKS_PER_SEC<<endl;
     }
 }catch(const std::exception&e){cerr<<e.what()<<"\n";return 1;}
+#endif
