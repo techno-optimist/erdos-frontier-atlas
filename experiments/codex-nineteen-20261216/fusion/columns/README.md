@@ -12,6 +12,8 @@ This example separates a simultaneous trade from a [sequence of trades](../../ar
 
 [Leaving extra edges](surplus.md) extends the packing criterion to smaller trees. In the [changed host](changed.md), even the four equal branches still fail the intact-half test. The [four-hub case](changed_tie.md) gives a first loss at order 23 when every hub carries at least two leaves. [The full test for at least three hubs](changed_all.md) gives the first loss at order 17.
 
+[The two remaining hubs](changed_two.md) complete the diameter-four test. At order 19 the changed host accepts 171 of 215 shapes beside the intact smaller half. There are 46 successes with two hubs and 125 with three or more.
+
 ## Which moves are allowed?
 
 Begin with a star centered at $x$ with leaf set $A$. Call each other tree with edges a donor. A move transposes $x$ and one other label throughout one donor. The unused edges at the end must give the desired tree on the **same vertex set**, with center $x$ and branches at hubs chosen from $A$. We even allow intermediate overlaps for the lower bound. Our constructions have a complete packing after every row of moves.

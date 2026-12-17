@@ -22,7 +22,10 @@ function rules(n, changed, s, minLoad, minHubs) {
             if (left === 0 && a.length >= minHubs) {
                 all.add(key(d, a));
                 const bound = changed ? d+Number(a[0] <= 2) : d+s-1;
-                if (n-s-1-d-a[a.length-1] <= bound)
+                const fit = changed && a.length === 2
+                    ? d === 2 || a[0] <= d || a[1]-a[0] <= 1
+                    : n-s-1-d-a[a.length-1] <= bound;
+                if (fit)
                     allowed.add(key(d, a));
             }
             if (a.length < d) {
@@ -162,5 +165,17 @@ if (process.argv.includes("--all")) {
         if (n === 19)
             need(images === 2395740 && hits.size === 125 &&
                  !hits.has("5/3/3/5"), "all changed shapes at 19");
+    }
+}
+if (process.argv.includes("--two")) {
+    for (let n = 7; n <= 19; ++n) {
+        const {hits} = enumerate(n, true, 2, 1, 2);
+        const pairs = [...hits].filter(k => k.split("/").length === 3);
+        console.log("Two hubs at", n, "attainable", pairs.length);
+        if (n === 16)
+            need(!hits.has("3/4/6"), "first two-hub exclusion");
+        if (n === 19)
+            need(pairs.length === 46 && ["3/4/9", "3/5/8", "4/5/7"].every(k => !hits.has(k)),
+                 "two hubs at 19");
     }
 }
