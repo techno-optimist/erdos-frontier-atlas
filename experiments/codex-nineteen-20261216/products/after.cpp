@@ -16,6 +16,7 @@ struct Tail {
 
     Tail(const string& file,int threads,string which):bank(file),workers(threads) {
         if (which=="changed") { root.erase(0,17); root.add(2,17); }
+        else if (which=="third") { root.erase(0,17); root.add(3,17); }
         else need(which=="ordinary","host");
         for (int n:{17,19}) adj[n].resize(db.tree[n].size());
     }

@@ -15,6 +15,10 @@ struct CheckTail {
             root.g[17]=(root.g[17] & ~1) | (1<<2);
             root.g[0]&=~(1<<17);
             root.g[2]|=1<<17;
+        } else if (which=="third") {
+            root.g[17]=(root.g[17] & ~1) | (1<<3);
+            root.g[0]&=~(1<<17);
+            root.g[3]|=1<<17;
         } else check(which=="ordinary","host");
     }
 

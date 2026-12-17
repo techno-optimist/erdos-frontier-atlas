@@ -192,10 +192,10 @@ def combine(pairs, translator, mixed, other):
     red, blue, side = classify(translator, pairs)
     placed = set(subprocess.check_output(["node", SIDE / "place.js", "--list"], text=True).splitlines())
     require(len(placed) == 11979, "wrong placement list")
-    extra = subprocess.check_output(["node", HERE.parent / "escape" / "extended.js", "4", "--list"],
+    extra = subprocess.check_output(["node", HERE.parent / "escape3" / "rows3.js", "--list"],
                                     text=True)
     wider = {s for s in extra.splitlines() if len(s) == 38 and set(s) == set("()")}
-    require(len(wider) == 6468, "wrong width-four list")
+    require(len(wider) == 15021, "wrong width-four list")
     require(sha256((HERE / "singles.txt").read_bytes()).hexdigest() ==
             "3c414998c02e9b3dc24b7a955e36724599c484fa0b2d4f000dd55c6750cc7add", "changed singles")
     singles = {tuple(map(int, s.split()[:2])) for s in (HERE / "singles.txt").read_text().splitlines()}
@@ -239,7 +239,7 @@ def main():
         inventory()
     raw = lzma.decompress(args.remaining.read_bytes())
     rows = [tuple(map(int, s.split())) for s in raw.splitlines()]
-    sparse["confirm"](rows, 36206, "22e91455d6865ede52959db8404a1c0d9d376708a801ff1fb30dc7435328a335")
+    sparse["confirm"](rows, 22410, "5e660484a36ef1213a666ac60124dc23043c9ed1ccbc0290cb83d576827cc995")
     require(sparse["encode"](rows) == raw, "non-canonical input")
     print("Assuming the product, shape and placement proofs in union.md")
     mixed = supplement(args.mixed, 634, "874d45baffbbf87dd4f2005e0ecbc1b7a276d7ef436e583ab2906b899504e61f")

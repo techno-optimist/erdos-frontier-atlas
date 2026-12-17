@@ -1,4 +1,4 @@
-"""Small controls for the two host choices and sparse input conversion."""
+"""Small controls for the three host choices and sparse input conversion."""
 from pathlib import Path
 import runpy
 import subprocess
@@ -33,7 +33,8 @@ def main():
         rank_intro = b"3\n" + other
         for current, wrong, word in [
                 ("ordinary", "changed", b"0"*19 + b"\n"),
-                ("changed", "ordinary", b"0"*17 + b"20\n")]:
+                ("changed", "ordinary", b"0"*17 + b"20\n"),
+                ("third", "changed", b"0"*17 + b"30\n")]:
             make = [gen, bank, "2", current]
             verify = [read, bank, current]
             positive = execute(make, intro+word, True)
@@ -52,7 +53,7 @@ def main():
             execute(verify, rank_intro+proof[:-1], False)
             execute(verify, rank_intro+proof+b"!", False)
             execute(verify, rank_intro+proof[:8]+b"\xff"+proof[9:], False)
-        print("PASS two positive host tests and twelve damaged input controls")
+        print("PASS three positive host tests and eighteen damaged input controls")
 
 
 if __name__ == "__main__":

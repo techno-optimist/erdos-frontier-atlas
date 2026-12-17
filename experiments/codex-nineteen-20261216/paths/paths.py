@@ -10,7 +10,7 @@ def bits(mask):
         mask ^= bit
 
 
-def paths(rows):
+def paths(rows, *, lexical=False):
     """Pick an edge per neighborhood. Maintain a disjoint union of paths.
 
     A bit in used has already acquired degree two. Each path component has
@@ -31,7 +31,7 @@ def paths(rows):
             closed = used | (p if p in ends else 0) | (q if q in ends else 0)
             choices.append((len(changed), p | q, closed, changed))
         # Try merging components first. This ordering is immaterial to completeness.
-        choices.sort(key=lambda x: x[:2])
+        choices.sort(key=lambda x: x[:1] if lexical else x[:2])
         for _, chosen, closed, changed in choices:
             yield from grow(i + 1, closed, changed, selected + (chosen,))
 

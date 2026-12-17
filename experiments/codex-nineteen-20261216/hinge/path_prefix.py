@@ -105,15 +105,20 @@ def summarize(data):
     return placements
 
 
-def play(placements, runner, source):
+def play(placements, runner, source, tail=None, trace=None):
     """Use the first placement of each pair and check every path/star branch."""
     check = runpy.run_path(str(source / 'check.py'))
     generate = runpy.run_path(str(source / 'paths.py'))['paths']
     check_block, edge, bits = check['check_block'], check['edge'], check['bits']
 
+    bottom = tail.get("size", 3) if tail else 0
+    visited = Counter()
     @lru_cache(maxsize=8192)
     def plan(rows, inner):
         # Centre rows run from the smallest star to the largest.
+        if tail and len(rows) == bottom:
+            code = tail['key'](rows, inner)
+            return code if code in tail['ONLINE'] else None
         if not rows:
             return ()
         mask = (1 << (len(rows) - 1)) - 1
@@ -123,7 +128,7 @@ def play(placements, runner, source):
         # A path demotes the first centre. On the low side its new
         # bit is 1 only in the neighbourhoods it actually meets.
         next_inner = tuple(b >> 1 for b in inner[1:])
-        for chosen in generate(rows):
+        for chosen in generate(rows, lexical=bool(tail and tail.get('lexical'))):
             remainder = tuple(((r ^ p) << 1) | (b & 1)
                               for r, p, b in zip(rows[1:], chosen[1:], inner[1:]))
             follow = plan(remainder, next_inner)
@@ -132,6 +137,26 @@ def play(placements, runner, source):
         return None
 
     def verify(remaining, centres, low, tree):
+        if tail and len(centres) == bottom:
+            # Reconstruct the type directly from the actual edges. In
+            # descending star order, a vertex with its own later neighbors
+            # accounts for an entire star. The check also bounds the packed
+            # multiplicities and excludes all edges outside this description.
+            abc = centres[::-1]
+            need(len(remaining) == bottom*(bottom+1), 'wrong tail size')
+            for i, x in enumerate(abc):
+                n = sum(edge(x, y) in remaining for y in abc[i+1:] + low)
+                need(n == 2*(bottom-i), 'bad star order')
+            from itertools import combinations
+            code = sum(1 << i for i, e in enumerate(combinations(abc, 2))
+                       if edge(*e) in remaining)
+            for y in low:
+                mask = sum(1 << i for i, x in enumerate(abc) if edge(x, y) in remaining)
+                if mask:
+                    code += 1 << (bottom*(bottom-1)//2 + bottom*(mask-1))
+            need(code == tree and code in tail['ONLINE'], 'unverified continuation')
+            visited[code] += 1
+            return 1
         if not centres:
             need(not tree and not remaining, 'unassigned edges')
             return 1
@@ -143,6 +168,8 @@ def play(placements, runner, source):
         total = verify(rest, centres[1:], [centres[0]] + low, follow)
         if len(centres) > 1:
             spokes = {e for e in remaining if centres[-1] in e}
+            if trace is not None:
+                trace[frozenset(remaining)] = (path, spokes)
             rest = check_block(remaining, spokes, order, False)
             total += verify(rest, centres[:-1], low, star)
         return total
@@ -171,9 +198,15 @@ def play(placements, runner, source):
             remaining -= block
         need(not remaining, 'incomplete upper partition')
         branches = verify(edges(g), centres, list(range(7, len(g))), tree)
-        need(branches == 64, 'wrong branch count')
+        need(branches == (1 << (7-bottom) if tail else 64), 'wrong branch count')
         count += branches
-    print('Online PASS', len(placements), 'first placements', count, 'partitions')
+        if tail and count % (2000 << (7-bottom)) == 0:
+            print('Verified', count >> (7-bottom), 'placements', flush=True)
+    if tail:
+        need(sum(visited.values()) == count, 'bad tail count')
+        print('Online PASS', len(placements), 'placements', count, 'prefixes', len(visited), 'tail types')
+    else:
+        print('Online PASS', len(placements), 'first placements', count, 'partitions')
 
 
 if __name__ == '__main__':

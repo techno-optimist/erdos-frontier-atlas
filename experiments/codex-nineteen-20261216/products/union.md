@@ -1,6 +1,6 @@
 # What remains after removing the overlaps
 
-**15,461,800,071 of 15,461,833,695 pairs** after combining the proofs. There are 304,019 complete rows and 43,519 complete columns. The remaining **33,624 pairs** have no witness in this count.
+**15,461,813,446 of 15,461,833,695 pairs** after combining the proofs. There are 308,810 complete rows and 44,781 complete columns. The remaining **20,249 pairs** have no witness in this count.
 
 The [map](frontier/index.html) groups the remaining pairs by maximum degree, leaf count or diameter. Every square with gaps shows an actual pair from the list. These are gaps in the proofs used here. They give no evidence of a counterexample.
 
@@ -10,26 +10,26 @@ A row is one free tree of order 19. A column is one free tree of order 17. Mark 
 
 The [combiner](union.py) starts with the exact complement of the [product calculation](after.md). It checks the conversion between the two catalogues in both directions and reconstructs the trees from the centroid ranks. All tests apply to those reconstructed shapes or to binding lists of pairs. It deletes a pair the first time a proof applies. The order of the tests affects how much credit each gets and leaves their union unchanged.
 
-The column headed “Applies to” counts only the starting set of 36,206 pairs.
+The column headed “Applies to” counts only the starting set of 22,410 pairs.
 
 | Proof | Applies to | Newly counted | Remaining |
 |---|---:|---:|---:|
-| Unrestricted columns | 400 | 400 | 35,806 |
-| At most three nonleaves in the 19-tree | 224 | 224 | 35,582 |
-| Distance three | 36 | 36 | 35,546 |
-| Three hubs with loads 2, 3, 10 | 3 | 2 | 35,544 |
-| Both subcubic | 22 | 22 | 35,522 |
-| Both with at most five leaves | 4 | 4 | 35,518 |
-| Both spiders | 110 | 110 | 35,408 |
-| Both of diameter at most four | 554 | 438 | 34,970 |
-| Individual placements | 13 | 0 | 34,970 |
-| Width four | 8 | 8 | 34,962 |
-| One donor | 44 | 5 | 34,957 |
-| The changed 17-host | 786 | 780 | 34,177 |
-| Mixed supplement | 581 | 506 | 33,671 |
-| Second supplement | 47 | 47 | 33,624 |
+| Unrestricted columns | 377 | 377 | 22,033 |
+| At most three nonleaves in the 19-tree | 223 | 223 | 21,810 |
+| Distance three | 36 | 36 | 21,774 |
+| Three hubs with loads 2, 3, 10 | 3 | 2 | 21,772 |
+| Both subcubic | 21 | 21 | 21,751 |
+| Both with at most five leaves | 3 | 3 | 21,748 |
+| Both spiders | 88 | 88 | 21,660 |
+| Both of diameter at most four | 548 | 432 | 21,228 |
+| Individual placements | 12 | 0 | 21,228 |
+| Width four | 6 | 6 | 21,222 |
+| One donor | 43 | 4 | 21,218 |
+| The changed 17-host | 560 | 554 | 20,664 |
+| Mixed supplement | 442 | 369 | 20,295 |
+| Second supplement | 46 | 46 | 20,249 |
 
-The final list has SHA-256 `a8b26f3fb2d2461415071c9956c56385dce64a0ef292bfa7b5c273e308c9af43`.
+The final list has SHA-256 `8c148dd860dd6de1e35f4e46635f55ab821bf68799ea3d77fc48aacb61a300b4`.
 
 ## Proofs used
 
@@ -37,7 +37,7 @@ The final list has SHA-256 `a8b26f3fb2d2461415071c9956c56385dce64a0ef292bfa7b5c2
 * **Rows.** The [at-most-three-nonleaves proof](../three/README.md) handles 73 spanning shapes. For the [distance-three family](../four/README.md), diameter five with exactly four nonleaves forces a path on those four nonleaves. Requiring the two centers to have degree two puts every pendant edge at an end of that path. There are seven positive splits. Add [one particular three-hub shape](../fusion/grow/nineteen.md).
 * **Restricted pairs.** Use the separate proofs for [degree at most three](limited/subcubic.md), [at most five leaves](limited/README.md), [spiders](limited/spiders.md) and [diameter at most four](../radial/diameter/README.md). Each of these four proofs imposes the same condition on both trees.
 * **Individual placements.** [The direct list](singles.txt) has 452 pairs. The check fixes its digest and uses the pair indices. The actual edge check is `python3 -IB singles.py`.
-* **Different hosts.** [The width-four proof](../escape/extended.md) gives 6,468 additional spanning shapes outside the ordinary strict list. [Moving an edge at order 17](../side/README.md) gives 134 specified columns and 11,979 spanning shapes outside the two strict lists. For both calculations we match trees by the sorted parenthesis encoding at a center, taking the smaller code if there are two centers. For the 134 columns we also check the digest of the row-to-centroid correspondence returned by the independent reader.
+* **Different hosts.** [The three-host width-four proof](../escape3/rows3.md) gives 15,021 additional spanning shapes outside the ordinary strict list. [Moving an edge at order 17](../side/README.md) gives 134 specified columns and 11,979 spanning shapes outside the two strict lists. For both calculations we match trees by the sorted parenthesis encoding at a center, taking the smaller code if there are two centers. For the 134 columns we also check the digest of the row-to-centroid correspondence returned by the independent reader.
 * **One donor.** Apply [the replacement criterion](../fusion/README.md) with the tree of order 17 as donor. For a non-star spanning tree, use a vertex of degree $d$ with a leaf neighbor and ask for degree $18-d$ somewhere in the 17-tree. The other inequality in that criterion is exactly the requirement of a leaf neighbor. The spanning star is already covered.
 
 We also tried the [two-copy construction](../fusion/multi.md#turning-the-construction-around). [The comparison](compare_twins.py) found **zero** of its 334,716 pairs among the 53,032 gaps after the first two additional searches. All later gap lists are subsets of that one. Run `python3 -IB compare_twins.py remaining.xz` on a later list to check it directly. This is a calculation about overlap, without an impossibility implication.

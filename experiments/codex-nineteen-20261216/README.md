@@ -4,9 +4,9 @@
 
 Start with the [order-18 certificate](../../certificates/erdos-743-parity/README.md) and the [twelve shapes at order 19](../codex-tree-lab-20261216/packing/branches19.md). The target is the remaining choices at order 19 for [P743](../../views/graph/P743.md), surface `S:gap:743:207194b8`. The packing claims here are finite results for independent review.
 
-**[The combined proofs](products/union.md) cover 15,461,800,071 of 15,461,833,695 pairs of trees at orders 19 and 17 (99.99978%).** The other trees are arbitrary. There are 304,019 complete rows at order 19 and 43,519 complete columns at order 17. [Where the proof stops](products/frontier/index.html) maps the **33,624 remaining pairs**. These are gaps in the proofs. Unrestricted order 19 remains open.
+**[The combined proofs](products/union.md) cover 15,461,813,446 of 15,461,833,695 pairs of trees at orders 19 and 17 (99.999869%).** The other trees are arbitrary. There are 308,810 complete rows at order 19 and 44,781 complete columns at order 17. [Where the proof stops](products/frontier/index.html) maps the **20,249 remaining pairs**. These are gaps in the proofs. Unrestricted order 19 remains open.
 
-The [two-reader replay](products/README.md) with 505 destinations leaves 190,615 pairs. Both readers agree on each one. [Four further searches](products/after.md) reduce the list to 36,206. Separate packing arguments and explicit placements supply the rest of the [count after removing overlaps](products/union.md).
+The [two-reader replay](products/README.md) with 505 destinations leaves 190,615 pairs. Both readers agree on each one. [Five further searches](products/after.md) reduce the list to 22,410. Separate packing arguments and explicit placements supply the rest of the [count after removing overlaps](products/union.md).
 
 [What if two of the seven centers are not adjacent?](hinge/README.md) One edge of the usual 15-vertex half graph can be moved to a fresh leaf. The changed graph still accepts every odd request from 15 down to 3. Related partial remainders give 15 more cases in the height-two study. [Three further destinations](hinge/README.md#beyond-the-first-degree-test) change the degree test. A [stranded leaf](hinge/COLLISION.md) explains why even a match in the degree counts can be misleading.
 
@@ -22,7 +22,7 @@ The [few-leaf calculation](products/limited/README.md) covers **every pair with 
 
 [Give order 17 another home](side/README.md) moves a single edge of the smaller odd host. It accepts 134 specified 17-trees with arbitrary smaller requests, including four branches with three leaves each. In the two larger hosts, 27,496 spanning shapes can leave this remainder.
 
-[A third choice for the even trees](escape3/move3.md) starts with 109,169 undecided pairs at orders 18 and 16. [Reusing smaller graphs](escape3/more3.md) cuts the list to 3,215. [Letting the placement depend on the 14-tree](escape3/conditional3.md) covers at least 2,393,107,587 of 2,393,110,440 pairs, leaving 2,853 open in this host. [Fresh partitions](escape3/end3.md) reduce that count to 2,269. [Two search priorities](escape3/extend3.md) reduce it again to 1,923. A [more focused search](escape3/focused3.md) leaves 503. The ordinary and first changed hosts are already complete.
+[A third choice for the even trees](escape3/move3.md) starts with 109,169 undecided pairs at orders 18 and 16. [Reusing smaller graphs](escape3/more3.md) cuts the list to 3,215. [Letting the placement depend on the 14-tree](escape3/conditional3.md) covers at least 2,393,107,587 of 2,393,110,440 pairs, leaving 2,853 open in this host. [Fresh partitions](escape3/end3.md) reduce that count to 2,269. [Two search priorities](escape3/extend3.md) reduce it again to 1,923. A [more focused search](escape3/focused3.md) leaves 503. [The final replay](escape3/finish3.md) closes all 503, giving a third complete even host and [53,350 spanning shapes](escape3/rows3.md) by the width-four argument. [Using the actual 17-tree](escape3/window17.md) gives 183 specified pairs tested separately.
 
 ## What the new trades cover
 
@@ -91,6 +91,8 @@ All **4,698 pairs** in the [height-two family without center leaves](radial/READ
 The [broom obstruction](escape3/brooms.md) shows why even a large choice of destinations can miss a family of pairs in the changed even graph. It applies regardless of the degrees in the remaining clique.
 
 ## When two paths compete
+
+[Play one tree at a time](hinge/play/index.html). Choose paths or stars at orders 15, 13 and 11, then any trees at the last four orders. Every one of the [12,408 histories](hinge/play/README.md) completes the same two initial placements. The smaller positions lead to a classification of online strategies. Up to isomorphism there are [15 winning hosts at order 7](hinge/TAIL7.md), [78 at order 9](hinge/TAIL9.md) and [488 at order 11](hinge/TAIL11.md), ignoring isolates.
 
 [Count crossings](paths/colors.md) decides the largest-path question by two tests for up to five centers. A six-center example beats both tests. With four centers, four further inequalities decide whether every sequence of paths and stars works. [What remains after paths](hinge/PREFIX.md) shows how missing edges among the surviving centers can rule out every clique cover of the required size.
 
