@@ -16,6 +16,8 @@ The [few-leaf calculation](products/limited/README.md) covers **every pair with 
 
 [Two spiders](products/limited/spiders.md) gives **all 83,848 pairs** where each tree has at most one branching vertex. The count coincides with that for [diameter at most four](radial/diameter/README.md). [Same count, different trees](partitions/index.html) pairs all 376 shapes and [explains the bijection](partitions/README.md) at every order from five on. The [search with four fixed vertices](hinge/spider-search.md) complements the direct placements.
 
+[Give order 17 another home](side/README.md) moves a single edge of the smaller odd host. It accepts 134 specified 17-trees with arbitrary smaller requests, including four branches with three leaves each. In the two larger hosts, 27,496 spanning shapes can leave this remainder.
+
 ## What the new trades cover
 
 * **19 choices at order 17.** Start from the twelve high-degree cases. [Double stars](double.md) add four choices and [two branches on a star](arms/README.md) add three more. Each of these arguments lets the other trees vary freely. [Explore the double stars](double.html) offline.
