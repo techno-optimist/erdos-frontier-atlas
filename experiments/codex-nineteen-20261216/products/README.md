@@ -138,4 +138,4 @@ Run `python3 -IB test_reports.py` for [small controls](test_reports.py) covering
 
 ## Reopening individual pairs
 
-[Two further searches](after.md) use a sparse representation of the remaining question list. The second one uses the [changed even host](../escape3/finish.md), so an upper placement can move edges between the two halves. Both stages can be checked in minutes from an exact incoming list. Generating that list from scratch requires the long replay. Add `--progress` to `check.py` for counters during a long run.
+[Three further searches](after.md) use a sparse representation of the remaining question list. The second one uses the [changed even host](../escape3/finish.md), so an upper placement can move edges between the two halves. The stages can be checked in minutes from an exact incoming list. Generating that list from scratch requires the long replay. Add `--progress` to `check.py` for counters during a long run.

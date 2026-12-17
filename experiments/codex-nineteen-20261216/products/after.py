@@ -83,6 +83,15 @@ def changed(paths, pairs, workers):
     return remaining
 
 
+def deeper(paths, pairs, workers):
+    confirm(pairs, 53032, "a51517f074e2be37e8dc9f6a78e8f9672fd6c4cac0a0098a17426ef6f49327c0")
+    words = base.read_words("deeper.xz.txt", 6923,
+                            "e13200c060976293fb85c653fc73fc5c2c80b803f2f40d062f1dd439f2694d3d")
+    remaining = stage(paths, "changed", pairs, words, workers)
+    confirm(remaining, 43214, "7905dab5c761d8ef08d85e0b0b0eed2ffd1a5d0b2970ea31c321116a29afac40")
+    return remaining
+
+
 def read_start(path):
     # Cache files are only a way of splitting a long replay at an exact
     # checkpoint. Both the digest and the pair count must match.
@@ -132,7 +141,7 @@ def main():
                     f.write(lzma.compress(encode(pairs)))
         paths = (base.compile_program(tmp, "after"),
                  base.compile_program(tmp, "after_check"), translator)
-        for test in (sweep, changed):
+        for test in (sweep, changed, deeper):
             pairs = test(paths, pairs, args.threads)
             summary(pairs)
         base.confirm_bank(bank)
