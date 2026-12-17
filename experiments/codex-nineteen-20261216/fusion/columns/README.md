@@ -10,7 +10,7 @@
 
 This example separates a simultaneous trade from a [sequence of trades](../../arms/growth.md#repeating-the-switch). It concerns one labelled starting packing. It gives neither an obstruction to packing the trees nor a proof of the whole column with arbitrary other trees.
 
-[Leaving extra edges](surplus.md) extends the packing criterion to smaller trees. In the [changed host](changed.md), even the four equal branches still fail the intact-half test. The [boundary case](changed_tie.md) explains when changing one edge loses a placement and gives the first example at order 23.
+[Leaving extra edges](surplus.md) extends the packing criterion to smaller trees. In the [changed host](changed.md), even the four equal branches still fail the intact-half test. The [four-hub case](changed_tie.md) gives a first loss at order 23 when every hub carries at least two leaves. [The full test for at least three hubs](changed_all.md) gives the first loss at order 17.
 
 ## Which moves are allowed?
 

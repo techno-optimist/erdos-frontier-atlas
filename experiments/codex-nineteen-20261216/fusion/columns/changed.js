@@ -15,14 +15,14 @@ function size(x) {
 const first = mask => 31 - Math.clz32(mask & -mask);
 const key = (d, loads) => [d, ...loads.slice().sort((a,b) => a-b)].join("/");
 
-function rules(n, changed, s, minLoad) {
+function rules(n, changed, s, minLoad, minHubs) {
     const allowed = new Set(), all = new Set();
-    const minHubs = changed ? 4 : s+1;
     for (let d = minHubs; d < n-s; ++d) {
         function parts(left, low, a) {
             if (left === 0 && a.length >= minHubs) {
                 all.add(key(d, a));
-                if (n-s-1-d-a[a.length-1] <= d+s-1)
+                const bound = changed ? d+Number(a[0] <= 2) : d+s-1;
+                if (n-s-1-d-a[a.length-1] <= bound)
                     allowed.add(key(d, a));
             }
             if (a.length < d) {
@@ -35,7 +35,7 @@ function rules(n, changed, s, minLoad) {
     return {allowed, all};
 }
 
-function enumerate(n, changed, s, minLoad) {
+function enumerate(n, changed, s, minLoad, minHubs = changed ? 4 : s+1) {
     need(n < 30, "mask too small");
     const adj = Array.from({length:n}, (_,i) =>
         ((1 << (n-i))-1) & ~(1 << i));
@@ -47,7 +47,6 @@ function enumerate(n, changed, s, minLoad) {
         toggle(0, n-2);
         toggle(2, n-2);
     }
-    const minHubs = changed ? 4 : s+1;
     const required = minLoad+1;
     const hits = new Set();
     let images = 0;
@@ -94,6 +93,11 @@ function enumerate(n, changed, s, minLoad) {
         for (let q = big; q; q &= q-1) {
             const u = first(q);
             if (size(big & adj[u]) < minHubs) continue;
+            // Every tree label is within distance two of the center,
+            // even after deletion of the extra edges.
+            let near = adj[u] | (1 << u);
+            for (let p = adj[u]; p; p &= p-1) near |= adj[first(p)];
+            if (size(near) < n-s) continue;
             let edges = 0;
             for (let i = 0; i < n; ++i)
                 for (let j = adj[i] & ((1 << i)-1); j; j &= j-1) {
@@ -132,7 +136,7 @@ function enumerate(n, changed, s, minLoad) {
     for (let i = 0; i < n; ++i)
         for (let j = 0; j < i; ++j)
             place(((1 << n)-1) ^ (1 << i) ^ (1 << j), n-2);
-    const {allowed, all} = rules(n, changed, s, minLoad);
+    const {allowed, all} = rules(n, changed, s, minLoad, minHubs);
     need([...hits].every(k => allowed.has(k)), "unexpected placement");
     need(hits.size === allowed.size, "missing finite placement");
     console.log(changed ? "changed" : "standard", n, "spare", s,
@@ -150,5 +154,13 @@ for (let n = 15; n <= 19; ++n) {
     if (n === 19) {
         need(images === 2395740 && !hits.has("4/3/3/3/3"), "order 19");
         console.log("Attainable at 19", [...hits].sort().join(" "));
+    }
+}
+if (process.argv.includes("--all")) {
+    for (let n = 9; n <= 19; ++n) {
+        const {images, hits} = enumerate(n, true, 2, 1, 3);
+        if (n === 19)
+            need(images === 2395740 && hits.size === 125 &&
+                 !hits.has("5/3/3/5"), "all changed shapes at 19");
     }
 }
