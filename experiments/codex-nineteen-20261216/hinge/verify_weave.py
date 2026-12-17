@@ -24,6 +24,19 @@ def load_module(folder):
     return module
 
 
+def pair_ids(row):
+    # Check the complete byte tokens before asking the other reader for trees.
+    # int() and formatted stream extraction do not accept the same spellings.
+    fields = row.split()
+    if len(fields) < 2:
+        raise ValueError("missing tree IDs")
+    for word, limit in zip(fields, (317955, 48629)):
+        if (not word.isdigit() or len(word) > 6 or len(word) > 1 and word[0] == 48
+                or int(word) >= limit):
+            raise ValueError("invalid tree ID")
+    return int(fields[0]), int(fields[1])
+
+
 def partition(row, references, tops, groups):
     i,j,h,*maps=map(int,row.split())
     if len(maps)!=57 or h<0 or h>=len(tops):
@@ -51,6 +64,8 @@ def partition(row, references, tops, groups):
 def verify(args):
     module=load_module(args.folder)
     rows=args.pairs.read_bytes().splitlines()
+    for row in rows:
+        pair_ids(row)
     references=(subprocess.check_output([args.runner,'--trees',args.pairs]).splitlines()
                 if rows else [])
     if not (rows or args.universal) or len(rows)!=len(references):

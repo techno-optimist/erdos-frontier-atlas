@@ -83,3 +83,15 @@ All three additional graphs have a seven-clique. The graph at the start of this 
 * [Fifteen pairs of maximum degree three](SUBCUBIC.md) take 759 placements and 628 different remainders. The [individual placement replay](../products/singles.py) also checks 452 other pairs against the earlier destination list.
 * [Why smaller stars may have to form cycles](cycles.md) gives fixed placements at every odd order from 11 on. At order 19 there are eight ways to finish the first example with smaller stars. Each forces two disjoint directed triangles of centers. Moving the two upper trees is a separate question.
 * [125 spider pairs](SPIDERS.md) use 4,599 upper placements. A [search using four fixed vertices](spider-search.md) finds placements with missing edges between the remaining star centers.
+
+## Checking the same tree IDs in both readers
+
+The [Python verifier](verify_weave.py) and the [C++ tree catalogue](weave_stream.cpp) require the first two fields of a pair record to be canonical nonnegative decimal catalogue IDs. Reading just a numeric prefix could give a different tree from parsing the whole field. For example `2_3735` can be interpreted as 2 by a prefix parser and as 23735 by Python's integer conversion. The current readers both reject it.
+
+Run [the ID checks](test_pair_ids.py) with the compiled runner used above.
+
+~~~sh
+python3 -IB test_pair_ids.py "$tmp/weave"
+~~~
+
+The check examines the IDs from every plain WEAVE1 package here and the [individual list](../products/singles.txt). It also tests three positive controls and nine malformed records. The compact mixed packages produce ordinary records during their own replays.

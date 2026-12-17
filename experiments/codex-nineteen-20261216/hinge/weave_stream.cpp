@@ -170,9 +170,11 @@ int main(int argc, char** argv) try {
         need(bool(assignments),"missing pair maps");
         string entry;
         while(getline(assignments,entry)){
-            int i,j;
+            string left,right;
             istringstream fields(entry);
-            need(bool(fields>>i>>j),"malformed pair");
+            need(bool(fields>>left>>right),"malformed pair");
+            int i=number(left),j=number(right);
+            need(to_string(i)==left && to_string(j)==right,"noncanonical pair");
             const Graph& red=catalog.tree[19].at(i);
             const Graph& blue=catalog.tree[17].at(j);
             for(int v=0;v<19;++v) cout<<red.a[v]<<" ";

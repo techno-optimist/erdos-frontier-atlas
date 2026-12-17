@@ -104,7 +104,10 @@ def verify(source):
     require(all(mask == language.all[15] for mask in forward.values()), 'uncovered pair')
     print('Products', products, 'outer', outer, 'inner', inner, 'direct', direct)
     table = ''.join(f'{k} {v}\n' for k, v in sorted(active.items())).encode('ascii')
-    print('Row correspondence', sha256(table).hexdigest())
+    digest = sha256(table).hexdigest()
+    require(digest == '7bf7e162623acc875576e2b96192278780d77a060bdeaf66bb9e0bb8de2a8910',
+            'unexpected correspondence between targets and centroid ranks')
+    print('Row correspondence', digest)
     print('PASS', len(forward), 'rows,', len(forward) * len(shapes[15]), 'pairs')
     return table
 

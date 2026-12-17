@@ -8,7 +8,7 @@ The change matters at order 19. A tree of order 19 can leave $J$ in **27,496** w
 
 As usual $H_k$ has edges between distinct labels of sum less than $k$. Place the 19-tree in $H_{19}$ or in $F_{19}$, which replaces edge $0,17$ by $2,17$. Its complement in the chosen host must be isomorphic to $J$ plus one isolate. Pack the smaller odd trees in this copy of $J$. Use the [ordinary parity proof](../../../certificates/erdos-743-parity/README.md) or [changed even proof](../escape3/finish.md) for the even orders, according to which host was chosen.
 
-In the [four-row description](../escape/windows.js), look at neighbors among $0,1,2$ of vertices $17,16,15,14$ in $J$. The masks are $1,1,3,6$, replacing $0,1,3,7$. That gives the signature `1136`. The two options on the even side have signatures `0137` and `1127`. The search embeds the indicated odd graph inside the complement of the even graph, keeps a difference only when connected and counts canonical tree shapes. The difference has 18 edges, so connectivity suffices.
+In the [four-row description](../escape/windows.js), look at neighbors among $0,1,2$ of vertices $17,16,15,14$ in $J$. The masks are $1,1,3,6$, replacing $0,1,3,7$. That gives the signature `1136`. The two options on the even side have signatures `0137` and `1127`. Sorting the latter swaps labels 0 and 2 in the complement, which gives an isomorphic copy of $F_{19}$. The two hosts can be relabeled independently. The search embeds the indicated odd graph inside the complement of the even graph, keeps a difference only when connected and counts canonical tree shapes. The difference has 18 edges, so connectivity suffices.
 
 | Odd remainder | In ordinary host | In changed host | Union |
 |---|---:|---:|---:|
@@ -26,7 +26,7 @@ The [producer](emit.cpp) starts with the [earlier rectangle instructions](../../
 
 [These remaining placements](extra.txt) give the two tree indices, a level-13 index in the parity proof, then three permutations. In order they give the destination, 17-tree and 15-tree labels at each vertex of $J$. The words use A through R for labels zero through seventeen, padding with isolates. The producer inverts the words and tests the exact edge partition.
 
-The [independent reader](read.py) checks the smaller proof with 22,841 blocks and 2,264,947 injections. It reads graphs and injections, computes free-tree identities with the centroid catalogue, and checks that every one of 134 distinct trees is paired with every 15-tree. The SHA-256 of the correspondence between the selected row IDs and centroid ranks is `7bf7e162623acc875576e2b96192278780d77a060bdeaf66bb9e0bb8de2a8910`. The script uses the actual 17-trees in the stream to derive that correspondence.
+The [independent reader](read.py) checks the smaller proof with 22,841 blocks and 2,264,947 injections. It reads graphs and injections, computes free-tree identities with the centroid catalogue, and checks that every one of 134 distinct trees is paired with every 15-tree. The SHA-256 of the correspondence between the selected row IDs and centroid ranks is `7bf7e162623acc875576e2b96192278780d77a060bdeaf66bb9e0bb8de2a8910`. The script uses the actual 17-trees in the stream to derive that correspondence and requires the digest to match before accepting.
 
 ## Replay
 
