@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who gets the edge? · Erdős Frontier Atlas</title>
+<link rel="stylesheet" href="edges.css">
+</head>
+<body>
+<header><a href="index.html">← Four edges across</a><a href="README.md#adaptive-placements">Proof notes</a></header>
+<main>
+<div class="intro">
+<div><p class="eyebrow">Erdős 743 &nbsp; / &nbsp; Order 19</p><h1>Who gets the edge?</h1></div>
+<p>Two trees keep their shapes while the labels move. Pick a square and watch one edge change hands as you step through the placements.</p>
+</div>
+<noscript>Use JavaScript to run this offline explorer, or <a href="extra.txt">read the placement records</a>.</noscript>
+<section class="toolbar" aria-label="Choose a case">
+<label for="pair">Branch loads at 19 and 17</label>
+<select id="pair"></select>
+<button id="repeat">Try a repeated layout</button>
+<div class="steps">
+<button id="prev" aria-label="Previous placement">‹</button>
+<output id="counter" aria-live="polite"></output>
+<button id="next" aria-label="Next placement">›</button>
+</div>
+</section>
+<section class="board">
+<article>
+<h2>90 edges in the odd half</h2>
+<p>Read a square by its row and column. Only pairs of distinct labels adding to less than 19 occur here.</p>
+<div class="key"><span class="red">19-tree · 18</span><span class="blue">17-tree · 16</span><span class="rest">Remainder · 56</span></div>
+<div id="chart" role="group" aria-label="Edges. Use the arrows to move along a row or column."></div>
+<div class="caption"><h2 id="selected"></h2><strong id="owner"></strong></div>
+<div id="ribbon" role="group" aria-label="Placements in certificate order"></div>
+<p id="counts"></p>
+<p class="hint">Each strip above is one placement of this pair. Choose a strip to see the trees. Use the arrows on the squares to follow another edge.</p>
+</article>
+<aside>
+<figure class="red">
+<figcaption><h2>Order 19</h2><code id="redcode"></code></figcaption>
+<svg viewBox="0 0 500 184" id="red" role="img" aria-label="The labeled spanning tree"></svg>
+</figure>
+<figure class="blue">
+<figcaption><h2>Order 17</h2><code id="bluecode"></code></figcaption>
+<svg viewBox="0 0 500 184" id="blue" role="img" aria-label="The labeled second tree"></svg>
+</figure>
+<div class="receipt"><span class="eyebrow">Upper placement</span><p id="line"></p><p id="repeatnote"></p>
+<a href="extra.txt">View the numbered records</a></div>
+</aside>
+</section>
+<div class="notes">
+<section><h2>Why leave 56 edges?</h2><p>The remaining odd trees have 15, 13, 11, 9, 7, 5 and 3 vertices. Together they need 14 + 12 + 10 + 8 + 6 + 4 + 2 edges. A placement must leave them the right graph as well as the right number of edges. The even trees use a separate 81 edges.</p></section>
+<section><h2>What the strips tell us</h2><p>These are 4,054 distinct layouts from 4,061 records for 179 pairs. A color that never changes is constant in this sample. Other packings may move that edge. The <a href="README.md#adaptive-placements">continuation proof</a> checks that the records together accommodate every choice of smaller trees.</p></section>
+</div>
+</main>
+<footer><a href="../../README.md">Order 19 notebook</a><a href="layouts.py">Table generator</a><a href="check.py">Proof checker</a></footer>
+<script src="layouts.js"></script>
+<script src="edges.js"></script>
+</body>
+</html>

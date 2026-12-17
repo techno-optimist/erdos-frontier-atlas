@@ -1,0 +1,80 @@
+:root{--paper:#f6f4eb;--ink:#142f32;--muted:#405956;--rule:#c2cbbd;--red:#a03d21;--blue:#075d56;--rest:#cbd2c8;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.45 Georgia,'Times New Roman',serif}
+h1,h2,p,figure{margin:0}
+h1,h2{font-weight:normal;letter-spacing:-.035em;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.65rem,5.2vw,5.1rem);margin-top:7px}
+h2{font-size:clamp(1.35rem,2vw,1.8rem)}
+a{color:inherit;text-underline-offset:4px}
+button,select{background:#fffef8;border:1px solid var(--rule);border-radius:3px;cursor:pointer;color:var(--ink);font:inherit;min-height:38px;padding:4px 12px}
+button:hover,select:hover{border-color:var(--ink)}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #d17605;outline-offset:2px;z-index:2}
+header,main,footer{width:min(1180px,92%);margin:auto}
+header,footer,.toolbar,.steps,.key,.caption,figcaption{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header,footer{font-weight:bold;padding:18px 0}
+header{border-bottom:1px solid var(--ink)}
+footer{border-top:1px solid var(--ink)}
+.intro,.notes{display:grid;grid-template-columns:1.4fr 1fr;gap:5%;align-items:end;padding:30px 0}
+.intro>p{font-size:clamp(1rem,1.6vw,1.25rem);line-height:1.35;text-wrap:pretty}
+.eyebrow,#counter,code,.key,#chart,select{font:13px/1.5 var(--mono)}
+.eyebrow{letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.toolbar{justify-content:flex-start;gap:10px;border-top:1px solid var(--rule);padding:12px 0}
+.toolbar label{font-weight:bold}
+.steps{margin-left:auto;flex-wrap:nowrap;gap:6px}
+#counter{text-align:center;min-width:148px}
+.steps button{font:23px/1 Georgia;min-width:40px}
+.board{display:grid;grid-template-columns:1.3fr 1fr;background:#fffef8;border:1px solid var(--ink);border-radius:4px}
+article,figure,.receipt{padding:clamp(14px,2.2vw,29px)}
+aside{border-left:1px solid var(--rule);display:flex;flex-direction:column}
+figure{border-bottom:1px solid var(--rule);padding-bottom:12px;flex:1}
+article,aside{min-width:0}
+svg{display:block;width:100%;margin-top:10px;overflow:visible}
+svg line{stroke:var(--color);stroke-width:1.8}
+svg circle{stroke:var(--color);stroke-width:1.4;fill:#fffef8}
+svg text{fill:var(--ink);font:14px var(--mono);text-anchor:middle;dominant-baseline:central}
+svg line.focus{stroke-width:6}
+svg .focus circle{fill:var(--color)}
+svg .focus text{fill:white;font-weight:bold}
+figcaption{color:var(--color)}
+.red{--color:var(--red)}
+.blue{--color:var(--blue)}
+.rest{--color:var(--rest)}
+.key{justify-content:flex-start;gap:8px 16px;margin:15px 0 5px}
+.key span:before{content:"";display:inline-block;background:var(--color);width:12px;height:12px;margin-right:5px;vertical-align:-1px}
+#chart{display:grid;grid-template-columns:repeat(19,minmax(0,1fr));gap:clamp(1px,.2vw,3px);margin:12px 0 20px}
+#chart span{display:grid;place-items:center;font-size:clamp(10px,1.6vw,14px)}
+#chart button,#ribbon button{border:none;border-radius:2px;min-height:0;background:var(--color);padding:0}
+#chart button{aspect-ratio:1;position:relative}
+#chart button[aria-pressed=true]:after{content:"";position:absolute;inset:15%;background:#fffef8;border:1.5px solid var(--ink);border-radius:50%}
+#chart button:hover,#ribbon button:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+#ribbon{display:flex;gap:1px;margin:13px 0}
+#ribbon button{flex:1;min-width:0;height:32px}
+#ribbon button[aria-pressed=true]{box-shadow:0 4px var(--ink);transform:translateY(-3px)}
+.caption{border-top:1px solid var(--rule);padding-top:16px}
+p+p,h2+p{margin-top:7px}
+.hint,.receipt p{color:var(--muted);font-size:.95em}
+.receipt a{display:inline-block;margin-top:6px}
+.notes{grid-template-columns:1fr 1fr;align-items:start}
+@media(max-width:960px){
+ .board,.intro{grid-template-columns:1fr}
+ .intro{gap:10px;padding:20px 0}
+ aside{border-left:none;border-top:1px solid var(--rule);display:grid;grid-template-columns:1fr 1fr}
+ .receipt{grid-column:1/-1}
+ #chart{max-width:650px;margin:14px auto}
+ .toolbar label{width:100%}
+}
+@media(max-width:660px){
+ .notes,aside{grid-template-columns:1fr;gap:0}
+ .notes{gap:20px}
+ .toolbar{gap:6px}
+ .steps{margin:4px auto 0;width:100%}
+ .toolbar select{flex:1;min-width:0;max-width:100%}
+ .toolbar button,.toolbar select{padding:4px 8px}
+ .key{font-size:11px;gap:6px 10px}
+ #chart span{font-size:clamp(8px,2.3vw,13px)}
+ header,footer{font-size:15px}
+}
+@media(max-width:400px){
+ #repeat{width:100%}
+ #chart{gap:1px}
+}

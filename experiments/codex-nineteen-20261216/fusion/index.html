@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>The missing spokes · Erdős Frontier Atlas</title>
+<style>
+:root{--paper:#f9f6ed;--ink:#132f31;--red:#a73920;--blue:#135d82;--quiet:#546669;--line:#c1c9c0;--tile:#fffef8;--wash:#e4eee6;--glass:#f8d07e;--hot:#7d3600;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace}
+@media(prefers-color-scheme:dark){:root{--paper:#102528;--tile:#173033;--ink:#fff9e8;--line:#526768;--quiet:#bbcbce;--red:#ffa27c;--blue:#81cef6;--wash:#253f3c;--hot:#ffbe88}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.52 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}
+header,main,footer{margin:auto;width:min(1160px,92%)}
+header,footer,.intro,.settings,.fact,.tools,#plate,.legend{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header,footer,.small,.tools output,.badge,.legend{font:12px/1.5 var(--mono)}
+header{padding:21px 0;border-bottom:1px solid var(--line);letter-spacing:.06em}
+header a{font:600 15px Georgia,serif;letter-spacing:0;text-decoration:none}
+a{color:var(--ink);text-underline-offset:4px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.04}
+.intro{padding:29px 0;gap:24px}
+h1{font-size:clamp(40px,4.7vw,65px);letter-spacing:-.045em}
+.intro p{max-width:48ch;font-size:17px;color:var(--quiet)}
+.settings{padding:14px 0 19px;gap:36px;align-items:stretch}
+.settings label,.settings .pick{display:block;flex:1;min-width:0}
+.settings span,.small{display:block;font:600 11px/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--quiet);margin-bottom:7px}
+select,button{cursor:pointer;color:inherit;font:inherit;border:1px solid var(--line);border-radius:5px;padding:9px 12px;background:var(--tile);max-width:100%;min-height:42px}
+select{width:100%}
+button:hover,select:hover,a:hover{color:var(--blue);border-color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+#order{font:500 20px var(--mono)}
+.slide{display:flex;align-items:center;gap:16px;min-height:42px}
+input{width:100%;min-width:64px;accent-color:var(--blue);cursor:pointer}
+#plate{align-items:stretch;gap:0;border-block:1px solid var(--line)}
+figure{padding:20px 12px 14px;text-align:center;flex:1;min-width:0}
+figure.center{background:var(--tile);border-inline:1px solid var(--line);flex:1.1}
+h2{font-size:clamp(23px,2vw,31px);margin-bottom:5px}
+.red{color:var(--red)}.blue{color:var(--blue)}
+svg{display:block;width:100%;margin:8px auto;overflow:visible;max-height:350px}
+svg line{stroke-width:2.4;stroke:currentColor}
+svg .spoke{stroke-dasharray:5 4;stroke-width:1.9}
+svg circle{stroke:currentColor;fill:var(--tile);stroke-width:1.7}
+svg .vertex{cursor:pointer}
+svg text{fill:var(--ink);font:600 13px var(--mono);text-anchor:middle}
+svg .new circle,svg .active circle{fill:var(--glass);stroke:#483812;stroke-width:2}
+svg .new text,svg .active text{fill:#302500}
+svg .new text{font:italic 20px Georgia,serif}
+svg .touch{stroke-width:4.3}
+svg .ring{stroke:var(--line);fill:none;stroke-width:.8;stroke-dasharray:1 5}
+svg .other{opacity:.19}
+figcaption{color:var(--quiet);font-size:14px}
+figcaption b{font-weight:600;color:var(--ink)}
+#plate .small{margin-bottom:3px}
+.tools{display:flex;flex-wrap:wrap;padding:13px 0;gap:12px}
+.legend{color:var(--quiet);gap:16px}
+.legend b{font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.legend i{width:22px;border-top:2px solid currentColor}
+.legend i.dashed{border-top-style:dashed}
+.tools label{display:inline-flex;gap:8px;align-items:center;font-size:14px}
+.tools select{width:76px;font:14px var(--mono);min-height:35px;padding:6px}
+.tools button{min-height:36px;font-size:14px}
+.tools button:disabled{cursor:default;color:var(--quiet);opacity:.6}
+.fact{margin-top:7px;padding:22px 24px;background:var(--wash);gap:24px;align-items:center}
+.fact.bad{background:color-mix(in srgb,var(--paper) 89%,var(--red))}
+h3{font-size:27px;min-width:190px}
+.fact p{flex:1;max-width:66ch}
+.fact button{min-width:140px;background:transparent;border-color:currentColor;font-size:15px}
+details{margin:22px 0;max-width:68ch}
+summary{cursor:pointer;font-weight:600;max-width:max-content}
+details p{margin-top:12px}
+footer{margin-top:24px;border-top:1px solid var(--line);color:var(--quiet);padding:17px 0 38px}
+@media(max-width:850px){
+.intro{display:block}.intro p{margin-top:14px;max-width:70ch}.settings{gap:15px}.legend{flex-wrap:wrap;gap:10px}
+.fact{display:grid;grid-template-columns:1fr auto;gap:10px}.fact p{grid-column:1/-1;grid-row:2}
+figure{padding:19px 4px 12px}.tools output{order:4;width:100%}
+}
+@media(max-width:680px){
+header{letter-spacing:0;gap:6px;font-size:10px;padding:13px 0}
+header a{font-size:14px}.intro{padding:20px 0 13px}.intro p{font-size:16px}
+.settings{display:grid;grid-template-columns:1fr;gap:9px;padding:8px 0 17px}
+.settings span{margin-bottom:3px}
+#plate{display:grid;grid-template-columns:1fr 1fr}
+figure{padding:14px 1px 10px}
+figure.center{grid-row:2;grid-column:1/-1;border:0;border-top:1px solid var(--line)}
+h2{font-size:21px}.center h2{font-size:25px}figcaption{font-size:12px}
+figure.center svg{max-height:290px;width:96%}
+svg{margin:4px auto}figure:not(.center) svg text{font-size:15px}
+#plate .small{font-size:10px;letter-spacing:.06em}
+.fact{padding:16px;display:flex;flex-direction:column;align-items:flex-start}
+.fact h3{font-size:24px}.legend{font-size:11px;width:100%;gap:10px}
+.tools{gap:10px}.tools label{font-size:13px}.tools button{padding:6px 9px}footer{align-items:start;flex-wrap:wrap}
+}
+@media(max-width:370px){.intro h1{font-size:35px}.tools button{font-size:13px}h2{font-size:18px}header a{font-size:13px}}
+</style>
+</head>
+<body>
+<header><a href="../README.md">Erdős Frontier Atlas</a><span>743 &nbsp; / &nbsp; ORDER 19</span></header>
+<main>
+<section class="intro"><h1>The missing spokes</h1><p>Can one smaller tree help us build a spanning tree? Cut the spokes at <i>x</i> in both requests. Their remaining edges must fit together as a single tree.</p></section>
+<section class="settings" aria-label="Tree choices">
+<label><span>Spanning shape</span><select id="shape"></select></label>
+<label><span>Donor order &nbsp; j</span><div class="slide"><input type="range" max="18" min="13" value="18" id="size" aria-label="Donor order"><output id="order" for="size"></output></div></label>
+<label><span>Donor branches</span><select id="way"><option value="hub">One branching arm</option><option value="even">Spread the spare leaves</option></select></label>
+</section>
+<section id="plate" aria-label="Two requests and their combined old edges">
+<figure>
+<div class="small">Request &nbsp; R</div>
+<h2 class="red">Spanning tree</h2>
+<svg role="img" id="red" viewBox="0 0 340 340" aria-label="Spanning tree on nineteen vertices"></svg>
+<figcaption id="rednote"></figcaption>
+</figure>
+<figure class="center">
+<div class="small">Old edges &nbsp; S</div>
+<h2 id="middle">One surrogate</h2>
+<svg role="img" id="stays" viewBox="0 0 340 340" aria-label="Old edges from the two requests"></svg>
+<figcaption id="oldnote"></figcaption>
+</figure>
+<figure>
+<div class="small">Request &nbsp; T</div>
+<h2 class="blue">Donor tree</h2>
+<svg role="img" id="blue" viewBox="0 0 340 340" aria-label="Donor tree"></svg>
+<figcaption id="bluenote"></figcaption>
+</figure>
+</section>
+<div class="tools">
+<div class="legend"><b class="red"><i></i>Spanning</b><b class="blue"><i></i>Donor</b><b><i class="dashed"></i>Spoke</b></div>
+<label>Trace label <select id="trace" aria-label="Trace label"></select></label>
+<output id="say"></output>
+<button type="button" id="save">Save edge list ↓</button>
+</div>
+<section class="fact" aria-live="polite">
+<h3 id="title"></h3><p id="reason"></p><button type="button" id="try"></button>
+</section>
+<details><summary>Why does this settle the example?</summary>
+<p>The surrogate is one request we can make in a packing on 18 labels. Once it is placed, restore the new label <i>x</i> and split the 18 spokes between the two original requests. Their colored edges use the whole surrogate and every spoke exactly once.</p>
+<p>Each nontrivial branch of the spanning tree needs a place for its root. One can stay free. Each other root must join a spare vertex from a donor branch. Use the slider to take one spare away. The disconnected picture explains why that choice of centers fails. A different construction might still work.</p>
+<p>Choose a point in a drawing or use the label selector to follow it across all three. Labels show one construction and can move as the requests change.</p>
+</details>
+</main>
+<footer><span>Finite example · offline</span><a href="README.md">One-donor proof ↗</a><a href="census.md">Count all shapes ↗</a></footer>
+<script id="proof">
+
+"use strict";
+// Vertices 1 through 18 are the old labels. Zero is the new vertex x.
+// An entry of the profile counts leaves on a nontrivial branch at x.
+const profiles = [
+  ["Six pairs", [2,2,2,2,2,2]],
+  ["Three fans", [4,4,4]],
+  ["Four uneven branches", [4,3,2,1]],
+  ["Nine two-edge arms", [1,1,1,1,1,1,1,1,1]],
+  ["Five forks", [2,2,2,2,2]],
+  ["Two heavy ends", [5,4]],
+  ["Seven short arms", [1,1,1,1,1,1,1]]
+];
+function requireThat(ok, reason) { if (!ok) throw Error(reason); }
+function range(n) { return Array.from({length:n}, (_,i)=>i); }
+function adjacency(edges) {
+  const g=new Map();
+  for(const [x,y] of edges) for(const [a,b] of [[x,y],[y,x]]){
+    if(!g.has(a))g.set(a,[]);
+    g.get(a).push(b);
+  }
+  return g;
+}
+const key=([x,y])=>[Math.min(x,y),Math.max(x,y)].join("-");
+function validTree(edges, order) {
+  const g=adjacency(edges);
+  if (!edges.length || edges.length!==order-1 || g.size!==order) return false;
+  const found=new Set([edges[0][0]]);
+  for (const x of found) for(const y of g.get(x)) found.add(y);
+  return found.size===order;
+}
+function validate(m) {
+  const {red,blue,stays,j,d,k,ok}=m;
+  const all=red.concat(blue);
+  requireThat(validTree(red,19)&&validTree(blue,j),"Request is not a tree");
+  requireThat(all.flat().every(x=>Number.isInteger(x)&&0<=x&&x<=18),"Invalid label");
+  requireThat(new Set(all.map(key)).size===all.length,"Repeated edge");
+  const a=adjacency(red),b=adjacency(blue);
+  requireThat(a.get(0).length===18-d && b.get(0).length===d,"Wrong degree");
+  requireThat(a.get(0).filter(x=>a.get(x).length>1).length===k,"Wrong branches");
+  const old=all.filter(e=>!e.includes(0)).map(key).sort();
+  requireThat(old.join()===stays.map(key).sort().join(),"Wrong surrogate edges");
+  requireThat(ok===(j>=d+k) && validTree(stays,j)===ok,"Wrong decision");
+  requireThat(adjacency(stays).size===Math.max(d+k,j),"Wrong old label count");
+  return m;
+}
+function model(which,j,way) {
+  const sizes=profiles[which][1];
+  const k=sizes.length, d=sizes.reduce((a,b)=>a+b), s=j-d-1;
+  requireThat(Number.isInteger(j)&&s>=0&&j<=18,"Invalid order");
+  requireThat(way==="even"||way==="hub","Invalid distribution");
+  let label=k;
+  const groups=sizes.map((n,i)=>({root:i+1, children:range(n).map(()=>++label), spare:[]}));
+  const red=[],blue=[],joins=[];
+  for(const {root,children} of groups){
+    red.push([0,root]);
+    for(const v of children){red.push([root,v]);blue.push([0,v]);}
+  }
+  for(let i=d+k+1;i<=18;i++)red.push([0,i]);
+  for(let i=0;i<s;i++) {
+    const donor=k+1+(way==="even"?i%d:0);
+    groups.find(g=>g.children.includes(donor)).spare.push(donor);
+  }
+  groups.sort((a,b)=>b.spare.length-a.spare.length || a.root-b.root);
+  const available=[];
+  for(const [i,g] of groups.entries()){
+    if(i && available.length){
+      const from=available.shift();
+      blue.push([from,g.root]);
+      joins.push([from,g.root]);
+    }
+    available.push(...g.spare);
+  }
+  for(const parent of available)blue.push([parent,++label]);
+  const stays=red.concat(blue).filter(e=>e[0]!==0);
+  return validate({which,way,k,d,s,j,red,blue,joins,stays,ok:s>=k-1});
+}
+// Lay out a rooted forest by sectors of a disk. In the two requests
+// each branch has height at most two. Use one angle per terminal leaf.
+function radial(edges,focus) {
+  const out=new Map(), g=adjacency(edges);
+  const at=(radius,theta)=>[170+radius*Math.sin(theta),170-radius*Math.cos(theta)];
+  out.set(focus,[170,170]);
+  let total=0;
+  for(const i of g.get(focus))total+=Math.max(1,g.get(i).length-1);
+  const angle=i=>2*Math.PI*i/total;
+  let next=0;
+  for(const i of g.get(focus)){
+    const children=g.get(i).filter(j=>j!==focus);
+    const n=children.length;
+    if(!n)out.set(i,at(145,angle(next++)));
+    else{
+      out.set(i,at(73,angle(next+(n-1)/2)));
+      for(const j of children)out.set(j,at(145,angle(next++)));
+    }
+  }
+  return out;
+}
+// Root each component near its center. Give each terminal vertex a
+// sector, with a blank sector between components of a forest.
+function forestLayout(edges){
+  const g=adjacency(edges), pool=new Set(g.keys()), roots=[];
+  function tree(x,p){
+    const children=g.get(x).filter(v=>v!==p).map(v=>tree(v,x));
+    const height=1+Math.max(0,...children.map(t=>t.height));
+    const leaves=children.length?children.reduce((a,t)=>a+t.leaves,0):1;
+    return {x,children,height,leaves};
+  }
+  while(pool.size){
+    const c=new Set([pool.values().next().value]);
+    for(const x of c){
+      pool.delete(x);
+      for(const y of g.get(x))c.add(y);
+    }
+    const options=[...c].map(x=>tree(x,null));
+    roots.push(options.sort((a,b)=>a.height-b.height||b.children.length-a.children.length||a.x-b.x)[0]);
+  }
+  const multi=roots.length>1;
+  const total=roots.reduce((a,t)=>a+t.leaves+(multi?1:0),0);
+  const out=new Map(),depth=Math.max(...roots.map(t=>t.height))-(multi?0:1);
+  function place(t,offset,level=0){
+    const angle=2*Math.PI*(offset+(t.leaves-1)/2)/total;
+    const radius=145*(1-(t.height-1)/depth);
+    if(depth<=5)out.set(t.x,[170+radius*Math.sin(angle),170-radius*Math.cos(angle)]);
+    else {
+      const i=offset+(t.leaves-1)/2;
+      const span=total-(multi?2:1);
+      const delta=Math.min(60,292/Math.max(1,span));
+      out.set(t.x,[170+delta*(i-span/2),24+292*level/(depth-(multi?1:0))]);
+    }
+    for(const c of t.children){place(c,offset,level+1);offset+=c.leaves;}
+  }
+  let start=0;
+  for(const t of roots){place(t,start);start+=t.leaves+1;}
+  return out;
+}
+function edgeList(m){
+  validate(m);
+  requireThat(m.ok,"No surrogate");
+  const lines=["first,second,request,source"];
+  for(const [name,list] of [["spanning",m.red],["donor",m.blue]])
+    for(const [a,b] of list)lines.push([a||"x",b,name,a?"surrogate":"spoke"].join(","));
+  return lines.join("\n")+"\n";
+}
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const put=(id,s)=>$(id).textContent=s;
+profiles.forEach(([name],i)=>$("shape").add(new Option(name,i)));
+$("trace").add(new Option("All",-1));
+for(const x of range(19))$("trace").add(new Option(x||"x",x));
+function draw(id,points,m) {
+  const edges=m[id],red=new Set(m.red.map(key)),v=+$("trace").value;
+  const active=new Set([v]);
+  let picture='<circle class="ring" cx="170" cy="170" r="145"/>';
+  for(const e of edges){
+    const [a,b]=e;
+    const [x,y]=points.get(a),[u,w]=points.get(b);
+    const color=red.has(key(e))?"red":"blue";
+    let cls=color+(a===0?" spoke":"");
+    if(e.includes(v)){active.add(a);active.add(b);cls+=" touch";}
+    else if(v>=0)cls+=" other";
+    picture+='<line class="'+cls+'" x1="'+x+'" x2="'+u+'" y1="'+y+'" y2="'+w+'"/>';
+  }
+  for(const [x,[a,b]] of points){
+    const cls="vertex"+(x===0?" new":"")+(v===x?" active":"")+(v>=0&&!active.has(x)?" other":"");
+    picture+='<g transform="translate('+a+','+b+')" class="'+cls+'" data-id="'+x+'"><title>Label '+(x||"x")+'</title><circle r="12"/><text y="4.5">'+(x||"x")+'</text></g>';
+  }
+  $(id).innerHTML=picture;
+}
+let current;
+function trace(){
+  const m=current,v=+$("trace").value;
+  draw("red",radial(m.red,0),m);
+  draw("blue",radial(m.blue,0),m);
+  draw("stays",forestLayout(m.stays),m);
+  const deg=list=>list.filter(e=>e.includes(v)).length;
+  put("say",v<0?"Select a point to follow its edges":(v||"x")+"  ·  R "+deg(m.red)+"   T "+deg(m.blue)+"   S "+deg(m.stays));
+}
+function refresh(){
+  const i=+$("shape").value, d=profiles[i][1].reduce((a,b)=>a+b);
+  $("size").min=d+1;
+  current=model(i,+$("size").value,$("way").value);
+  const {j,k,s,ok}=current,short=k-1-s;
+  put("order",j);
+  $("way").disabled=s<2;
+  $("save").disabled=!ok;
+  $("blue").setAttribute("aria-label","Donor tree on "+j+" labels");
+  put("rednote","19 labels · "+(18-d)+" spokes at x");
+  put("bluenote",j+" labels · "+d+" spokes at x");
+  put("middle",ok?"One surrogate":(short+1)+" separate trees");
+  put("oldnote",ok?j+" labels · "+(j-1)+" old edges":(d+k)+" labels · room for "+j);
+  $("title").parentElement.classList.toggle("bad",!ok);
+  put("title",ok?"All 18 spokes fit":(short===1?"One spare short":short+" spares short"));
+  const start="Removing x leaves "+k+" branches with edges. Joining them takes "+(k-1)+(k===2?" link. ":" links. ");
+  put("reason",start+(ok?"The donor supplies "+s+" spare "+(s===1?"vertex":"vertices")+". Ask for the combined tree on "+j+" labels, then restore x to recover both requests.":"The donor supplies "+s+(s===1?" spare vertex. ":" spare vertices. ")+"With these centers, the combined tree needs at least "+(d+k)+" labels."));
+  put("try",ok?"Try one short":"Make it fit");
+  trace();
+}
+$("try").onclick=()=>{$("size").value=current.d+current.k-(current.ok?1:0);refresh();};
+$("size").oninput=refresh;
+$("shape").onchange=()=>{$("size").value=18;$("trace").value=-1;refresh();};
+$("trace").onchange=trace;
+$("way").onchange=refresh;
+$("plate").addEventListener("click",event=>{
+  const node=event.target.closest(".vertex");
+  if(!node)return;
+  $("trace").value=$("trace").value===node.dataset.id?"-1":node.dataset.id;
+  trace();
+});
+$("save").onclick=()=>{
+  const data=new Blob([edgeList(current)],{type:"text/csv"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(data);
+  a.download="spokes-"+current.which+"-"+current.j+"-"+current.way+".csv";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+};
+refresh();
+</script>
+</body>
+</html>

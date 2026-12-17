@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>One tree at a time · Erdős Frontier Atlas</title>
+  <link rel="stylesheet" href="play.css">
+  <script defer src="choices.js"></script>
+  <script defer src="play.js"></script>
+</head>
+<body>
+<main>
+  <header><a href="../../README.md">← Order 19</a><span>Erdős Frontier Atlas</span><span>№ 743</span></header>
+  <div class="lead">
+    <h1>One tree at a time</h1>
+    <p>Two trees already occupy 34 edges. Choose what comes next. Each tree must fit without moving any earlier edge.</p>
+  </div>
+  <noscript>This explorer needs JavaScript. See the <a href="README.md">strategy note</a>.</noscript>
+  <nav aria-label="Choose a tree by order" id="steps"></nav>
+  <div class="spread">
+    <section aria-label="Current tree">
+      <div class="top"><h2 id="title"></h2><span id="size"></span></div>
+      <div id="options"></div>
+      <svg id="tree" viewBox="0 0 480 300" role="img" aria-labelledby="description"></svg>
+      <p class="hint" id="description"></p>
+      <div class="actions">
+        <button id="prev">← Back</button>
+        <button id="next">Next tree →</button>
+      </div>
+    </section>
+    <figure>
+      <div class="top"><h2>All 171 edges</h2><span id="tally" aria-live="polite"></span></div>
+      <div class="matrix">
+        <svg id="matrix" viewBox="0 0 448 418" role="img" aria-label="Odd edges by endpoints and order"></svg>
+        <ul>
+          <li><i class="current"></i>This tree</li>
+          <li><i class="placed"></i>Earlier trees</li>
+          <li><i class="free"></i>Available</li>
+          <li><i class="even"></i>Even orders</li>
+        </ul>
+      </div>
+      <figcaption>Each square joins its row and column. Numbers mark the odd trees. The 81 striped squares belong to the even trees. Hover over a numbered square to see its tree.</figcaption>
+    </figure>
+  </div>
+  <details>
+    <summary>Why are there 12,408 possible endings?</summary>
+    <p>On vertices 0 through 18, the odd trees use exactly the pairs whose labels sum to less than 19. The even trees can use the other 81 edges by the <a href="../../../../certificates/erdos-743-parity/README.md">order-18 packing</a>.</p>
+    <p>Here the first two trees are catalogue entries 165,577 and 23,735. At orders 15, 13 and 11 you may call for a path or a star. Then all shapes are available. There are 47 at order 9, eleven at order 7 and three at order 5. Only one shape remains at order 3. Multiply them out and you get 8 × 47 × 11 × 3 = 12,408.</p>
+    <p>This tests one pair with restrictions at three orders. <a href="README.md">Replay every branch</a> or explore <a href="../../products/frontier/index.html">the gaps with no restrictions</a>.</p>
+  </details>
+</main>
+</body>
+</html>

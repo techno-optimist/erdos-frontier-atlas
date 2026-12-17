@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Same count, different trees · Erdős Frontier Atlas</title>
+<link rel="stylesheet" href="page.css">
+<script src="pairing.js" defer></script>
+<script src="view.js" defer></script>
+</head>
+<body>
+<main>
+<header><a href="../README.md">← Order 19</a><span>Erdős Frontier Atlas</span><span>№ 743</span></header>
+<section class="intro">
+  <div><h1>Same count, different trees</h1>
+    <p id="lede">A spider stretches its legs into paths. A shallow tree keeps every vertex within two steps of a center. Pair them up, one shape at a time.</p></div>
+  <fieldset><legend>Vertices</legend><div class="switch">
+    <button id="n19" aria-pressed="true">19</button><button id="n17" aria-pressed="false">17</button>
+  </div></fieldset>
+</section>
+<noscript>Enable JavaScript to use the diagrams. The <a href="README.md">proof</a> also works offline.</noscript>
+<nav aria-label="Select a spider">
+  <button id="prev" aria-label="Previous tree">←</button>
+  <label class="selection"><span id="count">Shape</span><select id="shape" aria-label="Spider legs"></select></label>
+  <button id="next" aria-label="Next tree">→</button>
+  <div class="examples" aria-label="Examples">
+    <button id="sample">Equal legs</button><button id="path">Path</button><button id="bundle">Bundle</button><button id="same">Unchanged</button>
+  </div>
+</nav>
+<section class="plate" aria-label="The paired trees">
+  <figure>
+    <figcaption><span>01</span><h2>Spider</h2><small id="dia"></small></figcaption>
+    <svg id="walk" role="img" viewBox="-180 -170 360 340" aria-labelledby="walk-title"></svg>
+    <p>Leg lengths <b id="legs"></b></p>
+  </figure>
+  <figure>
+    <figcaption><span>02</span><h2 id="right">Shallow tree</h2><small id="arms"></small></figcaption>
+    <svg id="spread" role="img" viewBox="-180 -170 360 340" aria-labelledby="spread-title"></svg>
+    <p>Leaves per branch <b id="loads"></b></p>
+  </figure>
+</section>
+<section class="note">
+  <div class="trace"><h3>Trace a leg</h3><div id="buttons" role="group" aria-label="Highlight a leg in both trees"></div>
+    <p id="highlight"></p></div>
+  <div class="explain" aria-live="polite"><h3 id="rule">The rule</h3><p id="detail"></p></div>
+</section>
+<footer>
+  <p id="facts"></p>
+  <p>These matches explain a count. A packing proof for one tree does not automatically work for its partner.</p>
+  <div><a href="README.md">Why it works</a><a href="../products/limited/spiders.md">Spider pairs</a><a href="../radial/diameter/README.md">Shallow pairs</a><a href="../radial/diameter/index.html">Packing map ↗</a></div>
+</footer>
+</main>
+</body>
+</html>

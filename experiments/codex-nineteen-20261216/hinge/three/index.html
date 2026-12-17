@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Two out of three · Erdős Frontier Atlas</title>
+  <link rel="stylesheet" href="../play/play.css">
+  <link rel="stylesheet" href="three.css">
+  <script defer src="examples.js"></script>
+  <script defer src="three.js"></script>
+</head>
+<body>
+<main>
+  <header><a href="../../README.md">← Order 19</a><span>Erdős Frontier Atlas</span><span>№ 743</span></header>
+  <div class="lead">
+    <h1>Two out of three</h1>
+    <p>Pick two trees a player might ask for first. One graph can handle either request and win the rest of the game. No graph with 56 edges can promise all three.</p>
+  </div>
+  <noscript>See the <a href="../TAIL15.md">proof with all six placements</a>. This explorer uses JavaScript.</noscript>
+  <nav aria-label="Choose a pair of openings">
+    <button type="button">Star + Seven arms</button>
+    <button type="button">Star + Twin hubs</button>
+    <button type="button">Seven arms + Twin hubs</button>
+  </nav>
+  <div class="spread">
+    <section aria-label="Choose and inspect the opening">
+      <div class="top"><h2>Pick the first tree</h2><span>14 edges</span></div>
+      <div id="options"><button type="button"></button><button type="button"></button></div>
+      <svg id="opening" viewBox="0 0 450 330" role="img" aria-labelledby="caption"></svg>
+      <p id="caption" aria-live="polite"></p>
+    </section>
+    <figure>
+      <div class="top"><h2>The same 56 edges</h2><span id="host"></span></div>
+      <svg id="board" viewBox="0 0 420 375" role="img" aria-describedby="hint"></svg>
+      <figcaption id="hint"><b>14 removed</b> · <strong>42 left</strong>. Each square joins its row and column. Select a colored square or use the arrow keys to inspect an edge.</figcaption>
+      <output id="inspect" aria-live="polite"></output>
+    </figure>
+  </div>
+  <div class="outcome">
+    <div><h2 id="type"></h2><p id="explain"></p></div>
+    <div><h2>Why stop at two?</h2><p>The star and seven arms force eight vertices to be mutually adjacent. The third opening leaves only one possible change between winning positions. That change strands too many vertices in the seven-arm case.</p>
+    <a href="../TAIL15.md">Follow the obstruction →</a></div>
+  </div>
+  <footer><a href="../TAIL13.md">The 44 winners</a> · <a href="../play/index.html">Play the descending game</a> · <a href="README.md">Check these examples</a></footer>
+</main>
+</body>
+</html>

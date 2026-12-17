@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Pick two trees · Erdős Frontier Atlas</title>
+<style>
+:root{
+ --paper:#f8f6ed;--face:#fffef8;--ink:#18312d;--quiet:#526961;--line:#bccac0;
+ --first:#006457;--second:#b74022;--odd:#d9b362;--even:#d3dfd9;--edge:#fff;
+ --serif:Georgia,'Times New Roman',serif;--mono:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace
+}
+@media(prefers-color-scheme:dark){
+ :root{--paper:#0d211e;--face:#112b27;--ink:#f9f5e9;--quiet:#baccc5;--line:#415e55;
+ --first:#7ae0c2;--second:#ffa481;--odd:#aa8947;--even:#39574e;--edge:#112b27}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--first);text-underline-offset:4px}
+button,select{font:inherit;cursor:pointer;color:inherit;background:var(--face);border:1px solid var(--line);border-radius:6px}
+button:hover,select:hover{border-color:var(--ink)}
+:focus-visible{outline:3px solid #df8037;outline-offset:3px}
+header,main,footer{width:min(1160px,93%);margin:auto}
+header,footer,.lead,.top,.steps,.receipt,.notes,.variant,.choice{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:18px 0 14px;border-bottom:1px solid}
+header a{font:21px var(--serif);color:var(--ink);text-decoration:none;letter-spacing:-.45px}
+header a:hover{text-decoration:underline}
+.tag,.num,.small,h3{font:600 12px/1.3 var(--mono);letter-spacing:.7px;text-transform:uppercase}
+.tag{color:var(--first)}
+h1,h2,h3,p{margin:0}
+.lead{padding:26px 0 22px;align-items:end}
+h1{font:normal clamp(48px,5.6vw,78px)/1 var(--serif);letter-spacing:-.055em}
+em{color:var(--first)}
+.lead p{font-size:17px;max-width:53ch;margin:0 0 3px}
+.variant{border-block:1px solid var(--line);padding:11px 0}
+.variant label{font-size:14px;font-weight:600}
+#example{padding:7px 10px;font-size:16px}
+#equation{font:18px/1.2 var(--mono);color:var(--quiet)}
+.experiment{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;padding:23px 0 26px}
+#options{display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.pick{border-bottom:1px solid var(--line);padding-bottom:12px}
+.pick:last-child{border:0;padding:0}
+h2{font:normal clamp(25px,2.5vw,34px)/1.15 var(--serif);letter-spacing:-.04em}
+.k19{color:var(--first)}.k17{color:var(--second)}
+.top{color:var(--ink)}
+.steps{gap:9px}
+.steps button{height:35px;width:40px;font-size:22px;line-height:1}
+.steps span{font:14px var(--mono)}
+.drawing{display:block;width:100%;height:auto;overflow:visible}
+.drawing line{stroke:currentColor;stroke-width:2}
+.drawing circle{fill:var(--face);stroke:currentColor;stroke-width:1.65}
+.drawing text{font:600 14px var(--mono);text-anchor:middle;fill:currentColor}
+.drawing .lit circle{fill:currentColor;stroke-width:2}
+.drawing .lit text{fill:var(--edge)}
+.drawing line.lit{stroke-width:5}
+.num{color:var(--quiet);letter-spacing:.25px}
+#ledger{background:var(--face);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;justify-content:space-between;flex-direction:column;gap:12px}
+#triangle{position:relative;margin:auto;width:100%;aspect-ratio:1;display:grid;grid-template-columns:repeat(19,1fr);grid-template-rows:repeat(19,1fr);gap:2px}
+.axis{display:grid;place-items:center;min-width:0;font:13px var(--mono);color:var(--quiet)}
+.axis.on{color:var(--ink);font-weight:800;background:var(--even);border-radius:3px}
+#triangle button{border:none;min-width:0;padding:0;line-height:1;border-radius:3px;background:var(--fill);position:relative}
+#triangle button.on{outline:2px solid var(--ink);outline-offset:1px;z-index:1}
+#triangle button.on::after{content:'';width:40%;height:40%;position:absolute;top:30%;left:30%;background:var(--edge);border-radius:50%;box-shadow:0 0 0 1px var(--ink)}
+#triangle button:focus-visible{outline:3px solid var(--ink)}
+#triangle button[data-owner='19']{--fill:var(--first)}
+#triangle button[data-owner='17']{--fill:var(--second)}
+.even{--fill:var(--even)}.odd{--fill:var(--odd)}
+#triangle button.held{box-shadow:inset 0 0 0 2px var(--ink)}
+.inspector{position:absolute;pointer-events:none;top:0;right:0;text-align:right;width:60%}
+#edge{display:block;font:clamp(32px,4.2vw,60px)/1.1 var(--serif);letter-spacing:-.045em}
+#owner{display:block;font-size:16px;margin-top:4px;font-weight:600}
+#extra{display:block;color:var(--quiet);font-size:14px}
+.legend{display:flex;gap:7px 16px;align-items:center;flex-wrap:wrap;justify-content:center;font-size:13px}
+.legend span{white-space:nowrap}
+.legend i{display:inline-block;margin-right:6px;width:12px;height:12px;border-radius:2px;vertical-align:-1px;background:var(--fill)}
+.receipt{border-top:1px solid var(--line);margin-top:2px;padding-top:12px}
+#export{padding:8px 13px;background:var(--ink);color:var(--paper);border-color:var(--ink);font-size:14px}
+#export:hover{background:var(--first);border-color:var(--first)}
+#balance{font:21px var(--serif);letter-spacing:-.4px}
+.notes{align-items:start;gap:32px;border-top:1px solid var(--ink);padding:24px 0 30px}
+.notes section{flex:1}
+.notes p{margin-top:9px}
+details{border-top:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:10px 0}
+dl{margin:10px 0;display:grid;grid-template-columns:auto 1fr;gap:5px 14px}
+dt{color:var(--quiet)}
+dd{margin:0;font:14px/1.5 var(--mono);overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:14px;flex-wrap:wrap}
+noscript{display:block;font-size:17px;padding:12px}
+@media(max-width:970px){
+ .lead{align-items:start;flex-direction:column;gap:8px}
+ .lead p{max-width:74ch}
+ .experiment{gap:18px}
+ #ledger{padding:13px}
+ .tag,.num{font-size:11px}
+ .top{gap:4px}
+ .steps{gap:6px}
+ .steps button{width:34px}
+ .legend{gap:4px 10px}
+ #triangle{gap:1.5px}
+ .axis{font-size:11px}
+ #balance{font-size:18px}
+ #extra{font-size:13px}
+}
+@media(max-width:780px){
+ .experiment{grid-template-columns:1fr}
+ #options{display:grid;grid-template-columns:1fr 1fr}
+ .pick{border:0;padding:0}
+ .top{align-items:start;flex-direction:column;gap:10px}
+ .steps{width:100%;justify-content:space-between}
+ .steps button{width:40px}
+ #triangle{max-width:520px}
+ .notes{display:grid;grid-template-columns:1fr;gap:20px}
+ #equation{font-size:14px}
+ #edge{font-size:46px}
+ .variant{gap:8px}
+ #example{padding:8px}
+}
+@media(max-width:615px){
+ #options{display:flex;gap:12px}
+ .top{align-items:center;flex-direction:row;gap:4px}
+ .steps{width:auto}
+ .pick:first-child{border-bottom:1px solid var(--line);padding-bottom:10px}
+ .lead{padding:20px 0}
+ .lead p{font-size:15px}
+ .variant{flex-wrap:wrap}
+ .choice{width:100%;gap:8px}
+ #equation{font-size:14px}
+ header a{font-size:17px}
+ header .tag{font-size:10px}
+ #triangle{gap:1px}
+ #triangle button{border-radius:2px}
+ #ledger{padding:10px;gap:10px}
+ #edge{font-size:36px}
+ #owner{font-size:14px}
+ #extra{font-size:12px}
+ .num{font-size:10px}
+ .axis{font-size:10px}
+ .experiment{padding:17px 0}
+ #balance{font-size:17px}
+ #export{padding:8px 10px}
+ dl{font-size:14px}
+ dd{font-size:12px}
+}
+@media(max-width:370px){
+ h2{font-size:22px}
+ .steps button{width:32px}
+ .steps span{font-size:12px}
+ #example{font-size:15px}
+ #extra{display:none}
+ #export{font-size:13px}
+}
+</style>
+</head>
+<body>
+<header><a href="../double.html">Erdős Frontier Atlas</a><span class="tag">743 / Order 19</span></header>
+<main>
+<div class="lead">
+<h1>Pick <em>two trees</em></h1>
+<p>Each drawing has eight choices. All 64 pairings fit the same complete graph. Pick an edge in the triangle to see which tree takes it.</p>
+</div>
+<div class="variant">
+<div class="choice"><label for="example">Middle graph</label><select id="example">
+<option value="0">A · 19 first</option><option value="1">B · 17 first</option><option value="2">C · 17 first</option>
+</select></div>
+<span id="equation"></span>
+</div>
+<noscript>Enable JavaScript for the interactive drawings or read the <a href="README.md">replay notes</a>.</noscript>
+<div class="experiment">
+<div id="options"></div>
+<section id="ledger" aria-label="Complete graph on nineteen points">
+<div class="top"><h2>Who owns each edge?</h2></div>
+<div id="triangle" aria-label="Edge list. Use arrow keys to move among edges.">
+<div class="inspector" role="status"><span id="edge"></span><span id="owner"></span><span id="extra"></span></div>
+</div>
+<div class="legend">
+<span><i style="--fill:var(--first)"></i>19-tree</span>
+<span><i style="--fill:var(--second)"></i>17-tree</span>
+<span><i class="odd"></i>Smaller odd</span>
+<span><i class="even"></i>Even</span>
+</div>
+<div class="receipt"><span id="balance"></span><button id="export">Save 171 edges ↓</button></div>
+</section>
+</div>
+<div class="notes">
+<section><h3>01 / Keep one graph</h3><p id="outside"></p></section>
+<section><h3>02 / Choose independently</h3><p id="inside"></p></section>
+<section><h3>03 / Fill the gaps</h3><p>Stars fill the 56 remaining edges inside and the 81 edges reserved for even trees. The <a href="../destinations/BANK.md">smaller odd proof</a> and <a href="../../../certificates/erdos-743-parity/README.md">even proof</a> allow all smaller shapes.</p></section>
+</div>
+<details>
+<summary>Check the two placements</summary>
+<p>The characters 0 through 9 and A through I stand for points 0 through 18. A dash marks an unused label in the seed tree. Each image lists the host labels in order of the vertices being placed.</p>
+<dl>
+<dt>Seed tree</dt><dd id="seed"></dd>
+<dt>Outer image</dt><dd id="outWord"></dd>
+<dt>Inner image</dt><dd id="inWord"></dd>
+<dt>Destination</dt><dd id="index"></dd>
+</dl>
+<p>The seed names the middle graph. Sort its nonisolated vertices by decreasing degree, breaking ties by the smaller label. Use the outer image to place this graph in the odd host. The inner image places the <a href="../destinations/bank120.txt">destination</a> inside the middle graph. Subtract both images to recover the drawings.</p>
+</details>
+</main>
+<footer><a href="../double.html">← A star, split in two</a><a href="README.md">Product replay</a><a href="../README.md">Research notebook ↗</a></footer>
+<script id="engine">
+'use strict';
+const EXAMPLES={"cases":[{"seed":"0HGFEDCA96875432100","outer":["0123456789ABCDEFG","1234567890ABDEFGH","0134567289ABCDEGF","1204537869ABDECGH","1234567890ABCDEFG","0123567489ABCDEFG","1234567089ABCEFGH","013254769A8BDCFEG"],"inner":[[3,"0123456789ABCDE"],[1,"123456789ABCDEF"],[0,"013456278A9CDEB"],[112,"01234578AB96CDEF"],[25,"02315678AB9CDE4F"],[1,"01234568A9BCDEF"],[1,"123456089ABCDEF"],[9,"120436759A8CBDF"]]},{"seed":"-1GFEDCBA876543211-","outer":["0123456789ABCDEFGHI","023456789ABCDEFG1HI","0124567389ACDEFBGHI","012345689ABC7DEFGHI","013456789ABCD2EFGHI","023456719ABCDEFG8HI","0123456789BCDEFGAHI","023156489A7CDEBGFHI"],"inner":[[0,"0123456789ABCDE"],[0,"123456789ABCDEF"],[109,"123045689ABCD7EF"],[6,"1234056789ABCDE"],[0,"123450789ABCDEF"],[0,"123456789A0BCDF"],[0,"0214365897BADCF"],[0,"123450678A9BCDE"]]},{"seed":"0F0FEDCBA8765432-1-","outer":["0321456789ABCDEFGHI","021456789ABCDEFG3HI","0324561789ACDEBFGHI","021453789AB6DEFGCHI","0123456789BCDEFGAHI","0124365789ABDCEGFHI","032456789ABC1DEFGHI","021453769A8CBEDGFHI"],"inner":[[17,"103456789ABCDE2F"],[53,"103456789A2BCDEF"],[0,"123456789ABCDEF"],[53,"123456789A0BCEDF"],[27,"123456789ABCD0EF"],[53,"103456789A2CDEFB"],[0,"103456789ABCDEF"],[17,"123456789ABCDE0F"]]}],"bank":{"0":[32766,16381,8187,4087,2031,991,447,127,127,63,31,15,7,3,1],"1":[32766,16381,8187,4087,2031,1759,447,127,95,63,63,15,7,3,1],"3":[32766,16381,8187,4087,3055,1759,447,127,95,63,47,31,7,3,1],"6":[32766,16381,8187,6135,3055,1759,447,127,95,63,47,23,15,3,1],"9":[32766,16381,12283,7159,2031,1759,447,127,95,63,55,15,11,7,1],"17":[49150,16381,8187,19447,2031,991,447,127,127,63,23,15,7,3,8,1],"25":[49150,16381,8187,19447,2031,991,1215,127,63,63,87,15,7,3,8,1],"27":[49150,24573,8187,4087,2031,8927,447,127,95,63,31,15,7,33,2,1],"53":[49150,31741,8187,4087,2031,1759,447,127,95,63,61,15,7,3,2,1],"109":[57342,16381,8187,4087,9711,991,447,127,127,47,31,15,7,18,1,1],"112":[57342,16381,12283,7159,2031,991,1215,127,63,63,87,15,11,6,1,1]}};
+const alphabet='0123456789ABCDEFGHI';
+const ids=Array.from({length:19},(_,i)=>i);
+const key=(i,j)=>19*Math.max(i,j)+Math.min(i,j);
+const pair=t=>[Math.floor(t/19),t%19];
+const allEdges=ids.flatMap(i=>ids.slice(0,i).map(j=>key(i,j)));
+const low=allEdges.filter(t=>pair(t).reduce((u,v)=>u+v)<19);
+const high=allEdges.filter(t=>!low.includes(t));
+const decode=s=>[...s].map(ch=>alphabet.indexOf(ch));
+const relabel=(t,p)=>{const [i,j]=pair(t);return key(p[i],p[j])};
+function must(ok,why){if(!ok)throw new Error(why)}
+function mapInto(edges,word,order,host){
+  const p=decode(word);
+  must(p.length===order&&new Set(p).size===order&&p.every(i=>i>=0&&i<host),'Bad injection');
+  return edges.map(t=>relabel(t,p));
+}
+function subtract(edges,taken){
+  const set=new Set(taken);
+  must(set.size===taken.length&&taken.every(t=>edges.includes(t)),'Bad containment');
+  return edges.filter(t=>!set.has(t));
+}
+function neighbors(edges){
+  const G=ids.map(()=>[]);
+  for(const t of edges){
+    const [i,j]=pair(t);
+    G[i].push(j);G[j].push(i);
+  }
+  return G;
+}
+function connected(edges,k){
+  must(edges.length===k-1,'Wrong edge count');
+  const g=neighbors(edges), seen=new Set([pair(edges[0])[0]]);
+  for(const i of seen)for(const j of g[i])seen.add(j);
+  must(seen.size===k,'Tree is disconnected');
+  return g;
+}
+function middle(seed){
+  must(seed.length===19,'Bad seed length');
+  const parent=decode(seed);
+  const k=parent.filter(i=>i!==-1).length;
+  must((k===17||k===19)&&ids.filter(i=>parent[i]===i).length===1,'Bad root');
+  const cut=ids.filter(i=>parent[i]>=0&&parent[i]!==i).map(i=>key(i,parent[i]));
+  const rest=subtract(low,cut);
+  connected(cut,k);
+  const deg=neighbors(rest).map(r=>r.length);
+  const sorted=ids.filter(i=>deg[i]>0).sort((i,j)=>deg[j]-deg[i]||i-j);
+  const p=ids.map(i=>sorted.indexOf(i));
+  return {k,n:sorted.length,edges:rest.map(t=>relabel(t,p))};
+}
+function make(trial,outer,inner){
+  const record=EXAMPLES.cases[trial], {k,n,edges}=middle(record.seed);
+  const first=record.outer[outer], [z,second]=record.inner[inner], bank=EXAMPLES.bank[z];
+  const small=allEdges.filter(t=>{
+    const [i,j]=pair(t);return i<bank.length&&((bank[i]>>j)&1);
+  });
+  const copy=mapInto(edges,first,n,19);
+  const piece=mapInto(small,second,bank.length,n);
+  const A=decode(first), B=decode(second), result=[];
+  result[k]=subtract(low,copy);
+  result[36-k]=subtract(edges,piece).map(e=>relabel(e,A));
+  // Remove the seven clique vertices in order. Each is the center of
+  // a star of the required size in the remaining destination.
+  for(let i=0;i<7;i++)result[15-2*i]=small.filter(t=>t%19===i)
+    .map(t=>relabel(relabel(t,B),A));
+  // On the even side take the outermost label as each next center.
+  for(let j=0;j<9;j++)result[18-2*j]=high.filter(t=>pair(t)[0]===18-j);
+  const owner={};
+  for(let t=2;t<=19;t++){
+    connected(result[t],t);
+    for(const e of result[t]){
+      must(!owner[e],'An edge appears twice');
+      owner[e]=t;
+    }
+  }
+  must(allEdges.every(t=>owner[t]),'Uncovered edge');
+  return {trial,outer,inner,k,n,z,result,owner};
+}
+function csv(record){
+  return ['i,j,tree',...allEdges.map(e=>pair(e).reverse().concat(record.owner[e]).join(','))].join('\n')+'\n';
+}
+// Lay short trees out from a center. Long trees use one end of a
+// longest path, with one column per distance from that end.
+function layout(edges,k){
+  const g=connected(edges,k);
+  const live=ids.filter(i=>g[i].length);
+  function levels(start){
+    const d=ids.map(()=>-1), q=[start];d[start]=0;
+    for(const x of q)for(const y of g[x])if(d[y]<0){q.push(y);d[y]=d[x]+1}
+    return Math.max(...d);
+  }
+  const order=live.map(i=>({i,height:levels(i)})).sort((a,b)=>a.height-b.height||a.i-b.i);
+  const side=order[k-1].height>=10;
+  const {i:root,height}=order[side?k-1:0];
+  let leaves=0;
+  const coords={};
+  function visit(x,p,depth){
+    const children=g[x].filter(y=>y!==p).sort((a,b)=>g[b].length-g[a].length||a-b);
+    const slots=children.map(y=>visit(y,x,depth+1));
+    const slot=slots.length?(slots[0]+slots[slots.length-1])/2:leaves++;
+    coords[x]=[depth,slot];
+    return slot;
+  }
+  visit(root,-1,0);
+  const w=544,h=244;
+  for(const x of live){
+    const [d,s]=coords[x], f=d/height, b=(s+.5)/leaves;
+    coords[x]=side?[18+(w-36)*f,h*b]:[w*b,18+(h-36)*f];
+  }
+  return {coords,live,root,w,h};
+}
+
+</script>
+<script>
+'use strict';
+const $=s=>document.getElementById(s);
+const code=i=>String(i).padStart(2,'0');
+let trial=0, which=[3,5], packing, focus=0;
+function section(pos){
+  const s=document.createElement('section');
+  s.className='pick';
+  s.innerHTML='<div class="top"><div><div class="num" id="caption'+pos+'"></div><h2 id="heading'+pos+'"></h2></div><div class="steps"><button aria-label="Previous '+(pos?'inside':'outside')+' tree">←</button><span aria-live="polite" id="readout'+pos+'"></span><button aria-label="Next '+(pos?'inside':'outside')+' tree">→</button></div></div><svg role="img" id="shape'+pos+'" class="drawing" viewBox="0 0 544 244"></svg>';
+  [...s.querySelectorAll('button')].forEach((b,i)=>b.onclick=()=>{
+    which[pos]=(which[pos]+(i?1:7))%8;
+    render();
+  });
+  $('options').appendChild(s);
+}
+function build(){
+  section(0);section(1);
+  for(let i=0;i<18;i++){
+    const a=document.createElement('span'),b=document.createElement('span');
+    a.textContent=i+1;b.textContent=i;
+    a.id='row'+(i+1);b.id='col'+i;
+    a.className=b.className='axis';
+    a.style.gridArea=(i+1)+' / 1';b.style.gridArea='19 / '+(i+2);
+    $('triangle').append(a,b);
+  }
+  for(const t of allEdges){
+    const [i,j]=pair(t),el=document.createElement('button');
+    el.style.gridArea=i+' / '+(j+2);el.id='tile'+t;
+    el.onclick=el.onfocus=el.onpointerenter=()=>select(t);
+    el.onkeydown=e=>{
+      let row=i,col=j;
+      if(e.key==='ArrowRight')col++;
+      else if(e.key==='ArrowLeft')col--;
+      else if(e.key==='ArrowUp')row--;
+      else if(e.key==='ArrowDown')row++;
+      else return;
+      e.preventDefault();
+      if(row>col&&col>=0&&row<19)$('tile'+key(row,col)).focus();
+    };
+    $('triangle').appendChild(el);
+  }
+}
+function draw(k,pos){
+  const suffix=pos?'Inside':'Outside',edges=packing.result[k];
+  const {coords,live}=layout(edges,k);
+  const svg=$('shape'+pos);
+  svg.setAttribute('aria-label','Tree on '+k+' points. Edges '+edges.map(e=>pair(e).join(' to ')).join(', '));
+  svg.setAttribute('class','drawing k'+k);
+  $('caption'+pos).textContent=suffix+' · '+(k-1)+' edges';
+  $('heading'+pos).textContent=k+' points';
+  $('heading'+pos).className='k'+k;
+  $('readout'+pos).textContent=code(which[pos]+1)+' / 08';
+  let s='';
+  for(const e of edges){
+    const [u,v]=pair(e),[x,y]=coords[u],[a,b]=coords[v];
+    s+='<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" data-edge="'+e+'"/>';
+  }
+  for(const v of live){
+    const [x,y]=coords[v];
+    s+='<g transform="translate('+x+' '+y+')" data-point="'+v+'"><circle r="12"/><text dy=".34em">'+v+'</text></g>';
+  }
+  svg.innerHTML=s;
+}
+function select(t){
+  const [row,col]=pair(t),k=packing.owner[t];
+  if(focus){
+    const [r,c]=pair(focus);
+    $('row'+r).classList.remove('on');$('col'+c).classList.remove('on');
+    const prev=$('tile'+focus);
+    prev.classList.remove('on');prev.tabIndex=-1;prev.removeAttribute('aria-current');
+  }
+  focus=t;
+  const el=$('tile'+t);
+  el.classList.add('on');el.tabIndex=0;el.setAttribute('aria-current','true');
+  $('row'+row).classList.add('on');$('col'+col).classList.add('on');
+  $('edge').textContent=col+' — '+row;
+  $('owner').textContent='Tree on '+k+' points';
+  $('owner').className='k'+k;
+  $('extra').textContent=k===19||k===17?'Shown in the drawing':(k%2?'Smaller odd':'Even')+' star';
+  for(const e of allEdges)$('tile'+e).classList.toggle('held',e!==t&&packing.owner[e]===k);
+  for(const g of document.querySelectorAll('[data-point]')){
+    const u=+g.dataset.point;
+    g.classList.toggle('lit',(u===row||u===col)&&g.closest('svg').classList.contains('k'+k));
+  }
+  for(const line of document.querySelectorAll('[data-edge]'))
+    line.classList.toggle('lit',+line.dataset.edge===t);
+}
+function render(){
+  packing=make(trial,...which);
+  const {k,n,z}=packing, record=EXAMPLES.cases[trial];
+  draw(k,0);draw(36-k,1);
+  for(const e of allEdges){
+    const tile=$('tile'+e),[i,j]=pair(e),v=packing.owner[e];
+    tile.className=v%2?'odd':'even';tile.dataset.owner=v;
+    tile.tabIndex=-1;
+    tile.setAttribute('aria-label',j+' to '+i+', tree on '+v+' points');
+  }
+  select(focus||packing.result[k][0]);
+  $('balance').textContent=Object.keys(packing.owner).length+' / 171 edges';
+  $('equation').textContent='90 − '+(k-1)+' = '+(91-k)+'  ·  '+(91-k)+' − '+(35-k)+' = 56';
+  $('outside').textContent='Reserve the 90 edges whose labels add to less than 19 for odd trees. Each outside choice places the same '+(91-k)+'-edge graph in them. The edges left over form a tree on '+k+' points.';
+  $('inside').textContent='Inside that middle graph, each choice leaves a tree on '+(36-k)+' points after reserving 56 edges. Changing the outside choice can move the labels while keeping the inside shape.';
+  $('seed').textContent=record.seed;
+  $('outWord').textContent=record.outer[which[0]];
+  $('inWord').textContent=record.inner[which[1]][1];
+  $('index').textContent=z+' · line '+(z+1);
+}
+$('example').onchange=e=>{trial=+e.target.value;focus=0;render()};
+$('export').onclick=()=>{
+  const url=URL.createObjectURL(new Blob([csv(packing)],{type:'text/csv'}));
+  const a=document.createElement('a');
+  a.download='edges-'+('ABC'[trial])+'-'+(which[0]+1)+'-'+(which[1]+1)+'.csv';
+  a.href=url;a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),3000);
+};
+build();render();
+</script>
+</body>
+</html>
