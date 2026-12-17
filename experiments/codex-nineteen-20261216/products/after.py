@@ -121,6 +121,15 @@ def third(paths, pairs, workers):
     return remaining
 
 
+def third2(paths, pairs, workers):
+    confirm(pairs, 22410, "5e660484a36ef1213a666ac60124dc23043c9ed1ccbc0290cb83d576827cc995")
+    words = base.read_words("third2.xz.txt", 998,
+                            "2f1629299a35c7b000c15e2481095a95b7a9935fe8d3c1ccb0860e83ef384f05")
+    remaining = stage(paths, "third", pairs, words, workers)
+    confirm(remaining, 20938, "5aaf0fe16e5d1303331179da734436ea2eea9ff05408edfc72a3c3d7b4178771")
+    return remaining
+
+
 def summary(pairs):
     rows = len({r for r, _ in pairs})
     cols = len({b for _, b in pairs})
@@ -159,7 +168,7 @@ def main():
                     f.write(lzma.compress(encode(pairs)))
         paths = (base.compile_program(tmp, "after"),
                  base.compile_program(tmp, "after_check"), translator)
-        for test in (sweep, changed, deeper, ordinary2, third):
+        for test in (sweep, changed, deeper, ordinary2, third, third2):
             pairs = test(paths, pairs, args.threads)
             summary(pairs)
         base.confirm_bank(bank)

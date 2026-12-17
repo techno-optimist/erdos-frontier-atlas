@@ -215,6 +215,14 @@ def combine(pairs, translator, mixed, other):
         credit(rule, lambda r, b: rule in red[r][1] and rule in blue[b][1])
     credit("singles", lambda r, b: (r, b) in singles)
     credit("windows", lambda r, b: red[r][0] in wider)
+    for label, name, count, digest in (
+            ("conditioned", "shape3.txt", 183, "1704db8060cdbd3fdb0888b7a3f9003b4f04485a959ec4ad5aa4c219d01c78b3"),
+            ("fifth", "fifth.txt", 45, "da334d13f61b55ef3bd3de055429185f6b52850d6900f33b0efa4351005160e8"),
+            ("transfer", "transfer17.txt", 28, "e069fb1e64f7eb8b36a7239d5835efdb3c52d8246c50b7a7b64e23eac3e0a255")):
+        raw = (HERE.parent / "escape3" / name).read_bytes()
+        selected = {tuple(map(int, line.split())) for line in raw.splitlines()}
+        require(sha256(raw).hexdigest() == digest and len(selected) == count, "different pair list")
+        credit(label, lambda r, b: (r, b) in selected)
     credit("single donor", lambda r, b: red[r][2] & blue[b][2])
     credit("side", lambda r, b: b in side and red[r][0] in placed)
     credit("supplement A", lambda r, b: (r, b) in mixed)
@@ -239,7 +247,7 @@ def main():
         inventory()
     raw = lzma.decompress(args.remaining.read_bytes())
     rows = [tuple(map(int, s.split())) for s in raw.splitlines()]
-    sparse["confirm"](rows, 22410, "5e660484a36ef1213a666ac60124dc23043c9ed1ccbc0290cb83d576827cc995")
+    sparse["confirm"](rows, 20938, "5aaf0fe16e5d1303331179da734436ea2eea9ff05408edfc72a3c3d7b4178771")
     require(sparse["encode"](rows) == raw, "non-canonical input")
     print("Assuming the product, shape and placement proofs in union.md")
     mixed = supplement(args.mixed, 634, "874d45baffbbf87dd4f2005e0ecbc1b7a276d7ef436e583ab2906b899504e61f")
