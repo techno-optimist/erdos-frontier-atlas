@@ -1,6 +1,6 @@
 # What remains after removing the overlaps
 
-**15,461,793,252 of 15,461,833,695 pairs** after combining the proofs. There are 302,785 complete rows and 43,018 complete columns. The remaining **40,443 pairs** have no witness in this count.
+**15,461,800,071 of 15,461,833,695 pairs** after combining the proofs. There are 304,019 complete rows and 43,519 complete columns. The remaining **33,624 pairs** have no witness in this count.
 
 The [map](frontier/index.html) groups the remaining pairs by maximum degree, leaf count or diameter. Every square with gaps shows an actual pair from the list. These are gaps in the proofs used here. They give no evidence of a counterexample.
 
@@ -10,26 +10,26 @@ A row is one free tree of order 19. A column is one free tree of order 17. Mark 
 
 The [combiner](union.py) starts with the exact complement of the [product calculation](after.md). It checks the conversion between the two catalogues in both directions and reconstructs the trees from the centroid ranks. All tests apply to those reconstructed shapes or to binding lists of pairs. It deletes a pair the first time a proof applies. The order of the tests affects how much credit each gets and leaves their union unchanged.
 
-The column headed “Applies to” counts only the starting set of 43,214 pairs.
+The column headed “Applies to” counts only the starting set of 36,206 pairs.
 
 | Proof | Applies to | Newly counted | Remaining |
 |---|---:|---:|---:|
-| Unrestricted columns | 417 | 417 | 42,797 |
-| At most three nonleaves in the 19-tree | 236 | 236 | 42,561 |
-| Distance three | 37 | 37 | 42,524 |
-| Three hubs with loads 2, 3, 10 | 4 | 3 | 42,521 |
-| Both subcubic | 36 | 36 | 42,485 |
-| Both with at most five leaves | 7 | 6 | 42,479 |
-| Both spiders | 121 | 121 | 42,358 |
-| Both of diameter at most four | 575 | 458 | 41,900 |
-| Individual placements | 53 | 19 | 41,881 |
-| Width four | 8 | 8 | 41,873 |
-| One donor | 47 | 6 | 41,867 |
-| The changed 17-host | 873 | 865 | 41,002 |
-| Mixed supplement | 606 | 510 | 40,492 |
-| Second supplement | 49 | 49 | 40,443 |
+| Unrestricted columns | 400 | 400 | 35,806 |
+| At most three nonleaves in the 19-tree | 224 | 224 | 35,582 |
+| Distance three | 36 | 36 | 35,546 |
+| Three hubs with loads 2, 3, 10 | 3 | 2 | 35,544 |
+| Both subcubic | 22 | 22 | 35,522 |
+| Both with at most five leaves | 4 | 4 | 35,518 |
+| Both spiders | 110 | 110 | 35,408 |
+| Both of diameter at most four | 554 | 438 | 34,970 |
+| Individual placements | 13 | 0 | 34,970 |
+| Width four | 8 | 8 | 34,962 |
+| One donor | 44 | 5 | 34,957 |
+| The changed 17-host | 786 | 780 | 34,177 |
+| Mixed supplement | 581 | 506 | 33,671 |
+| Second supplement | 47 | 47 | 33,624 |
 
-The final list has SHA-256 `b68bb62f82fb30f6db4eda0093c9060b959f77ab2878e0932c9bb3cd419bc8dc`.
+The final list has SHA-256 `a8b26f3fb2d2461415071c9956c56385dce64a0ef292bfa7b5c273e308c9af43`.
 
 ## Proofs used
 

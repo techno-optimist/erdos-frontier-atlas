@@ -239,7 +239,7 @@ def main():
         inventory()
     raw = lzma.decompress(args.remaining.read_bytes())
     rows = [tuple(map(int, s.split())) for s in raw.splitlines()]
-    sparse["confirm"](rows, 43214, "7905dab5c761d8ef08d85e0b0b0eed2ffd1a5d0b2970ea31c321116a29afac40")
+    sparse["confirm"](rows, 36206, "22e91455d6865ede52959db8404a1c0d9d376708a801ff1fb30dc7435328a335")
     require(sparse["encode"](rows) == raw, "non-canonical input")
     print("Assuming the product, shape and placement proofs in union.md")
     mixed = supplement(args.mixed, 634, "874d45baffbbf87dd4f2005e0ecbc1b7a276d7ef436e583ab2906b899504e61f")

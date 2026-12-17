@@ -103,6 +103,15 @@ def read_start(path):
     return pairs
 
 
+def ordinary2(paths, pairs, workers):
+    confirm(pairs, 43214, "7905dab5c761d8ef08d85e0b0b0eed2ffd1a5d0b2970ea31c321116a29afac40")
+    words = base.read_words("ordinary2.xz.txt", 4777,
+                            "22376c4cadc61cb62a3da2f34e55bdd710505ed2e544e8df4f808fa217a0f844")
+    remaining = stage(paths, "ordinary", pairs, words, workers)
+    confirm(remaining, 36206, "22e91455d6865ede52959db8404a1c0d9d376708a801ff1fb30dc7435328a335")
+    return remaining
+
+
 def summary(pairs):
     rows = len({r for r, _ in pairs})
     cols = len({b for _, b in pairs})
@@ -141,7 +150,7 @@ def main():
                     f.write(lzma.compress(encode(pairs)))
         paths = (base.compile_program(tmp, "after"),
                  base.compile_program(tmp, "after_check"), translator)
-        for test in (sweep, changed, deeper):
+        for test in (sweep, changed, deeper, ordinary2):
             pairs = test(paths, pairs, args.threads)
             summary(pairs)
         base.confirm_bank(bank)
