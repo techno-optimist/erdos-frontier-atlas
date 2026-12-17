@@ -14,7 +14,7 @@ The [finite count](census.md) motivated this question. These are frequencies of 
 
 ## Counting defects
 
-Let $a_m,b_m$ count rooted and unrooted unlabelled trees of order $m$. We use the estimates of [Otter, *The Number of Trees* (1948)](https://users.math.msu.edu/users/magyarp/Math482/Otter-Trees.pdf), also summarized by [Pach, Pluhár, Pongrácz and Szabó](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v20i2p38/pdf/),
+Let $a_m,b_m$ count rooted and unrooted unlabelled trees of order $m$. We use the estimates of [Otter, *The Number of Trees* (1948)](https://doi.org/10.2307/1969046), also summarized by [Pach, Pluhár, Pongrácz and Szabó](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v20i2p38/pdf/),
 
 $$
 a_m\sim A m^{-3/2}\rho^{-m},\qquad
