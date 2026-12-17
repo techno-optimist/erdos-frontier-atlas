@@ -33,6 +33,8 @@ At $n\ge6$ the path is too long to occur in both families. For any other spider 
 
 Each of the [two-spider](../products/limited/spiders.md) and [two-shallow-tree](../radial/diameter/README.md) packing results handles 83,848 pairs. Exactly 110 pairs satisfy both hypotheses, so together these statements cover **167,586** different pairs. Taking either family independently at each order would give 323,076 pairs. The other **155,490** are the two strictly mixed cases. Changing the edges of a tree can create conflicts with other trees in a packing, so this bijection alone says nothing about those packings.
 
+The [mixed supplement](../hinge/MIXED.md) and the [combined replay](../products/union.md) address those other 155,490 cases by packing the trees themselves. The combined result uses the stated checkpoint in that replay.
+
 ## Check
 
 Run `node check.js` here. [The check](check.js) builds both graphs for each partition, tries every possible root to compare free trees, tests diameters and degrees, and counts distinct images and intersections for orders 5 through 20. As a second count, it independently enumerates the center partitions, double stars and stars. [The browser test](test_browser.py) uses Playwright with Chromium and no network. Run `python3 -B test_browser.py` with the optional `CHROMIUM_PATH` set to a local browser binary. It checks controls, saved selections, both themes and vertex separation across all 599 pairs of diagrams.

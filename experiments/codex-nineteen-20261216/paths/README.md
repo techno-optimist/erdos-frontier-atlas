@@ -1,5 +1,7 @@
 # When two paths compete
 
+[Count crossings](colors.md) turns the obstruction here into a complete test for up to four centers. [After a path](../hinge/PREFIX.md), a clique of centers can be too much to ask.
+
 Take four mutually adjacent vertices. Give each its own set of neighbors on the other side, with no edges within that other side.
 
 | Clique vertex | Neighbors outside the clique |

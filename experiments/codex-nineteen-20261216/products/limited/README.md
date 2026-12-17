@@ -2,6 +2,8 @@
 
 **Every pair of trees of orders 19 and 17 with at most five leaves each packs into $K_{19}$ with every choice of the remaining trees.** This is a finite computational result for review. Counts are of unlabelled shapes.
 
+[Combining the proofs](../union.md) allows each tree to have at most five leaves **or** maximum degree at most three, independently. That gives 140,771,040 pairs under the stated replay assumptions, using a [supplementary search](../../hinge/MIXED55.md).
+
 | Leaves allowed on each tree | Trees on 19 | Trees on 17 | Pairs | Product instructions |
 |---|---:|---:|---:|---:|
 | At most four | 461 | 286 | 131,846 | [1,259](four.txt) |
